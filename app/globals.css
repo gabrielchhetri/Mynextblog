@@ -1,0 +1,245 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+@plugin "@tailwindcss/typography";
+
+:root {
+  /* Ink / Text */
+  --ink: #0A0D14;
+  --ink-soft: #3A3F50;
+  --ink-muted: #7A8099;
+  --ink-faint: #B0B6C8;
+
+  /* Surfaces */
+  --bg: #F5F4F0;
+  --surface: #FDFCFA;
+  --surface-2: #EEECE7;
+  --surface-3: #E6E3DC;
+  --white: #FDFCFA;
+  --background: #FDFCFA;
+  --foreground: #0A0D14;
+
+  /* Popover/Dropdown/Card backgrounds: fully opaque */
+  --popover: #FDFCFA;
+  --popover-foreground: #0A0D14;
+  --card: #FDFCFA;
+  --card-foreground: #0A0D14;
+
+  /* Sidebar */
+  --sidebar-bg: #0F1219;
+  --sidebar-2: #0F1219;
+  --sidebar-border: rgba(255, 255, 255, 0.07);
+  --sidebar-text: rgba(255, 255, 255, 0.55);
+  --sidebar-active: rgba(255, 255, 255, 0.95);
+  --sidebar-w: 224px;
+  --topbar-h: 56px;
+
+  /* Accents */
+  --red: #E8321A;
+  --red-dim: rgba(232, 50, 26, 0.12);
+  --red-light: #FFF0ED;
+
+  --gold: #C8921A;
+  --gold-dim: rgba(200, 146, 26, 0.12);
+  --gold-light: #FFF8EC;
+
+  --teal: #0E6E6A;
+  --teal-dim: rgba(14, 110, 106, 0.12);
+  --teal-light: #E8F5F4;
+
+  --green: #1A7A4A;
+  --blue: #1A56DB;
+  --blue-dim: rgba(26, 86, 219, 0.1);
+
+  /* Semantic Mappings */
+  --primary: var(--red);
+  --primary-foreground: #FFFFFF;
+  --secondary: var(--surface-2);
+  --secondary-foreground: var(--ink);
+  --muted: var(--surface);
+  --muted-foreground: var(--ink-muted);
+  --accent: var(--surface-2);
+  --accent-foreground: var(--ink);
+  --destructive: #DC2626;
+  --destructive-foreground: #FFFFFF;
+
+  --border: #E0DDD6;
+  --border-dk: #C8C3BA;
+  --input: var(--surface-2);
+  --ring: var(--red);
+
+  /* Typography — fallback stacks (font variables injected by next/font) */
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-mono: 'DM Mono', monospace;
+
+  /* Shape */
+  --radius: 6px;
+  --radius-lg: 10px;
+
+  /* Shadows */
+  --shadow: 0 1px 3px rgba(10, 13, 20, 0.08), 0 4px 16px rgba(10, 13, 20, 0.07);
+  --shadow-lg: 0 2px 8px rgba(10, 13, 20, 0.1), 0 16px 40px rgba(10, 13, 20, 0.12);
+}
+
+.dashboard-theme {
+  --background: var(--bg);
+  --card: var(--surface);
+}
+
+/* Dark mode mapping if needed - though theme is "warm editorial" */
+.dark {
+  --background: #0A0D14;
+  --foreground: #FDFCFA;
+
+  --popover: #0A0D14;
+  --popover-foreground: #FDFCFA;
+  --card: #0A0D14;
+  --card-foreground: #FDFCFA;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-primary: var(--red);
+  --color-primary-foreground: #FFFFFF;
+
+  --color-secondary: var(--surface-2);
+  --color-secondary-foreground: var(--ink);
+
+  --color-muted: var(--surface);
+  --color-muted-foreground: var(--ink-soft);
+
+  --color-accent: var(--teal);
+  --color-accent-foreground: #FFFFFF;
+
+  --color-success: var(--teal);
+  --color-warning: var(--gold);
+
+  --color-red: var(--red);
+  --color-teal: var(--teal);
+  --color-gold: var(--gold);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+
+  --color-border: var(--border);
+  --color-input: var(--surface-2);
+  --color-ring: var(--red);
+
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+  --font-mono: var(--font-mono);
+
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius-lg);
+
+  --shadow-sm: var(--shadow-sm);
+  --shadow: var(--shadow);
+  --shadow-lg: var(--shadow-lg);
+
+  --color-sidebar: var(--sidebar-bg);
+  --color-sidebar-foreground: var(--sidebar-active);
+  --color-sidebar-primary: var(--red);
+  --color-sidebar-primary-foreground: #FFFFFF;
+  --color-sidebar-accent: var(--sidebar-2);
+  --color-sidebar-accent-foreground: var(--sidebar-active);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--red);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  @apply bg-background text-foreground;
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .animate-marquee {
+    animation: marquee 60s linear infinite;
+  }
+
+  .animate-marquee2 {
+    animation: marquee2 60s linear infinite;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes marquee2 {
+  0% {
+    transform: translateX(100%);
+  }
+
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+@keyframes shimmer {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(100%);
+  }
+}
+
+.animate-shimmer {
+  animation: shimmer 2.5s linear infinite;
+}
+
+.animate-marquee-reverse {
+  animation: marquee-reverse 60s linear infinite;
+}
+
+@keyframes marquee-reverse {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(0%);
+  }
+}
