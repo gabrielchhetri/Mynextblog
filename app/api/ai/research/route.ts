@@ -37,9 +37,9 @@ export async function POST(req: NextRequest) {
             .eq('id', user.id)
             .single()
 
-        if (!profile || profile.credits_remaining < 3) {
+        if (!profile || profile.credits_remaining < CREDIT_COSTS.research) {
             return NextResponse.json(
-                { error: "Insufficient credits. Research requires 3 credits." },
+                { error: `Insufficient credits. Research requires ${CREDIT_COSTS.research} credits.` },
                 { status: 402 }
             )
         }

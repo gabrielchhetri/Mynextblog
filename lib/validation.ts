@@ -64,29 +64,33 @@ export const publishSchema = z.object({
   status: z.enum(['draft', 'published', 'scheduled']).default('published'),
   scheduledAt: z.string().optional().nullable(),
   metaDescription: z.string().max(500).optional(),
-  settings: z.record(z.string(), z.unknown()).optional(),
+  settings: z.record(z.string(), z.string().max(1000)).optional(),
 })
 
-export const contentGenerationSchema = z.object({
-  topic: z.string().min(1, 'Topic is required').max(200, 'Topic too long'),
-  research: z.object({
-    outline: z.object({
-      introduction: z.string().max(2000).optional(),
-      sections: z.array(z.object({
-        title: z.string().max(200),
-        points: z.array(z.string().max(500)),
-      })).max(20).optional(),
-      conclusion: z.string().max(2000).optional(),
-    }).optional(),
-    keywords: z.array(z.string()).max(20).optional(),
-    targetAudience: z.string().max(200).optional(),
-    tone: z.string().max(50).optional(),
-  }).passthrough().optional(),
-  templateId: z.string().max(100).optional(),
+
+
+
+export const imageGenerationSchema = z.object({
+  blogTitle: z.string().min(1, 'Blog title is required').max(300, 'Title too long'),
+  blogExcerpt: z.string().min(1, 'Blog excerpt is required').max(2000, 'Excerpt too long'),
 })
 
-export const seoGenerationSchema = z.object({
-  title: z.string().min(1, 'Title is required').max(300, 'Title too long'),
-  content: z.string().min(1, 'Content is required').max(500000, 'Content too large'),
+export const generateResearchSchema = z.object({
+  topic: z.string().min(3, 'Topic must be at least 3 characters').max(200, 'Topic too long'),
+})
+
+export const publishTestSchema = z.object({
+  platform: z.enum(['wordpress', 'webflow', 'linkedin', 'ghost', 'twitter/x'], {
+    error: 'Unsupported platform',
+  }),
+  credentials: z.record(z.string(), z.string().max(2000)).refine(
+    obj => Object.keys(obj).length > 0,
+    { message: 'At least one credential field is required' }
+  ),
+})
+
+export const refreshAuditSchema = z.object({
+  connectionId: z.string().uuid('Invalid connection ID'),
+  maxPosts: z.number().int().min(1).max(50).default(5),
 })
 

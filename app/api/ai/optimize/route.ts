@@ -4,6 +4,7 @@ import { FAST_MODEL } from "@/lib/ai/anthropic"
 import { createClient } from "@/lib/supabase-server"
 import { optimizeSchema } from "@/lib/validation"
 import { checkRateLimit } from "@/lib/rate-limit"
+import { CREDIT_COSTS } from "@/lib/pricing"
 
 export const maxDuration = 60
 
@@ -33,6 +34,21 @@ export async function POST(req: Request) {
             return NextResponse.json({ error: "Too many requests. Please wait a moment." }, { status: 429 })
         }
 
+        // Pre-check credits
+        const creditCost = CREDIT_COSTS.optimize
+        const { data: profile } = await supabase
+            .from('profiles')
+            .select('credits_remaining')
+            .eq('id', user.id)
+            .single()
+
+        if (!profile || profile.credits_remaining < creditCost) {
+            return NextResponse.json(
+                { error: `Insufficient credits. Optimization requires ${creditCost} credit.` },
+                { status: 402 }
+            )
+        }
+
         // L-7: Use FAST_MODEL constant instead of hardcoded string
         const msg = await anthropic.messages.create({
             model: FAST_MODEL,
@@ -53,6 +69,18 @@ export async function POST(req: Request) {
         })
 
         const responseText = msg.content[0].type === 'text' ? msg.content[0].text : ""
+
+        // Deduct credits ONLY after successful generation
+        const { data: success, error: creditError } = await supabase.rpc('deduct_credits', {
+            p_user_id: user.id,
+            p_amount: creditCost
+        })
+
+        if (creditError) {
+            console.error("[Optimize API] Credit deduction error (content already delivered):", creditError)
+        } else if (!success) {
+            console.warn("[Optimize API] Credit deduction returned false (race condition) for user:", user.id)
+        }
 
         return NextResponse.json({ improvedContent: responseText })
     } catch (error: unknown) {

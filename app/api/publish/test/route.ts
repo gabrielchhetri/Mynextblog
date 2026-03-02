@@ -6,6 +6,7 @@ import { GhostBridge } from "@/lib/publish/ghost-bridge"
 import { TwitterBridge } from "@/lib/publish/twitter-bridge"
 import { createClient } from "@/lib/supabase-server"
 import { checkRateLimit } from "@/lib/rate-limit"
+import { publishTestSchema } from "@/lib/validation"
 
 export async function POST(req: NextRequest) {
     try {
@@ -22,12 +23,12 @@ export async function POST(req: NextRequest) {
             return NextResponse.json({ success: false, message: "Too many requests. Please wait a moment." }, { status: 429 })
         }
 
-        const body = await req.json()
-        const { platform, credentials } = body
-
-        if (!platform || !credentials) {
-            return NextResponse.json({ success: false, message: "Platform and credentials are required" }, { status: 400 })
+        // Validate input
+        const parsed = publishTestSchema.safeParse(await req.json())
+        if (!parsed.success) {
+            return NextResponse.json({ success: false, message: parsed.error.issues[0]?.message || "Invalid input" }, { status: 400 })
         }
+        const { platform, credentials } = parsed.data
 
         let bridge
         switch (platform.toLowerCase()) {
@@ -36,7 +37,7 @@ export async function POST(req: NextRequest) {
                     url: credentials.url,
                     username: credentials.username,
                     applicationPassword: credentials.password,
-                    authMethod: credentials.authMethod,
+                    authMethod: credentials.authMethod as "native_plugin" | "app_password",
                     apiKey: credentials.apiKey
                 })
                 break

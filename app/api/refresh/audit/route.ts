@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from "next/server"
 import { WordPressBridge } from "@/lib/publish/wordpress-bridge"
 import { ContentRefreshEngine } from "@/lib/refresh/audit-logic"
 import { createClient } from "@/lib/supabase-server"
+import { checkRateLimit } from "@/lib/rate-limit"
+import { refreshAuditSchema } from "@/lib/validation"
 
 export async function POST(req: NextRequest) {
     try {
@@ -12,12 +14,18 @@ export async function POST(req: NextRequest) {
             return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 })
         }
 
-        const body = await req.json()
-        const { connectionId, maxPosts = 5 } = body
-
-        if (!connectionId) {
-            return NextResponse.json({ success: false, message: "connectionId is required" }, { status: 400 })
+        // Rate limit
+        const { allowed } = await checkRateLimit(user.id)
+        if (!allowed) {
+            return NextResponse.json({ success: false, message: "Too many requests. Please wait a moment." }, { status: 429 })
         }
+
+        // Validate input
+        const parsed = refreshAuditSchema.safeParse(await req.json())
+        if (!parsed.success) {
+            return NextResponse.json({ success: false, message: parsed.error.issues[0]?.message || "Invalid input" }, { status: 400 })
+        }
+        const { connectionId, maxPosts } = parsed.data
 
         // Fetch connection credentials from Supabase
         const { data: connection, error: connError } = await supabase

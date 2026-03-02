@@ -3,7 +3,7 @@ import { createCipheriv, createDecipheriv, randomBytes, scryptSync } from 'crypt
 const ALGORITHM = 'aes-256-gcm'
 const KEY_LENGTH = 32
 const IV_LENGTH = 16
-const SALT = 'mynextblog-credentials-v1'
+const SALT = process.env.CREDENTIALS_SALT || 'mynextblog-credentials-v1'
 
 function getKey(): Buffer {
   const secret = process.env.CREDENTIALS_ENCRYPTION_KEY

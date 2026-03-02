@@ -3,6 +3,7 @@ import { generateImage } from "@/lib/ai/replicate"
 import { createClient } from "@/lib/supabase-server"
 import { imageSchema } from "@/lib/validation"
 import { checkRateLimit } from "@/lib/rate-limit"
+import { CREDIT_COSTS } from "@/lib/pricing"
 
 export async function POST(req: Request) {
     try {
@@ -26,7 +27,34 @@ export async function POST(req: Request) {
             return NextResponse.json({ error: "Too many requests. Please wait a moment." }, { status: 429 })
         }
 
+        // Pre-check credits
+        const creditCost = CREDIT_COSTS.image
+        const { data: profile } = await supabase
+            .from('profiles')
+            .select('credits_remaining')
+            .eq('id', user.id)
+            .single()
+
+        if (!profile || profile.credits_remaining < creditCost) {
+            return NextResponse.json(
+                { error: `Insufficient credits. Image generation requires ${creditCost} credits.` },
+                { status: 402 }
+            )
+        }
+
         const imageUrl = await generateImage(prompt)
+
+        // Deduct credits ONLY after successful generation
+        const { data: success, error: creditError } = await supabase.rpc('deduct_credits', {
+            p_user_id: user.id,
+            p_amount: creditCost
+        })
+
+        if (creditError) {
+            console.error("[Image API] Credit deduction error (image already delivered):", creditError)
+        } else if (!success) {
+            console.warn("[Image API] Credit deduction returned false (race condition) for user:", user.id)
+        }
 
         return NextResponse.json({ url: imageUrl })
     } catch (error: unknown) {

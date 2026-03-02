@@ -4,6 +4,7 @@ import { generateDraftFallback } from "@/lib/ai/gemini"
 import { createClient } from "@/lib/supabase-server"
 import { generateSchema } from "@/lib/validation"
 import { checkRateLimit } from "@/lib/rate-limit"
+import { calculatePostCost } from "@/lib/pricing"
 
 // Allow long-running requests (up to 60s on Vercel Pro)
 export const maxDuration = 60
@@ -37,8 +38,9 @@ export async function POST(req: Request) {
             .eq('id', user.id)
             .single()
 
-        if (!profile || profile.credits_remaining < 14) {
-            return NextResponse.json({ error: "Insufficient credits (14 required per post)" }, { status: 402 })
+        const creditCost = calculatePostCost(1)
+        if (!profile || profile.credits_remaining < creditCost) {
+            return NextResponse.json({ error: `Insufficient credits (${creditCost} required per post)` }, { status: 402 })
         }
 
         // ── Primary: Claude Sonnet 4.6 ────────────────────────────────────────
@@ -65,10 +67,10 @@ export async function POST(req: Request) {
             }
         }
 
-        // H-1: Deduct 14 credits ONLY AFTER successful generation
+        // Deduct credits ONLY AFTER successful generation
         const { data: success, error: creditError } = await supabase.rpc('deduct_credits', {
             p_user_id: user.id,
-            p_amount: 14
+            p_amount: creditCost
         })
 
         if (creditError) {

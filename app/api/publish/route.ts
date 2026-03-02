@@ -2,6 +2,7 @@
 import { NextResponse } from "next/server"
 import { createClient } from "@/lib/supabase-server"
 import { publishSchema } from "@/lib/validation"
+import { checkRateLimit } from "@/lib/rate-limit"
 
 export async function POST(req: Request) {
     try {
@@ -10,6 +11,12 @@ export async function POST(req: Request) {
 
         if (!user) {
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
+        }
+
+        // Rate limit
+        const { allowed } = await checkRateLimit(user.id)
+        if (!allowed) {
+            return NextResponse.json({ error: "Too many requests. Please wait a moment." }, { status: 429 })
         }
 
         // Validate input

@@ -95,14 +95,17 @@ export function Step2Research() {
             // Stage 4: Visuals (Flux)
             setStage(4)
             addLog("[Flux] Generating custom header illustration...", "visuals")
-            const imageRes = await fetch('/api/ai/images', {
+            const imageRes = await fetch('/api/ai/image', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ prompt: `Editorial photography for blog post: ${topic}, minimal, high quality` })
             })
-            let imageData = { imageUrl: "" }
+            let imageUrl = ""
             try {
-                if (imageRes.ok) imageData = await imageRes.json()
+                if (imageRes.ok) {
+                    const imageData = await imageRes.json()
+                    imageUrl = imageData.url || ""
+                }
             } catch (e) {
                 console.error("Image generation error:", e)
                 addLog(`[Flux] Image generation failed: ${e instanceof Error ? e.message : "Unknown error"}`, "visuals")
@@ -122,7 +125,7 @@ export function Step2Research() {
                 metaDescription: draftData.metaDescription || "",
                 tags: draftData.tags || [],
                 sources: researchData.sources || [],
-                featuredImage: imageData.imageUrl
+                featuredImage: imageUrl
             })
 
             setMetrics({

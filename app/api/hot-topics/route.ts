@@ -44,7 +44,7 @@ export async function GET() {
             temperature: AI_MODELS.content.research.temperature,
             messages: [{
                 role: "user",
-                content: `Generate 4 trending blog topics for February 2026. Include a mix of:
+                content: `Generate 4 trending blog topics for ${new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}. Include a mix of:
 - Technology trends
 - Business & marketing
 - AI tools

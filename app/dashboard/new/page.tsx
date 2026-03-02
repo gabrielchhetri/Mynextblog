@@ -118,10 +118,10 @@ function NewCampaignPageContent() {
         try {
             // Step 1: Research
             console.log('🔍 Step 1: Research')
-            const researchRes = await fetch('/api/generate/research', {
+            const researchRes = await fetch('/api/ai/research', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ topic }),
+                body: JSON.stringify({ topic, config: {} }),
             })
 
             if (!researchRes.ok) {
@@ -130,18 +130,18 @@ function NewCampaignPageContent() {
             }
 
             const researchData = await researchRes.json()
-            setResearch(researchData.research)
+            setResearch(researchData.research || researchData)
 
             // Step 2: Content Generation
             setCurrentStep('content')
             console.log('✍️ Step 2: Content Generation')
 
-            const contentRes = await fetch('/api/generate/content', {
+            const contentRes = await fetch('/api/ai/generate', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
                     topic,
-                    research: researchData.research,
+                    research: researchData.research || researchData,
                     templateId: selectedTemplate?.id
                 }),
             })
@@ -155,47 +155,50 @@ function NewCampaignPageContent() {
             setContent(contentData.content)
             setTitle(contentData.title)
 
-            // Step 3: Image Generation (via API route)
+            // Step 3: Image Generation
             setCurrentStep('image')
             console.log('🖼️ Step 3: Image Generation')
 
-            const imageRes = await fetch('/api/generate/image', {
+            const imageRes = await fetch('/api/ai/image', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
-                    blogTitle: contentData.title,
-                    blogExcerpt: contentData.content.substring(0, 300),
+                    prompt: `Editorial photography for blog post: ${contentData.title}, minimal, high quality`,
                 }),
             })
 
-            if (!imageRes.ok) {
-                const errorData = await imageRes.json()
-                throw new Error(errorData.error || 'Image generation failed')
+            let generatedImageUrl = ''
+            if (imageRes.ok) {
+                const imageData = await imageRes.json()
+                generatedImageUrl = imageData.url || ''
             }
-
-            const imageData = await imageRes.json()
-            setImageUrl(imageData.imageUrl)
+            setImageUrl(generatedImageUrl)
 
             // Step 4: SEO Optimization
             setCurrentStep('seo')
             console.log('🔍 Step 4: SEO Optimization')
 
-            const seoRes = await fetch('/api/generate/seo', {
+            const seoRes = await fetch('/api/ai/draft', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
-                    title: contentData.title,
-                    content: contentData.content
+                    topic,
+                    researchData: researchData.research || researchData,
+                    config: { seoOnly: true }
                 }),
             })
 
-            if (!seoRes.ok) {
-                const errorData = await seoRes.json()
-                throw new Error(errorData.error || 'SEO generation failed')
+            let seoMeta = {}
+            if (seoRes.ok) {
+                const seoData = await seoRes.json()
+                seoMeta = {
+                    seoTitle: seoData.title || contentData.title,
+                    metaDescription: seoData.metaDescription || '',
+                    focusKeyword: topic,
+                    slug: topic.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+                }
             }
-
-            const seoData = await seoRes.json()
-            setSeo(seoData.seo)
+            setSeo(seoMeta)
 
             // Step 5: Save to Database
             setCurrentStep('saving')
@@ -209,17 +212,12 @@ function NewCampaignPageContent() {
                     title: contentData.title,
                     topic: topic,
                     content: contentData.content,
-                    featured_image: imageData.imageUrl,
+                    featured_image: generatedImageUrl,
                     metadata: {
-                        word_count: contentData.wordCount,
-                        seo_title: seoData.seo.seoTitle,
-                        meta_description: seoData.seo.metaDescription,
-                        focus_keyword: seoData.seo.focusKeyword,
-                        slug: seoData.seo.slug,
-                        research: researchData.research,
-                        image_model: imageData.modelUsed,
-                        needs_text_in_image: imageData.needsText,
-                        template_used: contentData.templateUsed,
+                        word_count: contentData.content?.split(' ').length || 0,
+                        seo: seoMeta,
+                        research: researchData.research || researchData,
+                        template_used: selectedTemplate?.id,
                     },
                     status: 'draft',
                 })
@@ -230,13 +228,8 @@ function NewCampaignPageContent() {
                 throw new Error('Failed to save draft: ' + saveError.message)
             }
 
-            // Deduct credit
-            await supabase
-                .from('profiles')
-                .update({
-                    credits_remaining: (profile?.credits_remaining ?? 1) - 1
-                })
-                .eq('id', user.id)
+            // Credits are deducted atomically by each ai/* route via RPC
+            // No manual credit deduction needed here
 
             console.log('✅ All steps complete!')
             setCurrentStep('complete')
@@ -393,17 +386,17 @@ function NewCampaignPageContent() {
                                         animate={{ opacity: 1, x: 0 }}
                                         transition={{ delay: index * 0.1 }}
                                         className={`flex items-start gap-4 p-4 rounded-xl border-2 transition-all ${isActive
-                                                ? 'border-primary bg-primary/5'
-                                                : isComplete
-                                                    ? 'border-teal bg-teal/5'
-                                                    : 'border-border bg-muted'
+                                            ? 'border-primary bg-primary/5'
+                                            : isComplete
+                                                ? 'border-teal bg-teal/5'
+                                                : 'border-border bg-muted'
                                             }`}
                                     >
                                         <div className={`h-10 w-10 rounded-xl flex items-center justify-center shrink-0 ${isActive
-                                                ? 'bg-primary text-white'
-                                                : isComplete
-                                                    ? 'bg-teal text-white'
-                                                    : 'bg-muted-foreground/20'
+                                            ? 'bg-primary text-white'
+                                            : isComplete
+                                                ? 'bg-teal text-white'
+                                                : 'bg-muted-foreground/20'
                                             }`}>
                                             {isActive && <Loader2 className="h-5 w-5 animate-spin" />}
                                             {isComplete && <CheckCircle2 className="h-5 w-5" />}

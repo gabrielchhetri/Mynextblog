@@ -8,7 +8,7 @@
 import { PRICING_TIERS } from '@/lib/pricing'
 
 export const DODO_PAYMENTS_CONFIG = {
-    testMode: process.env.NODE_ENV === 'development',
+    testMode: process.env.DODO_TEST_MODE === 'true',
     currency: 'USD',
     products: {
         trial: {

@@ -4,6 +4,7 @@ import { FAST_MODEL } from "@/lib/ai/anthropic"
 import { createClient } from "@/lib/supabase-server"
 import { ideasSchema } from "@/lib/validation"
 import { checkRateLimit } from "@/lib/rate-limit"
+import { CREDIT_COSTS } from "@/lib/pricing"
 import { GoogleGenerativeAI } from "@google/generative-ai"
 
 const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY || "" })
@@ -50,6 +51,21 @@ export async function POST(req: NextRequest) {
             return NextResponse.json({ error: "Too many requests. Please wait a moment." }, { status: 429 })
         }
 
+        // Pre-check credits
+        const creditCost = CREDIT_COSTS.ideas
+        const { data: profile } = await supabase
+            .from('profiles')
+            .select('credits_remaining')
+            .eq('id', user.id)
+            .single()
+
+        if (!profile || profile.credits_remaining < creditCost) {
+            return NextResponse.json(
+                { error: `Insufficient credits. Ideas generation requires ${creditCost} credit.` },
+                { status: 402 }
+            )
+        }
+
         // ── Primary: Claude Haiku 4.5 ─────────────────────────────────────────
         try {
             console.log(`💡 [Ideas API] Primary — Claude Haiku — niche: "${niche}"`)
@@ -62,6 +78,15 @@ export async function POST(req: NextRequest) {
             const text = msg.content[0].type === 'text' ? msg.content[0].text : '[]'
             const ideas = parseIdeas(text)
             console.log("✅ [Ideas API] Claude Haiku succeeded")
+
+            // Deduct credits after successful generation
+            const { data: success, error: creditError } = await supabase.rpc('deduct_credits', {
+                p_user_id: user.id,
+                p_amount: creditCost
+            })
+            if (creditError) console.error("[Ideas API] Credit deduction error:", creditError)
+            else if (!success) console.warn("[Ideas API] Credit deduction returned false for user:", user.id)
+
             return NextResponse.json({ ideas })
         } catch (primaryError: unknown) {
             const primaryMsg = primaryError instanceof Error ? primaryError.message : String(primaryError)
@@ -77,6 +102,15 @@ export async function POST(req: NextRequest) {
                 const text = result.response.text()
                 const ideas = parseIdeas(text.replace(/```json/g, '').replace(/```/g, '').trim())
                 console.log("✅ [Ideas API] Gemini fallback succeeded")
+
+                // Deduct credits after successful fallback
+                const { data: fbSuccess, error: fbCreditError } = await supabase.rpc('deduct_credits', {
+                    p_user_id: user.id,
+                    p_amount: creditCost
+                })
+                if (fbCreditError) console.error("[Ideas API] Credit deduction error (fallback):", fbCreditError)
+                else if (!fbSuccess) console.warn("[Ideas API] Credit deduction returned false for user:", user.id)
+
                 return NextResponse.json({ ideas }, {
                     headers: { 'X-AI-Provider': 'gemini-fallback' }
                 })

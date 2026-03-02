@@ -72,35 +72,13 @@ export const PRICING_TIERS = {
     },
 } as const
 
-export const CREDIT_PACKS = {
-    small: {
-        id: 'pack_100',
-        name: '100 Credits',
-        credits: 100,
-        price: 29,
-        description: '~7 full posts with images',
-    },
-    medium: {
-        id: 'pack_250',
-        name: '250 Credits',
-        credits: 250,
-        price: 49,
-        description: '~17 full posts with images',
-    },
-    large: {
-        id: 'pack_800',
-        name: '800 Credits',
-        credits: 800,
-        price: 129,
-        description: '~57 full posts with images',
-    },
-} as const
-
 export const CREDIT_COSTS = {
     research: 2,
     writing: 8,
     image: 3,
     seo: 1,
+    optimize: 1,
+    ideas: 1,
     section_regeneration: 2,
 } as const
 
