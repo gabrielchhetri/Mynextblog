@@ -16,7 +16,6 @@ export function Hero() {
     const [supabase] = useState(() => createClient())
     const [email, setEmail] = useState("")
     const [isSubmitting, setIsSubmitting] = useState(false)
-    const [currentFrame, setCurrentFrame] = useState(1)
     const router = useRouter()
 
     useEffect(() => {
@@ -26,13 +25,6 @@ export function Hero() {
         }
         checkUser()
     }, [supabase])
-
-    useEffect(() => {
-        const interval = setInterval(() => {
-            setCurrentFrame((prev) => (prev % 10) + 1)
-        }, 150)
-        return () => clearInterval(interval)
-    }, [])
 
     const handleInlineSignup = async (e: React.FormEvent) => {
         e.preventDefault()
@@ -65,6 +57,14 @@ export function Hero() {
                     transition={{ duration: 25, repeat: Infinity, ease: "easeInOut", delay: 2 }}
                     className="absolute right-[10%] bottom-[20%] h-[500px] w-[500px] rounded-full bg-teal-500/10 blur-[120px]"
                 />
+                <motion.div
+                    animate={{
+                        scale: [1, 1.4, 1],
+                        opacity: [0.2, 0.5, 0.2],
+                    }}
+                    transition={{ duration: 30, repeat: Infinity, ease: "easeInOut", delay: 5 }}
+                    className="absolute left-[50%] top-[50%] -translate-x-1/2 -translate-y-1/2 h-[600px] w-[600px] rounded-full bg-primary/10 blur-[150px]"
+                />
             </div>
 
             <div className="container mx-auto max-w-6xl relative z-10 flex flex-col items-center">
@@ -82,7 +82,7 @@ export function Hero() {
                 {/* Headline */}
                 <h1 className="text-5xl md:text-7xl lg:text-8xl font-black tracking-tighter leading-[1.05] text-center max-w-5xl mb-8 font-display">
                     From keyword to <br className="hidden md:block" />
-                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-red-600 italic">publish-ready blog post</span> <br className="hidden md:block" />
+                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-red-600 animate-gradient-x italic">publish-ready blog post</span> <br className="hidden md:block" />
                     in one click.
                 </h1>
 
@@ -112,7 +112,7 @@ export function Hero() {
                         const Icon = step.icon
                         return (
                             <div key={idx} className="flex items-center gap-2 md:gap-4">
-                                <div className={`flex items-center gap-2 px-4 py-3 rounded-2xl border ${step.color} shadow-lg shadow-black/5`}>
+                                <div className={`flex items-center gap-2 px-4 py-3 rounded-2xl border ${step.color} shadow-lg`}>
                                     <Icon className={`h-5 w-5 ${step.iconColor}`} />
                                     <span className="font-bold text-sm md:text-base whitespace-nowrap">{step.label}</span>
                                 </div>
@@ -147,7 +147,7 @@ export function Hero() {
                                     placeholder="Enter your email"
                                     value={email}
                                     onChange={(e) => setEmail(e.target.value)}
-                                    className="h-14 px-6 text-lg rounded-full border-2 border-muted-foreground/20 bg-background focus:border-primary shadow-sm"
+                                    className="h-14 px-6 text-lg rounded-full border-2 border-muted-foreground/20 bg-background focus:border-primary"
                                     required
                                 />
                             </div>
@@ -182,7 +182,7 @@ export function Hero() {
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         transition={{ delay: 0.8 }}
-                        className="flex flex-wrap items-center justify-center gap-8 text-sm text-muted-foreground mb-16 border-t border-muted/20 pt-8"
+                        className="flex flex-wrap items-center justify-center gap-8 text-sm text-muted-foreground mb-8 border-t border-muted/20 pt-8"
                     >
                         <div className="flex items-center gap-1.5 grayscale opacity-70 hover:grayscale-0 hover:opacity-100 transition-all">
                             <Check className="h-4 w-4 text-[#00E396]" />
@@ -198,58 +198,6 @@ export function Hero() {
                         </div>
                     </motion.div>
                 )}
-
-                {/* 3D Showcase Area */}
-                <motion.div 
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 1, delay: 1 }}
-                    className="relative w-full max-w-5xl aspect-video mb-12 flex items-center justify-center"
-                >
-                    {/* Outline Text behind everything */}
-                    <div className="absolute inset-0 flex items-center justify-center -z-10 pointer-events-none select-none">
-                        <span className="text-[120px] md:text-[200px] font-black outline-text opacity-30 tracking-tighter transform -rotate-3">
-                            MyNextBlog
-                        </span>
-                    </div>
-
-                    {/* Left Glass Card */}
-                    <motion.div 
-                        animate={{ y: [0, -10, 0] }}
-                        transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                        className="absolute left-0 top-1/4 hidden lg:block glass-card p-6 rounded-3xl z-20"
-                    >
-                        <div className="text-3xl font-black text-foreground">5,000+</div>
-                        <div className="text-xs font-bold text-muted-foreground tracking-widest uppercase">Active Creators</div>
-                    </motion.div>
-
-                    {/* Right Glass Card */}
-                    <motion.div 
-                        animate={{ y: [0, 10, 0] }}
-                        transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-                        className="absolute right-0 bottom-1/4 hidden lg:block glass-card p-6 rounded-3xl z-20"
-                    >
-                        <div className="text-3xl font-black text-foreground">15,000+</div>
-                        <div className="text-xs font-bold text-muted-foreground tracking-widest uppercase">Posts Generated</div>
-                    </motion.div>
-
-                    {/* Main Animated 3D Graphic */}
-                    <div className="relative w-full h-full rounded-[40px] overflow-hidden bg-black shadow-2xl border-4 border-white/10 group">
-                        {/* Frame Animation */}
-                        <img 
-                            src={`/3D elements/hero-${currentFrame}.png`} 
-                            alt="AI Blog Pipeline Animation"
-                            className="w-full h-full object-cover transition-opacity duration-150"
-                        />
-                        
-                        {/* Glow Overlay */}
-                        <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-60 pointer-events-none" />
-                        <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-red-500/10 to-transparent pointer-events-none" />
-                        
-                        {/* Dynamic Rays */}
-                        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-[radial-gradient(circle,rgba(229,62,62,0.1)_0%,transparent_70%)] blur-3xl pointer-events-none group-hover:opacity-100 opacity-50 transition-opacity duration-1000" />
-                    </div>
-                </motion.div>
             </div>
         </section>
     )
