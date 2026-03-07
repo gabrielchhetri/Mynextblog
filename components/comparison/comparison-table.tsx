@@ -26,10 +26,10 @@ export function ComparisonTable({
                     Feature Comparison
                 </h2>
 
-                <div className="bg-card border border-border rounded-3xl overflow-hidden">
+                <div className="bg-white/3 backdrop-blur-xl border border-white/6 rounded-3xl overflow-hidden">
                     <table className="w-full">
                         <thead>
-                            <tr className="border-b border-border bg-muted">
+                            <tr className="border-b border-white/6 bg-white/4">
                                 <th className="text-left p-6 font-black">Feature</th>
                                 <th className="text-center p-6 font-black text-primary">MyNextBlog</th>
                                 <th className="text-center p-6 font-black">{competitor.name}</th>

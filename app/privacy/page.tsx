@@ -218,7 +218,7 @@ export default function PrivacyPage() {
                                     <li><strong>Business Transfers:</strong> In connection with a merger, acquisition, or sale of assets (you would be notified in advance).</li>
                                 </ul>
 
-                                <div className="bg-muted/30 border border-muted rounded-xl p-6 not-prose my-6">
+                                <div className="bg-white/4 border border-white/6 rounded-xl p-6 not-prose my-6">
                                     <h4 className="font-bold mb-2">Third-Party Services</h4>
                                     <p className="text-sm text-muted-foreground mb-0">
                                         All third-party service providers are bound by confidentiality obligations and data processing agreements. They only access your data as necessary to perform their services.

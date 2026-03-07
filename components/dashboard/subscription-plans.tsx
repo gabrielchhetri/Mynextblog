@@ -135,7 +135,7 @@ export function SubscriptionPlans({ activeTier }: SubscriptionPlansProps) {
                     <Sparkles className="w-3 h-3" />
                     Limited Lifetime Launch
                 </div>
-                <h2 className="text-4xl lg:text-5xl font-extrabold tracking-tight bg-gradient-to-b from-foreground to-foreground/50 bg-clip-text text-transparent">
+                <h2 className="text-4xl lg:text-5xl font-extrabold tracking-tight bg-linear-to-b from-foreground to-foreground/50 bg-clip-text text-transparent">
                     Unlock Unlimited Potential
                 </h2>
                 <p className="text-lg text-muted-foreground">
@@ -145,7 +145,7 @@ export function SubscriptionPlans({ activeTier }: SubscriptionPlansProps) {
 
                 {/* Trial CTA */}
                 <div className="pt-6">
-                    <div className="p-1 rounded-2xl bg-gradient-to-r from-primary/20 via-purple-500/20 to-primary/20 inline-block">
+                    <div className="p-1 rounded-2xl bg-linear-to-r from-primary/20 via-purple-500/20 to-primary/20 inline-block">
                         <div className="px-6 py-3 rounded-xl bg-background flex items-center gap-6 border border-white/10 shadow-lg">
                             <div className="text-left">
                                 <p className="text-sm font-bold">$1 PRO TRIAL</p>
@@ -171,7 +171,7 @@ export function SubscriptionPlans({ activeTier }: SubscriptionPlansProps) {
                             key={i}
                             className={`group rounded-3xl p-0 h-full ${plan.popular ? '' : ''}`}
                         >
-                            <div className={`relative h-full p-8 rounded-3xl border transition-all duration-500 flex flex-col bg-card ${plan.popular
+                            <div className={`relative h-full p-8 rounded-3xl border transition-all duration-500 flex flex-col bg-white/3 backdrop-blur-xl ${plan.popular
                                 ? 'border-primary shadow-[0_0_50px_rgba(var(--primary),0.1)] ring-1 ring-primary/20'
                                 : 'hover:border-primary/30 border-muted/20'
                                 }`}>

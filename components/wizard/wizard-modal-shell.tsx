@@ -32,7 +32,7 @@ export function WizardModalShell({ children }: WizardModalShellProps) {
     }
 
     return (
-        <div className="flex flex-col h-[500px]">
+        <div className="flex flex-col h-125">
             <div className="mb-8 px-2">
                 <WizardStepper currentStep={currentStep} setStep={setStep} />
             </div>

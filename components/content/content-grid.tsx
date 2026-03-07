@@ -38,11 +38,11 @@ export function ContentGrid({ drafts, onDelete }: ContentGridProps) {
                     transition={{ delay: i * 0.05, duration: 0.4 }}
                 >
                     <Card
-                        className="group overflow-hidden cursor-pointer hover:shadow-2xl hover:shadow-foreground/[0.04] hover:-translate-y-1 transition-all duration-500 border-muted/30 rounded-2xl bg-card"
+                        className="group overflow-hidden cursor-pointer hover:shadow-2xl hover:shadow-foreground/4 hover:-translate-y-1 transition-all duration-500 border-white/6 rounded-2xl bg-white/3 backdrop-blur-xl"
                         onClick={() => router.push(`/editor/${item.id}`)}
                     >
                         {/* Cover Image Area */}
-                        <div className="h-40 bg-muted/10 group-hover:bg-muted/20 transition-colors duration-500 relative overflow-hidden">
+                        <div className="h-40 bg-white/4 group-hover:bg-white/6 transition-colors duration-500 relative overflow-hidden">
                             <div className="absolute inset-0 flex items-center justify-center opacity-10 group-hover:scale-110 group-hover:opacity-20 transition-all duration-700">
                                 <FileText className="w-20 h-20" />
                             </div>
@@ -79,7 +79,7 @@ export function ContentGrid({ drafts, onDelete }: ContentGridProps) {
                         </CardContent>
 
                         <CardFooter className="px-6 pb-6 pt-0 flex justify-between items-center">
-                            <span className="text-[10px] font-bold text-muted-foreground tracking-tighter uppercase p-2 bg-muted/20 rounded-lg">
+                            <span className="text-[10px] font-bold text-muted-foreground tracking-tighter uppercase p-2 bg-white/4 rounded-lg">
                                 {item.words ? `${Math.ceil(item.words / 200)} min read` : 'Draft'}
                             </span>
 
@@ -126,3 +126,5 @@ export function ContentGrid({ drafts, onDelete }: ContentGridProps) {
         </div>
     )
 }
+
+

@@ -39,8 +39,8 @@ export function TemplateSidebar({ isOpen, onInsertTemplate }: TemplateSidebarPro
     if (!isOpen) return null
 
     return (
-        <div className="w-[300px] border-r bg-background flex flex-col h-full animate-in slide-in-from-left duration-300">
-            <div className="p-4 border-b space-y-4">
+        <div className="w-75 border-r border-white/6 bg-white/3 backdrop-blur-xl flex flex-col h-full animate-in slide-in-from-left duration-300">
+            <div className="p-4 border-b border-white/6 space-y-4">
                 <div className="flex items-center justify-between">
                     <h2 className="font-semibold flex items-center gap-2">
                         <Layout className="w-4 h-4" /> Templates
@@ -126,7 +126,7 @@ function TemplateItem({ template, onInsert }: { template: LocalTemplate, onInser
                     </div>
                 </Card>
             </HoverCardTrigger>
-            <HoverCardContent side="right" align="start" className="w-[280px]">
+            <HoverCardContent side="right" align="start" className="w-70">
                 <div className="space-y-2">
                     <h4 className="font-semibold text-sm">{template.title}</h4>
                     <p className="text-xs text-muted-foreground">{template.description}</p>
@@ -137,9 +137,9 @@ function TemplateItem({ template, onInsert }: { template: LocalTemplate, onInser
                         <div className="text-[10px] text-muted-foreground uppercase tracking-wider mb-1">Structure</div>
                         <div className="space-y-1">
                             {[1, 2, 3].map(i => (
-                                <div key={i} className="h-1.5 bg-muted rounded w-full" />
+                                <div key={i} className="h-1.5 bg-white/8 rounded w-full" />
                             ))}
-                            <div className="h-1.5 bg-muted rounded w-3/4" />
+                            <div className="h-1.5 bg-white/8 rounded w-3/4" />
                         </div>
                     </div>
                 </div>

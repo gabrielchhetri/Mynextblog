@@ -22,13 +22,13 @@ export function PricingCard({
 }: PricingCardProps) {
     return (
         <div
-            className={`bg-card rounded-3xl p-8 relative transition-all ${popular
-                    ? 'border-2 border-primary shadow-2xl shadow-primary/20 scale-105'
-                    : 'border-2 border-border hover:border-primary/30'
+            className={`rounded-3xl p-8 relative transition-all backdrop-blur-xl ${popular
+                    ? 'bg-white/6 border-2 border-primary/50 shadow-[0_0_60px_-15px] shadow-primary/25 scale-105'
+                    : 'bg-white/3 border border-white/6 hover:border-primary/30 hover:shadow-[0_0_30px_-8px] hover:shadow-primary/10'
                 }`}
         >
             {popular && (
-                <div className="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 bg-primary text-white text-sm font-bold rounded-full uppercase tracking-wider">
+                <div className="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 bg-primary text-white text-sm font-bold rounded-full uppercase tracking-wider shadow-lg shadow-primary/30">
                     {badge || 'Most Popular'}
                 </div>
             )}
@@ -65,7 +65,7 @@ export function PricingCard({
 
             <Link
                 href={href}
-                className={`block w-full h-12 rounded-xl font-bold text-center leading-[3rem] transition-all ${popular
+                className={`block w-full h-12 rounded-xl font-bold text-center leading-12 transition-all ${popular
                         ? 'bg-primary text-white hover:bg-primary/90 shadow-lg'
                         : 'border-2 border-border hover:border-primary'
                     }`}

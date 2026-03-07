@@ -41,7 +41,7 @@ export function Process() {
     ]
 
     return (
-        <section id="process" className="py-24 md:py-32 bg-card border-y border-border/10 relative overflow-hidden">
+        <section id="process" className="py-24 md:py-32 bg-white/2 border-y border-white/4 relative overflow-hidden">
             <div className="container mx-auto px-6 max-w-7xl relative z-10">
                 {/* Section Header */}
                 <div className="text-center mb-20">
@@ -73,7 +73,7 @@ export function Process() {
                                 <div className="text-sm font-black text-primary font-mono opacity-50 w-8">
                                     {step.num}
                                 </div>
-                                <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-primary/5 border border-primary/10">
+                                <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-primary/10 border border-primary/20 backdrop-blur-sm shadow-[0_0_15px_-3px] shadow-primary/15">
                                     {(() => {
                                         const Icon = step.icon
                                         return <Icon className="h-7 w-7 text-primary" />
@@ -88,7 +88,7 @@ export function Process() {
                                     {step.desc}
                                 </p>
                                 {step.model && (
-                                    <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/5 border border-primary/20 text-xs font-bold uppercase tracking-widest text-primary">
+                                    <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 backdrop-blur-sm text-xs font-bold uppercase tracking-widest text-primary">
                                         {step.model}
                                     </div>
                                 )}

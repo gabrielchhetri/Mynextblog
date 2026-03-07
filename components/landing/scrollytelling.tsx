@@ -24,7 +24,7 @@ function DiscoveryVisual() {
                             transition={{ delay: i * 0.2 }}
                             className="flex items-center gap-3 p-3 rounded-lg bg-primary/5 border border-primary/10"
                         >
-                            <div className="h-8 w-8 rounded-full bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center">
+                            <div className="h-8 w-8 rounded-full bg-blue-500/10 flex items-center justify-center">
                                 <Sparkles className="h-4 w-4 text-blue-500" />
                             </div>
                             <div className="space-y-1">
@@ -36,8 +36,8 @@ function DiscoveryVisual() {
                 </div>
             </div>
             <div className="mt-6 flex gap-2">
-                <span className="px-3 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300">Analysis Complete</span>
-                <span className="px-3 py-1 rounded-full text-xs font-medium bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-300">5 Sources Found</span>
+                <span className="px-3 py-1 rounded-full text-xs font-medium bg-blue-500/10 text-blue-400 border border-blue-500/20">Analysis Complete</span>
+                <span className="px-3 py-1 rounded-full text-xs font-medium bg-teal/10 text-teal border border-teal/20">5 Sources Found</span>
             </div>
         </div>
     )
@@ -46,7 +46,7 @@ function DiscoveryVisual() {
 function WritingVisual() {
     return (
         <div className="w-full h-full flex flex-col items-center justify-center p-8">
-            <div className="w-full max-w-md bg-background border rounded-xl shadow-xl overflow-hidden flex flex-col h-[300px]">
+            <div className="w-full max-w-md bg-background border rounded-xl shadow-xl overflow-hidden flex flex-col h-75">
                 <div className="h-10 bg-muted border-b flex items-center px-4 gap-2">
                     <div className="flex gap-1.5">
                         <div className="w-3 h-3 rounded-full bg-red-400" />
@@ -123,7 +123,7 @@ function SEOVisual() {
                         initial={{ opacity: 0, y: 10 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.5 + (i * 0.1) }}
-                        className="flex items-center gap-2 p-2 rounded bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-400 text-sm font-medium"
+                        className="flex items-center gap-2 p-2 rounded bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-sm font-medium"
                     >
                         <CheckCircle2 className="h-4 w-4" /> {item}
                     </motion.div>
@@ -139,7 +139,7 @@ function PublishingVisual() {
             <motion.div
                 initial={{ scale: 0.8, opacity: 0 }}
                 whileInView={{ scale: 1, opacity: 1 }}
-                className="w-full max-w-sm bg-gradient-to-br from-indigo-500 to-purple-600 rounded-2xl p-6 text-white shadow-2xl relative overflow-hidden"
+                className="w-full max-w-sm bg-linear-to-br from-indigo-500 to-purple-600 rounded-2xl p-6 text-white shadow-2xl relative overflow-hidden"
             >
                 <div className="absolute top-0 right-0 p-3 opacity-20">
                     <Globe className="h-32 w-32 -mr-10 -mt-10" />
@@ -305,7 +305,7 @@ export function Scrollytelling() {
 
                     {/* Right: Visual (Sticky) */}
                     <div className="hidden lg:flex lg:w-1/2 sticky top-0 h-screen items-center justify-center">
-                        <div className="relative w-full max-w-[500px] aspect-square bg-muted border rounded-3xl overflow-hidden shadow-2xl">
+                        <div className="relative w-full max-w-125 aspect-square bg-muted border rounded-3xl overflow-hidden shadow-2xl">
                             {/* Decorative Window Controls */}
                             <div className="absolute top-0 left-0 right-0 h-10 bg-muted border-b flex items-center px-6 gap-2 z-20">
                                 <div className="w-3 h-3 rounded-full bg-red-400" />

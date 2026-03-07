@@ -133,7 +133,7 @@ export function ApiKeysSection() {
                                 <Key className="h-8 w-8 text-muted-foreground/40" />
                             </div>
                             <h4 className="font-bold tracking-tight text-muted-foreground">No active keys found</h4>
-                            <p className="text-[11px] text-muted-foreground/60 max-w-[200px] mt-2">Generate your first key to start using the API.</p>
+                            <p className="text-[11px] text-muted-foreground/60 max-w-50 mt-2">Generate your first key to start using the API.</p>
                         </div>
                     ) : (
                         <div className="divide-y divide-muted/10">

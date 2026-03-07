@@ -42,7 +42,7 @@ export function AnalyticsDashboard() {
                         animate={{ opacity: 1, scale: 1 }}
                         transition={{ delay: i * 0.05 }}
                     >
-                        <Card className="border-none shadow-sm bg-card group overflow-hidden relative">
+                        <Card className="border-white/6 shadow-sm bg-white/3 backdrop-blur-xl group overflow-hidden relative">
                             <CardContent className="p-6">
                                 <div className="flex items-center justify-between mb-4">
                                     <div className={`p-2 rounded-lg ${kpi.bg} ${kpi.color}`}>
@@ -68,11 +68,11 @@ export function AnalyticsDashboard() {
 
             {/* Charts Section */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                <Card className="border-none shadow-sm bg-card">
+                <Card className="border-white/6 shadow-sm bg-white/3 backdrop-blur-xl">
                     <CardHeader>
                         <CardTitle className="text-xs uppercase font-black tracking-widest text-muted-foreground">Traffic Growth</CardTitle>
                     </CardHeader>
-                    <CardContent className="h-[300px]">
+                    <CardContent className="h-75">
                         <ResponsiveContainer width="100%" height="100%">
                             <AreaChart data={data}>
                                 <defs>
@@ -115,11 +115,11 @@ export function AnalyticsDashboard() {
                     </CardContent>
                 </Card>
 
-                <Card className="border-none shadow-sm bg-card">
+                <Card className="border-white/6 shadow-sm bg-white/3 backdrop-blur-xl">
                     <CardHeader>
                         <CardTitle className="text-xs uppercase font-black tracking-widest text-muted-foreground">Content Output</CardTitle>
                     </CardHeader>
-                    <CardContent className="h-[300px]">
+                    <CardContent className="h-75">
                         <ResponsiveContainer width="100%" height="100%">
                             <BarChart data={data}>
                                 <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="rgba(255,255,255,0.05)" />

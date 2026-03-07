@@ -102,15 +102,15 @@ export function Step4Templates() {
                                             templateCustomization: { ...config.templateCustomization, fontPairing: v as 'sans' | 'serif' | 'mono' }
                                         })}
                                     >
-                                        <div className="flex items-center space-x-2 p-3 border rounded-lg hover:bg-muted/50">
+                                        <div className="flex items-center space-x-2 p-3 border border-white/6 rounded-lg hover:bg-white/6">
                                             <RadioGroupItem value="sans" id="r1" />
                                             <Label htmlFor="r1" className="font-sans">Modern Sans</Label>
                                         </div>
-                                        <div className="flex items-center space-x-2 p-3 border rounded-lg hover:bg-muted/50">
+                                        <div className="flex items-center space-x-2 p-3 border border-white/6 rounded-lg hover:bg-white/6">
                                             <RadioGroupItem value="serif" id="r2" />
                                             <Label htmlFor="r2" className="font-serif">Elegant Serif</Label>
                                         </div>
-                                        <div className="flex items-center space-x-2 p-3 border rounded-lg hover:bg-muted/50">
+                                        <div className="flex items-center space-x-2 p-3 border border-white/6 rounded-lg hover:bg-white/6">
                                             <RadioGroupItem value="mono" id="r3" />
                                             <Label htmlFor="r3" className="font-mono">Tech Mono</Label>
                                         </div>
@@ -120,7 +120,7 @@ export function Step4Templates() {
                         </SheetContent>
                     </Sheet>
 
-                    <Button onClick={nextStep} size="lg" className="bg-gradient-to-r from-primary to-purple-600 gap-2">
+                    <Button onClick={nextStep} size="lg" className="bg-linear-to-r from-primary to-purple-600 gap-2">
                         Start Editing <Sparkles className="w-4 h-4" />
                     </Button>
                 </div>
@@ -149,21 +149,21 @@ export function Step4Templates() {
                             initial={{ opacity: 0, scale: 0.95 }}
                             animate={{ opacity: 1, scale: 1 }}
                             className={cn(
-                                "group relative rounded-xl border-2 transition-all duration-200 overflow-hidden bg-card hover:shadow-lg",
+                                "group relative rounded-xl border-2 transition-all duration-200 overflow-hidden bg-white/3 backdrop-blur-xl hover:shadow-lg",
                                 isSelected ? "border-primary ring-2 ring-primary/20" : "border-transparent hover:border-primary/50"
                             )}
                             onClick={() => handleSelect(template.id)}
                         >
                             {/* Recommendation Badge */}
                             {isRecommended && (
-                                <div className="absolute top-0 left-0 right-0 z-10 bg-gradient-to-r from-yellow-400 to-orange-500 text-white text-[10px] font-bold text-center py-1 uppercase tracking-wider shadow-sm">
+                                <div className="absolute top-0 left-0 right-0 z-10 bg-linear-to-r from-yellow-400 to-orange-500 text-white text-[10px] font-bold text-center py-1 uppercase tracking-wider shadow-sm">
                                     Contains Best Match
                                 </div>
                             )}
 
                             {/* Preview Area (Mock) */}
                             <div className={cn(
-                                "h-40 w-full bg-gradient-to-br p-6 flex items-center justify-center relative",
+                                "h-40 w-full bg-linear-to-br p-6 flex items-center justify-center relative",
                                 template.color,
                                 isRecommended ? "mt-4" : "" // Offset for badge
                             )}>
@@ -185,13 +185,13 @@ export function Step4Templates() {
                                         {template.category}
                                     </Badge>
                                 </div>
-                                <p className="text-sm text-muted-foreground line-clamp-2 min-h-[40px]">
+                                <p className="text-sm text-muted-foreground line-clamp-2 min-h-10">
                                     {template.description}
                                 </p>
 
                                 <div className="flex flex-wrap gap-1.5 pt-2">
                                     {template.tags.slice(0, 3).map(tag => (
-                                        <div key={tag} className="text-[10px] px-2 py-0.5 bg-muted rounded-full">
+                                        <div key={tag} className="text-[10px] px-2 py-0.5 bg-white/6 rounded-full">
                                             {tag}
                                         </div>
                                     ))}

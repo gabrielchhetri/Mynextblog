@@ -62,7 +62,7 @@ export function ConnectionCard({
     return (
         <Card
             className={cn(
-                "flex flex-col transition-all duration-500 hover:shadow-2xl hover:shadow-foreground/[0.04] cursor-pointer group rounded-2xl border-muted/30 bg-card relative overflow-hidden hover:-translate-y-1",
+                "flex flex-col transition-all duration-500 hover:shadow-2xl hover:shadow-foreground/4 cursor-pointer group rounded-2xl border-muted/30 bg-card relative overflow-hidden hover:-translate-y-1",
                 isConnected && "ring-1 ring-emerald-500/20"
             )}
             onClick={onClick}
@@ -173,3 +173,5 @@ export function ConnectionCard({
         </Card >
     )
 }
+
+

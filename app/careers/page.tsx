@@ -175,8 +175,8 @@ export default function CareersPage() {
                 {/* Hero Section - Mission-first */}
                 <section className="pt-40 pb-20 relative overflow-hidden">
                     <div className="absolute inset-0 pointer-events-none -z-10">
-                        <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-primary/10 rounded-full blur-[120px]" />
-                        <div className="absolute bottom-0 right-1/4 w-[400px] h-[400px] bg-purple-500/10 rounded-full blur-[100px]" />
+                        <div className="absolute top-0 left-1/4 w-125 h-125 bg-primary/10 rounded-full blur-[120px]" />
+                        <div className="absolute bottom-0 right-1/4 w-100 h-100 bg-purple-500/10 rounded-full blur-[100px]" />
                     </div>
 
                     <div className="container mx-auto px-6 text-center">
@@ -189,7 +189,7 @@ export default function CareersPage() {
                                 Not Actively Hiring
                             </Badge>
                             <h1 className="text-5xl md:text-7xl font-black tracking-tight mb-8">
-                                Build the <span className="bg-gradient-to-r from-primary to-purple-600 bg-clip-text text-transparent">Trust Layer</span> for the Global Web
+                                Build the <span className="bg-linear-to-r from-primary to-purple-600 bg-clip-text text-transparent">Trust Layer</span> for the Global Web
                             </h1>
                             <p className="text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto mb-8 leading-relaxed">
                                 We&apos;re a small team building AI that doesn&apos;t lie, now in 6 native languages. If you believe content should be verified, not hallucinated, helps us dominate global markets.
@@ -210,7 +210,7 @@ export default function CareersPage() {
                 </section>
 
                 {/* Why MyNextBlog - EVP */}
-                <section className="py-20 bg-muted/20">
+                <section className="py-20 bg-white/2">
                     <div className="container mx-auto px-6 max-w-4xl">
                         <motion.div
                             initial={{ opacity: 0, y: 20 }}
@@ -313,7 +313,7 @@ export default function CareersPage() {
                                     transition={{ delay: i * 0.1 }}
                                     className="text-center p-6"
                                 >
-                                    <div className={`mx-auto mb-4 h-12 w-12 rounded-xl bg-gradient-to-br ${value.gradient} flex items-center justify-center text-white`}>
+                                    <div className={`mx-auto mb-4 h-12 w-12 rounded-xl bg-linear-to-br ${value.gradient} flex items-center justify-center text-white`}>
                                         {value.icon}
                                     </div>
                                     <h3 className="font-bold mb-2">{value.title}</h3>
@@ -325,7 +325,7 @@ export default function CareersPage() {
                 </section>
 
                 {/* Benefits Section */}
-                <section className="py-20 bg-muted/20">
+                <section className="py-20 bg-white/2">
                     <div className="container mx-auto px-6">
                         <motion.div
                             initial={{ opacity: 0, y: 20 }}
@@ -377,7 +377,7 @@ export default function CareersPage() {
 
                         <div className="relative">
                             {/* Vertical line */}
-                            <div className="absolute left-6 top-0 bottom-0 w-px bg-gradient-to-b from-primary via-primary/50 to-transparent hidden md:block" />
+                            <div className="absolute left-6 top-0 bottom-0 w-px bg-linear-to-b from-primary via-primary/50 to-transparent hidden md:block" />
 
                             <div className="space-y-6">
                                 {hiringSteps.map((step, i) => (
@@ -392,7 +392,7 @@ export default function CareersPage() {
                                         <div className="hidden md:flex h-12 w-12 rounded-full bg-primary/10 border-2 border-primary items-center justify-center text-primary font-bold shrink-0 z-10">
                                             {step.step}
                                         </div>
-                                        <div className="group p-6 rounded-2xl bg-muted border border-muted/50 hover:border-primary/30 transition-all text-center">
+                                        <div className="group p-6 rounded-2xl bg-white/3 border border-white/6 hover:border-primary/30 transition-all text-center">
                                             <div className="flex items-center gap-3 mb-2">
                                                 <span className="md:hidden h-8 w-8 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-sm">
                                                     {step.step}
@@ -423,7 +423,7 @@ export default function CareersPage() {
                 </section>
 
                 {/* Testimonials */}
-                <section className="py-20 bg-muted/20">
+                <section className="py-20 bg-white/2">
                     <div className="container mx-auto px-6 max-w-4xl">
                         <motion.div
                             initial={{ opacity: 0, y: 20 }}
@@ -449,7 +449,7 @@ export default function CareersPage() {
                                         &quot;{t.quote}&quot;
                                     </p>
                                     <div className="flex items-center gap-4">
-                                        <div className={`h-12 w-12 rounded-full bg-gradient-to-br ${t.gradient} flex items-center justify-center text-white font-bold`}>
+                                        <div className={`h-12 w-12 rounded-full bg-linear-to-br ${t.gradient} flex items-center justify-center text-white font-bold`}>
                                             {t.initials}
                                         </div>
                                         <div>
@@ -543,7 +543,7 @@ export default function CareersPage() {
                         </div>
 
                         {/* No position callout */}
-                        <div className="mt-20 text-center p-12 rounded-[2rem] bg-muted border border-dashed border-muted">
+                        <div className="mt-20 text-center p-12 rounded-[2rem] bg-white/3 border border-dashed border-white/6">
                             <h3 className="text-xl font-bold mb-4">Don&apos;t see your role?</h3>
                             <p className="text-muted-foreground mb-8 text-lg max-w-2xl mx-auto">
                                 We&apos;re always looking for exceptional people. If you&apos;re passionate about truthful AI, send us a note; we&apos;d love to chat.
@@ -563,3 +563,4 @@ export default function CareersPage() {
         </>
     )
 }
+

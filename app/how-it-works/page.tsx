@@ -78,7 +78,7 @@ export default function HowItWorksPage() {
 
                 <main className="flex-1">
                     {/* Hero Section */}
-                    <section className="relative bg-gradient-to-br from-sidebar via-sidebar/95 to-sidebar/90 text-white py-32 overflow-hidden">
+                    <section className="relative bg-linear-to-br from-sidebar via-sidebar/95 to-sidebar/90 text-white py-32 overflow-hidden">
                         {/* Decorative background elements */}
                         <div className="absolute inset-0 opacity-10">
                             <div className="absolute top-20 left-10 w-72 h-72 bg-primary rounded-full blur-3xl"></div>
@@ -125,11 +125,11 @@ export default function HowItWorksPage() {
                                         {/* Visual Side */}
                                         <div className="flex-1">
                                             <div className="relative">
-                                                <div className="absolute -inset-4 bg-gradient-to-r from-primary/20 to-teal/20 rounded-3xl blur-2xl"></div>
-                                                <div className="relative bg-card border-2 border-border rounded-3xl p-12 flex items-center justify-center">
+                                                <div className="absolute -inset-4 bg-linear-to-r from-primary/20 to-teal/20 rounded-3xl blur-2xl"></div>
+                                                <div className="relative bg-white/3 backdrop-blur-xl border-2 border-white/6 rounded-3xl p-12 flex items-center justify-center">
                                                     <div className="relative">
-                                                        <div className="absolute inset-0 bg-gradient-to-br from-primary/20 to-teal/20 rounded-full blur-xl"></div>
-                                                        <div className="relative h-32 w-32 rounded-full bg-gradient-to-br from-primary to-teal flex items-center justify-center">
+                                                        <div className="absolute inset-0 bg-linear-to-br from-primary/20 to-teal/20 rounded-full blur-xl"></div>
+                                                        <div className="relative h-32 w-32 rounded-full bg-linear-to-br from-primary to-teal flex items-center justify-center">
                                                             <step.icon className="h-16 w-16 text-white" />
                                                         </div>
                                                     </div>
@@ -171,7 +171,7 @@ export default function HowItWorksPage() {
                     </section>
 
                     {/* AI Models Showcase */}
-                    <section className="py-24 bg-muted">
+                    <section className="py-24 bg-white/2">
                         <div className="max-w-7xl mx-auto px-6">
                             <div className="text-center mb-16">
                                 <h2 className="text-4xl md:text-5xl font-black mb-4">
@@ -183,7 +183,7 @@ export default function HowItWorksPage() {
                             </div>
 
                             <div className="grid md:grid-cols-2 gap-8">
-                                <div className="bg-card border border-border rounded-2xl p-8">
+                                <div className="bg-white/3 backdrop-blur-xl border border-white/6 rounded-2xl p-8">
                                     <div className="flex items-start gap-4 mb-6">
                                         <div className="h-12 w-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
                                             <Sparkles className="h-6 w-6 text-primary" />
@@ -203,7 +203,7 @@ export default function HowItWorksPage() {
                                     </div>
                                 </div>
 
-                                <div className="bg-card border border-border rounded-2xl p-8">
+                                <div className="bg-white/3 backdrop-blur-xl border border-white/6 rounded-2xl p-8">
                                     <div className="flex items-start gap-4 mb-6">
                                         <div className="h-12 w-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
                                             <Palette className="h-6 w-6 text-primary" />
@@ -223,7 +223,7 @@ export default function HowItWorksPage() {
                                     </div>
                                 </div>
 
-                                <div className="bg-card border border-border rounded-2xl p-8">
+                                <div className="bg-white/3 backdrop-blur-xl border border-white/6 rounded-2xl p-8">
                                     <div className="flex items-start gap-4 mb-6">
                                         <div className="h-12 w-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
                                             <Cpu className="h-6 w-6 text-primary" />
@@ -243,7 +243,7 @@ export default function HowItWorksPage() {
                                     </div>
                                 </div>
 
-                                <div className="bg-card border border-border rounded-2xl p-8">
+                                <div className="bg-white/3 backdrop-blur-xl border border-white/6 rounded-2xl p-8">
                                     <div className="flex items-start gap-4 mb-6">
                                         <div className="h-12 w-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
                                             <FileText className="h-6 w-6 text-primary" />
@@ -296,7 +296,7 @@ export default function HowItWorksPage() {
                                         stat: "8"
                                     }
                                 ].map((benefit, i) => (
-                                    <div key={i} className="bg-card border border-border rounded-2xl p-8 text-center hover:border-primary/30 transition-all">
+                                    <div key={i} className="bg-white/3 backdrop-blur-xl border border-white/6 rounded-2xl p-8 text-center hover:border-primary/30 transition-all">
                                         <div className="text-6xl font-black text-primary mb-4">
                                             {benefit.stat}
                                         </div>
@@ -313,7 +313,7 @@ export default function HowItWorksPage() {
                     </section>
 
                     {/* CTA Section */}
-                    <section className="py-24 bg-gradient-to-br from-primary/5 to-teal/5">
+                    <section className="py-24 bg-linear-to-br from-primary/5 to-teal/5">
                         <div className="max-w-4xl mx-auto px-6 text-center">
                             <h2 className="text-4xl md:text-5xl font-black mb-6">
                                 Ready to Create Better Content?

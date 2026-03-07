@@ -86,7 +86,7 @@ export function StatsOverview({ drafts = [], profile }: StatsOverviewProps) {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: index * 0.05 }}
                 >
-                    <Card className="border-border bg-surface shadow-sm hover:shadow-md transition-shadow group overflow-hidden">
+                    <Card className="border-white/6 bg-white/3 backdrop-blur-xl shadow-sm hover:shadow-md hover:border-white/10 transition-all group overflow-hidden">
                         <CardContent className="p-4 flex items-center gap-4">
                             <div className={`h-10 w-10 rounded-lg flex items-center justify-center shrink-0 ${stat.bg} ${stat.color}`}>
                                 <stat.icon className="h-5 w-5" />
@@ -107,8 +107,7 @@ export function StatsOverview({ drafts = [], profile }: StatsOverviewProps) {
                                 {stat.progress !== null && (
                                     <div className="mt-2 h-1 w-full bg-border rounded-full overflow-hidden">
                                         <motion.div
-                                            className="h-full rounded-full"
-                                            style={{ background: "#E8321A" }}
+                                            className="h-full rounded-full bg-primary"
                                             initial={{ width: 0 }}
                                             animate={{ width: `${stat.progress}%` }}
                                             transition={{ delay: 0.3, duration: 0.6, ease: "easeOut" }}

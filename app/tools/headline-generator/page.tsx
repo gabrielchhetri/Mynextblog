@@ -193,7 +193,7 @@ export default function HeadlineGeneratorPage() {
                                 initial={{ opacity: 0 }}
                                 animate={{ opacity: 1 }}
                                 transition={{ delay: 0.6 }}
-                                className="mt-8 p-6 rounded-2xl bg-gradient-to-br from-primary/10 to-accent/10 border border-primary/20 text-center"
+                                className="mt-8 p-6 rounded-2xl bg-linear-to-br from-primary/10 to-accent/10 border border-primary/20 text-center"
                             >
                                 <h3 className="text-xl font-bold mb-2">
                                     Love these headlines?

@@ -57,10 +57,10 @@ export function ComparisonTable() {
                                     whileInView={{ opacity: 1, y: 0 }}
                                     viewport={{ once: true }}
                                     transition={{ delay: i * 0.05 }}
-                                    className="group hover:bg-muted/30 transition-colors"
+                                    className="group hover:bg-white/3 transition-colors"
                                 >
                                     <td className="p-6 text-sm font-semibold text-foreground">{row.feature}</td>
-                                    <td className="p-6 text-center bg-primary/5 font-semibold">
+                                    <td className="p-6 text-center bg-primary/10 font-semibold">
                                         <StatusIndicator value={row.ab} isMain />
                                     </td>
                                     <td className="p-6 text-center">

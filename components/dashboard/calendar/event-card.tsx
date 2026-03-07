@@ -11,9 +11,9 @@ interface EventCardProps {
 
 export function EventCard({ title, status, time, className, onClick }: EventCardProps) {
     const statusStyles = {
-        draft: "bg-gray-100 text-gray-700 border-gray-200 hover:bg-gray-200 hover:border-gray-300",
-        scheduled: "bg-blue-50 text-blue-700 border-blue-200 hover:bg-blue-100 hover:border-blue-300",
-        published: "bg-green-50 text-green-700 border-green-200 hover:bg-green-100 hover:border-green-300",
+        draft: "bg-surface-2 text-ink-muted border-border hover:bg-surface-3 hover:border-border-dk",
+        scheduled: "bg-blue-500/10 text-blue-400 border-blue-500/20 hover:bg-blue-500/20 hover:border-blue-500/30",
+        published: "bg-teal/10 text-teal border-teal/20 hover:bg-teal/20 hover:border-teal/30",
     }
 
     return (

@@ -51,7 +51,7 @@ export default function ResearchPage() {
                     animate={{ opacity: 1, y: 0 }}
                     className="flex flex-col gap-2"
                 >
-                    <h1 className="text-4xl lg:text-5xl font-black tracking-tightest bg-gradient-to-r from-foreground to-foreground/50 bg-clip-text text-transparent">
+                    <h1 className="text-4xl lg:text-5xl font-black tracking-tightest bg-linear-to-r from-foreground to-foreground/50 bg-clip-text text-transparent">
                         Research Your Next Best-Seller
                     </h1>
                     <p className="text-muted-foreground font-medium text-lg max-w-2xl leading-relaxed">
@@ -67,7 +67,7 @@ export default function ResearchPage() {
                         className="lg:col-span-2 space-y-8"
                     >
                         <Card className="border border-white/10 shadow-2xl bg-card rounded-[2.5rem] overflow-hidden group">
-                            <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent pointer-events-none" />
+                            <div className="absolute inset-0 bg-linear-to-br from-white/5 to-transparent pointer-events-none" />
                             <CardHeader className="p-10 pb-4">
                                 <div className="flex items-center gap-2 text-primary mb-2">
                                     <Search className="w-5 h-5" />
@@ -118,7 +118,7 @@ export default function ResearchPage() {
                                     </div>
                                 </div>
 
-                                <Button className="w-full h-16 rounded-[1.5rem] text-sm font-black uppercase tracking-widest bg-gradient-to-r from-primary to-purple-600 hover:scale-[1.02] active:scale-[0.98] transition-all shadow-2xl shadow-primary/30">
+                                <Button className="w-full h-16 rounded-3xl text-sm font-black uppercase tracking-widest bg-linear-to-r from-primary to-purple-600 hover:scale-[1.02] active:scale-[0.98] transition-all shadow-2xl shadow-primary/30">
                                     Initiate Deep Research Flow
                                     <Sparkles className="w-4 h-4 ml-3" />
                                 </Button>
@@ -127,7 +127,7 @@ export default function ResearchPage() {
 
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                             <motion.div whileHover={{ y: -5 }} transition={{ type: "spring", stiffness: 300 }}>
-                                <Card className="border border-white/5 bg-card rounded-[2rem] h-full group">
+                                <Card className="border border-white/5 bg-card rounded-4xl h-full group">
                                     <CardHeader className="p-8">
                                         <div className="p-4 rounded-2xl bg-blue-500/10 w-fit mb-5 text-blue-500 shadow-inner-sm transition-transform group-hover:scale-110 group-hover:rotate-6">
                                             <TrendingUp className="w-6 h-6" />
@@ -138,7 +138,7 @@ export default function ResearchPage() {
                                 </Card>
                             </motion.div>
                             <motion.div whileHover={{ y: -5 }} transition={{ type: "spring", stiffness: 300 }}>
-                                <Card className="border border-white/5 bg-card rounded-[2rem] h-full group">
+                                <Card className="border border-white/5 bg-card rounded-4xl h-full group">
                                     <CardHeader className="p-8">
                                         <div className="p-4 rounded-2xl bg-purple-500/10 w-fit mb-5 text-purple-500 shadow-inner-sm transition-transform group-hover:scale-110 group-hover:-rotate-6">
                                             <Brain className="w-6 h-6" />
@@ -187,14 +187,14 @@ export default function ResearchPage() {
                             </CardContent>
                         </Card>
 
-                        <Card className="border-none shadow-2xl bg-gradient-to-br from-primary via-primary to-purple-700 text-white rounded-[2.5rem] overflow-hidden relative">
+                        <Card className="border-none shadow-2xl bg-linear-to-br from-primary via-primary to-purple-700 text-white rounded-[2.5rem] overflow-hidden relative">
                             <div className="absolute top-0 right-0 p-10 opacity-10 pointer-events-none">
                                 <Sparkles className="w-32 h-32" />
                             </div>
                             <CardContent className="p-10 space-y-6 relative z-10">
                                 <h3 className="text-2xl font-black leading-tight tracking-tightest">Found your golden keyword?</h3>
                                 <p className="text-white/80 font-bold text-sm leading-relaxed">Ready to dominate the search results? Head back to the command center to start the generation flow.</p>
-                                <Button variant="secondary" className="w-full h-14 rounded-2xl font-black uppercase tracking-[0.1em] text-[11px] shadow-2xl shadow-black/20 hover:bg-white hover:text-primary transition-all">
+                                <Button variant="secondary" className="w-full h-14 rounded-2xl font-black uppercase tracking-widest text-[11px] shadow-2xl shadow-black/20 hover:bg-ink hover:text-primary transition-all">
                                     Return to Command Center
                                     <ArrowRight className="w-4 h-4 ml-3" />
                                 </Button>
@@ -206,3 +206,4 @@ export default function ResearchPage() {
         </div>
     )
 }
+

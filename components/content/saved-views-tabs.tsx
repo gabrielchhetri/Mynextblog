@@ -11,7 +11,7 @@ export function SavedViewsTabs() {
     const allViews = savedViews.length > 0 ? savedViews : DEFAULT_SAVED_VIEWS
 
     return (
-        <div className="flex items-center gap-1 p-1 bg-muted rounded-lg border border-muted-foreground/10 overflow-x-auto">
+        <div className="flex items-center gap-1 p-1 bg-white/4 rounded-lg border border-white/6 overflow-x-auto">
             {allViews.map((view) => (
                 <button
                     key={view.id}

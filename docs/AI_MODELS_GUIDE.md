@@ -82,6 +82,36 @@ The actual model routing is enforced in `lib/ai/anthropic.ts` (primary) and `lib
 
 ---
 
+## Developer Asset Generation (Google Imagen 4)
+
+> Internal tool for generating production static assets (hero images, illustrations, section backgrounds). **NOT user-facing** — no credit deduction. Uses the same `GEMINI_API_KEY` as the Gemini fallback provider.
+
+### Imagen 4 Standard
+- **Provider:** Google (via `@google/genai` SDK)
+- **Speed:** 5–15 seconds | **Cost:** ~$0.04/image
+- **Model ID:** `imagen-4.0-generate-001`
+- **Features:**
+  - High-quality photorealistic and artistic image generation
+  - 5 aspect ratios: 1:1, 16:9, 9:16, 4:3, 3:4
+  - Negative prompt support
+  - Up to 4 images per request
+- **Used by:** `lib/ai/imagen.ts` → `generateImagenImage()`
+- **Route:** `POST /api/ai/imagen` (auth required, rate limited, no credits)
+
+### Imagen 4 Fast
+- **Provider:** Google (via `@google/genai` SDK)
+- **Speed:** 2–5 seconds | **Cost:** ~$0.02/image
+- **Model ID:** `imagen-4.0-fast-generate-001`
+- **Features:** Same as standard but optimized for quick iterations during asset creation
+- **Used by:** `lib/ai/imagen.ts` → `generateImagenImage({ model: "fast" })`
+- **Route:** `POST /api/ai/imagen`
+
+### Developer UI
+- **Page:** `/dashboard/dev/imagen` (protected under dashboard auth)
+- **Features:** Prompt + negative prompt inputs, aspect ratio selector, model selector (standard/fast), image count (1–4), image preview grid with download and copy-base64 buttons, generation history
+
+---
+
 ## Model Routing Summary
 
 | Task | Primary | Fallback | File |
@@ -93,6 +123,7 @@ The actual model routing is enforced in `lib/ai/anthropic.ts` (primary) and `lib
 | Image Prompts | Claude Haiku 4.5 | — | `anthropic.ts` |
 | Image Generation | FLUX (tier-matched) | SDXL | `replicate.ts` |
 | Text-in-Image | Ideogram v2 | — | `replicate.ts` |
+| Asset Generation (Dev) | Imagen 4 (standard/fast) | — | `imagen.ts` |
 
 ---
 
@@ -134,6 +165,8 @@ The actual model routing is enforced in `lib/ai/anthropic.ts` (primary) and `lib
 | FLUX Dev | 3–10s | ⭐⭐⭐⭐⭐ | Low | Pro image gen |
 | FLUX Pro | 10–20s | ⭐⭐⭐⭐⭐ | Medium | Agency image gen |
 | Ideogram v2 | 5–10s | ⭐⭐⭐⭐⭐ | Medium | Text-in-image |
+| Imagen 4 Standard | 5–15s | ⭐⭐⭐⭐⭐ | Medium | Dev asset generation |
+| Imagen 4 Fast | 2–5s | ⭐⭐⭐⭐ | Low | Dev asset iteration |
 
 ---
 
@@ -141,9 +174,11 @@ The actual model routing is enforced in `lib/ai/anthropic.ts` (primary) and `lib
 
 ```
 ANTHROPIC_API_KEY=    # Required — Claude Sonnet 4.6 + Haiku 4.5 (primary)
-GEMINI_API_KEY=       # Required — Gemini 2.5 Flash (fallback)
+GEMINI_API_KEY=       # Required — Gemini 2.5 Flash (fallback) + Imagen 4 (dev assets)
 REPLICATE_API_TOKEN=  # Required — FLUX + Ideogram (image generation)
 ```
+
+> **Note:** `GEMINI_API_KEY` serves double duty — it powers both the Gemini 2.5 Flash fallback and the Imagen 4 developer asset generation tool. No additional API key is needed.
 
 ---
 

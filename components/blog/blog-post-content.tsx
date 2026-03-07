@@ -38,7 +38,7 @@ export function BlogPostContent({ post }: { post: BlogPost }) {
                 </div>
 
                 {post.featured_image && (
-                    <div className="relative w-full h-[400px] rounded-2xl overflow-hidden mb-8">
+                    <div className="relative w-full h-100 rounded-2xl overflow-hidden mb-8">
                         <Image
                             src={post.featured_image}
                             alt={post.title}
@@ -64,7 +64,7 @@ export function BlogPostContent({ post }: { post: BlogPost }) {
                     prose-li:my-2
                     prose-img:rounded-2xl prose-img:my-8
                     prose-blockquote:border-l-4 prose-blockquote:border-primary prose-blockquote:pl-6 prose-blockquote:italic
-                    prose-code:text-primary prose-code:bg-muted prose-code:px-2 prose-code:py-1 prose-code:rounded"
+                    prose-code:text-primary prose-code:bg-white/6 prose-code:px-2 prose-code:py-1 prose-code:rounded"
                 dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(renderContent(post.content)) }}
             />
 
@@ -75,7 +75,7 @@ export function BlogPostContent({ post }: { post: BlogPost }) {
                         {post.tags.map((tag) => (
                             <span
                                 key={tag}
-                                className="px-3 py-1 bg-muted rounded-full text-xs font-bold"
+                                className="px-3 py-1 bg-white/6 rounded-full text-xs font-bold"
                             >
                                 {tag}
                             </span>
@@ -119,3 +119,4 @@ function renderContent(content: any): string {
         return ''
     }).join('')
 }
+

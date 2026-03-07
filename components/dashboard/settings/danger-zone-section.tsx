@@ -44,7 +44,7 @@ export function DangerZoneSection() {
     return (
         <div className="space-y-6 animate-in slide-in-from-bottom-2 duration-500">
             {/* Destructive Actions */}
-            <div className="rounded-3xl border border-destructive/30 bg-destructive/[0.02] overflow-hidden group">
+            <div className="rounded-3xl border border-destructive/30 bg-destructive/2 overflow-hidden group">
                 <div className="p-8 border-b border-destructive/10">
                     <div className="flex items-center gap-4">
                         <div className="h-12 w-12 rounded-2xl bg-destructive/10 flex items-center justify-center text-destructive shadow-inner-sm transition-transform duration-500 group-hover:scale-110">
@@ -59,7 +59,7 @@ export function DangerZoneSection() {
 
                 <div className="divide-y divide-destructive/10">
                     {/* Clear Cache */}
-                    <div className="p-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6 hover:bg-destructive/[0.01] transition-colors">
+                    <div className="p-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6 hover:bg-destructive/1 transition-colors">
                         <div className="space-y-1">
                             <h4 className="text-sm font-black tracking-tight">Purge Application Cache</h4>
                             <p className="text-[11px] text-muted-foreground font-medium max-w-md">
@@ -79,7 +79,7 @@ export function DangerZoneSection() {
                     </div>
 
                     {/* Export Data */}
-                    <div className="p-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6 hover:bg-destructive/[0.01] transition-colors">
+                    <div className="p-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6 hover:bg-destructive/1 transition-colors">
                         <div className="space-y-1">
                             <h4 className="text-sm font-black tracking-tight">Generate Data Archive</h4>
                             <p className="text-[11px] text-muted-foreground font-medium max-w-md">
@@ -99,7 +99,7 @@ export function DangerZoneSection() {
                     </div>
 
                     {/* Delete Account */}
-                    <div className="p-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6 bg-destructive/[0.03] hover:bg-destructive/[0.05] transition-colors">
+                    <div className="p-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6 bg-destructive/3 hover:bg-destructive/5 transition-colors">
                         <div className="space-y-1">
                             <h4 className="text-sm font-black tracking-tight text-destructive-foreground">Deactivate Primary Account</h4>
                             <p className="text-[11px] text-muted-foreground font-medium max-w-md">
@@ -151,3 +151,5 @@ export function DangerZoneSection() {
         </div>
     )
 }
+
+

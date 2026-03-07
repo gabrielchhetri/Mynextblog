@@ -30,8 +30,8 @@ export function Problem() {
     return (
         <section className="py-24 md:py-32 bg-background relative overflow-hidden">
             {/* Background Mesh/Blobs for depth */}
-            <div className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/2 w-[500px] h-[500px] bg-primary/5 blur-[120px] rounded-full pointer-events-none" />
-            <div className="absolute bottom-0 left-0 translate-y-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-purple-500/5 blur-[120px] rounded-full pointer-events-none" />
+            <div className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/2 w-125 h-125 bg-primary/5 blur-[120px] rounded-full pointer-events-none" />
+            <div className="absolute bottom-0 left-0 translate-y-1/2 -translate-x-1/2 w-125 h-125 bg-purple-500/5 blur-[120px] rounded-full pointer-events-none" />
 
             <div className="container mx-auto px-6 relative z-10">
                 <div className="max-w-3xl mx-auto text-center mb-16">
@@ -45,7 +45,7 @@ export function Problem() {
                     </p>
                 </div>
 
-                <div className="grid md:grid-cols-2 gap-px bg-border/20 border border-border/20 rounded-3xl overflow-hidden shadow-2xl">
+                <div className="grid md:grid-cols-2 gap-px bg-white/4 border border-white/6 rounded-3xl overflow-hidden shadow-2xl backdrop-blur-xl">
                     {problems.map((problem, i) => {
                         const Icon = problem.icon
                         return (
@@ -55,9 +55,9 @@ export function Problem() {
                                 whileInView={{ opacity: 1 }}
                                 viewport={{ once: true }}
                                 transition={{ delay: i * 0.1 }}
-                                className="bg-card p-8 md:p-12 hover:bg-card/80 transition-colors flex flex-col items-center text-center"
+                                className="bg-white/3 p-8 md:p-12 hover:bg-white/6 transition-colors flex flex-col items-center text-center"
                             >
-                                <div className="mb-6 h-12 w-12 rounded-xl bg-background border flex items-center justify-center shadow-sm">
+                                <div className="mb-6 h-12 w-12 rounded-xl bg-surface-2 border border-white/6 flex items-center justify-center shadow-sm">
                                     <Icon className="h-6 w-6 text-primary" />
                                 </div>
                                 <h4 className="text-xl font-bold mb-3">{problem.title}</h4>

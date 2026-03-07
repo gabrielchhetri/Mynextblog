@@ -32,9 +32,9 @@ function FeatureCard({ feature, index }: { feature: FeatureItem, index: number }
             transition={{ duration: 0.5, delay: index * 0.1 }}
             className="md:col-span-1"
         >
-            <div className="group relative border bg-card rounded-3xl overflow-hidden h-full transition-all duration-300 hover:border-primary/40 hover:shadow-lg">
-                <div className="relative z-20 h-full p-8 flex flex-col items-center text-center bg-card">
-                    <div className="mb-6 inline-flex h-14 w-14 items-center justify-center rounded-xl bg-primary/5 group-hover:bg-primary/10 transition-colors duration-300">
+            <div className="group relative border border-white/6 bg-white/3 backdrop-blur-xl rounded-3xl overflow-hidden h-full transition-all duration-300 hover:border-primary/30 hover:shadow-[0_0_30px_-8px] hover:shadow-primary/15">
+                <div className="relative z-20 h-full p-8 flex flex-col items-center text-center">
+                    <div className="mb-6 inline-flex h-14 w-14 items-center justify-center rounded-xl bg-primary/10 group-hover:bg-primary/15 group-hover:shadow-[0_0_20px_-5px] group-hover:shadow-primary/20 transition-all duration-300">
                         <motion.div
                             whileHover={{ scale: 1.1 }}
                             transition={{ type: "spring", stiffness: 400, damping: 10 }}

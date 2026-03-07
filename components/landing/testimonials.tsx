@@ -72,7 +72,7 @@ const reviews = [
 
 function ReviewCard({ review }: { review: typeof reviews[0] }) {
     return (
-        <div className="flex-shrink-0 w-[400px] bg-card border border-border/50 rounded-2xl p-8 snap-center hover:border-primary/30 hover:shadow-lg transition-all duration-300">
+        <div className="shrink-0 w-100 bg-white/3 backdrop-blur-xl border border-white/6 rounded-2xl p-8 snap-center hover:border-primary/20 hover:shadow-[0_0_30px_-8px] hover:shadow-primary/10 transition-all duration-300">
             {/* Stars */}
             <div className="flex gap-0.5 mb-4">
                 {Array.from({ length: review.stars }).map((_, i) => (
@@ -132,8 +132,8 @@ export function Testimonials() {
             {/* Marquee Scroll */}
             <div className="relative">
                 {/* Fade edges */}
-                <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-background to-transparent z-10 pointer-events-none" />
-                <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none" />
+                <div className="absolute left-0 top-0 bottom-0 w-32 bg-linear-to-r from-background to-transparent z-10 pointer-events-none" />
+                <div className="absolute right-0 top-0 bottom-0 w-32 bg-linear-to-l from-background to-transparent z-10 pointer-events-none" />
 
                 <motion.div
                     className="flex gap-6 py-4"

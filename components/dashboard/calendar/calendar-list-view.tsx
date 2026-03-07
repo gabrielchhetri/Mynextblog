@@ -44,7 +44,7 @@ const statusStyles: Record<string, string> = {
 export function CalendarListView({ events, onEventClick, onDelete }: CalendarListViewProps) {
     if (events.length === 0) {
         return (
-            <div className="flex-1 flex items-center justify-center min-h-[400px]">
+            <div className="flex-1 flex items-center justify-center min-h-100">
                 <div className="text-center space-y-4 animate-in fade-in slide-in-from-bottom-4 duration-700">
                     <div className="w-20 h-20 mx-auto rounded-3xl bg-muted/20 flex items-center justify-center border border-muted/10 shadow-inner-sm">
                         <FileText className="w-10 h-10 text-muted-foreground/30" />
@@ -84,7 +84,7 @@ export function CalendarListView({ events, onEventClick, onDelete }: CalendarLis
                         return (
                             <TableRow
                                 key={event.id}
-                                className="group cursor-pointer hover:bg-primary/[0.02] border-muted/10 transition-all duration-300"
+                                className="group cursor-pointer hover:bg-primary/2 border-muted/10 transition-all duration-300"
                                 onClick={() => onEventClick(event)}
                             >
                                 <TableCell className="px-6" onClick={(e) => e.stopPropagation()}>
@@ -149,3 +149,4 @@ export function CalendarListView({ events, onEventClick, onDelete }: CalendarLis
         </div>
     )
 }
+

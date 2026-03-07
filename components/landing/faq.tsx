@@ -57,12 +57,12 @@ function FAQItem({ faq, isOpen, toggle }: { faq: FaqItem, isOpen: boolean, toggl
         <div className="border-b border-border/10">
             <button
                 onClick={toggle}
-                className="w-full py-6 flex items-center justify-between text-left group"
+                className="w-full py-6 flex items-center justify-between text-left group hover:bg-white/2 rounded-lg px-2 -mx-2 transition-colors"
             >
                 <span className="text-lg font-bold tracking-tight group-hover:text-primary transition-colors">{faq.q}</span>
                 <motion.div
                     animate={{ rotate: isOpen ? 45 : 0 }}
-                    className="flex-shrink-0 ml-4"
+                    className="shrink-0 ml-4"
                 >
                     <Plus className="h-5 w-5 text-muted-foreground" />
                 </motion.div>

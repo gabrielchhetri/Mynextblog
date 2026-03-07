@@ -32,7 +32,7 @@ export function AlternativeComparison({
     ]
 
     return (
-        <section className="py-24 bg-muted">
+        <section className="py-24 bg-white/2">
             <div className="max-w-7xl mx-auto px-6">
                 <h2 className="text-4xl font-black text-center mb-16">
                     Top {competitor.name} Alternatives Compared
@@ -42,7 +42,7 @@ export function AlternativeComparison({
                     {allOptions.map((option, i) => (
                         <div
                             key={i}
-                            className={`bg-card border rounded-2xl p-6 flex flex-col ${option.is_recommended
+                            className={`bg-white/3 backdrop-blur-xl border border-white/6 rounded-2xl p-6 flex flex-col ${option.is_recommended
                                 ? 'border-primary shadow-2xl shadow-primary/10 relative'
                                 : 'border-border'
                                 }`}

@@ -96,7 +96,7 @@ export function SmartIdeasDialog({ open, onOpenChange }: SmartIdeasDialogProps) 
 
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
-            <DialogContent className="sm:max-w-[600px]">
+            <DialogContent className="sm:max-w-150">
                 <DialogHeader>
                     <DialogTitle className="flex items-center gap-2">
                         <Sparkles className="h-5 w-5 text-amber-500" />
@@ -127,7 +127,7 @@ export function SmartIdeasDialog({ open, onOpenChange }: SmartIdeasDialogProps) 
                         </div>
                     </div>
                 ) : (
-                    <ScrollArea className="h-[400px] -mx-6 px-6">
+                    <ScrollArea className="h-100 -mx-6 px-6">
                         <div className="space-y-3 py-2">
                             {ideas.map((idea, i) => (
                                 <Card
@@ -189,3 +189,4 @@ export function SmartIdeasDialog({ open, onOpenChange }: SmartIdeasDialogProps) 
         </Dialog>
     )
 }
+

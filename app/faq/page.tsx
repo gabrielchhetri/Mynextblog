@@ -139,7 +139,7 @@ export default function FAQPage() {
                 <Navbar />
                 <main className="flex-1">
                     {/* Hero Section */}
-                    <section className="bg-gradient-to-br from-sidebar to-sidebar/90 text-white py-24">
+                    <section className="bg-linear-to-br from-sidebar to-sidebar/90 text-white py-24">
                         <div className="max-w-7xl mx-auto px-6">
                             <h1 className="text-5xl md:text-6xl font-black mb-6">
                                 Frequently Asked Questions
@@ -156,7 +156,7 @@ export default function FAQPage() {
                             {faqs.map((faq, i) => (
                                 <div
                                     key={i}
-                                    className="bg-card border border-border rounded-2xl p-8 hover:border-primary/30 transition-all"
+                                    className="bg-white/3 backdrop-blur-xl border border-white/6 rounded-2xl p-8 hover:border-primary/30 transition-all"
                                 >
                                     <h2 className="text-xl font-black mb-4 text-ink">
                                         {faq.question}
@@ -169,7 +169,7 @@ export default function FAQPage() {
                         </div>
 
                         {/* CTA Section */}
-                        <div className="mt-16 text-center bg-gradient-to-br from-primary/5 to-primary/10 rounded-2xl p-12">
+                        <div className="mt-16 text-center bg-linear-to-br from-primary/5 to-primary/10 rounded-2xl p-12">
                             <h2 className="text-3xl font-black mb-4">Still have questions?</h2>
                             <p className="text-muted-foreground mb-6">
                                 Our team is here to help you get started with AI-powered blogging.

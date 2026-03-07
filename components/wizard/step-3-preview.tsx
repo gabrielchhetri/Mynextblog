@@ -67,12 +67,12 @@ export function Step3Preview() {
                         <RefreshCw className="w-4 h-4" /> Regenerate
                     </Button>
                     <div className="relative group">
-                        <Button variant="outline" className="gap-2 border-purple-200 hover:bg-purple-50 text-purple-700">
+                        <Button variant="outline" className="gap-2 border-purple-500/20 hover:bg-purple-500/10 text-purple-400">
                             <Sparkles className="w-4 h-4" /> Alternatives
-                            <Badge className="ml-1 bg-purple-600/10 text-purple-600 hover:bg-purple-600/20 border-0 text-[10px] h-5 px-1.5">PRO</Badge>
+                            <Badge className="ml-1 bg-purple-500/10 text-purple-400 hover:bg-purple-500/20 border-0 text-[10px] h-5 px-1.5">PRO</Badge>
                         </Button>
                     </div>
-                    <Button onClick={() => router.push("/dashboard/content")} className="gap-2 bg-green-600 hover:bg-green-700">
+                    <Button onClick={() => router.push("/dashboard/content")} className="gap-2 bg-teal hover:bg-teal/90">
                         Continue to Editor <ArrowRight className="w-4 h-4" />
                     </Button>
                 </div>
@@ -86,7 +86,7 @@ export function Step3Preview() {
                     { label: "Readability", value: metrics.readability, sub: "Well-structured", icon: FileText, color: "text-amber-500" },
                     { label: "Word Count", value: metrics.wordCount, sub: "Post length", icon: Edit, color: "text-purple-500" },
                 ].map((m, i) => (
-                    <Card key={i} className="border-muted/50 shadow-sm">
+                    <Card key={i} className="border-white/6 bg-white/3 backdrop-blur-xl shadow-sm">
                         <CardContent className="p-6 flex flex-col items-center justify-center text-center space-y-1">
                             <m.icon className={`w-5 h-5 ${m.color} mb-2`} />
                             <div className="text-2xl font-bold tracking-tight">{m.value}</div>
@@ -102,9 +102,9 @@ export function Step3Preview() {
                 {/* Main Content Preview */}
                 <div className="lg:col-span-2 space-y-6">
                     <Card className="overflow-hidden">
-                        <div className="aspect-video bg-muted/30 flex items-center justify-center text-muted-foreground border-b relative">
+                        <div className="aspect-video bg-white/4 flex items-center justify-center text-muted-foreground border-b border-white/6 relative">
                             {/* Placeholder for Featured Image */}
-                            <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-purple-500/5" />
+                            <div className="absolute inset-0 bg-linear-to-br from-primary/5 to-purple-500/5" />
                             <span className="flex items-center gap-2 relative z-10">
                                 <span className="text-sm font-medium">Featured Image Generated</span>
                             </span>

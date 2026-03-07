@@ -16,7 +16,7 @@ export function SocialProof() {
     ]
 
     return (
-        <section className="py-24 md:py-32 bg-muted/30 border-y border-border/10 relative overflow-hidden">
+        <section className="py-24 md:py-32 bg-white/2 border-y border-white/4 relative overflow-hidden">
             <div className="container mx-auto px-6 max-w-7xl">
                 {/* Stat Cards */}
                 <div className="grid md:grid-cols-3 gap-8 mb-16">
@@ -27,7 +27,7 @@ export function SocialProof() {
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                             transition={{ delay: i * 0.15 }}
-                            className="bg-card border border-border/50 rounded-3xl p-8 text-center hover:border-primary/30 hover:shadow-lg transition-all"
+                            className="bg-white/3 backdrop-blur-xl border border-white/6 rounded-3xl p-8 text-center hover:border-primary/30 hover:shadow-[0_0_30px_-8px] hover:shadow-primary/10 transition-all"
                         >
                             <div className="text-5xl font-black text-foreground mb-2 tabular-nums">
                                 {stat.value}

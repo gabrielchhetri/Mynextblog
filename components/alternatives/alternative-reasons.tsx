@@ -38,7 +38,7 @@ export function AlternativeReasons({ competitor }: { competitor: Competitor }) {
 
                 <div className="grid md:grid-cols-2 gap-8">
                     {reasons.map((reason, i) => (
-                        <div key={i} className="bg-card border border-border rounded-2xl p-8 hover:border-primary/30 transition-all">
+                        <div key={i} className="bg-white/3 backdrop-blur-xl border border-white/6 rounded-2xl p-8 hover:border-primary/30 transition-all">
                             <div className="h-12 w-12 rounded-xl bg-primary/10 flex items-center justify-center mb-6">
                                 <reason.icon className="h-6 w-6 text-primary" />
                             </div>

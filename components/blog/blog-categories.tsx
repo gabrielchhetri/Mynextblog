@@ -13,7 +13,7 @@ export function BlogCategories({ activeCategory }: { activeCategory?: string }) 
                     "px-4 py-2 rounded-xl text-sm font-bold transition-all",
                     !activeCategory
                         ? "bg-primary text-white"
-                        : "bg-muted hover:bg-muted/80"
+                        : "bg-white/6 hover:bg-white/10"
                 )}
             >
                 All Posts
@@ -26,7 +26,7 @@ export function BlogCategories({ activeCategory }: { activeCategory?: string }) 
                         "px-4 py-2 rounded-xl text-sm font-bold transition-all",
                         activeCategory === category
                             ? "bg-primary text-white"
-                            : "bg-muted hover:bg-muted/80"
+                            : "bg-white/6 hover:bg-white/10"
                     )}
                 >
                     {category}

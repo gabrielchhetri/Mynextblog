@@ -63,7 +63,7 @@ export function CreditEstimator({
     ]
 
     return (
-        <Card className="bg-gradient-to-br from-primary/5 to-primary/10 border-primary/20 shadow-lg">
+        <Card className="bg-linear-to-br from-primary/5 to-primary/10 border-primary/20 shadow-lg">
             <CardContent className="p-4 space-y-4">
                 <div className="flex items-center justify-between">
                     {/* Breakdown */}

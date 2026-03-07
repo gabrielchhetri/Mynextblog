@@ -97,7 +97,7 @@ export function OnboardingChecklist({
                 exit={{ opacity: 0, y: -20 }}
                 transition={{ delay: 0.3 }}
             >
-                <Card className="border-2 border-dashed border-primary/30 bg-gradient-to-br from-primary/5 to-transparent">
+                <Card className="border-2 border-dashed border-primary/30 bg-linear-to-br from-primary/5 to-transparent backdrop-blur-xl">
                     <CardHeader className="pb-2">
                         <div className="flex items-center justify-between">
                             <div className="flex items-center gap-3">

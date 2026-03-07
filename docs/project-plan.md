@@ -20,9 +20,10 @@
 ### Tech Stack
 - **Framework**: Next.js 16 (App Router) + TypeScript strict mode
 - **UI**: React 19, Radix UI / shadcn/ui, Tailwind CSS v4
+- **Design**: Dark-first theme with glassmorphism, glow effects, CSS custom property system
 - **Database**: Supabase (Postgres + RLS + real-time)
 - **Auth**: Supabase Auth
-- **AI**: Anthropic Claude Haiku 4.5 (research), Claude Sonnet 4.6 (writing), Replicate — FLUX (images), Ideogram v2 (images with text), Google Gemini 2.5 Flash (fallback)
+- **AI**: Anthropic Claude Haiku 4.5 (research), Claude Sonnet 4.6 (writing), Replicate — FLUX (images), Ideogram v2 (images with text), Google Gemini 2.5 Flash (fallback), Google Imagen 4 (developer asset generation)
 - **Payments**: Dodo Payments (LTD + top-ups)
 - **Deployment**: Vercel Pro
 - **Email**: Resend
@@ -549,6 +550,80 @@ Three content depth tiers selected in wizard Step 1, controlling how much conten
 
 **Credit cost**: Fixed at 14 credits per full post regardless of content length — length does not affect pricing
 
+### 2.11 Design System
+Dark-first design — all CSS custom properties default to dark values with no light/dark toggle. The entire app uses a unified dark theme with glassmorphism and glow effects.
+
+**Color System** (`app/globals.css` `:root`):
+
+| Token | Value | Usage |
+|-------|-------|-------|
+| `--bg` | `#08090D` | Page background |
+| `--surface` | `#0F1219` | Cards, popovers, inputs |
+| `--surface-2` | `#161A24` | Secondary surfaces, muted areas |
+| `--surface-3` | `#1C2030` | Tertiary surfaces |
+| `--ink` | `#E8EAF0` | Primary text (headings) |
+| `--ink-soft` | `#B0B6C8` | Body text |
+| `--ink-muted` | `#7A8099` | Muted text, placeholders |
+| `--ink-faint` | `#4A4F60` | Faintest text, disabled states |
+| `--red` | `#EF4444` | Primary accent, CTAs, destructive |
+| `--teal` | `#14B8A6` | Success, secondary accent |
+| `--gold` | `#F59E0B` | Warnings, highlights |
+| `--border` | `rgba(255,255,255,0.08)` | Default borders |
+| `--border-dk` | `rgba(255,255,255,0.12)` | Stronger borders |
+
+**Glassmorphism Utilities**:
+- `.glass` — frosted glass card: `rgba(15,18,25,0.5)` + `backdrop-filter: blur(16px)` + subtle border
+- `.glass-hover` — interactive glass with hover state: `rgba(15,18,25,0.7)` + brighter border
+- `.glass-card` — higher-opacity glass: `rgba(15,18,25,0.6)` + `blur(20px)`
+
+**Glow Effects**:
+- `.glow-red` — red accent glow: `box-shadow: 0 0 40px -10px rgba(239,68,68,0.3)`
+- `.glow-teal` — teal accent glow: `box-shadow: 0 0 40px -10px rgba(20,184,166,0.3)`
+- `.glow-primary` — primary brand glow: `box-shadow: 0 0 60px -15px rgba(239,68,68,0.25)`
+
+**Shadows** (deeper for dark mode):
+- `--shadow`: `0 1px 3px rgba(0,0,0,0.3), 0 4px 16px rgba(0,0,0,0.2)`
+- `--shadow-lg`: `0 2px 8px rgba(0,0,0,0.4), 0 16px 40px rgba(0,0,0,0.3)`
+
+**Sidebar**: Harmonized with main dark background (`--sidebar-bg: #08090D`), matching the page background for a seamless feel.
+
+**Tiptap Prose Overrides** (in `globals.css`):
+- `.ProseMirror` — uses `var(--foreground)` for text color
+- Headings (h1–h6) use `var(--ink)` for strong contrast
+- Paragraphs use `var(--ink-soft)` for comfortable reading
+- Code blocks use `var(--surface-2)` background with `var(--border)` border
+- Blockquotes use `var(--red)` left border accent
+
+**Typography**: Syne (display), DM Sans (body), DM Mono (code) — loaded via `next/font`.
+
+### 2.12 Imagen 4 Developer Tool
+Internal tool for generating production static assets (hero images, section backgrounds, illustrations, marketing visuals) using Google Imagen 4. **NOT user-facing** — no credit deduction.
+
+**Files**:
+- `lib/ai/imagen.ts` — Imagen 4 client using `@google/genai` SDK, lazy-initialized with `GEMINI_API_KEY`
+- `app/api/ai/imagen/route.ts` — POST endpoint: validate → auth → rate limit → generate → respond
+- `app/dashboard/dev/imagen/page.tsx` — Developer UI page
+
+**Models** (configured in `lib/ai/config.ts` under `imagen` key):
+- **Standard**: `imagen-4.0-generate-001` — ~$0.04/image, 5–15s
+- **Fast**: `imagen-4.0-fast-generate-001` — ~$0.02/image, 2–5s
+
+**Developer UI Features** (`/dashboard/dev/imagen`):
+- Prompt textarea + negative prompt input
+- Aspect ratio selector: 1:1, 16:9, 9:16, 4:3, 3:4
+- Model selector: standard / fast
+- Image count: 1–4 images per generation
+- Image preview grid with download and copy-base64 buttons
+- Generation history in local state
+
+**Security**:
+- Auth: required (Supabase `getUser()`)
+- Rate limit: Upstash Redis (shared 20 req/min per user)
+- Credit deduction: none (developer tool)
+- `maxDuration = 60` for Vercel Pro
+
+**Validation**: `imagenSchema` in `lib/validation.ts` — prompt (5–2,000 chars), aspectRatio, numberOfImages (1–4), negativePrompt (max 1,000 chars), model (standard/fast)
+
 ---
 
 ## 3. Monetization & Pricing
@@ -653,6 +728,7 @@ Atomic credit operations to prevent race conditions — no SELECT-then-UPDATE pa
 | `hot-topics` | Trending topic lookup | 0 | — |
 | `refresh/audit` | Content refresh/audit | 0 | Gemini 2.5 Flash |
 | `webhooks/dodo` | Payment webhook | N/A | — |
+| `ai/imagen` | Developer asset generation (Imagen 4) | 0 | Google Imagen 4 |
 
 All routes export `maxDuration = 60` (Vercel Pro). AI routes return `X-AI-Provider: gemini-fallback` header when fallback is used.
 
@@ -699,6 +775,7 @@ All POST payloads validated with Zod before processing. All schemas use `.max()`
 | `publishTestSchema` | platform enum, credentials object |
 | `refreshAuditSchema` | connectionId (UUID), maxPosts (1–50, default 5) |
 | `LANGUAGE_ENUM` | one of: `en`, `es`, `fr`, `de`, `pt-br`, `hi` (default: `en`) |
+| `imagenSchema` | prompt (5–2,000 chars), aspectRatio (5 options), numberOfImages (1–4), negativePrompt (max 1,000), model (standard/fast) |
 
 ### Database (Supabase)
 **Core tables**: `profiles`, `drafts`, `connections`, `workspaces`, `purchases`, `publish_history`
@@ -802,6 +879,7 @@ Route protection enforced by `middleware.ts` — `/dashboard/*` and `/editor/*` 
 | `/dashboard/research` | Research tools |
 | `/dashboard/settings` | Account settings, billing (`?tab=billing`), purchase history |
 | `/dashboard/team` | Team management (Pro/Agency tiers) |
+| `/dashboard/dev/imagen` | Developer Imagen 4 asset generation tool (internal) |
 
 ### Other Protected Pages (auth required)
 | Route | Purpose |
@@ -834,6 +912,8 @@ Route protection enforced by `middleware.ts` — `/dashboard/*` and `/editor/*` 
 - [x] **Dashboard** — Stats overview, recent drafts, quick actions, analytics charts, AI insights, goals progress, activity feed, onboarding checklist
 - [x] **SEO Tools** — Real-time analysis (Flesch-Kincaid, keyword density), AI auto-fix, quality scoring, content refresh/audit (free), headline generator
 - [x] **Security Audit** — Atomic credits, 10s fetch timeouts, AES-256-GCM encryption, lazy env init, HMAC webhook verification, CSP headers, `getUser()` auth
+- [x] **Dark Mode Redesign** — Full dark-first design with CSS custom property system (`--bg: #08090D`, `--surface: #0F1219`, `--ink: #E8EAF0`), glassmorphism utilities (`.glass`, `.glass-card`), glow effects (`.glow-red`, `.glow-teal`), Tiptap prose overrides, and hardcoded color fixes across 15+ components
+- [x] **Imagen 4 Developer Tool** — Internal asset generation via Google Imagen 4 (standard + fast models), developer UI at `/dashboard/dev/imagen`, auth + rate limiting, validation schema, no credit deduction
 
 ### Next Up
 

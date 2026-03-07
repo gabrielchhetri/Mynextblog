@@ -73,3 +73,13 @@ Top-up credits never expire and are not affected by monthly resets.
 - Agency at $199 maintains extremely healthy margins while offering 10x the credits of Starter
 - Credit system allows flexible usage (not locked to "posts") which increases perceived value
 - All tiers include all 6 languages — no premium pricing for non-English content
+
+## Operational / Developer Costs
+
+Imagen 4 (Google) is used internally by the development team to generate production static assets — hero images, section backgrounds, illustrations, and marketing visuals. These assets are saved to `public/images/` and served as static files.
+
+- **Imagen 4 Standard**: ~$0.04 per generated asset
+- **Imagen 4 Fast**: ~$0.02 per generated asset (quick iterations)
+- NOT part of the user-facing credit system — developer-only tool
+- Uses the same `GEMINI_API_KEY` (no additional API costs beyond Google AI quota)
+- Dev UI: `/dashboard/dev/imagen` — auth protected, rate limited

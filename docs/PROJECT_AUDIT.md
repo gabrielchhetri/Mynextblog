@@ -1,6 +1,6 @@
 # MyNextBlog V1 — Comprehensive Project Audit
 **Date:** February 27, 2026
-**Last reviewed:** March 4, 2026
+**Last reviewed:** March 7, 2026
 **Goal:** Launch a production-ready AI content automation SaaS with LTD monetization, targeting bloggers, niche site builders, and agencies.
 
 > **Note:** This audit was originally written on Feb 27. Items marked with ✅ **RESOLVED** have been fixed since the audit date. See inline resolution notes.
@@ -24,6 +24,7 @@
 ✅ Next.js App Router with Supabase is a strong, modern foundation.
 ✅ Credit-based system is clean and easy to reason about vs. complex subscription metering.
 ✅ LTD pricing strategy is well-differentiated from subscription competitors.
+✅ Imagen 4 developer tool added (`lib/ai/imagen.ts`, `/api/ai/imagen`, `/dashboard/dev/imagen`) — follows security patterns (auth + rate limiting + Zod validation), no credit deduction (internal tool). Config in `lib/ai/config.ts`, schema in `lib/validation.ts`.
 
 ### Issues
 
@@ -131,6 +132,7 @@ ON usage_limits FOR SELECT USING (auth.uid() = user_id);
 ✅ Radix UI + shadcn/ui component library is consistently used.
 ✅ Full marketing site (landing, pricing, FAQ, blog, changelog, etc.) is complete.
 ✅ Responsive design patterns are applied throughout.
+✅ **Dark-first redesign completed** — All CSS custom properties in `app/globals.css` now default to dark values (`--bg: #08090D`, `--surface: #0F1219`, `--ink: #E8EAF0`). Glassmorphism utilities (`.glass`, `.glass-card`, `.glass-hover`) and glow effects (`.glow-red`, `.glow-teal`, `.glow-primary`) added. Hardcoded hex colors (`#E8321A`, `#00E396`, `#e5e7eb`, etc.) replaced with CSS variable classes across 15+ components. Tiptap prose overrides added for dark mode editor rendering. Old `.dark` and `.dashboard-theme` CSS classes removed.
 
 ### Issues
 
@@ -355,3 +357,4 @@ const nextConfig = {
 
 *Audit generated: February 27, 2026*
 *Resolution notes added: March 4, 2026*
+*Updated with dark mode redesign + Imagen 4 notes: March 7, 2026*

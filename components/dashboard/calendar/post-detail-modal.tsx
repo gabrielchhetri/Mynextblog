@@ -59,7 +59,7 @@ export function PostDetailModal({ isOpen, onClose, post, onDelete, onReschedule 
 
     return (
         <Dialog open={isOpen} onOpenChange={onClose}>
-            <DialogContent className="sm:max-w-[425px]">
+            <DialogContent className="sm:max-w-106.25">
                 <DialogHeader>
                     <DialogTitle>Post Details</DialogTitle>
                     <DialogDescription>
@@ -102,7 +102,7 @@ export function PostDetailModal({ isOpen, onClose, post, onDelete, onReschedule 
                     <div className="flex items-center gap-2 mt-2">
                         <span className={cn(
                             "inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2",
-                            post.status === 'published' ? "bg-green-100 text-green-800" : "bg-gray-100 text-gray-800"
+                            post.status === 'published' ? "bg-teal/10 text-teal" : "bg-surface-2 text-ink-muted"
                         )}>
                             {post.status || 'Draft'}
                         </span>

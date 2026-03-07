@@ -28,7 +28,7 @@ export function EditorLayout({
 
     // Calculate width class based on device
     const containerClass = cn(
-        "flex-1 overflow-y-auto bg-muted/20 relative transition-all duration-300 ease-in-out flex flex-col items-center",
+        "flex-1 overflow-y-auto bg-white/2 relative transition-all duration-300 ease-in-out flex flex-col items-center",
         {
             "p-8": deviceWidth === 'desktop',
             "p-4": deviceWidth === 'tablet' || deviceWidth === 'mobile'
@@ -36,7 +36,7 @@ export function EditorLayout({
     )
 
     const contentWidthClass = cn(
-        "bg-background transition-all duration-300 shadow-sm border min-h-[calc(100vh-140px)]",
+        "bg-white/3 backdrop-blur-xl transition-all duration-300 shadow-sm border border-white/6 min-h-[calc(100vh-140px)]",
         {
             "w-full max-w-screen-lg": deviceWidth === 'desktop',
             "w-[768px]": deviceWidth === 'tablet',

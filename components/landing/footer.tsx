@@ -5,7 +5,7 @@ import { Logo } from "@/components/brand/logo"
 
 export function Footer() {
     return (
-        <footer className="bg-background border-t pt-16 pb-8">
+        <footer className="bg-background border-t border-white/4 pt-16 pb-8">
             <div className="container mx-auto px-6">
                 <div className="flex flex-col items-center text-center">
                     <Logo className="mb-8" />

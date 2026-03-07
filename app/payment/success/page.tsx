@@ -53,7 +53,7 @@ export default function PaymentSuccessPage() {
                 transition={{ duration: 0.5, type: "spring" }}
                 className="max-w-md w-full"
             >
-                <div className="bg-card rounded-3xl border shadow-2xl overflow-hidden">
+                <div className="bg-white/3 backdrop-blur-xl rounded-3xl border border-white/6 shadow-2xl overflow-hidden">
                     {/* Success Icon */}
                     <div className="p-8 text-center">
                         <motion.div
@@ -73,7 +73,7 @@ export default function PaymentSuccessPage() {
                         </p>
 
                         {/* Credits Display */}
-                        <div className="bg-gradient-to-br from-primary/10 to-primary/5 rounded-2xl p-6 mb-6 border border-primary/20">
+                        <div className="bg-linear-to-br from-primary/10 to-primary/5 rounded-2xl p-6 mb-6 border border-primary/20">
                             <div className="flex items-center justify-center gap-3 mb-2">
                                 <Zap className="h-6 w-6 text-primary" />
                                 <span className="text-sm font-bold uppercase tracking-wider text-muted-foreground">

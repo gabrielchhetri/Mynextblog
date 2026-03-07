@@ -25,7 +25,7 @@ export default function TrialPage() {
                         </p>
                     </div>
 
-                    <div className="bg-card border-2 border-primary rounded-3xl p-8 mb-8">
+                    <div className="bg-white/3 backdrop-blur-xl border-2 border-primary rounded-3xl p-8 mb-8">
                         <div className="text-center mb-8">
                             <div className="text-6xl font-black mb-2">$1</div>
                             <p className="text-muted-foreground">One-time payment</p>

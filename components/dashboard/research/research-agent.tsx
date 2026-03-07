@@ -59,7 +59,7 @@ export function ResearchAgent({ topic }: ResearchAgentProps) {
 
             <div className="space-y-4 relative">
                 {/* Connecting Line */}
-                <div className="absolute left-[19px] top-6 bottom-6 w-0.5 bg-muted -z-10" />
+                <div className="absolute left-4.75 top-6 bottom-6 w-0.5 bg-muted -z-10" />
 
                 {STEPS.map((step) => {
                     const isCompleted = currentStep > step.id

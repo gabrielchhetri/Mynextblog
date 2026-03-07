@@ -14,7 +14,7 @@ const languages = [
 
 export function Multilingual() {
     return (
-        <section className="py-24 md:py-32 bg-muted/20 relative overflow-hidden">
+        <section className="py-24 md:py-32 bg-white/2 relative overflow-hidden">
             <div className="container mx-auto px-6">
                 <div className="grid lg:grid-cols-2 gap-16 items-center">
                     <div>
@@ -32,7 +32,7 @@ export function Multilingual() {
                             </p>
                         </div>
 
-                        <div className="p-8 rounded-3xl bg-background border shadow-xl relative overflow-hidden group">
+                        <div className="p-8 rounded-3xl bg-white/3 backdrop-blur-xl border border-white/6 shadow-xl relative overflow-hidden group">
                             <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:rotate-12 transition-transform">
                                 <Globe className="h-12 w-12" />
                             </div>
@@ -51,7 +51,7 @@ export function Multilingual() {
                                 whileInView={{ opacity: 1, scale: 1 }}
                                 viewport={{ once: true }}
                                 transition={{ delay: i * 0.1 }}
-                                className="p-6 rounded-2xl bg-background border text-center hover:border-primary/40 transition-colors group shadow-sm flex flex-col justify-center"
+                                className="p-6 rounded-2xl bg-white/3 backdrop-blur-xl border border-white/6 text-center hover:border-primary/30 transition-all group shadow-sm flex flex-col justify-center"
                             >
                                 <span className="text-4xl mb-3 block">{lang.flag}</span>
                                 <span className="font-bold block text-foreground group-hover:text-primary transition-colors">{lang.name}</span>
@@ -59,14 +59,14 @@ export function Multilingual() {
                             </motion.div>
                         ))}
                     </div>
-                    <div className="lg:col-span-2 mt-8 text-center text-sm font-bold text-muted-foreground/60 bg-muted/50 py-4 rounded-2xl border border-dashed">
+                    <div className="lg:col-span-2 mt-8 text-center text-sm font-bold text-muted-foreground/60 bg-white/3 backdrop-blur-sm py-4 rounded-2xl border border-dashed border-white/6">
                         Same credit cost for all languages. A full post with 1 image costs 14 credits, regardless of whether it&apos;s in English, Spanish, French, German, Portuguese, or Hindi.
                     </div>
                 </div>
             </div>
 
             {/* Background Accent */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 -z-10 h-[600px] w-[600px] bg-primary/5 blur-[120px] rounded-full" />
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 -z-10 h-150 w-150 bg-primary/5 blur-[120px] rounded-full" />
         </section>
     )
 }

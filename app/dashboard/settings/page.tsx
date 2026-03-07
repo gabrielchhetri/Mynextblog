@@ -165,7 +165,7 @@ function SettingsPage() {
                     <div className="grid gap-6 lg:grid-cols-[300px_1fr] animate-in slide-in-from-bottom-2 duration-500">
                         {/* Avatar Column */}
                         <div className="space-y-6">
-                            <div className="p-8 rounded-2xl border border-muted/30 bg-card relative overflow-hidden group">
+                            <div className="p-8 rounded-2xl border border-white/6 bg-white/3 backdrop-blur-xl relative overflow-hidden group">
                                 <div className="relative z-10 flex flex-col items-center">
                                     <h3 className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground mb-6 self-start">Profile Image</h3>
 
@@ -194,7 +194,7 @@ function SettingsPage() {
                                 <div className="absolute -bottom-10 -left-10 w-32 h-32 rounded-full bg-primary/10 blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
                             </div>
 
-                            <div className="p-6 rounded-2xl border border-muted/30 bg-card">
+                            <div className="p-6 rounded-2xl border border-white/6 bg-white/3 backdrop-blur-xl">
                                 <h3 className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground mb-4">Account Health</h3>
                                 <div className="space-y-4">
                                     <div className="flex items-center justify-between">
@@ -210,7 +210,7 @@ function SettingsPage() {
 
                         {/* Details Column */}
                         <div className="space-y-6">
-                            <div className="rounded-2xl border border-muted/30 bg-card overflow-hidden">
+                            <div className="rounded-2xl border border-white/6 bg-white/3 backdrop-blur-xl overflow-hidden">
                                 <div className="p-8 pb-4">
                                     <h3 className="text-xl font-bold tracking-tight">Personal Information</h3>
                                     <p className="text-xs text-muted-foreground font-medium mt-1">Configure how you appear across the platform.</p>
@@ -264,7 +264,7 @@ function SettingsPage() {
                                 </div>
                             </div>
 
-                            <div className="rounded-2xl border border-muted/30 bg-card overflow-hidden group">
+                            <div className="rounded-2xl border border-white/6 bg-white/3 backdrop-blur-xl overflow-hidden group">
                                 <div className="p-8 flex items-center justify-between">
                                     <div className="flex items-center gap-4">
                                         <div className="h-14 w-14 rounded-2xl bg-primary/10 flex items-center justify-center text-primary shadow-inner-sm transition-transform duration-500 group-hover:scale-110">
@@ -290,8 +290,8 @@ function SettingsPage() {
                         <div className={cn(
                             "relative overflow-hidden rounded-3xl border transition-all duration-500",
                             profile?.subscription_tier === 'enterprise'
-                                ? 'border-amber-500/30 bg-gradient-to-br from-amber-500/[0.07] to-orange-500/[0.03] shadow-[0_0_40px_rgba(245,158,11,0.05)]'
-                                : 'border-muted/30 bg-card'
+                                ? 'border-amber-500/30 bg-linear-to-br from-amber-500/7 to-orange-500/3 shadow-[0_0_40px_rgba(245,158,11,0.05)]'
+                                : 'border-white/6 bg-white/3 backdrop-blur-xl'
                         )}>
                             {profile?.subscription_tier === 'enterprise' && (
                                 <div className="absolute top-0 right-0 p-8 opacity-20 pointer-events-none">
@@ -409,7 +409,7 @@ function SettingsPage() {
                         </div>
 
                         {/* History */}
-                        <div className="rounded-3xl border border-muted/30 bg-card overflow-hidden">
+                        <div className="rounded-3xl border border-white/6 bg-white/3 backdrop-blur-xl overflow-hidden">
                             <div className="p-8 border-b border-muted/20 flex items-center justify-between">
                                 <div>
                                     <h3 className="text-xl font-bold tracking-tight">Billing History</h3>
@@ -457,7 +457,7 @@ function SettingsPage() {
                         </div>
 
                         {/* Purchase History - Credit Top-Ups */}
-                        <div className="rounded-3xl border border-muted/30 bg-card overflow-hidden mt-6">
+                        <div className="rounded-3xl border border-white/6 bg-white/3 backdrop-blur-xl overflow-hidden mt-6">
                             <div className="p-8 border-b border-muted/20 flex items-center justify-between">
                                 <div>
                                     <h3 className="text-xl font-bold tracking-tight">Credit Purchases</h3>
@@ -503,7 +503,7 @@ function SettingsPage() {
 
                         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                             {/* Active Voice */}
-                            <div className="rounded-3xl border border-primary/30 bg-primary/[0.03] p-8 cursor-pointer hover:border-primary/50 transition-all group relative overflow-hidden">
+                            <div className="rounded-3xl border border-primary/30 bg-primary/3 p-8 cursor-pointer hover:border-primary/50 transition-all group relative overflow-hidden">
                                 <div className="absolute top-0 right-0 p-6">
                                     <Badge variant="secondary" className="bg-primary/10 text-primary border-none text-[9px] font-black tracking-widest px-2 py-0.5">ACTIVE</Badge>
                                 </div>
@@ -524,7 +524,7 @@ function SettingsPage() {
                             </div>
 
                             {/* Secondary Voice */}
-                            <div className="rounded-3xl border border-muted/30 bg-card p-8 cursor-pointer hover:border-orange-500/30 transition-all group">
+                            <div className="rounded-3xl border border-white/6 bg-white/3 backdrop-blur-xl p-8 cursor-pointer hover:border-orange-500/30 transition-all group">
                                 <div className="h-14 w-14 rounded-2xl bg-orange-500/10 flex items-center justify-center text-orange-500 mb-6 shadow-inner-sm group-hover:scale-110 transition-transform duration-500">
                                     <SparklesIcon className="h-6 w-6" />
                                 </div>
@@ -546,7 +546,7 @@ function SettingsPage() {
                                     <Plus className="h-8 w-8" />
                                 </div>
                                 <h3 className="font-bold tracking-tight">Train Custom AI</h3>
-                                <p className="text-[11px] text-muted-foreground font-medium mt-2 max-w-[160px]">Provide your own blog samples to clone your writing style.</p>
+                                <p className="text-[11px] text-muted-foreground font-medium mt-2 max-w-40">Provide your own blog samples to clone your writing style.</p>
                             </div>
                         </div>
                     </div>
@@ -554,7 +554,7 @@ function SettingsPage() {
 
                 {activeTab === "notifications" && (
                     <div className="space-y-6 animate-in slide-in-from-bottom-2 duration-500">
-                        <div className="rounded-3xl border border-muted/30 bg-card overflow-hidden">
+                        <div className="rounded-3xl border border-white/6 bg-white/3 backdrop-blur-xl overflow-hidden">
                             <div className="p-8 border-b border-muted/20">
                                 <h3 className="text-xl font-bold tracking-tight">Email Notifications</h3>
                                 <p className="text-xs text-muted-foreground font-medium mt-1">Choose which updates you want delivered to your inbox.</p>
@@ -583,7 +583,7 @@ function SettingsPage() {
                             </div>
                         </div>
 
-                        <div className="rounded-3xl border border-muted/30 bg-card overflow-hidden">
+                        <div className="rounded-3xl border border-white/6 bg-white/3 backdrop-blur-xl overflow-hidden">
                             <div className="p-8 border-b border-muted/20">
                                 <h3 className="text-xl font-bold tracking-tight">Performance Alerts</h3>
                                 <p className="text-xs text-muted-foreground font-medium mt-1">Automated system triggers based on account activity.</p>

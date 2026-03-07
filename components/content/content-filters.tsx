@@ -63,7 +63,7 @@ export function ContentFilters({ totalCount, filteredCount }: ContentFiltersProp
                     <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                     <Input
                         placeholder="Search by title, keyword, or tag..."
-                        className="pl-11 h-11 bg-muted border-muted-foreground/5 focus:bg-background focus:ring-1 focus:ring-primary/20 transition-all rounded-xl"
+                        className="pl-11 h-11 bg-white/4 border-white/6 focus:bg-background focus:ring-1 focus:ring-primary/20 transition-all rounded-xl"
                         value={searchValue}
                         onChange={(e) => handleSearchChange(e.target.value)}
                     />

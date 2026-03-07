@@ -45,7 +45,7 @@ export default function ContactPage() {
                         >
                             <h1 className="text-5xl md:text-7xl font-black tracking-tight mb-8">
                                 Scale your reach,<br />
-                                <span className="bg-gradient-to-r from-primary to-purple-600 bg-clip-text text-transparent">natively.</span>
+                                <span className="bg-linear-to-r from-primary to-purple-600 bg-clip-text text-transparent">natively.</span>
                             </h1>
                             <p className="text-xl text-muted-foreground mb-12 leading-relaxed max-w-lg">
                                 Whether you have a question about our API, need a custom Enterprise plan, or just want to say hello, our team is ready to answer.
@@ -57,7 +57,7 @@ export default function ContactPage() {
                                 initial={{ opacity: 0, y: 10 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ delay: 0.2 }}
-                                className="flex items-start gap-4 p-6 rounded-2xl bg-muted border border-muted/50 hover:bg-muted/80 transition-colors"
+                                className="flex items-start gap-4 p-6 rounded-2xl bg-white/3 backdrop-blur-xl border border-white/6 hover:bg-muted/80 transition-colors"
                             >
                                 <div className="h-12 w-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
                                     <Mail className="h-6 w-6 text-primary" />
@@ -73,7 +73,7 @@ export default function ContactPage() {
                                 initial={{ opacity: 0, y: 10 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ delay: 0.3 }}
-                                className="flex items-start gap-4 p-6 rounded-2xl bg-muted border border-muted/50 hover:bg-muted/80 transition-colors"
+                                className="flex items-start gap-4 p-6 rounded-2xl bg-white/3 backdrop-blur-xl border border-white/6 hover:bg-muted/80 transition-colors"
                             >
                                 <div className="h-12 w-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
                                     <HelpCircle className="h-6 w-6 text-primary" />
@@ -112,9 +112,9 @@ export default function ContactPage() {
                         className="relative"
                     >
                         {/* Form Glow */}
-                        <div className="absolute -top-20 -right-20 w-[400px] h-[400px] bg-primary/20 rounded-full blur-[100px] pointer-events-none -z-10" />
+                        <div className="absolute -top-20 -right-20 w-100 h-100 bg-primary/20 rounded-full blur-[100px] pointer-events-none -z-10" />
 
-                        <div className="bg-background border border-muted/50 rounded-3xl p-8 md:p-10 shadow-2xl shadow-primary/5">
+                        <div className="bg-white/3 backdrop-blur-xl border border-white/6 rounded-3xl p-8 md:p-10 shadow-2xl shadow-primary/5">
                             <h3 className="text-2xl font-bold mb-2">Send us a message</h3>
                             <p className="text-muted-foreground mb-8">Fill out the form below and we&apos;ll get back to you shortly.</p>
                             <ContactForm />
@@ -129,3 +129,4 @@ export default function ContactPage() {
         </div>
     )
 }
+

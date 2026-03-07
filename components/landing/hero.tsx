@@ -36,7 +36,7 @@ export function Hero() {
     return (
         <section className="relative pt-32 pb-20 md:pt-48 md:pb-32 overflow-hidden px-6">
             {/* Animated Background Orbs */}
-            <div className="absolute inset-0 -z-10 bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:14px_24px]">
+            <div className="absolute inset-0 -z-10 bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-size-[14px_24px]">
                 <motion.div
                     animate={{
                         scale: [1, 1.2, 1],
@@ -45,7 +45,7 @@ export function Hero() {
                         y: [0, 50, 0],
                     }}
                     transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}
-                    className="absolute left-[10%] top-[20%] h-[500px] w-[500px] rounded-full bg-red-500/10 blur-[120px]"
+                    className="absolute left-[10%] top-[20%] h-125 w-125 rounded-full bg-red-500/10 blur-[120px]"
                 />
                 <motion.div
                     animate={{
@@ -55,7 +55,7 @@ export function Hero() {
                         y: [0, -50, 0],
                     }}
                     transition={{ duration: 25, repeat: Infinity, ease: "easeInOut", delay: 2 }}
-                    className="absolute right-[10%] bottom-[20%] h-[500px] w-[500px] rounded-full bg-teal-500/10 blur-[120px]"
+                    className="absolute right-[10%] bottom-[20%] h-125 w-125 rounded-full bg-teal-500/10 blur-[120px]"
                 />
                 <motion.div
                     animate={{
@@ -63,7 +63,7 @@ export function Hero() {
                         opacity: [0.2, 0.5, 0.2],
                     }}
                     transition={{ duration: 30, repeat: Infinity, ease: "easeInOut", delay: 5 }}
-                    className="absolute left-[50%] top-[50%] -translate-x-1/2 -translate-y-1/2 h-[600px] w-[600px] rounded-full bg-primary/10 blur-[150px]"
+                    className="absolute left-[50%] top-[50%] -translate-x-1/2 -translate-y-1/2 h-150 w-150 rounded-full bg-primary/10 blur-[150px]"
                 />
             </div>
 
@@ -82,7 +82,7 @@ export function Hero() {
                 {/* Headline */}
                 <h1 className="text-5xl md:text-7xl lg:text-8xl font-black tracking-tighter leading-[1.05] text-center max-w-5xl mb-8 font-display">
                     From keyword to <br className="hidden md:block" />
-                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-red-600 animate-gradient-x italic">publish-ready blog post</span> <br className="hidden md:block" />
+                    <span className="text-transparent bg-clip-text bg-linear-to-r from-red-500 to-red-600 animate-gradient-x italic">publish-ready blog post</span> <br className="hidden md:block" />
                     in one click.
                 </h1>
 
@@ -112,7 +112,7 @@ export function Hero() {
                         const Icon = step.icon
                         return (
                             <div key={idx} className="flex items-center gap-2 md:gap-4">
-                                <div className={`flex items-center gap-2 px-4 py-3 rounded-2xl border ${step.color} shadow-lg`}>
+                                <div className={`flex items-center gap-2 px-4 py-3 rounded-2xl border backdrop-blur-xl ${step.color} shadow-lg ring-1 ring-white/5`}>
                                     <Icon className={`h-5 w-5 ${step.iconColor}`} />
                                     <span className="font-bold text-sm md:text-base whitespace-nowrap">{step.label}</span>
                                 </div>
@@ -147,7 +147,7 @@ export function Hero() {
                                     placeholder="Enter your email"
                                     value={email}
                                     onChange={(e) => setEmail(e.target.value)}
-                                    className="h-14 px-6 text-lg rounded-full border-2 border-muted-foreground/20 bg-background focus:border-primary"
+                                    className="h-14 px-6 text-lg rounded-full border border-white/10 bg-white/5 backdrop-blur-sm focus:border-primary focus:ring-1 focus:ring-primary/30"
                                     required
                                 />
                             </div>
@@ -156,7 +156,7 @@ export function Hero() {
                                     type="submit"
                                     size="lg"
                                     disabled={isSubmitting}
-                                    className="h-14 px-8 text-lg rounded-full shadow-lg shadow-primary/25 hover:shadow-primary/40 transition-all whitespace-nowrap bg-primary hover:opacity-90 font-bold"
+                                    className="h-14 px-8 text-lg rounded-full shadow-lg shadow-primary/25 hover:shadow-[0_0_40px_-8px] hover:shadow-primary/40 transition-all whitespace-nowrap bg-primary hover:opacity-90 font-bold glow-red"
                                 >
                                     {isSubmitting ? "..." : "Get Founder Access From $49"}
                                     <ArrowRight className="ml-2 h-5 w-5" />

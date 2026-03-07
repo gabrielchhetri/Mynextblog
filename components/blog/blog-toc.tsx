@@ -47,7 +47,7 @@ export function BlogTOC({ headings }: BlogTOCProps) {
         <nav className="space-y-1 relative border-l border-muted/30 ml-2">
             {/* Progress Line */}
             <motion.div
-                className="absolute left-[-1px] top-0 w-[2px] bg-primary h-6 rounded-full"
+                className="absolute left-[-1px] top-0 w-0.5 bg-primary h-6 rounded-full"
                 animate={{
                     top: (() => {
                         const index = headings.findIndex(h => h.id === activeId)

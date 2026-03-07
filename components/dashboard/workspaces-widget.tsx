@@ -9,10 +9,10 @@ import { useWorkspace, Workspace, WorkspaceAnalytics } from "@/lib/workspace-con
 import { useRouter } from "next/navigation"
 
 const WORKSPACE_COLORS = [
-    'linear-gradient(135deg,#0E6E6A,#0A4F4D)',
-    'linear-gradient(135deg,#E8321A,#C01A06)',
-    'linear-gradient(135deg,#C8921A,#9E6E10)',
-    'linear-gradient(135deg,#2B4FBF,#1A3399)',
+    'linear-gradient(135deg,#14B8A6,#0D9488)',
+    'linear-gradient(135deg,#EF4444,#DC2626)',
+    'linear-gradient(135deg,#F59E0B,#D97706)',
+    'linear-gradient(135deg,#3B82F6,#2563EB)',
     'linear-gradient(135deg,#7C3AED,#5B21B6)',
     'linear-gradient(135deg,#DB2777,#9D174D)',
 ]
@@ -157,10 +157,9 @@ function WorkspaceCard({ workspace, onSwitch, onDelete, onUpdate, onGenerate, on
                 <div className="flex gap-2">
                     <Button
                         size="sm"
-                        className="flex-1 h-8 text-xs font-bold"
+                        className="flex-1 h-8 text-xs font-bold bg-primary hover:bg-primary/90"
                         onClick={handleSave}
                         disabled={!editName.trim() || isSaving}
-                        style={{ background: '#E8321A' }}
                     >
                         {isSaving
                             ? <Loader2 className="h-3 w-3 animate-spin" />
@@ -346,8 +345,7 @@ export function WorkspacesWidget() {
                 </div>
                 <Button
                     size="sm"
-                    className="h-8 text-xs font-bold"
-                    style={{ background: '#E8321A' }}
+                    className="h-8 text-xs font-bold bg-primary hover:bg-primary/90"
                     onClick={() => setShowCreateForm(true)}
                 >
                     <Plus className="h-3.5 w-3.5 mr-1.5" />
@@ -447,10 +445,9 @@ export function WorkspacesWidget() {
                             <div className="flex gap-2">
                                 <Button
                                     size="sm"
-                                    className="flex-1 h-8 text-xs font-bold"
+                                    className="flex-1 h-8 text-xs font-bold bg-primary hover:bg-primary/90"
                                     onClick={handleCreate}
                                     disabled={!newName.trim() || isSaving}
-                                    style={{ background: '#E8321A' }}
                                 >
                                     {isSaving
                                         ? <Loader2 className="h-3 w-3 animate-spin" />

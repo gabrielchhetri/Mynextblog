@@ -33,7 +33,7 @@ export function ContactForm() {
     }
 
     return (
-        <form onSubmit={handleSubmit} className="space-y-6 p-8 bg-card rounded-3xl border shadow-sm">
+        <form onSubmit={handleSubmit} className="space-y-6 p-8 bg-white/3 backdrop-blur-xl rounded-3xl border border-white/6 shadow-sm">
             <div className="grid md:grid-cols-2 gap-6">
                 <div className="space-y-2">
                     <Label htmlFor="name">Name</Label>

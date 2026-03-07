@@ -151,7 +151,7 @@ function LoginContent() {
                             {/* Reviewer */}
                             <div className="flex items-center gap-4">
                                 {/* Avatar */}
-                                <div className="relative flex-shrink-0">
+                                <div className="relative shrink-0">
                                     <Image
                                         src={testimonial.avatar}
                                         alt={testimonial.name}
@@ -201,7 +201,7 @@ function LoginContent() {
                     initial={{ opacity: 0, x: 20 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.5 }}
-                    className="mx-auto w-full max-w-[380px] space-y-8"
+                    className="mx-auto w-full max-w-105 space-y-8 p-8 rounded-3xl bg-white/3 backdrop-blur-xl border border-white/6"
                 >
                     {/* Header */}
                     <div className="space-y-2 text-center">

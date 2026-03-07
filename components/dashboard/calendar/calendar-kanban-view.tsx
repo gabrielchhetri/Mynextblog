@@ -25,10 +25,10 @@ interface CalendarKanbanViewProps {
 
 const columns = [
     { id: 'idea', label: 'Inspiration', color: 'bg-muted/10' },
-    { id: 'draft', label: 'Drafts', color: 'bg-amber-500/[0.03]' },
-    { id: 'review', label: 'Review', color: 'bg-purple-500/[0.03]' },
-    { id: 'scheduled', label: 'Scheduled', color: 'bg-blue-500/[0.03]' },
-    { id: 'published', label: 'Published', color: 'bg-emerald-500/[0.03]' },
+    { id: 'draft', label: 'Drafts', color: 'bg-amber-500/3' },
+    { id: 'review', label: 'Review', color: 'bg-purple-500/3' },
+    { id: 'scheduled', label: 'Scheduled', color: 'bg-blue-500/3' },
+    { id: 'published', label: 'Published', color: 'bg-emerald-500/3' },
 ]
 
 export function CalendarKanbanView({ events, onEventClick, onDelete }: CalendarKanbanViewProps) {
@@ -76,7 +76,7 @@ export function CalendarKanbanView({ events, onEventClick, onDelete }: CalendarK
                         </div>
 
                         {/* Column Cards */}
-                        <div className="flex-1 p-3 space-y-3 overflow-y-auto max-h-[600px] custom-scrollbar">
+                        <div className="flex-1 p-3 space-y-3 overflow-y-auto max-h-150 custom-scrollbar">
                             {eventsByStatus[column.id].length === 0 ? (
                                 <div className="h-32 border-2 border-dashed border-muted/50 rounded-xl flex items-center justify-center text-muted-foreground/40 text-xs font-medium italic">
                                     No items here
@@ -88,7 +88,7 @@ export function CalendarKanbanView({ events, onEventClick, onDelete }: CalendarK
                                     return (
                                         <Card
                                             key={event.id}
-                                            className="group cursor-pointer hover:shadow-xl hover:shadow-foreground/[0.05] hover:-translate-y-0.5 transition-all duration-300 bg-background border-muted/40 overflow-hidden rounded-xl"
+                                            className="group cursor-pointer hover:shadow-xl hover:shadow-foreground/5 hover:-translate-y-0.5 transition-all duration-300 bg-background border-muted/40 overflow-hidden rounded-xl"
                                             onClick={() => onEventClick(event)}
                                         >
                                             <CardContent className="p-4">
@@ -141,3 +141,6 @@ export function CalendarKanbanView({ events, onEventClick, onDelete }: CalendarK
         </div>
     )
 }
+
+
+

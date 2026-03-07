@@ -186,7 +186,7 @@ export default function CookiesPage() {
 
                                 <div className="not-prose overflow-x-auto my-6">
                                     <table className="w-full text-sm">
-                                        <thead className="bg-muted/50">
+                                        <thead className="bg-white/4">
                                             <tr>
                                                 <th className="px-4 py-3 text-left font-semibold">Cookie Name</th>
                                                 <th className="px-4 py-3 text-left font-semibold">Purpose</th>
@@ -215,7 +215,7 @@ export default function CookiesPage() {
 
                                 <div className="not-prose overflow-x-auto my-6">
                                     <table className="w-full text-sm">
-                                        <thead className="bg-muted/50">
+                                        <thead className="bg-white/4">
                                             <tr>
                                                 <th className="px-4 py-3 text-left font-semibold">Cookie Name</th>
                                                 <th className="px-4 py-3 text-left font-semibold">Purpose</th>

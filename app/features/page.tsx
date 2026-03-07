@@ -206,7 +206,7 @@ export default function FeaturesPage() {
 
                 <main className="flex-1">
                     {/* Hero Section */}
-                    <section className="relative bg-gradient-to-br from-sidebar via-sidebar/95 to-sidebar/90 text-white py-32 overflow-hidden">
+                    <section className="relative bg-linear-to-br from-sidebar via-sidebar/95 to-sidebar/90 text-white py-32 overflow-hidden">
                         {/* Decorative background */}
                         <div className="absolute inset-0 opacity-10">
                             <div className="absolute top-20 left-10 w-72 h-72 bg-primary rounded-full blur-3xl"></div>
@@ -233,7 +233,7 @@ export default function FeaturesPage() {
                     </section>
 
                     {/* AI Models Highlight Section */}
-                    <section className="py-16 bg-gradient-to-br from-primary/5 to-teal/5">
+                    <section className="py-16 bg-linear-to-br from-primary/5 to-teal/5">
                         <div className="max-w-7xl mx-auto px-6">
                             <div className="text-center mb-12">
                                 <h2 className="text-3xl font-black mb-4">
@@ -245,7 +245,7 @@ export default function FeaturesPage() {
                             </div>
 
                             <div className="grid md:grid-cols-3 gap-6">
-                                <div className="bg-card border border-border rounded-2xl p-6">
+                                <div className="bg-white/3 backdrop-blur-xl border border-white/6 rounded-2xl p-6">
                                     <div className="h-12 w-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
                                         <Sparkles className="h-6 w-6 text-primary" />
                                     </div>
@@ -256,7 +256,7 @@ export default function FeaturesPage() {
                                     </p>
                                 </div>
 
-                                <div className="bg-card border border-border rounded-2xl p-6">
+                                <div className="bg-white/3 backdrop-blur-xl border border-white/6 rounded-2xl p-6">
                                     <div className="h-12 w-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
                                         <Palette className="h-6 w-6 text-primary" />
                                     </div>
@@ -267,7 +267,7 @@ export default function FeaturesPage() {
                                     </p>
                                 </div>
 
-                                <div className="bg-card border border-border rounded-2xl p-6">
+                                <div className="bg-white/3 backdrop-blur-xl border border-white/6 rounded-2xl p-6">
                                     <div className="h-12 w-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
                                         <Cpu className="h-6 w-6 text-primary" />
                                     </div>
@@ -288,7 +288,7 @@ export default function FeaturesPage() {
                                 {features.map((feature, index) => (
                                     <div
                                         key={index}
-                                        className="bg-card border border-border rounded-2xl p-8 hover:border-primary/30 hover:shadow-xl transition-all duration-300 group"
+                                        className="bg-white/3 backdrop-blur-xl border border-white/6 rounded-2xl p-8 hover:border-primary/30 hover:shadow-xl transition-all duration-300 group"
                                     >
                                         {/* Icon */}
                                         <div className="h-12 w-12 rounded-xl bg-primary/10 flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors">
@@ -326,7 +326,7 @@ export default function FeaturesPage() {
                     </section>
 
                     {/* Platform Integrations Section */}
-                    <section className="py-24 bg-muted">
+                    <section className="py-24 bg-white/2">
                         <div className="max-w-7xl mx-auto px-6">
                             <div className="text-center mb-16">
                                 <h2 className="text-4xl md:text-5xl font-black mb-4">
@@ -350,7 +350,7 @@ export default function FeaturesPage() {
                                 ].map((platform) => (
                                     <div
                                         key={platform.name}
-                                        className="bg-card border border-border rounded-2xl p-8 flex flex-col items-center justify-center hover:border-primary/30 transition-all group"
+                                        className="bg-white/3 backdrop-blur-xl border border-white/6 rounded-2xl p-8 flex flex-col items-center justify-center hover:border-primary/30 transition-all group"
                                     >
                                         <div className={`h-16 w-16 rounded-2xl ${platform.color} flex items-center justify-center mb-4 group-hover:scale-110 transition-transform`}>
                                             <span className="text-white font-black text-2xl">
@@ -365,7 +365,7 @@ export default function FeaturesPage() {
                     </section>
 
                     {/* CTA Section */}
-                    <section className="py-24 bg-gradient-to-br from-primary/5 to-teal/5">
+                    <section className="py-24 bg-linear-to-br from-primary/5 to-teal/5">
                         <div className="max-w-4xl mx-auto px-6 text-center">
                             <h2 className="text-4xl md:text-5xl font-black mb-6">
                                 Ready to Experience All Features?

@@ -31,7 +31,7 @@ export function RecentDrafts({ drafts, isLoading, onDelete }: RecentDraftsProps)
     }))
 
     return (
-        <Card className="border-border bg-surface shadow-sm overflow-hidden">
+        <Card className="border-white/6 bg-white/3 backdrop-blur-xl shadow-sm overflow-hidden">
             <div className="p-4 border-b border-border flex items-center justify-between">
                 <h3 className="text-sm font-display font-black text-ink">Recent Posts</h3>
                 <Button variant="outline" size="sm" className="h-8 text-[11px] font-bold" onClick={() => router.push('/dashboard/content')}>
@@ -71,14 +71,13 @@ export function RecentDrafts({ drafts, isLoading, onDelete }: RecentDraftsProps)
                                             </div>
                                             <div className="space-y-1.5">
                                                 <p className="text-sm font-black text-ink">No posts in this workspace</p>
-                                                <p className="text-xs text-ink-muted max-w-[220px] leading-relaxed">
+                                                <p className="text-xs text-ink-muted max-w-55 leading-relaxed">
                                                     This workspace is empty. Generate your first post to get started.
                                                 </p>
                                             </div>
                                             <Button
                                                 size="sm"
-                                                className="h-9 px-5 text-xs font-bold shadow-lg shadow-primary/20 gap-2"
-                                                style={{ background: '#E8321A' }}
+                                                className="h-9 px-5 text-xs font-bold shadow-lg shadow-primary/20 gap-2 bg-primary hover:bg-primary/90"
                                                 onClick={() => router.push('/dashboard/new')}
                                             >
                                                 <FileText className="h-3.5 w-3.5" />
@@ -99,10 +98,10 @@ export function RecentDrafts({ drafts, isLoading, onDelete }: RecentDraftsProps)
                                 >
                                     <td className="px-5 py-4">
                                         <div className="flex items-center gap-3">
-                                            <div className="h-8 w-8 rounded bg-surface-2 flex items-center justify-center shrink-0 group-hover:bg-white transition-colors">
+                                            <div className="h-8 w-8 rounded bg-surface-2 flex items-center justify-center shrink-0 group-hover:bg-surface-3 transition-colors">
                                                 <FileText className="h-4 w-4 text-ink-muted group-hover:text-primary transition-colors" />
                                             </div>
-                                            <span className="text-xs font-bold text-ink truncate max-w-[200px]">{draft.title || "Untitled draft"}</span>
+                                            <span className="text-xs font-bold text-ink truncate max-w-50">{draft.title || "Untitled draft"}</span>
                                         </div>
                                     </td>
                                     <td className="px-5 py-4">

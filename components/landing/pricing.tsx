@@ -77,7 +77,7 @@ export function Pricing() {
 
                 {/* Guarantee */}
                 <div className="mt-16 text-center">
-                    <div className="inline-flex items-center gap-4 px-8 py-4 bg-teal/5 border border-teal/20 rounded-2xl">
+                    <div className="inline-flex items-center gap-4 px-8 py-4 bg-teal/5 border border-teal/20 rounded-2xl backdrop-blur-sm">
                         <div className="h-12 w-12 rounded-full bg-teal/10 flex items-center justify-center">
                             <Check className="h-6 w-6 text-teal" />
                         </div>

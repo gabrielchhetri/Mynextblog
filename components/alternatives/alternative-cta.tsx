@@ -4,7 +4,7 @@ import Link from 'next/link'
 
 export function AlternativeCTA({ competitor }: { competitor: Competitor }) {
     return (
-        <section className="py-24 bg-gradient-to-br from-primary/5 to-primary/10">
+        <section className="py-24 bg-linear-to-br from-primary/5 to-primary/10">
             <div className="max-w-4xl mx-auto px-6 text-center">
                 <h2 className="text-4xl md:text-5xl font-black mb-6">
                     The Best {competitor.name} Alternative

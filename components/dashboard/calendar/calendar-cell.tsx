@@ -21,7 +21,7 @@ export function CalendarCell({ date, currentMonth, events = [], onAddEvent }: Ca
             className={cn(
                 "min-h-[120px] p-3 border-r border-b border-muted/30 relative group transition-all duration-300",
                 !isCurrentMonth ? "bg-muted/5 opacity-40" : "bg-background",
-                isTodayDate && "bg-primary/[0.02]"
+                isTodayDate && "bg-primary/2"
             )}
         >
             {/* Header of the cell (Date + Add Button) */}

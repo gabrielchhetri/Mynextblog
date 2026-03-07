@@ -23,7 +23,7 @@ export function Logos() {
     ]
 
     return (
-        <section className="py-10 border-y bg-muted/30 overflow-hidden">
+        <section className="py-10 border-y border-white/4 bg-white/2 overflow-hidden">
             {/* Stats Bar */}
             <motion.div
                 initial={{ opacity: 0, y: 20 }}
@@ -77,8 +77,8 @@ export function Logos() {
                         </div>
                     ))}
                 </div>
-                <div className="absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-background to-transparent z-10" />
-                <div className="absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-background to-transparent z-10" />
+                <div className="absolute inset-y-0 left-0 w-24 bg-linear-to-r from-background to-transparent z-10" />
+                <div className="absolute inset-y-0 right-0 w-24 bg-linear-to-l from-background to-transparent z-10" />
             </div>
         </section>
     )

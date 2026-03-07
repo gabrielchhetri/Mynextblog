@@ -250,7 +250,7 @@ export function CalendarView() {
             </div>
 
             {/* Calendar Container */}
-            <div className="flex-1 flex flex-col min-h-[700px] relative">
+            <div className="flex-1 flex flex-col min-h-175 relative">
                 {isLoading && (
                     <div className="absolute inset-0 bg-background/50 z-10 flex items-center justify-center rounded-2xl">
                         <Loader2 className="w-8 h-8 animate-spin text-primary" />
@@ -259,7 +259,7 @@ export function CalendarView() {
 
                 {/* Month View */}
                 {viewMode === 'month' && (
-                    <div className="border border-muted/30 rounded-2xl overflow-hidden bg-card shadow-xl shadow-foreground/[0.02] flex-1 flex flex-col">
+                    <div className="border border-muted/30 rounded-2xl overflow-hidden bg-card shadow-xl shadow-foreground/2 flex-1 flex flex-col">
                         {/* Days Header */}
                         <div className="grid grid-cols-7 border-b border-muted/30 bg-muted/5">
                             {weekDays.map(day => (
@@ -323,3 +323,6 @@ export function CalendarView() {
         </div>
     )
 }
+
+
+

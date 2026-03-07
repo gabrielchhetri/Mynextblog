@@ -87,11 +87,11 @@ export function ContentTypeSelector({ selectedType, onSelect }: ContentTypeSelec
                             whileTap={{ scale: 0.98 }}
                             className={`relative p-4 rounded-xl border-2 transition-all text-left ${isSelected
                                     ? 'border-primary bg-primary/5 shadow-lg'
-                                    : 'border-muted hover:border-primary/50 bg-card'
+                                    : 'border-white/6 hover:border-primary/50 bg-white/3'
                                 }`}
                         >
                             {/* Icon */}
-                            <div className={`w-10 h-10 rounded-lg bg-gradient-to-br ${type.color} flex items-center justify-center mb-3`}>
+                            <div className={`w-10 h-10 rounded-lg bg-linear-to-br ${type.color} flex items-center justify-center mb-3`}>
                                 <Icon className="w-5 h-5 text-white" />
                             </div>
 
@@ -102,7 +102,7 @@ export function ContentTypeSelector({ selectedType, onSelect }: ContentTypeSelec
                             </p>
 
                             {/* Credits badge */}
-                            <div className="mt-2 inline-flex items-center gap-1 text-xs bg-muted/50 px-2 py-0.5 rounded-full">
+                            <div className="mt-2 inline-flex items-center gap-1 text-xs bg-white/6 px-2 py-0.5 rounded-full">
                                 <Sparkles className="w-3 h-3" />
                                 {type.credits} credit{type.credits !== 1 ? 's' : ''}
                             </div>

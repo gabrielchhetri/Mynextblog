@@ -77,7 +77,7 @@ export function QuickActions() {
     }
 
     return (
-        <Card className="border-border bg-surface shadow-sm overflow-hidden">
+        <Card className="border-white/6 bg-white/3 backdrop-blur-xl shadow-sm overflow-hidden">
             <div className="p-4 border-b border-border flex items-center justify-between">
                 <h3 className="text-sm font-display font-black text-ink">Quick Generate</h3>
                 <Sparkles className="h-4 w-4 text-primary" />

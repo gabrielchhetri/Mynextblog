@@ -57,9 +57,9 @@ export function UpgradePrompt({
                         transition={{ type: "spring", duration: 0.5 }}
                         className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-full max-w-md"
                     >
-                        <div className="relative bg-card rounded-2xl border shadow-2xl overflow-hidden">
+                        <div className="relative bg-white/3 backdrop-blur-xl rounded-2xl border border-white/6 shadow-2xl overflow-hidden">
                             {/* Gradient header */}
-                            <div className="bg-gradient-to-r from-[#6C5CE7] to-[#00D4FF] p-6 text-white">
+                            <div className="bg-linear-to-r from-[#6C5CE7] to-[#00D4FF] p-6 text-white">
                                 <button
                                     onClick={onClose}
                                     className="absolute right-4 top-4 p-1 rounded-full hover:bg-white/20 transition-colors"
@@ -109,7 +109,7 @@ export function UpgradePrompt({
                             <div className="p-6 pt-0 space-y-3">
                                 <Button
                                     onClick={handleUpgrade}
-                                    className="w-full h-12 bg-gradient-to-r from-[#6C5CE7] to-[#00D4FF] hover:opacity-90 text-white font-semibold"
+                                    className="w-full h-12 bg-linear-to-r from-[#6C5CE7] to-[#00D4FF] hover:opacity-90 text-white font-semibold"
                                 >
                                     Upgrade to {requiredPlan}
                                     <ArrowRight className="ml-2 h-4 w-4" />

@@ -46,11 +46,11 @@ export function ContentEmptyState({ type = 'empty', onCreateNew }: ContentEmptyS
         <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="flex flex-col items-center justify-center py-20 px-4 text-center bg-gradient-to-b from-muted/20 to-transparent rounded-2xl border border-dashed"
+            className="flex flex-col items-center justify-center py-20 px-4 text-center bg-linear-to-b from-muted/20 to-transparent rounded-2xl border border-dashed"
         >
             {/* Illustration */}
             <div className="relative mb-8">
-                <div className="w-24 h-24 rounded-2xl bg-gradient-to-br from-primary/20 to-primary/5 flex items-center justify-center">
+                <div className="w-24 h-24 rounded-2xl bg-linear-to-br from-primary/20 to-primary/5 flex items-center justify-center">
                     <Sparkles className="w-12 h-12 text-primary" />
                 </div>
                 <div className="absolute -top-2 -right-2 w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
@@ -69,7 +69,7 @@ export function ContentEmptyState({ type = 'empty', onCreateNew }: ContentEmptyS
             <div className="flex flex-col sm:flex-row items-center gap-3">
                 <Button
                     onClick={handleCreate}
-                    className="bg-gradient-to-r from-primary to-purple-600 hover:opacity-90 shadow-lg shadow-primary/25"
+                    className="bg-linear-to-r from-primary to-purple-600 hover:opacity-90 shadow-lg shadow-primary/25"
                 >
                     <Sparkles className="w-4 h-4 mr-2" />
                     Create your first post

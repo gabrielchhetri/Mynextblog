@@ -23,7 +23,7 @@ export function AIStatsWidget({ userId }: AIStatsWidgetProps) {
                     <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center">
                         <Sparkles className="h-5 w-5 text-primary" />
                     </div>
-                    <span className="text-xs font-bold text-green-600 bg-green-50 px-2 py-1 rounded-full">
+                    <span className="text-xs font-bold text-teal bg-teal/10 px-2 py-1 rounded-full">
                         Claude 4.6
                     </span>
                 </div>
@@ -36,7 +36,7 @@ export function AIStatsWidget({ userId }: AIStatsWidgetProps) {
                     <div className="h-10 w-10 rounded-lg bg-teal/10 flex items-center justify-center">
                         <ImageIcon className="h-5 w-5 text-teal" />
                     </div>
-                    <span className="text-xs font-bold text-purple-600 bg-purple-50 px-2 py-1 rounded-full">
+                    <span className="text-xs font-bold text-purple-400 bg-purple-500/10 px-2 py-1 rounded-full">
                         FLUX AI
                     </span>
                 </div>

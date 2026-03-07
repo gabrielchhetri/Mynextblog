@@ -397,7 +397,7 @@ export function ConnectionDialog({ platform, isOpen, onOpenChange, onSuccess }: 
 
     return (
         <Dialog open={isOpen} onOpenChange={handleClose}>
-            <DialogContent className="sm:max-w-[500px] p-0 overflow-hidden rounded-2xl">
+            <DialogContent className="sm:max-w-125 p-0 overflow-hidden rounded-2xl">
                 {/* Header */}
                 <div className={cn("p-6 text-white relative overflow-hidden", info?.color || "bg-zinc-800")}>
                     <div className="absolute inset-0 bg-black/20" />
@@ -418,7 +418,7 @@ export function ConnectionDialog({ platform, isOpen, onOpenChange, onSuccess }: 
                     {/* Progress bar */}
                     <div className="relative mt-4 h-1 bg-white/20 rounded-full overflow-hidden">
                         <div
-                            className="h-full bg-white rounded-full transition-all duration-500"
+                            className="h-full bg-primary rounded-full transition-all duration-500"
                             style={{ width: `${((step + 1) / totalSteps) * 100}%` }}
                         />
                     </div>

@@ -108,7 +108,7 @@ export function ResearchDialog({ open, onOpenChange }: ResearchDialogProps) {
 
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
-            <DialogContent className="sm:max-w-[700px] h-[600px] flex flex-col overflow-hidden">
+            <DialogContent className="sm:max-w-175 h-150 flex flex-col overflow-hidden">
                 <DialogHeader className="shrink-0 mb-4 px-6 pt-6">
                     <div className="flex items-center justify-between">
                         <div className="space-y-1">
@@ -248,3 +248,4 @@ export function ResearchDialog({ open, onOpenChange }: ResearchDialogProps) {
         </Dialog>
     )
 }
+

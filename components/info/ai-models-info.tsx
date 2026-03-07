@@ -74,7 +74,7 @@ export function AIModelsInfo() {
                         {models.map((model, index) => (
                             <Card key={index} className="p-6">
                                 <div className="flex items-start gap-4 mb-4">
-                                    <div className="h-12 w-12 rounded-xl bg-muted flex items-center justify-center shrink-0">
+                                    <div className="h-12 w-12 rounded-xl bg-white/6 flex items-center justify-center shrink-0">
                                         <model.icon className={`h-6 w-6 ${model.color}`} />
                                     </div>
                                     <div>
@@ -91,7 +91,7 @@ export function AIModelsInfo() {
                                     {model.features.map((feature, i) => (
                                         <span
                                             key={i}
-                                            className="px-3 py-1 rounded-full bg-muted text-xs font-bold"
+                                            className="px-3 py-1 rounded-full bg-white/6 text-xs font-bold"
                                         >
                                             {feature}
                                         </span>

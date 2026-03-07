@@ -115,7 +115,7 @@ export function HeroVisual() {
                                     initial={{ height: 0 }}
                                     animate={{ height: `${h}%` }}
                                     transition={{ duration: 1, delay: 0.5 + (i * 0.05), ease: "easeOut" }}
-                                    className="w-full bg-gradient-to-t from-primary/20 to-primary/60 rounded-t-sm"
+                                    className="w-full bg-linear-to-t from-primary/20 to-primary/60 rounded-t-sm"
                                 />
                             ))}
                         </div>

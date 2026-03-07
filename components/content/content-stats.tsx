@@ -53,7 +53,7 @@ export function ContentStats({ drafts }: ContentStatsProps) {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: i * 0.1, duration: 0.4 }}
                 >
-                    <Card className="border-muted/30 bg-card overflow-hidden group hover:shadow-2xl hover:shadow-foreground/[0.03] transition-all duration-500">
+                    <Card className="border-white/6 bg-white/3 backdrop-blur-xl overflow-hidden group hover:shadow-2xl hover:shadow-foreground/3 transition-all duration-500">
                         <CardContent className="p-0">
                             <div className="p-6 flex items-center justify-between relative">
                                 <div className="space-y-1">
@@ -81,3 +81,5 @@ export function ContentStats({ drafts }: ContentStatsProps) {
         </div>
     )
 }
+
+

@@ -130,7 +130,7 @@ export default function Editor({ draftId, userId }: EditorProps) {
         // We need to handle content updates separately or conditionally render.
         editorProps: {
             attributes: {
-                class: "prose prose-lg dark:prose-invert mx-auto focus:outline-none max-w-none min-h-[500px] px-8 py-4",
+                class: "prose prose-lg dark:prose-invert mx-auto focus:outline-none max-w-none min-h-125 px-8 py-4",
             },
         },
         onUpdate: ({ editor }) => {

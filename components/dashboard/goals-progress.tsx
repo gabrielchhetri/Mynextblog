@@ -49,7 +49,7 @@ export function GoalsProgress({
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
         >
-            <Card className="overflow-hidden">
+            <Card className="overflow-hidden border-white/6 bg-white/3 backdrop-blur-xl">
                 <CardHeader className="p-4 pb-2">
                     <div className="flex items-center justify-between">
                         <CardTitle className="text-[10px] flex items-center gap-2 font-black uppercase tracking-widest text-muted-foreground/60">
@@ -124,8 +124,8 @@ export function GoalsProgress({
                             </div>
 
                             {/* Streak */}
-                            <div className="flex items-center gap-3.5 p-2 rounded-xl bg-gradient-to-r from-orange-500/10 to-red-500/10 border border-orange-500/10">
-                                <div className="p-1.5 rounded-lg bg-gradient-to-br from-orange-500 to-red-500 shadow-sm shadow-orange-500/20">
+                            <div className="flex items-center gap-3.5 p-2 rounded-xl bg-linear-to-r from-orange-500/10 to-red-500/10 border border-orange-500/10">
+                                <div className="p-1.5 rounded-lg bg-linear-to-br from-orange-500 to-red-500 shadow-sm shadow-orange-500/20">
                                     <Flame className="w-3.5 h-3.5 text-white" />
                                 </div>
                                 <div className="leading-tight">
@@ -146,7 +146,7 @@ export function GoalsProgress({
                                 </div>
                                 <div className="h-1.5 rounded-full bg-muted/30 overflow-hidden shadow-inner-sm">
                                     <motion.div
-                                        className="h-full rounded-full bg-gradient-to-r from-primary to-cyan-500"
+                                        className="h-full rounded-full bg-linear-to-r from-primary to-cyan-500"
                                         initial={{ width: 0 }}
                                         animate={{ width: `${progress}%` }}
                                         transition={{ duration: 1, ease: "easeOut" }}

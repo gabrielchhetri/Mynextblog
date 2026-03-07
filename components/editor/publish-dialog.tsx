@@ -78,7 +78,7 @@ export function PublishDialog({ isOpen, onOpenChange, articleValues }: PublishDi
 
     return (
         <Dialog open={isOpen} onOpenChange={onOpenChange}>
-            <DialogContent className="sm:max-w-[425px]">
+            <DialogContent className="sm:max-w-106.25">
                 <DialogHeader>
                     <DialogTitle>Publish Article</DialogTitle>
                     <DialogDescription>
@@ -116,7 +116,7 @@ export function PublishDialog({ isOpen, onOpenChange, articleValues }: PublishDi
                                         </SelectContent>
                                     </Select>
                                 </div>
-                                <div className="text-sm text-muted-foreground bg-muted p-3 rounded-md">
+                                <div className="text-sm text-muted-foreground bg-white/4 p-3 rounded-md">
                                     <p>Ready to publish <strong>&quot;{articleValues.title}&quot;</strong>.</p>
                                 </div>
                             </div>
@@ -126,7 +126,7 @@ export function PublishDialog({ isOpen, onOpenChange, articleValues }: PublishDi
                     </div>
                 ) : (
                     <div className="py-6 text-center space-y-4">
-                        <div className="h-12 w-12 rounded-full bg-green-100 text-green-600 flex items-center justify-center mx-auto">
+                        <div className="h-12 w-12 rounded-full bg-teal/10 text-teal flex items-center justify-center mx-auto">
                             <Globe className="h-6 w-6" />
                         </div>
                         <div>

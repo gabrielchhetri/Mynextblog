@@ -57,7 +57,7 @@ function WarpBackground() {
                     rotate: [0, 90, 0],
                 }}
                 transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-                className="absolute top-[-50%] left-[-20%] w-[1000px] h-[1000px] rounded-full bg-primary/10 blur-[120px]"
+                className="absolute top-[-50%] left-[-20%] w-250 h-250 rounded-full bg-primary/10 blur-[120px]"
             />
             <motion.div
                 animate={{
@@ -65,11 +65,11 @@ function WarpBackground() {
                     rotate: [0, -90, 0],
                 }}
                 transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
-                className="absolute bottom-[-50%] right-[-20%] w-[1000px] h-[1000px] rounded-full bg-purple-500/10 blur-[120px]"
+                className="absolute bottom-[-50%] right-[-20%] w-250 h-250 rounded-full bg-purple-500/10 blur-[120px]"
             />
 
             {/* Grid Pattern overlay */}
-            <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_60%_at_50%_50%,black_40%,transparent_100%)]" />
+            <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-size-[4rem_4rem] mask-[radial-gradient(ellipse_60%_60%_at_50%_50%,black_40%,transparent_100%)]" />
         </div>
     )
 }
@@ -128,7 +128,7 @@ export function CTA() {
                                 </MagneticButton>
                             </Link>
                             <Link href="/signup?trial=true">
-                                <Button variant="outline" size="lg" className="rounded-full font-bold text-lg border-2 border-primary text-primary hover:bg-primary hover:text-white">
+                                <Button variant="outline" size="lg" className="rounded-full font-bold text-lg border border-white/10 text-primary hover:bg-primary hover:text-white backdrop-blur-sm bg-white/5">
                                     Start $1 trial first
                                 </Button>
                             </Link>

@@ -272,7 +272,7 @@ const docsContent: Record<string, { title: string, subtitle: string, content: Re
                 <p>We enforce rate limits to ensure stability for all users. Limits are applied based on your subscription tier.</p>
                 <div className="overflow-hidden rounded-xl border bg-card">
                     <table className="w-full text-sm text-left">
-                        <thead className="bg-muted/50 text-foreground font-medium">
+                        <thead className="bg-white/4 text-foreground font-medium">
                             <tr>
                                 <th className="p-4">Tier</th>
                                 <th className="p-4">Requests / min</th>
@@ -333,7 +333,7 @@ const DocsNavItem = ({
             "cursor-pointer transition-colors px-3 py-1.5 rounded-md text-sm",
             isActive
                 ? "text-primary font-medium bg-primary/10"
-                : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
+                : "text-muted-foreground hover:text-foreground hover:bg-white/4"
         )}
     >
         {name}
@@ -479,7 +479,7 @@ export default function DocsPage() {
                             <span>{docsContent[activeTab].subtitle}</span>
                         </div>
 
-                        <div className="p-8 md:p-12 rounded-[2rem] bg-card border shadow-sm min-h-[600px] relative overflow-hidden">
+                        <div className="p-8 md:p-12 rounded-[2rem] bg-white/3 backdrop-blur-xl border border-white/6 shadow-sm min-h-150 relative overflow-hidden">
                             {/* Background Glow */}
                             <div className="absolute top-0 right-0 p-32 bg-primary/5 rounded-full blur-[80px] -translate-y-1/2 translate-x-1/2 pointer-events-none" />
 
@@ -509,3 +509,4 @@ export default function DocsPage() {
         </div>
     )
 }
+

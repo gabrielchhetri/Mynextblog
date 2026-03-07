@@ -90,7 +90,7 @@ export function ConnectWidget() {
         PLATFORM_CONFIG[platform?.toLowerCase()] || PLATFORM_CONFIG.default
 
     return (
-        <Card className="border-border bg-surface shadow-sm overflow-hidden">
+        <Card className="border-white/6 bg-white/3 backdrop-blur-xl shadow-sm overflow-hidden">
             {/* Header */}
             <div className="p-4 border-b border-border flex items-center justify-between">
                 <h3 className="text-sm font-display font-black text-ink">Connections</h3>
@@ -129,14 +129,13 @@ export function ConnectWidget() {
                         </div>
                         <div className="space-y-1">
                             <p className="text-xs font-black text-ink">No connections yet</p>
-                            <p className="text-[11px] text-ink-muted leading-relaxed max-w-[180px] mx-auto">
+                            <p className="text-[11px] text-ink-muted leading-relaxed max-w-45 mx-auto">
                                 Connect WordPress, Ghost, or Medium to auto-publish posts
                             </p>
                         </div>
                         <Button
                             size="sm"
-                            className="h-8 text-[11px] font-bold shadow-lg shadow-primary/20 gap-1.5"
-                            style={{ background: '#E8321A' }}
+                            className="h-8 text-[11px] font-bold shadow-lg shadow-primary/20 gap-1.5 bg-primary hover:bg-primary/90"
                             onClick={() => router.push('/dashboard/connections')}
                         >
                             <Plus className="h-3.5 w-3.5" />

@@ -45,7 +45,7 @@ export function HeroV2() {
                         y: [0, 50, 0],
                     }}
                     transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}
-                    className="absolute left-[10%] top-[20%] h-[500px] w-[500px] rounded-full bg-primary/10 blur-[120px]"
+                    className="absolute left-[10%] top-[20%] h-125 w-125 rounded-full bg-primary/10 blur-[120px]"
                 />
                 <motion.div
                     animate={{
@@ -55,7 +55,7 @@ export function HeroV2() {
                         y: [0, -50, 0],
                     }}
                     transition={{ duration: 25, repeat: Infinity, ease: "easeInOut", delay: 2 }}
-                    className="absolute right-[10%] bottom-[20%] h-[500px] w-[500px] rounded-full bg-teal-500/10 blur-[120px]"
+                    className="absolute right-[10%] bottom-[20%] h-125 w-125 rounded-full bg-teal-500/10 blur-[120px]"
                 />
             </div>
 
@@ -81,7 +81,7 @@ export function HeroV2() {
                             className="text-5xl md:text-7xl font-black tracking-tight leading-[1.05] mb-6"
                         >
                             From keyword to{" "}
-                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-red-600 italic">
+                            <span className="text-transparent bg-clip-text bg-linear-to-r from-primary to-red-600 italic">
                                 publish-ready
                             </span>{" "}
                             blog post in one click.

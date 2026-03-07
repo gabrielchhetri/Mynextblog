@@ -17,7 +17,7 @@ export const EditorBubbleMenu = (props: EditorBubbleMenuProps) => {
   return (
     <BubbleMenu
       {...props}
-      className="flex w-fit items-center rounded-md border bg-background shadow-md p-1 gap-1"
+      className="flex w-fit items-center rounded-md border border-white/6 bg-white/3 backdrop-blur-xl shadow-md p-1 gap-1"
       tippyOptions={{ duration: 100 }}
       shouldShow={({ editor, view, state, from, to }) => {
         const { selection } = state

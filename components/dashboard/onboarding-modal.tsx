@@ -131,7 +131,7 @@ export function OnboardingModal({
 
                 {/* Credit reminder */}
                 <div
-                    className="w-full rounded-xl px-4 py-3 flex items-center gap-3 text-left bg-teal/[0.08] border border-teal/20"
+                    className="w-full rounded-xl px-4 py-3 flex items-center gap-3 text-left bg-teal/8 border border-teal/20"
                 >
                     <div
                         className="h-8 w-8 rounded-lg flex items-center justify-center shrink-0 bg-teal/15"
@@ -186,7 +186,7 @@ export function OnboardingModal({
                                     htmlFor={type.id}
                                     className={`flex items-center justify-between p-3 rounded-xl cursor-pointer transition-all text-sm font-medium border-[1.5px] ${
                                         isSelected
-                                            ? "border-primary bg-primary/[0.06] text-primary"
+                                            ? "border-primary bg-primary/6 text-primary"
                                             : "border-border bg-transparent text-ink"
                                     }`}
                                 >
@@ -247,7 +247,7 @@ export function OnboardingModal({
                                     onClick={() => setData({ ...data, publishFrequency: freq.id })}
                                     className={`text-center py-2.5 px-1 rounded-xl text-xs font-bold transition-all border-[1.5px] ${
                                         isSelected
-                                            ? "border-primary bg-primary/[0.06] text-primary"
+                                            ? "border-primary bg-primary/6 text-primary"
                                             : "border-border bg-transparent text-ink-muted"
                                     }`}
                                 >
@@ -280,7 +280,7 @@ export function OnboardingModal({
                                     }
                                     className={`w-full flex items-center gap-3 p-3 rounded-xl text-left transition-all border-[1.5px] ${
                                         isSelected
-                                            ? "border-primary bg-primary/[0.06]"
+                                            ? "border-primary bg-primary/6"
                                             : "border-border bg-transparent"
                                     }`}
                                 >

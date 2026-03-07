@@ -19,7 +19,7 @@ function PaymentFailureContent() {
                 transition={{ duration: 0.5, type: "spring" }}
                 className="max-w-md w-full"
             >
-                <div className="bg-card rounded-3xl border shadow-2xl overflow-hidden">
+                <div className="bg-white/3 backdrop-blur-xl rounded-3xl border border-white/6 shadow-2xl overflow-hidden">
                     <div className="p-8 text-center">
                         {/* Error Icon */}
                         <motion.div
@@ -39,7 +39,7 @@ function PaymentFailureContent() {
                         </p>
 
                         {/* Common Issues */}
-                        <div className="bg-muted/30 rounded-2xl p-6 mb-6 text-left">
+                        <div className="bg-white/4 rounded-2xl p-6 mb-6 text-left">
                             <h3 className="text-sm font-bold mb-3 text-ink">
                                 Common issues:
                             </h3>

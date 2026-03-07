@@ -51,7 +51,7 @@ export function Navbar() {
                 <div className="flex items-center justify-between h-20">
                     {/* Logo */}
                     <Link href="/" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
-                        <div className="h-9 w-9 rounded-lg bg-gradient-to-br from-primary to-red-600 flex items-center justify-center shadow-lg">
+                        <div className="h-9 w-9 rounded-lg bg-linear-to-br from-primary to-red-600 flex items-center justify-center shadow-lg">
                             <svg className="h-5 w-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
                             </svg>
@@ -113,7 +113,7 @@ export function Navbar() {
 
             {/* Mobile Menu */}
             {isMobileMenuOpen && (
-                <div className="lg:hidden border-t border-border bg-background">
+                <div className="lg:hidden border-t border-white/6 bg-background/95 backdrop-blur-md">
                     <div className="px-6 py-6 space-y-1">
                         {navLinks.map((link) => (
                             <Link

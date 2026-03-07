@@ -6,9 +6,9 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { motion } from "framer-motion"
 import {
-    Shield, Zap, Heart, Sparkles, CheckCircle2, Globe, Users,
-    ArrowRight, Mail, Linkedin, Twitter, Calendar, Target, Rocket, Award,
-    ExternalLink, Search, PenTool
+    Shield, Zap, Heart, Sparkles, Users,
+    ArrowRight, Mail, Linkedin, Twitter, Target, Rocket, Award,
+    ExternalLink, Search
 } from "lucide-react"
 import Link from "next/link"
 import Script from "next/script"
@@ -139,8 +139,8 @@ export default function AboutPage() {
                 {/* Hero Section */}
                 <section className="pt-32 pb-20 relative overflow-hidden">
                     <div className="absolute inset-0 pointer-events-none -z-10">
-                        <div className="absolute top-0 left-1/4 w-[600px] h-[600px] bg-primary/10 rounded-full blur-[120px] animate-pulse" />
-                        <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-blue-500/10 rounded-full blur-[100px]" />
+                        <div className="absolute top-0 left-1/4 w-150 h-150 bg-primary/10 rounded-full blur-[120px] animate-pulse" />
+                        <div className="absolute bottom-0 right-1/4 w-125 h-125 bg-blue-500/10 rounded-full blur-[100px]" />
                     </div>
 
                     <div className="container mx-auto px-6 text-center relative z-10">
@@ -164,7 +164,7 @@ export default function AboutPage() {
                         </motion.div>
 
                         {/* Stats Grid */}
-                        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto border-t border-b border-muted/50 py-12">
+                        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto border-t border-b border-white/6 py-12">
                             {stats.map((stat, i) => (
                                 <motion.div
                                     key={i}
@@ -199,7 +199,7 @@ export default function AboutPage() {
                 </section>
 
                 {/* Values Section */}
-                <section className="py-24 bg-muted/20 relative">
+                <section className="py-24 bg-white/2 relative">
                     <div className="container mx-auto px-6">
                         <motion.div
                             initial={{ opacity: 0, y: 20 }}
@@ -219,9 +219,9 @@ export default function AboutPage() {
                                     whileInView={{ opacity: 1, y: 0 }}
                                     viewport={{ once: true }}
                                     transition={{ delay: i * 0.1 }}
-                                    className="group p-8 rounded-3xl bg-background border border-muted/50 hover:border-primary/50 transition-all duration-300 hover:shadow-xl hover:shadow-primary/5"
+                                    className="group p-8 rounded-3xl bg-background border border-white/6 hover:border-primary/50 transition-all duration-300 hover:shadow-xl hover:shadow-primary/5"
                                 >
-                                    <div className={`h-14 w-14 rounded-2xl bg-gradient-to-br ${val.gradient} flex items-center justify-center mb-6 text-white group-hover:scale-110 transition-transform duration-300`}>
+                                    <div className={`h-14 w-14 rounded-2xl bg-linear-to-br ${val.gradient} flex items-center justify-center mb-6 text-white group-hover:scale-110 transition-transform duration-300`}>
                                         {val.icon}
                                     </div>
                                     <h3 className="text-2xl font-bold mb-4">{val.title}</h3>
@@ -249,7 +249,7 @@ export default function AboutPage() {
 
                         <div className="relative">
                             {/* Timeline line */}
-                            <div className="absolute left-8 md:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-primary via-primary/50 to-transparent" />
+                            <div className="absolute left-8 md:left-1/2 top-0 bottom-0 w-px bg-linear-to-b from-primary via-primary/50 to-transparent" />
 
                             {timeline.map((item, i) => (
                                 <motion.div
@@ -282,9 +282,9 @@ export default function AboutPage() {
                 </section>
 
                 {/* Story Section */}
-                <section className="py-32 relative overflow-hidden bg-muted/20">
+                <section className="py-32 relative overflow-hidden bg-white/2">
                     <div className="container mx-auto px-6 max-w-5xl">
-                        <div className="relative z-10 bg-background p-8 md:p-16 rounded-[3rem] border border-muted/50 shadow-2xl">
+                        <div className="relative z-10 bg-background p-8 md:p-16 rounded-[3rem] border border-white/6 shadow-2xl">
                             <div className="absolute top-0 right-0 p-12 opacity-10 pointer-events-none">
                                 <Sparkles className="w-64 h-64 text-primary" />
                             </div>
@@ -339,10 +339,10 @@ export default function AboutPage() {
                                     whileInView={{ opacity: 1, y: 0 }}
                                     viewport={{ once: true }}
                                     transition={{ delay: i * 0.1 }}
-                                    className="group p-6 rounded-2xl bg-muted border border-muted/50 hover:border-primary/30 transition-all text-center"
+                                    className="group p-6 rounded-2xl bg-white/3 backdrop-blur-xl border border-white/6 hover:border-primary/30 transition-all text-center"
                                 >
                                     {/* Avatar */}
-                                    <div className={`mx-auto mb-4 h-20 w-20 rounded-full bg-gradient-to-br ${member.gradient} flex items-center justify-center text-white text-2xl font-bold ring-4 ring-background shadow-lg`}>
+                                    <div className={`mx-auto mb-4 h-20 w-20 rounded-full bg-linear-to-br ${member.gradient} flex items-center justify-center text-white text-2xl font-bold ring-4 ring-background shadow-lg`}>
                                         {member.initials}
                                     </div>
 
@@ -354,12 +354,12 @@ export default function AboutPage() {
                                     {(member.linkedin || member.twitter) && (
                                         <div className="flex items-center justify-center gap-3">
                                             {member.linkedin && (
-                                                <a href={member.linkedin} className="p-2 rounded-full hover:bg-muted transition-colors">
+                                                <a href={member.linkedin} className="p-2 rounded-full hover:bg-white/6 transition-colors">
                                                     <Linkedin className="w-4 h-4 text-muted-foreground" />
                                                 </a>
                                             )}
                                             {member.twitter && (
-                                                <a href={member.twitter} className="p-2 rounded-full hover:bg-muted transition-colors">
+                                                <a href={member.twitter} className="p-2 rounded-full hover:bg-white/6 transition-colors">
                                                     <Twitter className="w-4 h-4 text-muted-foreground" />
                                                 </a>
                                             )}
@@ -373,7 +373,7 @@ export default function AboutPage() {
 
                 {/* Manifesto Section */}
                 <section className="py-32 bg-foreground text-background relative overflow-hidden">
-                    <div className="absolute inset-0 opacity-20 bg-[url('/grid.svg')] bg-center [mask-image:linear-gradient(180deg,white,rgba(255,255,255,0))]" />
+                    <div className="absolute inset-0 opacity-20 bg-[url('/grid.svg')] bg-center mask-[linear-gradient(180deg,white,rgba(255,255,255,0))]" />
 
                     <div className="container mx-auto px-6 text-center max-w-4xl relative z-10">
                         <Badge variant="outline" className="mb-6 py-1.5 px-4 text-sm font-medium border-background/20 bg-background/10 text-background">The Manifesto</Badge>
@@ -419,7 +419,7 @@ export default function AboutPage() {
                 {/* CTA Section */}
                 <section className="py-24 relative overflow-hidden">
                     <div className="absolute inset-0 pointer-events-none -z-10">
-                        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/5 rounded-full blur-[100px]" />
+                        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-200 h-200 bg-primary/5 rounded-full blur-[100px]" />
                     </div>
 
                     <div className="container mx-auto px-6 text-center max-w-3xl">
@@ -450,7 +450,7 @@ export default function AboutPage() {
                             </div>
 
                             {/* Personal touch */}
-                            <div className="border-t border-muted/50 pt-8">
+                            <div className="border-t border-white/6 pt-8">
                                 <p className="text-muted-foreground mb-3">
                                     Or reach out directly. We read every email
                                 </p>

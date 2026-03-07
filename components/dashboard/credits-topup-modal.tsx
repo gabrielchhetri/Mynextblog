@@ -108,7 +108,7 @@ export function CreditsTopUpModal({
                         transition={{ type: "spring", duration: 0.5 }}
                         className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-full max-w-2xl"
                     >
-                        <div className="relative bg-card rounded-3xl border shadow-2xl overflow-hidden">
+                        <div className="relative bg-white/3 backdrop-blur-xl rounded-3xl border border-white/6 shadow-2xl overflow-hidden">
                             {/* Header */}
                             <div className="p-8 pb-6 border-b border-border">
                                 <button
@@ -205,8 +205,7 @@ export function CreditsTopUpModal({
                                 <Button
                                     onClick={handlePurchase}
                                     disabled={!selectedPack || isProcessing}
-                                    className="w-full h-12 font-bold text-sm"
-                                    style={{ background: '#E8321A' }}
+                                    className="w-full h-12 font-bold text-sm bg-primary hover:bg-primary/90"
                                 >
                                     {isProcessing ? (
                                         <>Processing...</>

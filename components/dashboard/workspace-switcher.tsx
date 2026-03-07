@@ -17,10 +17,10 @@ import { useWorkspace } from "@/lib/workspace-context"
 import { toast } from "sonner"
 
 const WORKSPACE_COLORS = [
-    'linear-gradient(135deg,#0E6E6A,#0A4F4D)',
-    'linear-gradient(135deg,#E8321A,#C01A06)',
-    'linear-gradient(135deg,#C8921A,#9E6E10)',
-    'linear-gradient(135deg,#2B4FBF,#1A3399)',
+    'linear-gradient(135deg,#14B8A6,#0D9488)',
+    'linear-gradient(135deg,#EF4444,#DC2626)',
+    'linear-gradient(135deg,#F59E0B,#D97706)',
+    'linear-gradient(135deg,#3B82F6,#2563EB)',
     'linear-gradient(135deg,#7C3AED,#5B21B6)',
     'linear-gradient(135deg,#DB2777,#9D174D)',
 ]
@@ -88,12 +88,12 @@ export function WorkspaceSwitcher({ isCollapsed }: { isCollapsed?: boolean }) {
             </DropdownMenuTrigger>
 
             <DropdownMenuContent
-                className="w-72 shadow-2xl rounded-xl p-1.5 !bg-[#0F1219] border border-white/10"
+                className="w-72 shadow-2xl rounded-xl p-1.5 bg-[#0F1219]! border border-white/10"
                 align="start"
                 side="right"
                 sideOffset={14}
             >
-                <DropdownMenuLabel className="font-mono text-[9px] font-black tracking-[0.2em] uppercase !text-white/40 px-3 py-3">
+                <DropdownMenuLabel className="font-mono text-[9px] font-black tracking-[0.2em] uppercase text-white/40! px-3 py-3">
                     Your Workspaces
                 </DropdownMenuLabel>
 
@@ -102,7 +102,7 @@ export function WorkspaceSwitcher({ isCollapsed }: { isCollapsed?: boolean }) {
                         <div
                             key={workspace.id}
                             onClick={() => switchWorkspace(workspace)}
-                            className="flex items-center gap-3 px-3 py-3 cursor-pointer rounded-lg hover:bg-white/[0.08] group transition-all duration-200"
+                            className="flex items-center gap-3 px-3 py-3 cursor-pointer rounded-lg hover:bg-white/8 group transition-all duration-200"
                         >
                             <div
                                 className="h-8 w-8 rounded-lg flex items-center justify-center text-base shrink-0 shadow-md"
@@ -138,7 +138,7 @@ export function WorkspaceSwitcher({ isCollapsed }: { isCollapsed?: boolean }) {
                     ))}
                 </div>
 
-                <DropdownMenuSeparator className="!bg-white/10 my-1.5" />
+                <DropdownMenuSeparator className="bg-white/10! my-1.5" />
 
                 <AnimatePresence>
                     {showCreateForm ? (
@@ -153,7 +153,7 @@ export function WorkspaceSwitcher({ isCollapsed }: { isCollapsed?: boolean }) {
                                 value={newName}
                                 onChange={(e) => setNewName(e.target.value)}
                                 onKeyDown={(e) => e.key === 'Enter' && handleCreate()}
-                                className="h-8 text-xs !bg-white/10 !border-white/20 !text-white placeholder:!text-white/30 rounded-lg"
+                                className="h-8 text-xs bg-white/10! border-white/20! text-white! placeholder:text-white/30! rounded-lg"
                                 autoFocus
                             />
                             <div className="space-y-1.5">
@@ -206,7 +206,7 @@ export function WorkspaceSwitcher({ isCollapsed }: { isCollapsed?: boolean }) {
                                 <Button
                                     size="sm"
                                     variant="ghost"
-                                    className="h-8 w-8 p-0 !text-white/40 hover:!text-white hover:!bg-white/10"
+                                    className="h-8 w-8 p-0 text-white/40! hover:text-white! hover:bg-white/10!"
                                     onClick={() => setShowCreateForm(false)}
                                 >
                                     <X className="h-3.5 w-3.5" />
@@ -220,7 +220,7 @@ export function WorkspaceSwitcher({ isCollapsed }: { isCollapsed?: boolean }) {
                                 e.stopPropagation()
                                 setShowCreateForm(true)
                             }}
-                            className="flex items-center gap-2.5 px-3 py-3 cursor-pointer text-white hover:bg-white/[0.08] rounded-lg text-[12px] font-bold transition-all duration-200"
+                            className="flex items-center gap-2.5 px-3 py-3 cursor-pointer text-white hover:bg-white/8 rounded-lg text-[12px] font-bold transition-all duration-200"
                         >
                             <Plus className="h-4 w-4" />
                             New Workspace

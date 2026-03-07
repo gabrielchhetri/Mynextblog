@@ -4,7 +4,7 @@ import { Linkedin, Twitter, Globe } from 'lucide-react'
 
 export function BlogAuthorCard({ author }: { author: BlogAuthor }) {
     return (
-        <div className="mt-16 p-8 bg-muted rounded-2xl border border-border">
+        <div className="mt-16 p-8 bg-white/3 backdrop-blur-xl rounded-2xl border border-white/6">
             <div className="flex gap-6 items-start">
                 {author.avatar_url && (
                     <div className="relative h-20 w-20 rounded-full overflow-hidden shrink-0">

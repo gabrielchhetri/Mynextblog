@@ -130,7 +130,7 @@ export default function DashboardPage() {
                 {/* Right Column: Widgets */}
                 <div className="space-y-8">
                     <QuickActions />
-                    <div className="bg-surface border border-border rounded-2xl overflow-hidden">
+                    <div className="bg-white/3 backdrop-blur-xl border border-white/6 rounded-2xl overflow-hidden">
                         <div className="p-5 border-b border-border">
                             <h3 className="text-sm font-display font-black text-ink">Workspaces</h3>
                         </div>

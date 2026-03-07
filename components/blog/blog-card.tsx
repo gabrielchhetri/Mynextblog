@@ -7,7 +7,7 @@ import { format } from 'date-fns'
 export function BlogCard({ post }: { post: BlogPost }) {
     return (
         <Link href={`/blog/${post.slug}`}>
-            <article className="group h-full flex flex-col rounded-2xl border border-border bg-card overflow-hidden hover:shadow-xl hover:border-primary/20 transition-all duration-300">
+            <article className="group h-full flex flex-col rounded-2xl border border-white/6 bg-white/3 backdrop-blur-xl overflow-hidden hover:shadow-xl hover:border-primary/20 transition-all duration-300">
                 {post.featured_image && (
                     <div className="relative h-48 w-full overflow-hidden">
                         <Image

@@ -25,7 +25,7 @@ export function ComparisonFAQ({ competitor }: { competitor: Competitor }) {
 
                 <div className="space-y-6">
                     {faqs.map((faq, i) => (
-                        <details key={i} className="group bg-card border border-border rounded-2xl p-6">
+                        <details key={i} className="group bg-white/3 backdrop-blur-xl border border-white/6 rounded-2xl p-6">
                             <summary className="font-black text-lg cursor-pointer list-none flex items-center justify-between">
                                 {faq.question}
                                 <span className="text-primary group-open:rotate-180 transition-transform">▼</span>

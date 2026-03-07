@@ -44,7 +44,7 @@ export function TemplatePreviewModal({ template, isOpen, onOpenChange, onSelect 
 
                     <div className="flex items-center gap-6">
                         {/* Device Toggles */}
-                        <div className="flex bg-muted/50 p-1 rounded-lg border hidden md:flex">
+                        <div className="hidden md:flex bg-white/6 p-1 rounded-lg border border-white/6">
                             <Button
                                 variant={viewMode === 'desktop' ? 'secondary' : 'ghost'}
                                 size="sm"
@@ -84,13 +84,13 @@ export function TemplatePreviewModal({ template, isOpen, onOpenChange, onSelect 
                 </div>
 
                 {/* Preview Frame */}
-                <div className="flex-1 bg-muted/20 relative w-full overflow-hidden flex items-center justify-center p-8">
+                <div className="flex-1 bg-white/2 relative w-full overflow-hidden flex items-center justify-center p-8">
                     <div
                         className={cn(
                             "bg-background shadow-2xl transition-all duration-300 overflow-hidden rounded-md border",
                             viewMode === 'desktop' && "w-full h-full max-w-6xl",
-                            viewMode === 'tablet' && "w-[768px] h-[90%] aspect-[3/4]",
-                            viewMode === 'mobile' && "w-[375px] h-[90%] aspect-[9/19]"
+                            viewMode === 'tablet' && "w-3xl h-[90%] aspect-3/4",
+                            viewMode === 'mobile' && "w-[375px] h-[90%] aspect-9/19"
                         )}
                     >
                         {/* Simulated Iframe Content */}
@@ -102,8 +102,8 @@ export function TemplatePreviewModal({ template, isOpen, onOpenChange, onSelect 
                                 template.id === 'velocity' && "font-mono",
                             )}>
                                 <div className={cn(
-                                    "w-full h-[400px] rounded-xl flex items-center justify-center text-4xl font-bold text-white mb-8",
-                                    "bg-gradient-to-br",
+                                    "w-full h-100 rounded-xl flex items-center justify-center text-4xl font-bold text-white mb-8",
+                                    "bg-linear-to-br",
                                     template.color
                                 )}>
                                     Hero Image
@@ -132,3 +132,4 @@ export function TemplatePreviewModal({ template, isOpen, onOpenChange, onSelect 
         </Dialog>
     )
 }
+

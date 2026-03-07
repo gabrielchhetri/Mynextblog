@@ -36,7 +36,7 @@ export function AIModelsShowcase() {
     ]
 
     return (
-        <section className="py-24 md:py-32 bg-muted/50 border-y border-border/20">
+        <section className="py-24 md:py-32 bg-white/2 border-y border-white/4">
             <div className="max-w-7xl mx-auto px-6">
                 <div className="text-center mb-16">
                     <span className="text-xs font-black uppercase tracking-widest text-primary mb-4 block">
@@ -58,7 +58,7 @@ export function AIModelsShowcase() {
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                             transition={{ delay: i * 0.15 }}
-                            className={`group bg-card border border-border/50 rounded-3xl p-8 text-center hover:${model.color} hover:shadow-xl hover:shadow-primary/5 transition-all duration-300`}
+                            className={`group bg-white/3 backdrop-blur-xl border border-white/6 rounded-3xl p-8 text-center hover:${model.color} hover:shadow-[0_0_30px_-8px] hover:shadow-primary/10 transition-all duration-300`}
                         >
                             {/* Icon */}
                             <div className={`mx-auto mb-6 h-20 w-20 rounded-2xl ${model.bgColor} flex items-center justify-center group-hover:scale-105 transition-transform duration-500`}>

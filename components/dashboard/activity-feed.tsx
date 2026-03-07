@@ -44,7 +44,7 @@ export function ActivityFeed() {
     const router = useRouter()
 
     return (
-        <Card className="h-full border-none shadow-sm">
+        <Card className="h-full border-white/6 bg-white/3 backdrop-blur-xl shadow-sm">
             <CardHeader className="flex flex-row items-center justify-between pb-4">
                 <CardTitle className="text-base font-bold flex items-center gap-2">
                     <Clock className="h-4 w-4 text-muted-foreground" />
@@ -62,7 +62,7 @@ export function ActivityFeed() {
             <CardContent>
                 <div className="relative pl-2">
                     {/* Vertical Line */}
-                    <div className="absolute left-[19px] top-2 bottom-4 w-[2px] bg-muted/50 rounded-full" />
+                    <div className="absolute left-4.75 top-2 bottom-4 w-0.5 bg-muted/50 rounded-full" />
 
                     <div className="space-y-6">
                         {activities.map((activity, i) => (

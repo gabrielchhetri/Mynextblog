@@ -116,10 +116,10 @@ export function ContentTable({ items, onDelete, onStatusChange, onMoveToWorkspac
     }
 
     return (
-        <div className="rounded-lg border bg-card overflow-hidden">
+        <div className="rounded-lg border border-white/6 bg-white/3 backdrop-blur-xl overflow-hidden">
             <Table>
                 <TableHeader>
-                    <TableRow className="bg-muted/30 hover:bg-muted/30">
+                    <TableRow className="bg-white/4 hover:bg-white/4">
                         <TableHead className="w-12">
                             <input
                                 type="checkbox"
@@ -162,7 +162,7 @@ export function ContentTable({ items, onDelete, onStatusChange, onMoveToWorkspac
                                 transition={{ delay: index * 0.02 }}
                                 className={cn(
                                     "group cursor-pointer border-b transition-colors",
-                                    "hover:bg-muted/50",
+                                    "hover:bg-white/6",
                                     isSelected && "bg-primary/5"
                                 )}
                                 onClick={() => handleRowClick(item)}

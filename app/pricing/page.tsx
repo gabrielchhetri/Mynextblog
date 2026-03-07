@@ -32,7 +32,7 @@ export default function PricingPage() {
 
                 <main className="flex-1">
                     {/* Hero Section */}
-                    <section className="relative bg-gradient-to-br from-sidebar via-sidebar/95 to-sidebar/90 text-white py-32 overflow-hidden">
+                    <section className="relative bg-linear-to-br from-sidebar via-sidebar/95 to-sidebar/90 text-white py-32 overflow-hidden">
                         <div className="absolute inset-0 opacity-10">
                             <div className="absolute top-20 left-10 w-72 h-72 bg-primary rounded-full blur-3xl"></div>
                             <div className="absolute bottom-20 right-10 w-96 h-96 bg-teal rounded-full blur-3xl"></div>
@@ -132,7 +132,7 @@ export default function PricingPage() {
                     </section>
 
                     {/* FAQ Section */}
-                    <section className="py-24 bg-muted">
+                    <section className="py-24 bg-white/2">
                         <div className="max-w-4xl mx-auto px-6">
                             <h2 className="text-4xl font-black text-center mb-16">
                                 Pricing FAQs
@@ -161,7 +161,7 @@ export default function PricingPage() {
                                         a: "Yes! 7-day money-back guarantee, no questions asked. We're confident you'll love MyNextBlog."
                                     }
                                 ].map((faq, i) => (
-                                    <div key={i} className="bg-card border border-border rounded-2xl p-6">
+                                    <div key={i} className="bg-white/3 backdrop-blur-xl border border-white/6 rounded-2xl p-6">
                                         <h3 className="text-lg font-black mb-3">{faq.q}</h3>
                                         <p className="text-muted-foreground">{faq.a}</p>
                                     </div>
@@ -171,7 +171,7 @@ export default function PricingPage() {
                     </section>
 
                     {/* CTA Section */}
-                    <section className="py-24 bg-gradient-to-br from-primary/5 to-teal/5">
+                    <section className="py-24 bg-linear-to-br from-primary/5 to-teal/5">
                         <div className="max-w-4xl mx-auto px-6 text-center">
                             <h2 className="text-4xl md:text-5xl font-black mb-6">
                                 Ready to Automate Your Blog?

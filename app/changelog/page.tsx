@@ -81,8 +81,8 @@ export default function ChangelogPage() {
             <main className="flex-1 pt-32 pb-20 relative">
                 {/* Background Gradients */}
                 <div className="absolute inset-0 pointer-events-none overflow-hidden -z-10">
-                    <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-primary/20 rounded-full blur-[120px] opacity-20 animate-pulse" />
-                    <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-purple-500/20 rounded-full blur-[100px] opacity-20" />
+                    <div className="absolute top-0 left-1/4 w-125 h-125 bg-primary/20 rounded-full blur-[120px] opacity-20 animate-pulse" />
+                    <div className="absolute bottom-1/4 right-1/4 w-100 h-100 bg-purple-500/20 rounded-full blur-[100px] opacity-20" />
                 </div>
 
                 <div className="container mx-auto px-6 max-w-4xl relative z-10">
@@ -115,7 +115,7 @@ export default function ChangelogPage() {
 
                     <div className="space-y-16 relative">
                         {/* Continuous Line */}
-                        <div className="absolute left-[20px] md:left-[8.5rem] top-4 bottom-0 w-px bg-gradient-to-b from-primary/50 via-primary/20 to-transparent" />
+                        <div className="absolute left-[20px] md:left-[8.5rem] top-4 bottom-0 w-px bg-linear-to-b from-primary/50 via-primary/20 to-transparent" />
 
                         {updates.map((update, i) => (
                             <motion.div
@@ -138,7 +138,7 @@ export default function ChangelogPage() {
                                     <div className="absolute left-[16px] md:-left-[29px] top-2.5 h-2.5 w-2.5 rounded-full bg-background ring-4 ring-primary shadow-[0_0_10px_2px_rgba(var(--primary-rgb),0.5)] z-10" />
 
                                     {/* Card */}
-                                    <div className="group relative bg-background rounded-2xl border border-muted/30 p-6 md:p-8 hover:border-primary/30 transition-all duration-300 hover:shadow-2xl hover:shadow-primary/5">
+                                    <div className="group relative bg-background rounded-2xl border border-white/6 p-6 md:p-8 hover:border-primary/30 transition-all duration-300 hover:shadow-2xl hover:shadow-primary/5">
                                         <div className="flex flex-wrap items-center gap-3 mb-4 md:hidden">
                                             <Badge variant="outline" className="font-mono border-primary/30 text-primary">{update.version}</Badge>
                                             <span className="text-sm text-muted-foreground flex items-center gap-1.5">
@@ -183,3 +183,4 @@ export default function ChangelogPage() {
         </div>
     )
 }
+

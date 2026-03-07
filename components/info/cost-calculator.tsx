@@ -63,7 +63,7 @@ export function CostCalculator() {
                 </div>
 
                 {/* Cost Breakdown */}
-                <div className="bg-muted rounded-xl p-4 space-y-3">
+                <div className="bg-white/4 rounded-xl p-4 space-y-3">
                     <div className="flex justify-between text-sm">
                         <span className="text-muted-foreground">AI Content (Claude Sonnet 4.6)</span>
                         <span className="font-bold">${(cost.generation * postsPerMonth).toFixed(2)}</span>

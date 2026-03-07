@@ -75,10 +75,10 @@ function calculateQualityScore(content: string, title: string, keywords: string[
 }
 
 function getScoreColor(score: number) {
-    if (score >= 80) return { bg: "bg-[#00E396]", text: "text-[#00E396]", label: "Excellent" }
-    if (score >= 60) return { bg: "bg-[#FFA726]", text: "text-[#FFA726]", label: "Good" }
+    if (score >= 80) return { bg: "bg-teal", text: "text-teal", label: "Excellent" }
+    if (score >= 60) return { bg: "bg-gold", text: "text-gold", label: "Good" }
     if (score >= 40) return { bg: "bg-[#FFB74D]", text: "text-[#FFB74D]", label: "Fair" }
-    return { bg: "bg-[#EF4444]", text: "text-[#EF4444]", label: "Needs Work" }
+    return { bg: "bg-red", text: "text-red", label: "Needs Work" }
 }
 
 export function BlogQualityScore({
@@ -211,7 +211,7 @@ export function BlogQualityScore({
                             {isPremium ? (
                                 <Button
                                     onClick={onAutoOptimize}
-                                    className="w-full bg-gradient-to-r from-[#6C5CE7] to-[#00D4FF] hover:opacity-90"
+                                    className="w-full bg-linear-to-r from-[#6C5CE7] to-[#00D4FF] hover:opacity-90"
                                     size="sm"
                                 >
                                     <Sparkles className="h-3 w-3 mr-2" />

@@ -95,7 +95,7 @@ export function PreferencesSection() {
                                         className={cn(
                                             "flex flex-col items-center gap-3 p-6 rounded-2xl border transition-all duration-300 relative overflow-hidden",
                                             theme === t.value
-                                                ? 'border-primary/30 bg-primary/[0.03] shadow-inner-sm scale-[0.98]'
+                                                ? 'border-primary/30 bg-primary/3 shadow-inner-sm scale-[0.98]'
                                                 : 'border-muted/30 bg-muted/5 hover:border-muted-foreground/20'
                                         )}
                                     >
@@ -221,7 +221,7 @@ export function PreferencesSection() {
                                 className={cn(
                                     "p-6 rounded-2xl border transition-all text-left group/btn relative overflow-hidden",
                                     defaultEditor === "rich"
-                                        ? 'border-primary/30 bg-primary/[0.03] shadow-inner-sm'
+                                        ? 'border-primary/30 bg-primary/3 shadow-inner-sm'
                                         : 'border-muted/30 bg-muted/5 hover:border-muted-foreground/20'
                                 )}
                             >
@@ -239,7 +239,7 @@ export function PreferencesSection() {
                                 className={cn(
                                     "p-6 rounded-2xl border transition-all text-left group/btn relative overflow-hidden",
                                     defaultEditor === "markdown"
-                                        ? 'border-primary/30 bg-primary/[0.03] shadow-inner-sm'
+                                        ? 'border-primary/30 bg-primary/3 shadow-inner-sm'
                                         : 'border-muted/30 bg-muted/5 hover:border-muted-foreground/20'
                                 )}
                             >

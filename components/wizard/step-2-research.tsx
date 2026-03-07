@@ -159,7 +159,7 @@ export function Step2Research() {
                     <Sparkles className="w-3.5 h-3.5 mr-2" />
                     MyNextBlog Engine Active
                 </Badge>
-                <div className="min-h-[100px] flex flex-col items-center justify-center">
+                <div className="min-h-25 flex flex-col items-center justify-center">
                     <AnimatePresence mode="wait">
                         <motion.div
                             key={stage}
@@ -190,7 +190,7 @@ export function Step2Research() {
             {/* 5-Stage Visual Stepper */}
             <div className="grid grid-cols-5 gap-2 relative">
                 {/* Connecting Line */}
-                <div className="absolute top-4 left-0 w-full h-0.5 bg-muted -z-10" />
+                <div className="absolute top-4 left-0 w-full h-0.5 bg-white/6 -z-10" />
                 <div className="absolute top-4 left-0 h-0.5 bg-primary transition-all duration-1000 -z-10" style={{ width: `${((stage - 1) / 4) * 100}%` }} />
 
                 {[
@@ -216,9 +216,9 @@ export function Step2Research() {
 
             {/* Main Progress Card */}
             <Card className="p-0 border-primary/10 shadow-lg relative overflow-hidden bg-background">
-                <div className="grid md:grid-cols-5 h-[500px]">
+                <div className="grid md:grid-cols-5 h-125">
                     {/* Left: Log Stream */}
-                    <div className="md:col-span-2 p-6 border-r bg-muted flex flex-col">
+                    <div className="md:col-span-2 p-6 border-r border-white/6 bg-white/3 flex flex-col">
                         <div className="flex items-center gap-2 font-medium text-primary mb-4">
                             <Sparkles className="w-4 h-4" /> Agent Activity
                         </div>
@@ -249,7 +249,7 @@ export function Step2Research() {
 
                     {/* Right: Live Preview */}
                     <div className="md:col-span-3 p-8 relative flex flex-col">
-                        <div className="absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.08)_1px,transparent_1px)] [background-size:16px_16px] opacity-30" />
+                        <div className="absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.08)_1px,transparent_1px)] bg-size-[16px_16px] opacity-30" />
 
                         <div className="relative z-10 flex-1 flex flex-col">
                             <div className="flex items-center justify-between mb-6">
@@ -257,7 +257,7 @@ export function Step2Research() {
                                     {stage === 3 ? "Live Drafting..." : "Preview"}
                                 </Badge>
                                 {stage >= 4 && (
-                                    <Badge variant="secondary" className="bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400">
+                                    <Badge variant="secondary" className="bg-teal/10 text-teal dark:bg-teal/10 dark:text-teal">
                                         <Check className="w-3 h-3 mr-1" /> Content Verified
                                     </Badge>
                                 )}

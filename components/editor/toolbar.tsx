@@ -34,7 +34,7 @@ export function EditorToolbar({
     const statusConfig = STATUS_CONFIG[status as keyof typeof STATUS_CONFIG] || STATUS_CONFIG.draft
 
     return (
-        <div className="flex items-center justify-between px-6 h-16 border-b bg-background z-20 sticky top-0">
+        <div className="flex items-center justify-between px-6 h-16 border-b border-white/6 bg-background/80 backdrop-blur-xl z-20 sticky top-0">
             <div className="flex items-center gap-6 overflow-hidden">
                 <Link
                     href="/dashboard"
@@ -44,12 +44,12 @@ export function EditorToolbar({
                     Exit
                 </Link>
 
-                <div className="h-6 w-px bg-muted/20" />
+                <div className="h-6 w-px bg-white/6" />
 
                 <div className="flex flex-col min-w-0">
                     <div className="flex items-center gap-3">
                         <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60 whitespace-nowrap">Review:</span>
-                        <h1 className="text-sm font-black tracking-tightest truncate max-w-[300px]">{title}</h1>
+                        <h1 className="text-sm font-black tracking-tightest truncate max-w-75">{title}</h1>
                     </div>
                     <div className="flex items-center gap-2 mt-1">
                         <motion.div
@@ -83,7 +83,7 @@ export function EditorToolbar({
             <div className="flex items-center gap-3">
                 {/* Device Toggles */}
                 {onSetDeviceWidth && (
-                    <div className="relative z-10 p-8 md:p-12 bg-card rounded-3xl border border-white/10 shadow-2xl overflow-hidden">
+                    <div className="relative z-10 p-8 md:p-12 bg-white/3 backdrop-blur-xl rounded-3xl border border-white/6 shadow-2xl overflow-hidden">
                         <Button
                             variant={deviceWidth === 'desktop' ? 'secondary' : 'ghost'}
                             size="icon"
@@ -126,7 +126,7 @@ export function EditorToolbar({
                         </Button>
                     )}
 
-                    <div className="h-6 w-px bg-muted/20 mx-2" />
+                    <div className="h-6 w-px bg-white/6 mx-2" />
 
                     <Button onClick={onPublish} size="sm" className="h-9 px-5 rounded-xl font-black text-xs uppercase tracking-widest shadow-lg shadow-primary/20">
                         <Globe className="w-3.5 h-3.5 mr-2" />

@@ -90,7 +90,7 @@ function SignupForm() {
                 />
 
                 {/* Brand red glow, bottom left */}
-                <div className="absolute bottom-0 left-0 w-[500px] h-[500px] rounded-full blur-[120px] opacity-20 pointer-events-none bg-primary -translate-x-[30%] translate-y-[30%]"
+                <div className="absolute bottom-0 left-0 w-125 h-125 rounded-full blur-[120px] opacity-20 pointer-events-none bg-primary -translate-x-[30%] translate-y-[30%]"
                 />
 
                 {/* Subtle second glow: top right */}
@@ -132,7 +132,7 @@ function SignupForm() {
                                 transition={{ delay: 0.4 + i * 0.1 }}
                                 className="flex items-center gap-3 text-ink-soft"
                             >
-                                <div className="h-5 w-5 rounded-full flex items-center justify-center flex-shrink-0 bg-primary/15 border border-primary/30">
+                                <div className="h-5 w-5 rounded-full flex items-center justify-center shrink-0 bg-primary/15 border border-primary/30">
                                     <Check className="h-3 w-3 text-primary" />
                                 </div>
                                 <span className="text-sm font-medium">{item}</span>
@@ -153,7 +153,7 @@ function SignupForm() {
                     initial={{ opacity: 0, x: 20 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.5 }}
-                    className="mx-auto w-full max-w-[380px] space-y-8"
+                    className="mx-auto w-full max-w-105 space-y-8 p-8 rounded-3xl bg-white/3 backdrop-blur-xl border border-white/6"
                 >
                     <div className="space-y-2 text-center">
                         <Logo className="justify-center mb-6" />

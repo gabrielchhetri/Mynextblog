@@ -74,7 +74,7 @@ export function QADashboard() {
                 <Card className="bg-primary/5 border-primary/20">
                     <CardContent className="pt-6">
                         <div className="flex items-center gap-4">
-                            <div className="bg-card border border-white/[0.05] rounded-3xl p-8 shadow-xl">
+                            <div className="bg-white/3 backdrop-blur-xl border border-white/6 rounded-3xl p-8 shadow-xl">
                                 <Clock className="w-6 h-6" />
                             </div>
                             <div>
@@ -143,7 +143,7 @@ export function QADashboard() {
                             exit={{ opacity: 0, scale: 0.95 }}
                             layout
                         >
-                            <Card className="hover:border-primary/40 transition-all group border-muted/20 bg-card shadow-sm overflow-hidden">
+                            <Card className="hover:border-primary/40 transition-all group border-white/6 bg-white/3 backdrop-blur-xl shadow-sm overflow-hidden">
                                 <CardContent className="p-0">
                                     <div className="flex flex-col md:flex-row items-stretch md:items-center">
                                         <div className="p-6 flex-1 space-y-3">

@@ -80,7 +80,7 @@ export function BlogTable({ data, onDelete, onStatusChange }: BlogTableProps) {
                     }
                     onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
                     aria-label="Select all"
-                    className="translate-y-[2px] rounded-md border-muted-foreground/30"
+                    className="translate-y-0.5 rounded-md border-muted-foreground/30"
                 />
             ),
             cell: ({ row }) => (
@@ -88,7 +88,7 @@ export function BlogTable({ data, onDelete, onStatusChange }: BlogTableProps) {
                     checked={row.getIsSelected()}
                     onCheckedChange={(value) => row.toggleSelected(!!value)}
                     aria-label="Select row"
-                    className="translate-y-[2px] rounded-md border-muted-foreground/30"
+                    className="translate-y-0.5 rounded-md border-muted-foreground/30"
                 />
             ),
             enableSorting: false,
@@ -112,7 +112,7 @@ export function BlogTable({ data, onDelete, onStatusChange }: BlogTableProps) {
                 const item = row.original
                 return (
                     <div
-                        className="flex flex-col gap-0.5 max-w-[300px] cursor-pointer group"
+                        className="flex flex-col gap-0.5 max-w-75 cursor-pointer group"
                         onClick={() => router.push(`/editor/${item.id}`)}
                     >
                         <span className="font-bold text-sm truncate group-hover:text-primary transition-colors">
@@ -194,7 +194,7 @@ export function BlogTable({ data, onDelete, onStatusChange }: BlogTableProps) {
                                 <MoreHorizontal className="h-4 w-4" />
                             </Button>
                         </DropdownMenuTrigger>
-                        <DropdownMenuContent align="end" className="w-[160px] rounded-xl">
+                        <DropdownMenuContent align="end" className="w-40 rounded-xl">
                             <DropdownMenuLabel className="text-xs uppercase font-black text-muted-foreground tracking-widest">Actions</DropdownMenuLabel>
                             <DropdownMenuItem onClick={() => router.push(`/editor/${item.id}`)}>
                                 <Pencil className="mr-2 h-4 w-4" /> Edit
@@ -257,7 +257,7 @@ export function BlogTable({ data, onDelete, onStatusChange }: BlogTableProps) {
                         onChange={(event) =>
                             table.getColumn("title")?.setFilterValue(event.target.value)
                         }
-                        className="pl-10 h-10 border-muted-foreground/20 rounded-xl bg-card shadow-sm focus:ring-primary/20"
+                        className="pl-10 h-10 border-white/6 rounded-xl bg-white/3 shadow-sm focus:ring-primary/20"
                     />
                 </div>
 
@@ -270,7 +270,7 @@ export function BlogTable({ data, onDelete, onStatusChange }: BlogTableProps) {
                                     All Content <ChevronDown className="ml-1 h-3 w-3" />
                                 </Button>
                             </DropdownMenuTrigger>
-                            <DropdownMenuContent align="start" className="w-[180px] rounded-xl">
+                            <DropdownMenuContent align="start" className="w-45 rounded-xl">
                                 <DropdownMenuItem
                                     className="text-xs font-bold"
                                     onClick={() => {
@@ -308,7 +308,7 @@ export function BlogTable({ data, onDelete, onStatusChange }: BlogTableProps) {
                                     <ChevronDown className="ml-1 h-3 w-3" />
                                 </Button>
                             </DropdownMenuTrigger>
-                            <DropdownMenuContent align="start" className="w-[180px] rounded-xl">
+                            <DropdownMenuContent align="start" className="w-45 rounded-xl">
                                 <DropdownMenuItem className="text-xs font-bold" onClick={() => table.getColumn("status")?.setFilterValue(undefined)}>Any Status</DropdownMenuItem>
                                 <DropdownMenuItem className="text-xs font-bold" onClick={() => table.getColumn("status")?.setFilterValue("draft")}>Draft</DropdownMenuItem>
                                 <DropdownMenuItem className="text-xs font-bold" onClick={() => table.getColumn("status")?.setFilterValue("writing")}>Optimizing</DropdownMenuItem>
@@ -325,7 +325,7 @@ export function BlogTable({ data, onDelete, onStatusChange }: BlogTableProps) {
                                     {currentLanguage} <ChevronDown className="ml-1 h-3 w-3" />
                                 </Button>
                             </DropdownMenuTrigger>
-                            <DropdownMenuContent align="start" className="w-[180px] rounded-xl">
+                            <DropdownMenuContent align="start" className="w-45 rounded-xl">
                                 <DropdownMenuItem className="text-xs font-bold" onClick={() => table.getColumn("language")?.setFilterValue(undefined)}>Any Language</DropdownMenuItem>
                                 <DropdownMenuItem className="text-xs font-bold" onClick={() => table.getColumn("language")?.setFilterValue("English (US)")}>English (US)</DropdownMenuItem>
                                 <DropdownMenuItem className="text-xs font-bold" onClick={() => table.getColumn("language")?.setFilterValue("Spanish (ES)")}>Spanish (ES)</DropdownMenuItem>
@@ -336,9 +336,9 @@ export function BlogTable({ data, onDelete, onStatusChange }: BlogTableProps) {
                 </div>
             </div>
 
-            <div className="rounded-2xl border bg-card overflow-hidden shadow-sm">
+            <div className="rounded-2xl border border-white/6 bg-white/3 backdrop-blur-xl overflow-hidden shadow-sm">
                 <Table>
-                    <TableHeader className="bg-muted">
+                    <TableHeader className="bg-white/2">
                         {table.getHeaderGroups().map((headerGroup) => (
                             <TableRow key={headerGroup.id} className="hover:bg-transparent">
                                 {headerGroup.headers.map((header) => {

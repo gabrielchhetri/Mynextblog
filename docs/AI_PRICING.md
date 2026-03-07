@@ -14,6 +14,13 @@
 - **Text in Images**: Ideogram v2 ($0.08/image) - auto-selected when needed
 - **Fallback**: Stable Diffusion XL ($0.01/image)
 
+### Developer Tools (Non-User-Facing)
+- **Imagen 4 Standard**: ~$0.04/image — high-quality production assets (hero images, illustrations, backgrounds)
+- **Imagen 4 Fast**: ~$0.02/image — quick iterations during asset creation
+- Uses `GEMINI_API_KEY` (same Google API key as Gemini fallback)
+- NOT included in user cost calculations — developer-only, no credit deduction
+- Route: `POST /api/ai/imagen` (auth + rate limited)
+
 ## Cost Per Blog Post
 
 ### Standard Blog Post (No Text in Image)
@@ -90,5 +97,6 @@ The system automatically detects when text is needed:
 - Claude Sonnet: 50 req/min, 30K tokens/min
 - Claude Haiku: 50 req/min, 50K tokens/min
 - Replicate: No hard limits (pay per use)
+- Imagen 4: Shared quota under Google AI (same as Gemini)
 
 **Capacity: ~750 blog posts per hour**

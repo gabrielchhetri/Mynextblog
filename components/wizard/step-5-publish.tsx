@@ -74,8 +74,8 @@ export function Step5Publish() {
                         onClick={handlePublish}
                         disabled={isPublishing}
                         className={cn(
-                            "min-w-[140px]",
-                            publishMode === 'now' ? "bg-green-600 hover:bg-green-700" : "bg-blue-600 hover:bg-blue-700"
+                            "min-w-35",
+                            publishMode === 'now' ? "bg-teal hover:bg-teal/90" : "bg-blue-600 hover:bg-blue-700"
                         )}
                     >
                         {isPublishing ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : null}
@@ -127,9 +127,9 @@ export function Step5Publish() {
                             </div>
 
                             {/* Search Preview */}
-                            <div className="mt-4 p-4 bg-muted/30 rounded-lg border">
+                            <div className="mt-4 p-4 bg-white/4 rounded-lg border border-white/6">
                                 <h4 className="text-xs font-semibold uppercase text-muted-foreground mb-2">Google Search Preview</h4>
-                                <div className="space-y-1 max-w-[600px]">
+                                <div className="space-y-1 max-w-150">
                                     <div className="flex items-center gap-2 text-sm text-muted-foreground">
                                         <div className="w-6 h-6 bg-gray-200 rounded-full flex items-center justify-center text-[10px]">L</div>
                                         <span>mynextblog.com › blog › {generatedContent.title.toLowerCase().replace(/\s+/g, '-')}</span>
@@ -160,7 +160,7 @@ export function Step5Publish() {
                                     <TabsTrigger value="linkedin"><Linkedin className="w-4 h-4 mr-2" /> LinkedIn</TabsTrigger>
                                 </TabsList>
                                 <TabsContent value="twitter" className="space-y-4">
-                                    <div className="border rounded-xl max-w-[500px] overflow-hidden bg-black text-white p-4">
+                                    <div className="border rounded-xl max-w-125 overflow-hidden bg-black text-white p-4">
                                         <div className="flex gap-3">
                                             <div className="w-10 h-10 rounded-full bg-gray-700" />
                                             <div>
@@ -179,7 +179,7 @@ export function Step5Publish() {
                                     </div>
                                 </TabsContent>
                                 <TabsContent value="linkedin">
-                                    <div className="border rounded-lg max-w-[500px] overflow-hidden bg-white text-black">
+                                    <div className="border rounded-lg max-w-125 overflow-hidden bg-white text-black">
                                         <div className="p-4 flex gap-2">
                                             <div className="w-10 h-10 bg-gray-200 rounded" />
                                             <div className="text-sm">
@@ -210,7 +210,7 @@ export function Step5Publish() {
                             <CardTitle>Schedule</CardTitle>
                         </CardHeader>
                         <CardContent className="space-y-4">
-                            <div className="flex items-center justify-between p-3 border rounded-lg bg-muted/20 cursor-pointer hover:bg-muted/40 transition-colors"
+                            <div className="flex items-center justify-between p-3 border border-white/6 rounded-lg bg-white/3 cursor-pointer hover:bg-white/6 transition-colors"
                                 onClick={() => setPublishMode('now')}
                             >
                                 <div className="flex items-center gap-3">
@@ -222,7 +222,7 @@ export function Step5Publish() {
                             </div>
 
                             <div className="space-y-3">
-                                <div className="flex items-center justify-between p-3 border rounded-lg bg-muted/20 cursor-pointer hover:bg-muted/40 transition-colors"
+                                <div className="flex items-center justify-between p-3 border border-white/6 rounded-lg bg-white/3 cursor-pointer hover:bg-white/6 transition-colors"
                                     onClick={() => setPublishMode('schedule')}
                                 >
                                     <div className="flex items-center gap-3">

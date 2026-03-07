@@ -58,7 +58,7 @@ export function Step1Topic() {
         <div className="max-w-4xl mx-auto space-y-12 animate-in fade-in slide-in-from-bottom-4 duration-700">
             {/* Header */}
             <div className="text-center space-y-3">
-                <h1 className="text-5xl font-extrabold tracking-tight bg-gradient-to-b from-foreground to-foreground/70 bg-clip-text text-transparent">
+                <h1 className="text-5xl font-extrabold tracking-tight bg-linear-to-b from-foreground to-foreground/70 bg-clip-text text-transparent">
                     What are we building today?
                 </h1>
                 <p className="text-muted-foreground text-lg max-w-xl mx-auto">
@@ -69,7 +69,7 @@ export function Step1Topic() {
             {/* Main Input & Content Type */}
             <div className="space-y-6">
                 <div className="relative group">
-                    <div className="absolute -inset-1 bg-gradient-to-r from-primary/20 to-purple-500/20 rounded-[2rem] blur opacity-25 group-focus-within:opacity-100 transition-opacity duration-500" />
+                    <div className="absolute -inset-1 bg-linear-to-r from-primary/20 to-purple-500/20 rounded-4xl blur opacity-25 group-focus-within:opacity-100 transition-opacity duration-500" />
                     <div className="relative">
                         <Textarea
                             id="topic-description"
@@ -77,7 +77,7 @@ export function Step1Topic() {
                             value={topic}
                             onChange={(e) => setTopic(e.target.value)}
                             placeholder="e.g. The future of AI in medical diagnostics..."
-                            className="min-h-[160px] text-2xl font-medium p-8 rounded-[1.5rem] resize-none shadow-2xl border-muted bg-card focus-visible:ring-primary/20 transition-all"
+                            className="min-h-40 text-2xl font-medium p-8 rounded-3xl resize-none shadow-2xl border-white/6 bg-white/3 focus-visible:ring-primary/20 transition-all"
                         />
                         <div className="absolute top-6 right-6 p-2 rounded-full bg-primary/10">
                             <Sparkles className="w-5 h-5 text-primary" />
@@ -98,7 +98,7 @@ export function Step1Topic() {
                                 <button
                                     key={i}
                                     onClick={() => setTopic(s)}
-                                    className="px-4 py-2 rounded-full bg-muted border border-muted-foreground/10 text-xs font-semibold hover:bg-primary/10 hover:border-primary/30 hover:text-primary transition-all flex items-center gap-2"
+                                    className="px-4 py-2 rounded-full bg-white/6 border border-white/8 text-xs font-semibold hover:bg-primary/10 hover:border-primary/30 hover:text-primary transition-all flex items-center gap-2"
                                 >
                                     <Sparkles className="w-3 h-3" />
                                     {s}
@@ -110,7 +110,7 @@ export function Step1Topic() {
             </div>
 
             {/* Content Type Selector - Integrated more tightly */}
-            <div className="pt-4 border-t border-muted/30">
+            <div className="pt-4 border-t border-white/6">
                 <div className="flex items-center justify-between mb-6">
                     <h3 className="text-sm font-bold uppercase tracking-widest text-muted-foreground">Content Format</h3>
                 </div>
@@ -118,7 +118,7 @@ export function Step1Topic() {
             </div>
 
             {/* Configuration Panel */}
-            <div className="max-w-3xl mx-auto bg-card border rounded-2xl shadow-sm overflow-hidden">
+            <div className="max-w-3xl mx-auto bg-white/3 backdrop-blur-xl border border-white/6 rounded-2xl shadow-sm overflow-hidden">
                 <div className="p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
 
                     {/* Language Selection - NEW BUILD GATE */}
@@ -140,7 +140,7 @@ export function Step1Topic() {
                             <Zap className="w-3.5 h-3.5" />
                             Model Profile
                         </Label>
-                        <div className="grid grid-cols-2 gap-2 bg-muted p-1 rounded-xl">
+                        <div className="grid grid-cols-2 gap-2 bg-white/6 p-1 rounded-xl">
                             <button
                                 onClick={() => updateConfig({ modelProfile: 'standard' })}
                                 className={`py-1.5 px-3 rounded-lg text-xs font-black uppercase tracking-widest transition-all ${config.modelProfile === 'standard' ? 'bg-background text-primary shadow-sm' : 'text-muted-foreground hover:text-foreground'}`}
@@ -226,7 +226,7 @@ export function Step1Topic() {
                             initial={{ height: 0, opacity: 0 }}
                             animate={{ height: "auto", opacity: 1 }}
                             exit={{ height: 0, opacity: 0 }}
-                            className="bg-muted border-t"
+                            className="bg-white/6 border-t border-white/6"
                         >
                             <div className="p-6 space-y-6">
                                 {/* SEO Section */}
@@ -343,7 +343,7 @@ export function Step1Topic() {
                 </AnimatePresence>
 
                 {/* Footer with Build Summary - REFINED BOTTOM BAR */}
-                <div className="bg-muted p-8 border-t flex flex-col sm:flex-row items-center justify-between gap-8">
+                <div className="bg-white/6 p-8 border-t border-white/6 flex flex-col sm:flex-row items-center justify-between gap-8">
                     <div className="flex gap-10">
                         <div className="flex flex-col">
                             <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground mb-1">Estimated Cost</span>
@@ -368,7 +368,7 @@ export function Step1Topic() {
                         size="lg"
                         onClick={nextStep}
                         disabled={!topic.trim()}
-                        className="w-full sm:w-auto px-12 h-14 rounded-2xl text-sm font-black uppercase tracking-widest bg-gradient-to-r from-primary to-purple-600 hover:scale-[1.02] transition-transform shadow-2xl shadow-primary/20"
+                        className="w-full sm:w-auto px-12 h-14 rounded-2xl text-sm font-black uppercase tracking-widest bg-linear-to-r from-primary to-purple-600 hover:scale-[1.02] transition-transform shadow-2xl shadow-primary/20"
                     >
                         Generate Draft Now
                         <Sparkles className="w-4 h-4 ml-2" />
