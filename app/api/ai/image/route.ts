@@ -5,6 +5,8 @@ import { imageSchema } from "@/lib/validation"
 import { checkRateLimit } from "@/lib/rate-limit"
 import { CREDIT_COSTS } from "@/lib/pricing"
 
+export const maxDuration = 60
+
 export async function POST(req: Request) {
     try {
         // H-2: Validate input
@@ -58,8 +60,7 @@ export async function POST(req: Request) {
 
         return NextResponse.json({ url: imageUrl })
     } catch (error: unknown) {
-        const msg = error instanceof Error ? error.message : "Failed to generate image"
-        console.error("Image API Error:", msg)
-        return NextResponse.json({ error: msg }, { status: 500 })
+        console.error("Image API Error:", error)
+        return NextResponse.json({ error: "Failed to generate image. Please try again." }, { status: 500 })
     }
 }

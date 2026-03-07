@@ -2,13 +2,13 @@ import Anthropic from '@anthropic-ai/sdk'
 import { AI_MODELS, ImageGenerationRequest, ImageRequirements } from './config'
 import { parseClaudeJSON } from '@/lib/utils/parse-json'
 
-const anthropic = new Anthropic({
-    apiKey: process.env.ANTHROPIC_API_KEY!,
-})
-
 export async function analyzeImageRequirements(
     request: ImageGenerationRequest
 ): Promise<ImageRequirements> {
+    // Lazy-init Anthropic client (env vars checked at request time, not import time)
+    const apiKey = process.env.ANTHROPIC_API_KEY
+    if (!apiKey) throw new Error("ANTHROPIC_API_KEY is not set")
+    const anthropic = new Anthropic({ apiKey })
 
     const prompt = `Analyze this blog post and determine the optimal featured image requirements.
 

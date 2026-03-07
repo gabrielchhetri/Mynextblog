@@ -6,14 +6,14 @@ export const AI_MODELS = {
         research: {
             provider: "anthropic",
             model: "claude-haiku-4-5-20251001",
-            maxTokens: 2000,
+            maxTokens: 3000,
             temperature: 0.7,
             cost: { input: 1, output: 5 }, // per MTok
         },
         generation: {
             provider: "anthropic",
             model: "claude-sonnet-4-6",
-            maxTokens: 4000,
+            maxTokens: 4096,
             temperature: 0.7,
             cost: { input: 3, output: 15 },
         },

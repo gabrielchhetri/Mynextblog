@@ -8,18 +8,14 @@ import { CREDIT_COSTS } from "@/lib/pricing"
 
 export const maxDuration = 60
 
-const anthropic = new Anthropic({
-    apiKey: process.env.ANTHROPIC_API_KEY || "",
-})
-
 export async function POST(req: Request) {
     try {
-        // H-2: Validate input
+        // Validate input
         const parsed = optimizeSchema.safeParse(await req.json())
         if (!parsed.success) {
             return NextResponse.json({ error: parsed.error.issues }, { status: 400 })
         }
-        const { content, keyword, instructions } = parsed.data
+        const { content, keyword, instructions, language } = parsed.data
 
         // Add missing auth check
         const supabase = await createClient()
@@ -49,11 +45,19 @@ export async function POST(req: Request) {
             )
         }
 
-        // L-7: Use FAST_MODEL constant instead of hardcoded string
+        // Lazy-init Anthropic client (env vars checked at request time, not import time)
+        const aiKey = process.env.ANTHROPIC_API_KEY
+        if (!aiKey) throw new Error("ANTHROPIC_API_KEY is not set")
+        const anthropic = new Anthropic({ apiKey: aiKey })
+
+        const langNote = language && language !== 'en'
+            ? ` Produce the optimized content in ${language.toUpperCase()} (native quality, not translated).`
+            : ''
+
         const msg = await anthropic.messages.create({
             model: FAST_MODEL,
             max_tokens: 4096,
-            system: "You are an expert SEO copywriter. You will be given HTML content. Your goal is to improve it based on the user's instructions (e.g., increase keyword density, improve readability) WITHOUT changing the core meaning or structure too drastically. Return ONLY the improved HTML.",
+            system: `You are an expert SEO copywriter. You will be given HTML content. Your goal is to improve it based on the user's instructions (e.g., increase keyword density, improve readability) WITHOUT changing the core meaning or structure too drastically. Return ONLY the improved HTML.${langNote}`,
             messages: [
                 {
                     role: "user",
@@ -84,8 +88,7 @@ export async function POST(req: Request) {
 
         return NextResponse.json({ improvedContent: responseText })
     } catch (error: unknown) {
-        const msg = error instanceof Error ? error.message : "Failed to optimize content"
-        console.error("Optimization Error:", msg)
-        return NextResponse.json({ error: msg }, { status: 500 })
+        console.error("Optimization Error:", error)
+        return NextResponse.json({ error: "Failed to optimize content. Please try again." }, { status: 500 })
     }
 }

@@ -27,10 +27,12 @@ export const optimizeSchema = z.object({
   content: z.string().min(1).max(50000, 'Content too large'),
   keyword: z.string().max(100).optional(),
   instructions: z.string().max(500).optional(),
+  language: LANGUAGE_ENUM,
 })
 
 export const ideasSchema = z.object({
   niche: z.string().min(3, 'Niche too short').max(100, 'Niche too long'),
+  language: LANGUAGE_ENUM,
 })
 
 export const imageSchema = z.object({
@@ -56,6 +58,7 @@ export const draftSchema = z.object({
     style: z.string().max(50).optional(),
     length: z.string().max(50).optional(),
   }).optional(),
+  language: LANGUAGE_ENUM,
 })
 
 export const publishSchema = z.object({
@@ -80,7 +83,7 @@ export const generateResearchSchema = z.object({
 })
 
 export const publishTestSchema = z.object({
-  platform: z.enum(['wordpress', 'webflow', 'linkedin', 'ghost', 'twitter/x'], {
+  platform: z.enum(['wordpress', 'webflow', 'linkedin', 'ghost', 'twitter/x', 'medium'], {
     error: 'Unsupported platform',
   }),
   credentials: z.record(z.string(), z.string().max(2000)).refine(

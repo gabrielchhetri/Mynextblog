@@ -8,27 +8,29 @@ import { createClient } from "@/lib/supabase-server"
 import { checkRateLimit } from "@/lib/rate-limit"
 import { publishTestSchema } from "@/lib/validation"
 
+export const maxDuration = 60
+
 export async function POST(req: NextRequest) {
     try {
-        // Auth check
+        // 1. Validate input first
+        const parsed = publishTestSchema.safeParse(await req.json())
+        if (!parsed.success) {
+            return NextResponse.json({ success: false, message: parsed.error.issues[0]?.message || "Invalid input" }, { status: 400 })
+        }
+        const { platform, credentials } = parsed.data
+
+        // 2. Auth check
         const supabase = await createClient()
         const { data: { user } } = await supabase.auth.getUser()
         if (!user) {
             return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 })
         }
 
-        // Rate limit
+        // 3. Rate limit
         const { allowed } = await checkRateLimit(user.id)
         if (!allowed) {
             return NextResponse.json({ success: false, message: "Too many requests. Please wait a moment." }, { status: 429 })
         }
-
-        // Validate input
-        const parsed = publishTestSchema.safeParse(await req.json())
-        if (!parsed.success) {
-            return NextResponse.json({ success: false, message: parsed.error.issues[0]?.message || "Invalid input" }, { status: 400 })
-        }
-        const { platform, credentials } = parsed.data
 
         let bridge
         switch (platform.toLowerCase()) {
@@ -67,6 +69,6 @@ export async function POST(req: NextRequest) {
         return NextResponse.json(result)
     } catch (error: unknown) {
         console.error("[Test Connection Error]", error)
-        return NextResponse.json({ success: false, message: error instanceof Error ? error.message : "Failed to test connection" }, { status: 500 })
+        return NextResponse.json({ success: false, message: "Failed to test connection. Please try again." }, { status: 500 })
     }
 }

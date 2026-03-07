@@ -1,3 +1,5 @@
+const FETCH_TIMEOUT_MS = 10_000
+
 export type WPAuthMethod = "native_plugin" | "app_password"
 
 export interface WPConnection {
@@ -34,7 +36,8 @@ export class WordPressBridge {
     async testConnection(): Promise<{ success: boolean; message: string }> {
         try {
             const response = await fetch(`${this.config.url}/wp-json/wp/v2/users/me`, {
-                headers: this.getAuthHeaders()
+                headers: this.getAuthHeaders(),
+                signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
             })
 
             if (response.ok) {
@@ -59,7 +62,8 @@ export class WordPressBridge {
                     ...this.getAuthHeaders(),
                     "Content-Type": "application/json"
                 },
-                body: JSON.stringify(post)
+                body: JSON.stringify(post),
+                signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
             })
 
             const data = await response.json()
@@ -80,7 +84,8 @@ export class WordPressBridge {
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const query = new URLSearchParams(params as any).toString()
         const response = await fetch(`${this.config.url}/wp-json/wp/v2/posts?${query}`, {
-            headers: this.getAuthHeaders()
+            headers: this.getAuthHeaders(),
+            signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
         })
         return response.json()
     }

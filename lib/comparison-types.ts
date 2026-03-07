@@ -22,9 +22,9 @@ export interface Competitor {
 
 export const MYNEXTBLOG_DATA = {
     name: 'MyNextBlog',
-    pricing: 59,
+    pricing: 49,
     pricingTiers: {
-        starter: 59,
+        starter: 49,
         pro: 99,
         agency: 199
     },

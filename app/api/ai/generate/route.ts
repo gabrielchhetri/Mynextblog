@@ -55,7 +55,7 @@ export async function POST(req: Request) {
             const primaryMsg = primaryError instanceof Error ? primaryError.message : String(primaryError)
             console.warn(`⚠️ [Generate API] Claude Sonnet failed: ${primaryMsg}. Attempting Gemini fallback...`)
 
-            // ── Fallback: Gemini 2.0 Flash ─────────────────────────────────────
+            // ── Fallback: Gemini 2.5 Flash ─────────────────────────────────────
             try {
                 draft = await generateDraftFallback(research, context, language)
                 usedFallback = true
@@ -84,8 +84,7 @@ export async function POST(req: Request) {
         return response
 
     } catch (error: unknown) {
-        const errorMessage = error instanceof Error ? error.message : "Failed to generate draft"
-        console.error("[Generate API] Unhandled error:", errorMessage)
-        return NextResponse.json({ error: errorMessage }, { status: 500 })
+        console.error("[Generate API] Unhandled error:", error)
+        return NextResponse.json({ error: "Failed to generate content. Please try again." }, { status: 500 })
     }
 }

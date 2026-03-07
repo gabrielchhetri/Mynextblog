@@ -1,8 +1,16 @@
 import Anthropic from "@anthropic-ai/sdk"
 import { withRetry } from "@/lib/utils/retry"
 
-const apiKey = process.env.ANTHROPIC_API_KEY || ""
-const anthropic = new Anthropic({ apiKey })
+// Lazy-initialized: env vars may not be available at build time
+let _anthropic: Anthropic | null = null
+function getAnthropicClient(): Anthropic {
+    if (!_anthropic) {
+        const apiKey = process.env.ANTHROPIC_API_KEY
+        if (!apiKey) throw new Error("Missing ANTHROPIC_API_KEY environment variable")
+        _anthropic = new Anthropic({ apiKey })
+    }
+    return _anthropic
+}
 
 // ── Model IDs ─────────────────────────────────────────────────────────────────
 export const CONTENT_MODEL = "claude-sonnet-4-6"           // Long-form blog writing
@@ -47,7 +55,7 @@ export async function researchTopic(
     config: { audience?: string; length?: string } = {},
     language: string = 'en'
 ): Promise<ResearchResult> {
-    if (!apiKey) throw new Error("Missing ANTHROPIC_API_KEY")
+    const anthropic = getAnthropicClient()
 
     // M-8: Sanitise input to prevent prompt injection
     if (topic.length > 200) throw new Error("Topic too long")
@@ -144,7 +152,7 @@ export async function generateDraft(
     context?: string,
     language: string = 'en'
 ): Promise<string> {
-    if (!apiKey) throw new Error("Missing ANTHROPIC_API_KEY")
+    const anthropic = getAnthropicClient()
 
     const targetLanguage = getLanguageName(language)
     const langInstructions = getLanguageInstructions(language)
@@ -201,7 +209,7 @@ export async function generateSEO(
     content: string,
     language: string = 'en'
 ): Promise<{ metaTitle: string; metaDescription: string; slug: string; tags: string[] }> {
-    if (!apiKey) throw new Error("Missing ANTHROPIC_API_KEY")
+    const anthropic = getAnthropicClient()
 
     const targetLanguage = getLanguageName(language)
 

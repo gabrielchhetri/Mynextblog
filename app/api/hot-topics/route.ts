@@ -5,9 +5,7 @@ import { parseClaudeJSON } from '@/lib/utils/parse-json'
 import { createClient } from '@/lib/supabase-server'
 import { checkRateLimit } from '@/lib/rate-limit'
 
-const anthropic = new Anthropic({
-    apiKey: process.env.ANTHROPIC_API_KEY!,
-})
+export const maxDuration = 60
 
 // Best-effort in-memory cache (resets on cold start in serverless).
 // TODO: Migrate to Upstash Redis when UPSTASH_REDIS_REST_* env vars are configured.
@@ -36,6 +34,11 @@ export async function GET() {
         if (cachedTopics && (now - lastFetch) < CACHE_DURATION) {
             return NextResponse.json(cachedTopics)
         }
+
+        // Lazy-init Anthropic client (env vars checked at request time, not import time)
+        const apiKey = process.env.ANTHROPIC_API_KEY
+        if (!apiKey) throw new Error("ANTHROPIC_API_KEY is not set")
+        const anthropic = new Anthropic({ apiKey })
 
         // Generate fresh topics
         const message = await anthropic.messages.create({

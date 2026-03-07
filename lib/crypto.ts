@@ -3,12 +3,17 @@ import { createCipheriv, createDecipheriv, randomBytes, scryptSync } from 'crypt
 const ALGORITHM = 'aes-256-gcm'
 const KEY_LENGTH = 32
 const IV_LENGTH = 16
-const SALT = process.env.CREDENTIALS_SALT || 'mynextblog-credentials-v1'
+
+function getSalt(): string {
+  const salt = process.env.CREDENTIALS_SALT
+  if (!salt) throw new Error('Missing CREDENTIALS_SALT env var')
+  return salt
+}
 
 function getKey(): Buffer {
   const secret = process.env.CREDENTIALS_ENCRYPTION_KEY
   if (!secret) throw new Error('Missing CREDENTIALS_ENCRYPTION_KEY env var')
-  return scryptSync(secret, SALT, KEY_LENGTH) as Buffer
+  return scryptSync(secret, getSalt(), KEY_LENGTH) as Buffer
 }
 
 export function encryptCredentials(plaintext: Record<string, string>): string {

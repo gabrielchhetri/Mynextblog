@@ -1,50 +1,75 @@
 # MyNextBlog Pricing & Profit Margins
 
-## Updated Pricing (Agency: $199)
+## Pricing Tiers (Lifetime Deals)
 
-### Starter Plan - $59
+All prices from `lib/pricing.ts` (single source of truth).
+
+### Trial Plan - $1
+- Credits: 17 (one-time, not recurring)
+- ~1 full post with image (14 credits per post)
+- 7-day Pro trial with full access
+- $1 refund if not satisfied
+
+### Starter Plan - $49
 - Credits: 100/month
+- ~7 full posts with images per month
 - Cost per post: $0.054 (90% standard) + $0.131 (10% with text)
-- Total monthly cost: $6.17
-- **Margin: 89.5%** ✅
+- Total monthly cost if all credits used: ~$0.43
+- **Margin: 99.1%**
 
 ### Pro Plan - $99
 - Credits: 300/month
+- ~21 full posts with images per month
 - Cost per post: $0.056 (90% standard) + $0.131 (10% with text)
-- Total monthly cost: $19.05
-- **Margin: 80.8%** ✅
+- Total monthly cost if all credits used: ~$1.34
+- **Margin: 98.6%**
 
-### Agency Plan - $199 (Updated from $149)
-- Credits: 1000/month
+### Agency Plan - $199
+- Credits: 1,000/month
+- ~71 full posts with images per month
 - Cost per post: $0.101 (90% standard) + $0.131 (10% with text)
-- Total monthly cost: $104
-- **Margin: 47.7%** ✅ (Improved from 30.2%)
+- Total monthly cost if all credits used: ~$7.38
+- **Margin: 96.3%**
+
+> **Why margins are so high:** LTD pricing uses credits, not posts. 1 full post = 14 credits (research + writing + 1 image + SEO). Users often use credits for individual actions (research-only, SEO-only), so actual API costs per credit are even lower.
 
 ## Revenue Projections
 
 **If you get 100 users:**
-- 50 Starter ($59): $2,950 revenue, $308 cost = **$2,642 profit**
-- 30 Pro ($99): $2,970 revenue, $571 cost = **$2,399 profit**
-- 20 Agency ($199): $3,980 revenue, $2,080 cost = **$1,900 profit**
+- 50 Starter ($49): $2,450 revenue, ~$22 cost = **~$2,428 profit**
+- 30 Pro ($99): $2,970 revenue, ~$40 cost = **~$2,930 profit**
+- 20 Agency ($199): $3,980 revenue, ~$148 cost = **~$3,832 profit**
 
-**Total: $9,900 revenue, $2,959 cost = $6,941 profit (70% margin)**
+**Total: $9,400 revenue, ~$210 cost = ~$9,190 profit (97.8% margin)**
+
+## Credit Top-Up Packs (Additional Revenue)
+
+| Pack | Price | Credits | $/Credit |
+|------|-------|---------|----------|
+| Small | $9 | 30 | $0.30 |
+| Medium | $19 | 80 | $0.24 |
+| Large | $39 | 200 | $0.20 |
+| XL | $79 | 500 | $0.16 |
+
+Top-up credits never expire and are not affected by monthly resets.
 
 ## Competitive Analysis
 
 | Provider | Plan | Monthly Cost | Annual Cost | MyNextBlog LTD |
 |----------|------|--------------|-------------|----------------|
-| Jasper | Pro | $49 | $588 | $59 (one-time) |
-| Copy.ai | Pro | $49 | $588 | $59 (one-time) |
-| Writesonic | Business | $19 | $228 | $59 (one-time) |
+| Jasper | Pro | $49 | $588 | $49 (one-time) |
+| Copy.ai | Pro | $49 | $588 | $49 (one-time) |
+| Writesonic | Business | $19 | $228 | $49 (one-time) |
 
 **ROI for customers:**
-- Starter saves $529 in year 1 vs Jasper
+- Starter saves $539 in year 1 vs Jasper
 - Pro saves $489 in year 1 vs Jasper
 - Agency saves $389 in year 1 vs Jasper
 
 ## Pricing Strategy Notes
 
-✅ Agency at $199 maintains healthy 47.7% margin
-✅ Still 10x cheaper than annual subscriptions
-✅ Premium positioning for high-volume users
-✅ Room for future price increases
+- LTD model means one-time revenue per user, but credit top-ups provide recurring revenue
+- Trial at $1 removes purchase friction while filtering out non-serious users
+- Agency at $199 maintains extremely healthy margins while offering 10x the credits of Starter
+- Credit system allows flexible usage (not locked to "posts") which increases perceived value
+- All tiers include all 6 languages — no premium pricing for non-English content

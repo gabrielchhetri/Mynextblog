@@ -1,6 +1,10 @@
+import { createHmac } from "crypto"
+
+const FETCH_TIMEOUT_MS = 10_000
+
 export interface GhostConnection {
     url: string
-    apiKey: string
+    apiKey: string // format: "id:secret"
 }
 
 export class GhostBridge {
@@ -12,16 +16,13 @@ export class GhostBridge {
 
     async testConnection(): Promise<{ success: boolean; message: string }> {
         try {
-            // Ghost Admin API test requires a JWT, but for a simple connection test
-            // we can try to fetch the site settings or just validate the key format
-            // Most Ghost integrations use the Admin API at /ghost/api/admin/
-
             const url = this.config.url.replace(/\/$/, "")
             const response = await fetch(`${url}/ghost/api/admin/site/`, {
                 headers: {
                     "Authorization": `Ghost ${this.createToken()}`,
                     "Content-Type": "application/json"
-                }
+                },
+                signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
             })
 
             if (response.ok) {
@@ -31,19 +32,58 @@ export class GhostBridge {
                 const error = await response.json()
                 return { success: false, message: error.errors?.[0]?.message || "Invalid API key or URL" }
             }
-        } catch (error) {
+        } catch {
             return { success: false, message: "Could not reach Ghost API. Ensure URL is correct." }
         }
     }
 
+    /**
+     * Generate a Ghost Admin API JWT token.
+     * The apiKey is in "id:secret" format. The secret is hex-encoded.
+     * JWT: header={alg:HS256, typ:JWT, kid:id}, payload={iat, exp, aud:/admin/}
+     */
     private createToken(): string {
-        // In a real implementation, this would generate a JWT using the apiKey
-        // For now, this is a placeholder for the token generation logic
-        // format: <id>:<secret>
-        return this.config.apiKey
+        const [id, secret] = this.config.apiKey.split(":")
+        if (!id || !secret) throw new Error("Invalid Ghost API key format (expected id:secret)")
+
+        const secretBytes = Buffer.from(secret, "hex")
+
+        // Build JWT manually (Ghost requires kid in header)
+        const header = Buffer.from(JSON.stringify({ alg: "HS256", typ: "JWT", kid: id })).toString("base64url")
+        const now = Math.floor(Date.now() / 1000)
+        const payload = Buffer.from(JSON.stringify({ iat: now, exp: now + 300, aud: "/admin/" })).toString("base64url")
+
+        const signature = createHmac("sha256", secretBytes)
+            .update(`${header}.${payload}`)
+            .digest("base64url")
+
+        return `${header}.${payload}.${signature}`
     }
 
     async publishPost(post: { title: string; html: string; tags?: string[] }) {
-        // Implementation for Ghost post creation
+        const url = this.config.url.replace(/\/$/, "")
+        const response = await fetch(`${url}/ghost/api/admin/posts/`, {
+            method: "POST",
+            headers: {
+                "Authorization": `Ghost ${this.createToken()}`,
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                posts: [{
+                    title: post.title,
+                    html: post.html,
+                    tags: post.tags?.map(t => ({ name: t })) || [],
+                    status: "draft"
+                }]
+            }),
+            signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+        })
+
+        if (!response.ok) {
+            const err = await response.json()
+            throw new Error(err.errors?.[0]?.message || "Failed to publish to Ghost")
+        }
+
+        return await response.json()
     }
 }

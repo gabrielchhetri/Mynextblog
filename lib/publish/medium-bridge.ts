@@ -1,3 +1,5 @@
+const FETCH_TIMEOUT_MS = 10_000
+
 export interface MediumConnection {
     token: string
 }
@@ -17,7 +19,8 @@ export class MediumBridge {
                     "Authorization": `Bearer ${this.config.token}`,
                     "Content-Type": "application/json",
                     "Accept": "application/json"
-                }
+                },
+                signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
             })
 
             const data = await response.json()

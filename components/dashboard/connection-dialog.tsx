@@ -352,19 +352,22 @@ export function ConnectionDialog({ platform, isOpen, onOpenChange, onSuccess }: 
                 credentials = { token: formData.token }
             }
 
-            const { error: dbError } = await supabase
-                .from("connections")
-                .upsert({
-                    user_id: user.id,
+            // Save via server API (credentials encrypted server-side)
+            const res = await fetch("/api/connections", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
                     platform: activePlatform.toLowerCase(),
                     site_url,
                     display_name,
-                    status: 'active',
                     credentials,
-                    updated_at: new Date().toISOString()
-                }, { onConflict: 'user_id,platform' })
+                }),
+            })
 
-            if (dbError) throw dbError
+            if (!res.ok) {
+                const data = await res.json()
+                throw new Error(data.error || "Failed to save connection")
+            }
 
             toast.success(`${activePlatform} connected successfully!`)
             onSuccess()

@@ -7,9 +7,13 @@ import { checkRateLimit } from "@/lib/rate-limit"
 import { CREDIT_COSTS } from "@/lib/pricing"
 import { GoogleGenerativeAI } from "@google/generative-ai"
 
-const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY || "" })
+export const maxDuration = 60
 
-const IDEAS_PROMPT = (niche: string) => `You are a viral content strategist.
+const IDEAS_PROMPT = (niche: string, language?: string) => {
+    const langNote = language && language !== 'en'
+        ? `\nIMPORTANT: Generate all titles and analysis in ${language.toUpperCase()} (native quality, not translated).`
+        : ''
+    return `You are a viral content strategist.
 Generate 5 high-potential, engaging blog post titles for the niche: "${niche}".
 
 For each idea, analyze:
@@ -20,7 +24,8 @@ For each idea, analyze:
 Return ONLY a strictly valid JSON array (no markdown, no preamble). Start with '['.
 [
   { "title": "...", "score": 95, "difficulty": "Medium", "potential": "Trending" }
-]`
+]${langNote}`
+}
 
 const parseIdeas = (text: string) => {
     const start = text.indexOf('[')
@@ -36,7 +41,7 @@ export async function POST(req: NextRequest) {
         if (!parsed.success) {
             return NextResponse.json({ error: parsed.error.issues }, { status: 400 })
         }
-        const { niche } = parsed.data
+        const { niche, language } = parsed.data
 
         // Add missing auth check
         const supabase = await createClient()
@@ -68,12 +73,17 @@ export async function POST(req: NextRequest) {
 
         // ── Primary: Claude Haiku 4.5 ─────────────────────────────────────────
         try {
+            // Lazy-init Anthropic client (env vars checked at request time, not import time)
+            const apiKey = process.env.ANTHROPIC_API_KEY
+            if (!apiKey) throw new Error("ANTHROPIC_API_KEY is not set")
+            const anthropic = new Anthropic({ apiKey })
+
             console.log(`💡 [Ideas API] Primary — Claude Haiku — niche: "${niche}"`)
             const msg = await anthropic.messages.create({
                 model: FAST_MODEL,
                 max_tokens: 1000,
                 system: "You are a viral content strategist. Return only valid JSON arrays, no preamble.",
-                messages: [{ role: "user", content: IDEAS_PROMPT(niche) }]
+                messages: [{ role: "user", content: IDEAS_PROMPT(niche, language) }]
             })
             const text = msg.content[0].type === 'text' ? msg.content[0].text : '[]'
             const ideas = parseIdeas(text)
@@ -97,8 +107,8 @@ export async function POST(req: NextRequest) {
                 const apiKey = process.env.GEMINI_API_KEY
                 if (!apiKey) throw new Error("GEMINI_API_KEY not set")
                 const genAI = new GoogleGenerativeAI(apiKey)
-                const model = genAI.getGenerativeModel({ model: "gemini-2.0-flash" })
-                const result = await model.generateContent(IDEAS_PROMPT(niche))
+                const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" })
+                const result = await model.generateContent(IDEAS_PROMPT(niche, language))
                 const text = result.response.text()
                 const ideas = parseIdeas(text.replace(/```json/g, '').replace(/```/g, '').trim())
                 console.log("✅ [Ideas API] Gemini fallback succeeded")
@@ -123,7 +133,7 @@ export async function POST(req: NextRequest) {
     } catch (error: unknown) {
         console.error("[Ideas API] Error:", error)
         return NextResponse.json(
-            { error: "Failed to generate ideas", details: error instanceof Error ? error.message : "Unknown error" },
+            { error: "Failed to generate ideas. Please try again." },
             { status: 500 }
         )
     }

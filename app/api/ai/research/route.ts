@@ -6,6 +6,8 @@ import { researchSchema } from "@/lib/validation"
 import { checkRateLimit } from "@/lib/rate-limit"
 import { CREDIT_COSTS } from "@/lib/pricing"
 
+export const maxDuration = 60
+
 export async function POST(req: NextRequest) {
     console.log("🚀 [Research API] POST request received")
 
@@ -52,7 +54,7 @@ export async function POST(req: NextRequest) {
             const data = await researchTopic(topic, config, language)
             console.log("✅ [Research API] Claude Haiku research succeeded")
 
-            // H-1: Deduct 3 credits ONLY AFTER successful research
+            // Deduct credits (CREDIT_COSTS.research = 2) ONLY AFTER successful research
             const { data: success, error: creditError } = await supabase.rpc('deduct_credits', {
                 p_user_id: user.id,
                 p_amount: CREDIT_COSTS.research
@@ -70,7 +72,7 @@ export async function POST(req: NextRequest) {
             const primaryMsg = primaryError instanceof Error ? primaryError.message : String(primaryError)
             console.warn(`⚠️ [Research API] Claude Haiku failed: ${primaryMsg}. Attempting Gemini fallback...`)
 
-            // ── Fallback: Gemini 2.0 Flash ─────────────────────────────────────
+            // ── Fallback: Gemini 2.5 Flash ─────────────────────────────────────
             try {
                 const data = await researchTopicFallback(topic, config, language)
                 usedFallback = true
@@ -100,16 +102,11 @@ export async function POST(req: NextRequest) {
         }
     } catch (error: unknown) {
         const errorMessage = error instanceof Error ? error.message : "Unknown error"
-        const errorStack = error instanceof Error ? error.stack : undefined
 
         console.error("[Research API] Unhandled error:", errorMessage)
 
         return NextResponse.json(
-            {
-                error: "Failed to perform research",
-                details: errorMessage,
-                stack: process.env.NODE_ENV === 'development' ? errorStack : undefined
-            },
+            { error: "Failed to perform research. Please try again." },
             { status: 500 }
         )
     }

@@ -4,27 +4,29 @@ import { createClient } from "@/lib/supabase-server"
 import { publishSchema } from "@/lib/validation"
 import { checkRateLimit } from "@/lib/rate-limit"
 
+export const maxDuration = 60
+
 export async function POST(req: Request) {
     try {
-        const supabase = await createClient()
-        const { data: { user } } = await supabase.auth.getUser()
-
-        if (!user) {
-            return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
-        }
-
-        // Rate limit
-        const { allowed } = await checkRateLimit(user.id)
-        if (!allowed) {
-            return NextResponse.json({ error: "Too many requests. Please wait a moment." }, { status: 429 })
-        }
-
-        // Validate input
+        // 1. Validate input first
         const parsed = publishSchema.safeParse(await req.json())
         if (!parsed.success) {
             return NextResponse.json({ error: parsed.error.issues }, { status: 400 })
         }
         const { title, content, status, scheduledAt, metaDescription, settings } = parsed.data
+
+        // 2. Auth check
+        const supabase = await createClient()
+        const { data: { user } } = await supabase.auth.getUser()
+        if (!user) {
+            return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
+        }
+
+        // 3. Rate limit
+        const { allowed } = await checkRateLimit(user.id)
+        if (!allowed) {
+            return NextResponse.json({ error: "Too many requests. Please wait a moment." }, { status: 429 })
+        }
 
         // Insert into posts table (we need a posts table, assuming 'drafts' or 'blogs' is the target. Using 'posts' to align with schema)
         // Adjust table name based on what's available. Usually it's 'posts' or 'content_items'
@@ -52,7 +54,7 @@ export async function POST(req: Request) {
     } catch (error: unknown) {
         console.error("Publish Error:", error)
         return NextResponse.json(
-            { error: error instanceof Error ? error.message : "Failed to publish" },
+            { error: "Failed to publish. Please try again." },
             { status: 500 }
         )
     }

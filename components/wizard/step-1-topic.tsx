@@ -16,6 +16,7 @@ import { CreditEstimator } from "./credit-estimator"
 import { LanguageSelector, Language } from "@/components/dashboard/language-selector"
 
 import { useSearchParams } from "next/navigation"
+import { useDebouncedCallback } from "use-debounce"
 
 export function Step1Topic() {
     const { topic, setTopic, config, updateConfig, nextStep } = useWizardStore()
@@ -35,20 +36,23 @@ export function Step1Topic() {
         }
     }, [searchParams, setTopic, topic])
 
-    // Simulated Smart Assistant
-    React.useEffect(() => {
-        if (topic.length > 5) {
-            // In real app, debounce fetch to AI endpoint
+    // Smart suggestions — debounced to avoid excessive calls when wired to AI
+    const generateSuggestions = useDebouncedCallback((value: string) => {
+        if (value.length > 5) {
             const mockSuggestions = [
-                `Top 10 ${topic} Trends in 2026`,
-                `How ${topic} is Revolutionizing the Industry`,
-                `The Ultimate Guide to ${topic}`
+                `Top 10 ${value} Trends in 2026`,
+                `How ${value} is Revolutionizing the Industry`,
+                `The Ultimate Guide to ${value}`
             ]
             setSuggestions(mockSuggestions)
         } else {
             setSuggestions([])
         }
-    }, [topic])
+    }, 500)
+
+    React.useEffect(() => {
+        generateSuggestions(topic)
+    }, [topic, generateSuggestions])
 
     return (
         <div className="max-w-4xl mx-auto space-y-12 animate-in fade-in slide-in-from-bottom-4 duration-700">

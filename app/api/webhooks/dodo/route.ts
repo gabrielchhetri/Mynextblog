@@ -6,6 +6,8 @@ import { sendCreditPurchaseEmail } from '@/lib/emails/credit-purchase-confirmati
 
 const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
+export const maxDuration = 60
+
 export async function POST(request: NextRequest) {
     // C-1: Read raw body FIRST (before .json()) so HMAC digest is over the exact bytes sent
     const rawBody = await request.text()
@@ -143,8 +145,7 @@ export async function POST(request: NextRequest) {
 
         return NextResponse.json({ received: true })
     } catch (error: unknown) {
-        const msg = error instanceof Error ? error.message : 'Unknown error'
-        console.error('[Dodo Webhook] Error:', msg)
-        return NextResponse.json({ error: msg }, { status: 500 })
+        console.error('[Dodo Webhook] Error:', error)
+        return NextResponse.json({ error: 'Webhook processing failed' }, { status: 500 })
     }
 }

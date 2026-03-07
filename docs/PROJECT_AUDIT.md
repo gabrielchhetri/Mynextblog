@@ -1,6 +1,9 @@
 # MyNextBlog V1 — Comprehensive Project Audit
 **Date:** February 27, 2026
+**Last reviewed:** March 4, 2026
 **Goal:** Launch a production-ready AI content automation SaaS with LTD monetization, targeting bloggers, niche site builders, and agencies.
+
+> **Note:** This audit was originally written on Feb 27. Items marked with ✅ **RESOLVED** have been fixed since the audit date. See inline resolution notes.
 
 ---
 
@@ -25,6 +28,7 @@
 ### Issues
 
 🟠 **Model ID Mismatch** — `anthropic.ts` uses the hardcoded string `"claude-3-7-sonnet-latest"`, but documentation and `config.ts` reference `claude-sonnet-4-6`. The pipeline.ts docblock also mentions "Claude 3.7/4.5 Sonnet." Standardize to one model ID across all files.
+> ✅ **RESOLVED** — Standardized to `claude-sonnet-4-6` across all files. CLAUDE.md explicitly documents "Do NOT use `claude-3-7-sonnet-latest`".
 
 🟡 **Pipeline.ts Has a Mock Image** — The image generation step in `lib/ai/pipeline.ts` hardcodes a placeholder Unsplash URL (`https://images.unsplash.com/photo-...`) instead of calling Replicate. This means the wizard pipeline does not actually generate images end-to-end.
 
@@ -52,6 +56,7 @@ ON usage_limits FOR SELECT USING (auth.uid() = user_id);
 
 🟠 **Multiple Conflicting Schema Files** — The repo contains `schema.sql`, `supabase_schema_v2.sql`, `supabase_schema_add_content.sql`, `supabase_schema_connections.sql`, `blog-schema.sql`, and `competitors-schema.sql`. There is no `/supabase/migrations/` folder. There is no single source of truth for the database schema, making deployments and onboarding error-prone.
 **Action:** Consolidate into versioned migration files under `/supabase/migrations/`.
+> ✅ **RESOLVED** — Migrations now live in `supabase/migrations/` (v3, v4, v5).
 
 🟠 **`connections` Table Allows Only `wordpress` and `medium`** — The check constraint in `supabase_schema_connections.sql` is `CHECK (platform IN ('wordpress', 'medium'))`, but the codebase has bridges for Ghost, LinkedIn, Twitter/X, Webflow, and Medium. Adding any of these will throw a database error at runtime.
 
@@ -91,6 +96,7 @@ ON usage_limits FOR SELECT USING (auth.uid() = user_id);
 
 🔴 **Webhook Signature Verification Is Commented Out** — In `app/api/webhooks/dodo/route.ts`, the Dodo signature verification is explicitly commented out with `// Verify webhook signature (add this in production)`. Without this, any attacker can POST a fake `payment.success` event to your webhook endpoint and grant themselves unlimited credits.
 **Action:** Implement Dodo's signature verification before launch. This is a P0.
+> ✅ **RESOLVED** — HMAC-SHA256 signature verification with `timingSafeEqual()` + UUID validation now implemented in the webhook handler.
 
 🔴 **Image Generation API Has No Auth Check** — `app/api/ai/image/route.ts` accepts POST requests with no user authentication and no credit deduction. Any unauthenticated user (or bot) can call this endpoint and generate images at your cost via Replicate.
 **Action:** Add `supabase.auth.getUser()` and credit deduction, matching the pattern in the generate and research routes.
@@ -102,9 +108,11 @@ ON usage_limits FOR SELECT USING (auth.uid() = user_id);
 - No `X-Content-Type-Options`
 
 **Action:** Add a `headers()` function to `next.config.ts`.
+> ✅ **RESOLVED** — Security headers now configured in `next.config.ts`: CSP, X-Frame-Options (DENY), X-Content-Type-Options, X-XSS-Protection, Referrer-Policy, Permissions-Policy.
 
 🟠 **WordPress Credentials Stored as Plaintext JSON** — The `connections` table stores credentials as a `jsonb` column, meaning API keys and application passwords are stored unencrypted in Supabase. If the database is compromised, all connected WordPress credentials are exposed.
 **Action:** Encrypt credentials at the application layer before storage, or use Supabase Vault.
+> ✅ **RESOLVED** — All platform credentials now encrypted with AES-256-GCM via `lib/crypto.ts` before database storage, decrypted on read.
 
 🟠 **Production Debug File Logging** — `app/api/ai/research/route.ts` uses `require('fs').appendFileSync()` to write debug logs to disk in production. This uses forbidden CommonJS `require()` imports (already flagged by ESLint), pollutes the server filesystem, and could expose sensitive user prompts in log files.
 **Action:** Remove all `fs.appendFileSync` debug code. Use proper structured logging (e.g., `console.log` with a log aggregator like Axiom or Logtail).
@@ -159,8 +167,10 @@ This must be fixed before any production deployment.
 🟠 **Dodo Product IDs Are Placeholders** — `lib/dodo-payments.ts` uses placeholder product IDs like `prod_trial_1`, `prod_starter_59`, `prod_agency_149`. These need to be replaced with real Dodo product IDs before payments can actually process.
 
 🟠 **Agency Price Mismatch** — The Agency plan is priced at `$199` in `pricing.ts` and all documentation, but `dodo-payments.ts` still has `prod_agency_149` (suggesting $149). This means the checkout flow may charge the wrong amount.
+> ✅ **RESOLVED** — `dodo-payments.ts` now uses `prod_agency_199` and imports prices directly from `PRICING_TIERS` in `lib/pricing.ts`.
 
 🟡 **No API Rate Limiting** — None of the API routes implement rate limiting. A malicious user with a valid session could rapidly call `/api/ai/research` or `/api/ai/generate` in parallel, exhausting credits faster than the credit check can block them (race condition on `deduct_credits`).
+> ✅ **RESOLVED** — Upstash Redis sliding window rate limiting (20 req/min per user) now implemented on all AI routes via `lib/rate-limit.ts`.
 
 🟡 **Ghost JWT Token Generation Is a Stub** — `lib/publish/ghost-bridge.ts` has a `createToken()` method that returns an empty string or a stub. Publishing to Ghost will fail until the JWT generation using the Ghost Admin API key is properly implemented.
 
@@ -316,19 +326,19 @@ const nextConfig = {
 ## Priority Action Plan
 
 ### Before Launch (P0 — Blockers)
-1. 🔴 Implement Dodo webhook signature verification
+1. ~~🔴 Implement Dodo webhook signature verification~~ ✅ RESOLVED
 2. 🔴 Add authentication to `/api/ai/image` route + credit deduction
 3. 🔴 Fix TypeScript build error (`Competitor` export missing)
 4. 🔴 Replace placeholder Dodo product IDs with real ones
 5. 🔴 Apply the missing `usage_limits` RLS SELECT policy (if not done)
 
 ### Before Launch (P1 — High Risk)
-6. 🟠 Add HTTP security headers to `next.config.ts`
+6. ~~🟠 Add HTTP security headers to `next.config.ts`~~ ✅ RESOLVED
 7. 🟠 Fix image domain whitelist in `next.config.ts`
-8. 🟠 Fix Agency price mismatch ($149 vs $199) in Dodo config
+8. ~~🟠 Fix Agency price mismatch ($149 vs $199) in Dodo config~~ ✅ RESOLVED
 9. 🟠 Fix connections table `platform` check constraint to include all bridges
 10. 🟠 Remove `fs.appendFileSync` debug logging from research route
-11. 🟠 Consolidate schema files into proper Supabase migrations
+11. ~~🟠 Consolidate schema files into proper Supabase migrations~~ ✅ RESOLVED
 12. 🟠 Fix all lint errors (unescaped entities + `any` types)
 
 ### Post-Launch (P2 — Important)
@@ -344,3 +354,4 @@ const nextConfig = {
 ---
 
 *Audit generated: February 27, 2026*
+*Resolution notes added: March 4, 2026*

@@ -1,3 +1,5 @@
+const FETCH_TIMEOUT_MS = 10_000
+
 export interface WebflowConnection {
     token: string
     siteId: string
@@ -16,7 +18,8 @@ export class WebflowBridge {
                 headers: {
                     "Authorization": `Bearer ${this.config.token}`,
                     "accept-version": "2.0.0"
-                }
+                },
+                signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
             })
 
             if (response.ok) {

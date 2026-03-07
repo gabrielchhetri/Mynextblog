@@ -3,14 +3,14 @@
 import Anthropic from '@anthropic-ai/sdk'
 import { AI_MODELS, ImageRequirements } from './config'
 
-const anthropic = new Anthropic({
-    apiKey: process.env.ANTHROPIC_API_KEY!,
-})
-
 export async function generateImagePrompt(
     requirements: ImageRequirements,
     blogTitle: string
 ): Promise<string> {
+    // Lazy-init Anthropic client (env vars checked at request time, not import time)
+    const apiKey = process.env.ANTHROPIC_API_KEY
+    if (!apiKey) throw new Error("ANTHROPIC_API_KEY is not set")
+    const anthropic = new Anthropic({ apiKey })
 
     const modelType = requirements.needsText ? 'Ideogram v2' : 'FLUX'
 

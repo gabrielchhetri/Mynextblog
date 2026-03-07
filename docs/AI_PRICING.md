@@ -42,25 +42,32 @@ All tiers use Ideogram v2:
 
 ## Profit Margins
 
-### Starter Plan ($59, 100 posts)
-- 90 standard posts: $4.86
-- 10 text posts: $1.31
-- **Total Cost: $6.17**
-- **Margin: 89.5%** ✅
+### Trial Plan ($1, 17 credits)
+- One-time $1 payment — covers ~1 full post with image
+- Designed as a low-risk trial, not a revenue tier
 
-### Pro Plan ($99, 300 posts)
-- 270 standard posts: $15.12
-- 30 text posts: $3.93
-- **Total Cost: $19.05**
-- **Margin: 80.8%** ✅
+### Starter Plan ($49, 100 credits)
+- ~7 full posts with images (14 credits each)
+- 90% standard posts (6.3 posts): $0.34
+- 10% text posts (0.7 posts): $0.09
+- **Total Cost: ~$0.43**
+- **Margin: 99.1%**
 
-### Agency Plan ($149, 1000 posts)
-- 900 standard posts: $90.90
-- 100 text posts: $13.10
-- **Total Cost: $104**
-- **Margin: 30.2%**
+### Pro Plan ($99, 300 credits)
+- ~21 full posts with images (14 credits each)
+- 90% standard posts (18.9 posts): $1.06
+- 10% text posts (2.1 posts): $0.28
+- **Total Cost: ~$1.34**
+- **Margin: 98.6%**
 
-**Note:** Consider pricing Agency at $199 for 55.7% margin.
+### Agency Plan ($199, 1,000 credits)
+- ~71 full posts with images (14 credits each)
+- 90% standard posts (63.9 posts): $6.45
+- 10% text posts (7.1 posts): $0.93
+- **Total Cost: ~$7.38**
+- **Margin: 96.3%**
+
+> **Note:** Margins are extremely healthy because LTD pricing is based on credits, not posts. Users may also use credits for research-only, SEO-only, or image-only actions, which cost fewer credits but similar API costs.
 
 ## Smart Image Selection
 

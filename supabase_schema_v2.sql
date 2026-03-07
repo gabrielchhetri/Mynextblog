@@ -53,22 +53,16 @@ CREATE POLICY "Members can view teams" ON teams
     EXISTS (SELECT 1 FROM team_members WHERE team_id = teams.id AND user_id = auth.uid())
   );
 
--- Function to deduct credits
+-- Function to deduct credits (atomic — single UPDATE with WHERE guard)
 CREATE OR REPLACE FUNCTION deduct_credits(p_user_id UUID, p_amount INTEGER)
 RETURNS BOOLEAN AS $$
-DECLARE
-  v_remaining INTEGER;
 BEGIN
-  SELECT credits_remaining INTO v_remaining 
-  FROM profiles WHERE id = p_user_id;
-  
-  IF v_remaining >= p_amount THEN
-    UPDATE profiles 
-    SET credits_remaining = credits_remaining - p_amount 
-    WHERE id = p_user_id;
-    RETURN TRUE;
-  ELSE
-    RETURN FALSE;
-  END IF;
+  UPDATE profiles
+  SET credits_remaining = credits_remaining - p_amount,
+      updated_at = NOW()
+  WHERE id = p_user_id
+    AND credits_remaining >= p_amount;
+
+  RETURN FOUND;
 END;
 $$ LANGUAGE plpgsql SECURITY DEFINER;

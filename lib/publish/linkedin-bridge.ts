@@ -1,3 +1,5 @@
+const FETCH_TIMEOUT_MS = 10_000
+
 export interface LinkedInConnection {
     token: string
 }
@@ -14,7 +16,8 @@ export class LinkedInBridge {
             const response = await fetch("https://api.linkedin.com/v2/userinfo", {
                 headers: {
                     "Authorization": `Bearer ${this.config.token}`
-                }
+                },
+                signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
             })
 
             if (response.ok) {

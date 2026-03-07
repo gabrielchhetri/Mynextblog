@@ -7,10 +7,6 @@ import { checkRateLimit } from "@/lib/rate-limit"
 import { CREDIT_COSTS } from "@/lib/pricing"
 import { parseClaudeJSON } from "@/lib/utils/parse-json"
 
-const anthropic = new Anthropic({
-    apiKey: process.env.ANTHROPIC_API_KEY || "",
-})
-
 export const maxDuration = 60
 
 export async function POST(req: NextRequest) {
@@ -20,7 +16,7 @@ export async function POST(req: NextRequest) {
         if (!parsed.success) {
             return NextResponse.json({ error: parsed.error.issues }, { status: 400 })
         }
-        const { topic, researchData, config } = parsed.data
+        const { topic, researchData, config, language } = parsed.data
 
         // Auth check
         const supabase = await createClient()
@@ -50,6 +46,15 @@ export async function POST(req: NextRequest) {
             )
         }
 
+        // Lazy-init Anthropic client (env vars checked at request time, not import time)
+        const apiKey = process.env.ANTHROPIC_API_KEY
+        if (!apiKey) throw new Error("ANTHROPIC_API_KEY is not set")
+        const anthropic = new Anthropic({ apiKey })
+
+        const langInstruction = language && language !== 'en'
+            ? `\n5. **Language**: Write the ENTIRE post in ${language.toUpperCase()} (native quality, not translated).`
+            : ''
+
         const prompt = `You are a world-class ghostwriter for a professional blog.
 Your task is to write a high-quality, engaging blog post about "${topic}" based on the provided research.
 
@@ -68,7 +73,7 @@ Sources: ${JSON.stringify(researchData.sources || [])}
 1. **Structure**: Create a logical flow with an introduction, 3-5 main sections with H2s, a conclusion, and a FAQ section.
 2. **Humanize**: Write in a conversational yet authoritative tone. Avoid "AI-isms".
 3. **Formatting**: Use Markdown for headings, bolding key terms, and lists.
-4. **Citations**: naturally weave in the sources provided.
+4. **Citations**: naturally weave in the sources provided.${langInstruction}
 
 CRITICAL: Return the result as a valid JSON object with this schema:
 {
@@ -117,7 +122,7 @@ CRITICAL: Return the result as a valid JSON object with this schema:
     } catch (error: unknown) {
         console.error("[Draft API] Error:", error)
         return NextResponse.json(
-            { error: "Failed to generate draft", details: error instanceof Error ? error.message : "Unknown error" },
+            { error: "Failed to generate draft. Please try again." },
             { status: 500 }
         )
     }

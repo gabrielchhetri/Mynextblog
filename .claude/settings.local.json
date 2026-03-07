@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run lint)",
+      "Bash(npm run test)",
+      "Bash(npm run build)",
+      "Bash(node -e \"console.log\\(require\\(''zustand/package.json''\\).version\\)\")",
+      "mcp__Claude_Preview__preview_start",
+      "Bash(xargs grep -l \"LanguageSelector\")",
+      "Bash(ls -d \"C:\\\\Users\\\\Gabriel\\\\Desktop\\\\Web Apps\\\\MyNextBlog\\\\app\"/*/)",
+      "Bash(dir /b /ad \"C:\\\\Users\\\\Gabriel\\\\Desktop\\\\Web Apps\\\\MyNextBlog\\\\app\")",
+      "Bash(ls -d \"C:\\\\Users\\\\Gabriel\\\\Desktop\\\\Web Apps\\\\MyNextBlog\\\\app\\\\auth\"/*/)",
+      "Bash(ls -d \"C:\\\\Users\\\\Gabriel\\\\Desktop\\\\Web Apps\\\\MyNextBlog\\\\app\\\\dashboard\"/*/)",
+      "WebFetch(domain:stitch.withgoogle.com)"
+    ]
+  }
+}

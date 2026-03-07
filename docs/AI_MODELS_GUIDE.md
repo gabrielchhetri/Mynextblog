@@ -14,7 +14,7 @@ The actual model routing is enforced in `lib/ai/anthropic.ts` (primary) and `lib
 - **Provider:** Anthropic
 - **Purpose:** Long-form blog post generation
 - **Model ID:** `claude-sonnet-4-6`
-- **Tokens:** Up to 4,096 output tokens per post
+- **Tokens:** Up to 4,000 output tokens per post
 - **Features:**
   - Best-in-class long-form writing quality
   - 200K token context window
@@ -42,10 +42,10 @@ The actual model routing is enforced in `lib/ai/anthropic.ts` (primary) and `lib
 
 ## Fallback Model (Google Gemini — Used Only When Primary Fails)
 
-### Gemini 2.0 Flash — Universal Fallback
+### Gemini 2.5 Flash — Universal Fallback
 - **Provider:** Google
 - **Purpose:** Fallback for research, content writing, and SEO when Anthropic is unavailable
-- **Model ID:** `gemini-2.0-flash`
+- **Model ID:** `gemini-2.5-flash`
 - **Activation triggers:**
   - Anthropic API returns a 5xx error or network timeout
   - Anthropic returns 429 (rate limit) or 529 (overloaded)
@@ -86,9 +86,10 @@ The actual model routing is enforced in `lib/ai/anthropic.ts` (primary) and `lib
 
 | Task | Primary | Fallback | File |
 |------|---------|----------|------|
-| Topic Research | Claude Haiku 4.5 | Gemini 2.0 Flash | `anthropic.ts` → `gemini.ts` |
-| Blog Writing | Claude Sonnet 4.6 | Gemini 2.0 Flash | `anthropic.ts` → `gemini.ts` |
-| SEO / Meta Tags | Claude Haiku 4.5 | Gemini 2.0 Flash | `anthropic.ts` → `gemini.ts` |
+| Topic Research | Claude Haiku 4.5 | Gemini 2.5 Flash | `anthropic.ts` → `gemini.ts` |
+| Blog Writing | Claude Sonnet 4.6 | Gemini 2.5 Flash | `anthropic.ts` → `gemini.ts` |
+| SEO / Meta Tags | Claude Haiku 4.5 | Gemini 2.5 Flash | `anthropic.ts` → `gemini.ts` |
+| Content Refresh/Audit | Gemini 2.5 Flash | — | `gemini.ts` (primary, free) |
 | Image Prompts | Claude Haiku 4.5 | — | `anthropic.ts` |
 | Image Generation | FLUX (tier-matched) | SDXL | `replicate.ts` |
 | Text-in-Image | Ideogram v2 | — | `replicate.ts` |
@@ -128,7 +129,7 @@ The actual model routing is enforced in `lib/ai/anthropic.ts` (primary) and `lib
 |-------|-------|---------|------|------|
 | Claude Sonnet 4.6 | Fast | ⭐⭐⭐⭐⭐ | Medium | Primary — content writing |
 | Claude Haiku 4.5 | Fastest | ⭐⭐⭐⭐ | Lowest | Primary — research, SEO |
-| Gemini 2.0 Flash | Fast | ⭐⭐⭐⭐ | Low | Fallback — all tasks |
+| Gemini 2.5 Flash | Fast | ⭐⭐⭐⭐ | Low | Fallback — all tasks |
 | FLUX Schnell | 1–4s | ⭐⭐⭐⭐ | Lowest | Starter image gen |
 | FLUX Dev | 3–10s | ⭐⭐⭐⭐⭐ | Low | Pro image gen |
 | FLUX Pro | 10–20s | ⭐⭐⭐⭐⭐ | Medium | Agency image gen |
@@ -140,7 +141,7 @@ The actual model routing is enforced in `lib/ai/anthropic.ts` (primary) and `lib
 
 ```
 ANTHROPIC_API_KEY=    # Required — Claude Sonnet 4.6 + Haiku 4.5 (primary)
-GEMINI_API_KEY=       # Required — Gemini 2.0 Flash (fallback)
+GEMINI_API_KEY=       # Required — Gemini 2.5 Flash (fallback)
 REPLICATE_API_TOKEN=  # Required — FLUX + Ideogram (image generation)
 ```
 
