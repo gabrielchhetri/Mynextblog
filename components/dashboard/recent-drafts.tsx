@@ -31,9 +31,9 @@ export function RecentDrafts({ drafts, isLoading, onDelete }: RecentDraftsProps)
     }))
 
     return (
-        <Card className="border-white/6 bg-white/3 backdrop-blur-xl shadow-sm overflow-hidden">
-            <div className="p-4 border-b border-border flex items-center justify-between">
-                <h3 className="text-sm font-display font-black text-ink">Recent Posts</h3>
+        <Card className="border-white/[0.06] bg-white/[0.03] backdrop-blur-xl overflow-hidden">
+            <div className="p-4 border-b border-white/[0.06] flex items-center justify-between">
+                <h3 className="text-sm font-display font-bold text-ink">Recent Posts</h3>
                 <Button variant="outline" size="sm" className="h-8 text-[11px] font-bold" onClick={() => router.push('/dashboard/content')}>
                     View All
                 </Button>
@@ -42,11 +42,11 @@ export function RecentDrafts({ drafts, isLoading, onDelete }: RecentDraftsProps)
                 <div className="overflow-x-auto">
                     <table className="w-full text-left border-collapse">
                         <thead>
-                            <tr className="border-b border-border bg-bg/50">
-                                <th className="px-5 py-3 text-[10px] font-mono font-bold uppercase tracking-wider text-ink-muted">Title</th>
-                                <th className="px-5 py-3 text-[10px] font-mono font-bold uppercase tracking-wider text-ink-muted">Status</th>
-                                <th className="px-5 py-3 text-[10px] font-mono font-bold uppercase tracking-wider text-ink-muted text-center">Credits</th>
-                                <th className="px-5 py-3 text-[10px] font-mono font-bold uppercase tracking-wider text-ink-muted text-right">Words</th>
+                            <tr className="border-b border-white/[0.04] bg-white/[0.02]">
+                                <th className="px-5 py-3 text-[10px] font-mono font-medium uppercase tracking-wider text-white/35">Title</th>
+                                <th className="px-5 py-3 text-[10px] font-mono font-medium uppercase tracking-wider text-white/35">Status</th>
+                                <th className="px-5 py-3 text-[10px] font-mono font-medium uppercase tracking-wider text-white/35 text-center">Credits</th>
+                                <th className="px-5 py-3 text-[10px] font-mono font-medium uppercase tracking-wider text-white/35 text-right">Words</th>
                                 <th className="w-10"></th>
                             </tr>
                         </thead>
@@ -105,7 +105,7 @@ export function RecentDrafts({ drafts, isLoading, onDelete }: RecentDraftsProps)
                                         </div>
                                     </td>
                                     <td className="px-5 py-4">
-                                        <span className={`text-[10px] font-mono font-bold uppercase tracking-widest px-2 py-0.5 rounded ${draft.status === 'published' ? 'bg-teal-dim text-teal' : 'bg-gold-dim text-gold'
+                                        <span className={`text-[10px] font-mono font-bold uppercase tracking-widest px-2 py-0.5 rounded-md ${draft.status === 'published' ? 'bg-teal/10 text-teal' : 'bg-amber-400/10 text-amber-400'
                                             }`}>
                                             {draft.status}
                                         </span>

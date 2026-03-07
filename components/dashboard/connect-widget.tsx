@@ -90,10 +90,10 @@ export function ConnectWidget() {
         PLATFORM_CONFIG[platform?.toLowerCase()] || PLATFORM_CONFIG.default
 
     return (
-        <Card className="border-white/6 bg-white/3 backdrop-blur-xl shadow-sm overflow-hidden">
+        <Card className="border-white/[0.06] bg-white/[0.03] backdrop-blur-xl overflow-hidden">
             {/* Header */}
-            <div className="p-4 border-b border-border flex items-center justify-between">
-                <h3 className="text-sm font-display font-black text-ink">Connections</h3>
+            <div className="p-4 border-b border-white/[0.06] flex items-center justify-between">
+                <h3 className="text-sm font-display font-bold text-ink">Connections</h3>
                 <Button
                     variant="ghost"
                     size="icon"
@@ -175,9 +175,9 @@ export function ConnectWidget() {
 
                                     {/* Status */}
                                     <div className="flex items-center gap-1.5 shrink-0">
-                                        <div className={`flex items-center gap-1 text-[9px] font-mono font-black uppercase tracking-wider px-2 py-0.5 rounded-full ${isActive
-                                                ? 'text-teal bg-teal/10 border border-teal/20'
-                                                : 'text-ink-muted bg-bg border border-border'
+                                        <div className={`flex items-center gap-1 text-[9px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-md ${isActive
+                                                ? 'text-teal bg-teal/10 border border-teal/15'
+                                                : 'text-white/30 bg-white/[0.04] border border-white/[0.06]'
                                             }`}>
                                             {isActive
                                                 ? <Wifi className="h-2.5 w-2.5" />

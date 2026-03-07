@@ -4,7 +4,7 @@ import { createClient } from "@/lib/supabase-client"
 import { useRouter } from "next/navigation"
 import { useEffect, useState } from "react"
 import { motion } from "framer-motion"
-import { LayoutDashboard, FileText, Sparkles, MessageSquare, Megaphone, Share2, BarChart3, Settings, LogOut, Search, User, CreditCard, ChevronDown, Plus, Moon, Sun, Menu, X, Calendar } from "lucide-react"
+import { FileText, Plus } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 import { StatsOverview } from "@/components/dashboard/stats-overview"
@@ -100,16 +100,16 @@ export default function DashboardPage() {
             {/* Header Section */}
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
-                    <h1 className="text-2xl font-display font-black tracking-tight text-ink">
-                        {greeting}, <span className="text-primary">{displayName}</span>
+                    <h1 className="text-2xl font-display font-bold tracking-tight text-ink">
+                        {greeting}, <span className="text-violet">{displayName}</span>
                     </h1>
-                    <p className="text-sm font-medium text-ink-muted">
+                    <p className="text-sm text-white/40">
                         Manage your content and campaigns across all workspaces.
                     </p>
                 </div>
                 <Button
                     size="lg"
-                    className="h-11 px-6 rounded-xl bg-primary hover:bg-primary/90 text-white font-bold shadow-lg shadow-primary/20 transition-all active:scale-95 gap-2"
+                    className="h-11 px-6 rounded-xl bg-violet hover:bg-violet/90 text-white font-semibold shadow-lg shadow-violet/20 transition-all active:scale-[0.98] gap-2"
                     onClick={() => router.push("/dashboard/new")}
                 >
                     <Plus className="h-4 w-4" />
@@ -130,9 +130,9 @@ export default function DashboardPage() {
                 {/* Right Column: Widgets */}
                 <div className="space-y-8">
                     <QuickActions />
-                    <div className="bg-white/3 backdrop-blur-xl border border-white/6 rounded-2xl overflow-hidden">
-                        <div className="p-5 border-b border-border">
-                            <h3 className="text-sm font-display font-black text-ink">Workspaces</h3>
+                    <div className="bg-white/[0.03] backdrop-blur-xl border border-white/[0.06] rounded-2xl overflow-hidden">
+                        <div className="p-5 border-b border-white/[0.06]">
+                            <h3 className="text-sm font-display font-bold text-ink">Workspaces</h3>
                         </div>
                         <div className="p-3">
                             <WorkspacesWidget />

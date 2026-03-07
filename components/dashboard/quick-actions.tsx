@@ -77,16 +77,16 @@ export function QuickActions() {
     }
 
     return (
-        <Card className="border-white/6 bg-white/3 backdrop-blur-xl shadow-sm overflow-hidden">
-            <div className="p-4 border-b border-border flex items-center justify-between">
-                <h3 className="text-sm font-display font-black text-ink">Quick Generate</h3>
+        <Card className="border-white/[0.06] bg-white/[0.03] backdrop-blur-xl overflow-hidden">
+            <div className="p-4 border-b border-white/[0.06] flex items-center justify-between">
+                <h3 className="text-sm font-display font-bold text-ink">Quick Generate</h3>
                 <Sparkles className="h-4 w-4 text-primary" />
             </div>
             <CardContent className="p-5 space-y-6">
                 <div className="relative group">
                     <Input
                         placeholder="What's your post about?"
-                        className="h-12 pr-12 text-sm bg-bg border-border focus-visible:ring-primary/20 rounded-xl"
+                        className="h-12 pr-12 text-sm bg-white/[0.03] border-white/[0.06] focus-visible:ring-violet/20 rounded-xl"
                         value={topic}
                         onChange={(e) => setTopic(e.target.value)}
                         onKeyDown={handleKeyDown}
@@ -102,7 +102,7 @@ export function QuickActions() {
 
                 <div className="space-y-3">
                     <div className="flex items-center justify-between">
-                        <p className="text-[10px] font-mono font-bold uppercase tracking-wider text-ink-muted">
+                        <p className="text-[10px] font-mono font-medium uppercase tracking-wider text-white/35">
                             Hot topics this week
                         </p>
                         <button
@@ -131,7 +131,7 @@ export function QuickActions() {
                                     onClick={() => handleTopicClick(t)}
                                     whileHover={{ scale: 1.05 }}
                                     whileTap={{ scale: 0.95 }}
-                                    className="px-2.5 py-1 rounded-md bg-bg border border-border text-[10px] font-bold text-ink-muted hover:border-primary/30 hover:text-primary transition-colors"
+                                    className="px-2.5 py-1 rounded-md bg-white/[0.03] border border-white/[0.06] text-[10px] font-bold text-white/50 hover:border-violet/20 hover:text-violet transition-colors"
                                 >
                                     {t}
                                 </motion.button>

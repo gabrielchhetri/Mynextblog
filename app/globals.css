@@ -10,63 +10,65 @@
   --ink-muted: #7A8099;
   --ink-faint: #4A4F60;
 
-  /* Surfaces — dark backgrounds */
-  --bg: #08090D;
-  --surface: #0F1219;
-  --surface-2: #161A24;
-  --surface-3: #1C2030;
+  /* Surfaces — blue-black dark backgrounds */
+  --bg: #0A0A12;
+  --surface: #10111A;
+  --surface-2: #171926;
+  --surface-3: #1E2033;
   --white: #FDFCFA;
-  --background: #08090D;
+  --background: #0A0A12;
   --foreground: #E8EAF0;
 
   /* Popover/Dropdown/Card backgrounds */
-  --popover: #0F1219;
+  --popover: #10111A;
   --popover-foreground: #E8EAF0;
-  --card: #0F1219;
+  --card: #10111A;
   --card-foreground: #E8EAF0;
 
   /* Sidebar — harmonized with main dark bg */
-  --sidebar-bg: #08090D;
-  --sidebar-2: #0F1219;
+  --sidebar-bg: #0A0A12;
+  --sidebar-2: #10111A;
   --sidebar-border: rgba(255, 255, 255, 0.07);
   --sidebar-text: rgba(255, 255, 255, 0.55);
   --sidebar-active: rgba(255, 255, 255, 0.95);
   --sidebar-w: 224px;
   --topbar-h: 56px;
 
-  /* Accents — brighter for dark bg contrast */
-  --red: #EF4444;
-  --red-dim: rgba(239, 68, 68, 0.15);
-  --red-light: rgba(239, 68, 68, 0.10);
-
-  --gold: #F59E0B;
-  --gold-dim: rgba(245, 158, 11, 0.15);
-  --gold-light: rgba(245, 158, 11, 0.10);
+  /* Accents — Aurora theme: violet primary + teal accent */
+  --violet: #8B5CF6;
+  --violet-dim: rgba(139, 92, 246, 0.15);
+  --violet-light: rgba(139, 92, 246, 0.10);
 
   --teal: #14B8A6;
   --teal-dim: rgba(20, 184, 166, 0.15);
   --teal-light: rgba(20, 184, 166, 0.10);
 
-  --green: #22C55E;
-  --blue: #3B82F6;
-  --blue-dim: rgba(59, 130, 246, 0.12);
+  --gold: #F59E0B;
+  --gold-dim: rgba(245, 158, 11, 0.15);
+  --gold-light: rgba(245, 158, 11, 0.10);
 
-  /* Semantic Mappings */
-  --primary: var(--red);
+  --green: #10B981;
+  --sky: #38BDF8;
+  --sky-dim: rgba(56, 189, 248, 0.12);
+  --rose: #F43F5E;
+  --rose-dim: rgba(244, 63, 94, 0.15);
+
+  /* Semantic Mappings — Aurora */
+  --primary: var(--violet);
   --primary-foreground: #FFFFFF;
   --secondary: var(--surface-2);
   --secondary-foreground: var(--ink);
   --muted: var(--surface);
   --muted-foreground: var(--ink-muted);
-  --accent: var(--surface-2);
-  --accent-foreground: var(--ink);
-  --destructive: #EF4444;
+  --accent: var(--teal);
+  --accent-foreground: #FFFFFF;
+  --destructive: var(--rose);
   --destructive-foreground: #FFFFFF;
 
   --border: rgba(255, 255, 255, 0.08);
   --border-dk: rgba(255, 255, 255, 0.12);
   --input: var(--surface-2);
-  --ring: var(--red);
+  --ring: var(--violet);
 
   /* Typography — fallback stacks (font variables injected by next/font) */
   --font-display: 'Syne', sans-serif;
@@ -90,7 +92,7 @@
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
 
-  --color-primary: var(--red);
+  --color-primary: var(--violet);
   --color-primary-foreground: #FFFFFF;
 
   --color-secondary: var(--surface-2);
@@ -102,12 +104,19 @@
   --color-accent: var(--teal);
   --color-accent-foreground: #FFFFFF;
 
-  --color-success: var(--teal);
-  --color-warning: var(--gold);
+  --color-destructive: var(--rose);
+  --color-destructive-foreground: #FFFFFF;
 
-  --color-red: var(--red);
+  --color-success: var(--green);
+  --color-warning: var(--gold);
+  --color-info: var(--sky);
+
+  --color-violet: var(--violet);
   --color-teal: var(--teal);
   --color-gold: var(--gold);
+  --color-green: var(--green);
+  --color-sky: var(--sky);
+  --color-rose: var(--rose);
   --color-ink: var(--ink);
   --color-ink-soft: var(--ink-soft);
   --color-surface: var(--surface);
@@ -115,7 +124,7 @@
 
   --color-border: var(--border);
   --color-input: var(--surface-2);
-  --color-ring: var(--red);
+  --color-ring: var(--violet);
 
   --font-sans: var(--font-body);
   --font-display: 'Syne', sans-serif;
@@ -131,12 +140,12 @@
 
   --color-sidebar: var(--sidebar-bg);
   --color-sidebar-foreground: var(--sidebar-active);
-  --color-sidebar-primary: var(--red);
+  --color-sidebar-primary: var(--violet);
   --color-sidebar-primary-foreground: #FFFFFF;
   --color-sidebar-accent: var(--sidebar-2);
   --color-sidebar-accent-foreground: var(--sidebar-active);
   --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--red);
+  --color-sidebar-ring: var(--violet);
 }
 
 html {
@@ -181,27 +190,27 @@ body {
 
   /* Glassmorphism — dark mode frosted glass cards */
   .glass {
-    background: rgba(15, 18, 25, 0.5);
+    background: rgba(16, 17, 26, 0.5);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     border: 1px solid rgba(255, 255, 255, 0.06);
   }
 
   .glass-hover:hover {
-    background: rgba(15, 18, 25, 0.7);
+    background: rgba(16, 17, 26, 0.7);
     border-color: rgba(255, 255, 255, 0.1);
   }
 
   .glass-card {
-    background: rgba(15, 18, 25, 0.6);
+    background: rgba(16, 17, 26, 0.6);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     border: 1px solid rgba(255, 255, 255, 0.06);
   }
 
-  /* Glow effects */
-  .glow-red {
-    box-shadow: 0 0 40px -10px rgba(239, 68, 68, 0.3);
+  /* Glow effects — Aurora theme */
+  .glow-violet {
+    box-shadow: 0 0 40px -10px rgba(139, 92, 246, 0.3);
   }
 
   .glow-teal {
@@ -209,7 +218,24 @@ body {
   }
 
   .glow-primary {
-    box-shadow: 0 0 60px -15px rgba(239, 68, 68, 0.25);
+    box-shadow: 0 0 60px -15px rgba(139, 92, 246, 0.25);
+  }
+
+  /* Legacy aliases */
+  .glow-red {
+    box-shadow: 0 0 40px -10px rgba(244, 63, 94, 0.3);
+  }
+
+  .glow-blue {
+    box-shadow: 0 0 40px -10px rgba(56, 189, 248, 0.3);
+  }
+
+  .glow-emerald {
+    box-shadow: 0 0 40px -10px rgba(16, 185, 129, 0.3);
+  }
+
+  .glow-gold {
+    box-shadow: 0 0 40px -10px rgba(245, 158, 11, 0.3);
   }
 }
 
@@ -242,7 +268,7 @@ body {
 }
 
 .ProseMirror blockquote {
-  border-left-color: var(--red);
+  border-left-color: var(--violet);
   color: var(--ink-muted);
 }
 
