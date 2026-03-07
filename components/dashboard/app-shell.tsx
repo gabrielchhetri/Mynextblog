@@ -138,7 +138,7 @@ export function DashboardAppShell({ children }: { children: React.ReactNode }) {
     return (
         <TooltipProvider>
             <WorkspaceProvider>
-                <div className="min-h-screen bg-bg flex dashboard-theme">
+                <div className="min-h-screen bg-bg flex">
                     {/* Desktop Sidebar */}
                     <motion.aside
                         initial={false}

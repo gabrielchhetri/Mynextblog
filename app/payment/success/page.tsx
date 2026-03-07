@@ -105,8 +105,7 @@ export default function PaymentSuccessPage() {
                         <div className="space-y-3">
                             <Button
                                 onClick={() => router.push('/dashboard/new')}
-                                className="w-full h-12 font-bold"
-                                style={{ background: '#E8321A' }}
+                                className="w-full h-12 font-bold bg-primary"
                             >
                                 Generate Your First Post
                                 <ArrowRight className="ml-2 h-4 w-4" />

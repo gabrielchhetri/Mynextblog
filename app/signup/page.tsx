@@ -79,8 +79,7 @@ function SignupForm() {
     return (
         <div className="flex min-h-screen w-full">
             {/* Left Panel: Visual/Benefits */}
-            <div className="hidden lg:flex w-1/2 relative items-center justify-center overflow-hidden p-12"
-                style={{ backgroundColor: '#0F1219' }}>
+            <div className="hidden lg:flex w-1/2 relative items-center justify-center overflow-hidden p-12 bg-surface">
 
                 {/* Subtle grid */}
                 <div className="absolute inset-0 opacity-10"
@@ -91,13 +90,11 @@ function SignupForm() {
                 />
 
                 {/* Brand red glow, bottom left */}
-                <div className="absolute bottom-0 left-0 w-[500px] h-[500px] rounded-full blur-[120px] opacity-20 pointer-events-none"
-                    style={{ background: '#E8321A', transform: 'translate(-30%, 30%)' }}
+                <div className="absolute bottom-0 left-0 w-[500px] h-[500px] rounded-full blur-[120px] opacity-20 pointer-events-none bg-primary -translate-x-[30%] translate-y-[30%]"
                 />
 
                 {/* Subtle second glow: top right */}
-                <div className="absolute top-0 right-0 w-64 h-64 rounded-full blur-[80px] opacity-10 pointer-events-none"
-                    style={{ background: '#E8321A', transform: 'translate(30%, -30%)' }}
+                <div className="absolute top-0 right-0 w-64 h-64 rounded-full blur-[80px] opacity-10 pointer-events-none bg-primary translate-x-[30%] -translate-y-[30%]"
                 />
 
                 <motion.div
@@ -107,21 +104,16 @@ function SignupForm() {
                     className="relative z-10 max-w-lg space-y-8"
                 >
                     {/* Badge */}
-                    <div className="inline-flex items-center rounded-full px-3 py-1 text-sm"
-                        style={{
-                            border: '1px solid rgba(232,50,26,0.3)',
-                            background: 'rgba(232,50,26,0.1)',
-                            color: '#FF8070'
-                        }}>
+                    <div className="inline-flex items-center rounded-full px-3 py-1 text-sm border border-primary/30 bg-primary/10 text-primary">
                         <Sparkles className="mr-2 h-3.5 w-3.5" />
                         $1 Pro Trial (Limited LTD Access)
                     </div>
 
                     {/* Headline */}
-                    <h2 className="font-black tracking-tighter leading-none"
-                        style={{ fontSize: 'clamp(3rem, 6vw, 5rem)', color: '#FFFFFF' }}>
+                    <h2 className="font-black tracking-tighter leading-none text-ink"
+                        style={{ fontSize: 'clamp(3rem, 6vw, 5rem)' }}>
                         Autonomous Blogging in{' '}
-                        <span style={{ color: '#E8321A' }}>6 Native</span>{' '}
+                        <span className="text-primary">6 Native</span>{' '}
                         Languages.
                     </h2>
 
@@ -138,12 +130,10 @@ function SignupForm() {
                                 initial={{ opacity: 0, x: -20 }}
                                 animate={{ opacity: 1, x: 0 }}
                                 transition={{ delay: 0.4 + i * 0.1 }}
-                                className="flex items-center gap-3"
-                                style={{ color: 'rgba(255,255,255,0.7)' }}
+                                className="flex items-center gap-3 text-ink-soft"
                             >
-                                <div className="h-5 w-5 rounded-full flex items-center justify-center flex-shrink-0"
-                                    style={{ background: 'rgba(232,50,26,0.15)', border: '1px solid rgba(232,50,26,0.3)' }}>
-                                    <Check className="h-3 w-3" style={{ color: '#E8321A' }} />
+                                <div className="h-5 w-5 rounded-full flex items-center justify-center flex-shrink-0 bg-primary/15 border border-primary/30">
+                                    <Check className="h-3 w-3 text-primary" />
                                 </div>
                                 <span className="text-sm font-medium">{item}</span>
                             </motion.li>
@@ -151,7 +141,7 @@ function SignupForm() {
                     </ul>
 
                     {/* Bottom credit note */}
-                    <p className="text-xs pt-4" style={{ color: 'rgba(255,255,255,0.3)' }}>
+                    <p className="text-xs pt-4 text-ink-soft/50">
                         Join 500+ bloggers already publishing with MyNextBlog
                     </p>
                 </motion.div>

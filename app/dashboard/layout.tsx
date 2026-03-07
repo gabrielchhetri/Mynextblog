@@ -18,7 +18,7 @@ export default async function DashboardLayout({
 
     return (
         <DashboardProvider>
-            <div className="dashboard-theme min-h-screen">
+            <div className="min-h-screen">
                 <DashboardAppShell>
                     {children}
                 </DashboardAppShell>

@@ -249,7 +249,7 @@ export function Step2Research() {
 
                     {/* Right: Live Preview */}
                     <div className="md:col-span-3 p-8 relative flex flex-col">
-                        <div className="absolute inset-0 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px] opacity-[0.2] dark:opacity-[0.1]" />
+                        <div className="absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.08)_1px,transparent_1px)] [background-size:16px_16px] opacity-30" />
 
                         <div className="relative z-10 flex-1 flex flex-col">
                             <div className="flex items-center justify-between mb-6">

@@ -77,6 +77,22 @@ export const AI_MODELS = {
             description: "Stable Diffusion XL fallback",
         },
     },
+
+    // Imagen 4 — Developer tool for generating production assets
+    imagen: {
+        standard: {
+            model: "imagen-4.0-generate-001",
+            cost: 0.04,
+            speed: "5-15s",
+            description: "Imagen 4 standard quality",
+        },
+        fast: {
+            model: "imagen-4.0-fast-generate-001",
+            cost: 0.02,
+            speed: "2-5s",
+            description: "Imagen 4 fast generation",
+        },
+    },
 }
 
 export type UserTier = 'free' | 'starter' | 'pro' | 'agency'

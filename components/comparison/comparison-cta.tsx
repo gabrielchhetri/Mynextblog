@@ -14,8 +14,7 @@ export function ComparisonCTA() {
                 <Link href="/dashboard">
                     <Button
                         size="lg"
-                        className="h-14 px-8 text-lg font-bold"
-                        style={{ background: '#E8321A' }}
+                        className="h-14 px-8 text-lg font-bold bg-primary"
                     >
                         Start Free Trial →
                     </Button>

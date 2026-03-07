@@ -35,8 +35,8 @@ const activities = [
         action: "Updated Profile Settings",
         time: "Yesterday",
         icon: Settings,
-        color: "text-gray-500 bg-gray-500/10",
-        border: "border-gray-200 dark:border-gray-800"
+        color: "text-muted-foreground bg-muted",
+        border: "border-border"
     },
 ]
 

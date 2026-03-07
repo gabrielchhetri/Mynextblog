@@ -73,6 +73,15 @@ export const publishSchema = z.object({
 
 
 
+// ── Imagen 4 (developer tool — production asset generation) ─────────────────
+export const imagenSchema = z.object({
+  prompt: z.string().min(5, 'Prompt too short').max(2000, 'Prompt too long'),
+  aspectRatio: z.enum(['1:1', '16:9', '9:16', '4:3', '3:4']).default('16:9'),
+  numberOfImages: z.number().int().min(1).max(4).default(1),
+  negativePrompt: z.string().max(1000).optional(),
+  model: z.enum(['standard', 'fast']).default('standard'),
+})
+
 export const imageGenerationSchema = z.object({
   blogTitle: z.string().min(1, 'Blog title is required').max(300, 'Title too long'),
   blogExcerpt: z.string().min(1, 'Blog excerpt is required').max(2000, 'Excerpt too long'),

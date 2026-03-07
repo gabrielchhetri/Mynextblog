@@ -114,10 +114,9 @@ export function OnboardingModal({
             <div className="flex flex-col items-center text-center space-y-6 py-4">
                 {/* Icon */}
                 <div
-                    className="h-16 w-16 rounded-2xl flex items-center justify-center"
-                    style={{ background: "rgba(232,50,26,0.12)", border: "1px solid rgba(232,50,26,0.2)" }}
+                    className="h-16 w-16 rounded-2xl flex items-center justify-center bg-primary/12 border border-primary/20"
                 >
-                    <Sparkles className="h-8 w-8" style={{ color: "#E8321A" }} />
+                    <Sparkles className="h-8 w-8 text-primary" />
                 </div>
 
                 <div className="space-y-2">
@@ -132,17 +131,12 @@ export function OnboardingModal({
 
                 {/* Credit reminder */}
                 <div
-                    className="w-full rounded-xl px-4 py-3 flex items-center gap-3 text-left"
-                    style={{
-                        background: "rgba(42,183,160,0.08)",
-                        border: "1px solid rgba(42,183,160,0.2)",
-                    }}
+                    className="w-full rounded-xl px-4 py-3 flex items-center gap-3 text-left bg-teal/[0.08] border border-teal/20"
                 >
                     <div
-                        className="h-8 w-8 rounded-lg flex items-center justify-center shrink-0"
-                        style={{ background: "rgba(42,183,160,0.15)" }}
+                        className="h-8 w-8 rounded-lg flex items-center justify-center shrink-0 bg-teal/15"
                     >
-                        <Check className="h-4 w-4" style={{ color: "#2AB7A0" }} />
+                        <Check className="h-4 w-4 text-teal" />
                     </div>
                     <div>
                         <p className="text-xs font-bold text-ink">17 credits ready to use</p>
@@ -157,8 +151,7 @@ export function OnboardingModal({
                         Skip for now
                     </Button>
                     <Button
-                        className="flex-1 gap-2 font-bold"
-                        style={{ background: "#E8321A" }}
+                        className="flex-1 gap-2 font-bold bg-primary"
                         onClick={() => setStep(1)}
                     >
                         Let&apos;s start <ArrowRight className="h-4 w-4" />
@@ -191,22 +184,16 @@ export function OnboardingModal({
                                 <RadioGroupItem value={type.id} id={type.id} className="peer sr-only" />
                                 <Label
                                     htmlFor={type.id}
-                                    className="flex items-center justify-between p-3 rounded-xl cursor-pointer transition-all text-sm font-medium"
-                                    style={{
-                                        border: isSelected
-                                            ? "1.5px solid #E8321A"
-                                            : "1.5px solid var(--border)",
-                                        background: isSelected
-                                            ? "rgba(232,50,26,0.06)"
-                                            : "transparent",
-                                        color: isSelected ? "#E8321A" : "var(--ink)",
-                                    }}
+                                    className={`flex items-center justify-between p-3 rounded-xl cursor-pointer transition-all text-sm font-medium border-[1.5px] ${
+                                        isSelected
+                                            ? "border-primary bg-primary/[0.06] text-primary"
+                                            : "border-border bg-transparent text-ink"
+                                    }`}
                                 >
                                     {type.label}
                                     {isSelected && (
                                         <div
-                                            className="h-4 w-4 rounded-full flex items-center justify-center shrink-0"
-                                            style={{ background: "#E8321A" }}
+                                            className="h-4 w-4 rounded-full flex items-center justify-center shrink-0 bg-primary"
                                         >
                                             <Check className="h-2.5 w-2.5 text-white" strokeWidth={3} />
                                         </div>
@@ -258,16 +245,11 @@ export function OnboardingModal({
                                     key={freq.id}
                                     type="button"
                                     onClick={() => setData({ ...data, publishFrequency: freq.id })}
-                                    className="text-center py-2.5 px-1 rounded-xl text-xs font-bold transition-all"
-                                    style={{
-                                        border: isSelected
-                                            ? "1.5px solid #E8321A"
-                                            : "1.5px solid var(--border)",
-                                        background: isSelected
-                                            ? "rgba(232,50,26,0.06)"
-                                            : "transparent",
-                                        color: isSelected ? "#E8321A" : "var(--ink-muted)",
-                                    }}
+                                    className={`text-center py-2.5 px-1 rounded-xl text-xs font-bold transition-all border-[1.5px] ${
+                                        isSelected
+                                            ? "border-primary bg-primary/[0.06] text-primary"
+                                            : "border-border bg-transparent text-ink-muted"
+                                    }`}
                                 >
                                     {freq.label}
                                 </button>
@@ -296,30 +278,27 @@ export function OnboardingModal({
                                     onClick={() =>
                                         setData({ ...data, primaryChallenge: chal.id })
                                     }
-                                    className="w-full flex items-center gap-3 p-3 rounded-xl text-left transition-all"
-                                    style={{
-                                        border: isSelected
-                                            ? "1.5px solid #E8321A"
-                                            : "1.5px solid var(--border)",
-                                        background: isSelected
-                                            ? "rgba(232,50,26,0.06)"
-                                            : "transparent",
-                                    }}
+                                    className={`w-full flex items-center gap-3 p-3 rounded-xl text-left transition-all border-[1.5px] ${
+                                        isSelected
+                                            ? "border-primary bg-primary/[0.06]"
+                                            : "border-border bg-transparent"
+                                    }`}
                                 >
                                     <div
-                                        className="h-4 w-4 rounded-full border flex items-center justify-center shrink-0 transition-all"
-                                        style={{
-                                            borderColor: isSelected ? "#E8321A" : "var(--border)",
-                                            background: isSelected ? "#E8321A" : "transparent",
-                                        }}
+                                        className={`h-4 w-4 rounded-full border flex items-center justify-center shrink-0 transition-all ${
+                                            isSelected
+                                                ? "border-primary bg-primary"
+                                                : "border-border bg-transparent"
+                                        }`}
                                     >
                                         {isSelected && (
                                             <Check className="h-2.5 w-2.5 text-white" strokeWidth={3} />
                                         )}
                                     </div>
                                     <span
-                                        className="text-sm font-medium"
-                                        style={{ color: isSelected ? "#E8321A" : "var(--ink)" }}
+                                        className={`text-sm font-medium ${
+                                            isSelected ? "text-primary" : "text-ink"
+                                        }`}
                                     >
                                         {chal.label}
                                     </span>
@@ -348,8 +327,7 @@ export function OnboardingModal({
                 {/* Progress bar */}
                 <div className="h-1 w-full bg-border">
                     <motion.div
-                        className="h-full rounded-full"
-                        style={{ background: "#E8321A" }}
+                        className="h-full rounded-full bg-primary"
                         initial={{ width: "0%" }}
                         animate={{ width: `${(step / (TOTAL_STEPS - 1)) * 100}%` }}
                         transition={{ duration: 0.3, ease: "easeOut" }}
@@ -367,14 +345,9 @@ export function OnboardingModal({
                             {Array.from({ length: TOTAL_STEPS - 1 }).map((_, i) => (
                                 <div
                                     key={i}
-                                    className="h-1.5 rounded-full transition-all duration-300"
-                                    style={{
-                                        width: i + 1 === step ? "20px" : "6px",
-                                        background:
-                                            i + 1 <= step
-                                                ? "#E8321A"
-                                                : "var(--border)",
-                                    }}
+                                    className={`h-1.5 rounded-full transition-all duration-300 ${
+                                        i + 1 <= step ? "bg-primary" : "bg-border"
+                                    } ${i + 1 === step ? "w-5" : "w-1.5"}`}
                                 />
                             ))}
                         </div>
@@ -423,8 +396,7 @@ export function OnboardingModal({
                             </Button>
                             <Button
                                 size="sm"
-                                className="h-9 font-bold gap-1.5 px-5"
-                                style={{ background: "#E8321A" }}
+                                className="h-9 font-bold gap-1.5 px-5 bg-primary"
                                 onClick={handleNext}
                                 disabled={!canAdvance || isSaving}
                             >

@@ -82,8 +82,7 @@ export function AlternativeComparison({
                             {option.is_recommended && (
                                 <Link href="/dashboard">
                                     <Button
-                                        className="w-full font-bold"
-                                        style={{ background: '#E8321A' }}
+                                        className="w-full font-bold bg-primary"
                                     >
                                         Try MyNextBlog Free
                                     </Button>

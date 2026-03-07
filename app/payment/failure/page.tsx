@@ -67,8 +67,7 @@ function PaymentFailureContent() {
                         <div className="space-y-3">
                             <Button
                                 onClick={() => router.push('/dashboard')}
-                                className="w-full h-12 font-bold"
-                                style={{ background: '#E8321A' }}
+                                className="w-full h-12 font-bold bg-primary"
                             >
                                 <RefreshCw className="mr-2 h-4 w-4" />
                                 Try Again

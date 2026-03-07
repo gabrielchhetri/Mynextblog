@@ -185,15 +185,15 @@ export function Hero() {
                         className="flex flex-wrap items-center justify-center gap-8 text-sm text-muted-foreground mb-8 border-t border-muted/20 pt-8"
                     >
                         <div className="flex items-center gap-1.5 grayscale opacity-70 hover:grayscale-0 hover:opacity-100 transition-all">
-                            <Check className="h-4 w-4 text-[#00E396]" />
+                            <Check className="h-4 w-4 text-teal" />
                             <span className="font-semibold">Claude 4.6 + FLUX AI</span>
                         </div>
                         <div className="flex items-center gap-1.5 grayscale opacity-70 hover:grayscale-0 hover:opacity-100 transition-all">
-                            <Check className="h-4 w-4 text-[#00E396]" />
+                            <Check className="h-4 w-4 text-teal" />
                             <span className="font-semibold">8 Publishing Platforms</span>
                         </div>
                         <div className="flex items-center gap-1.5 grayscale opacity-70 hover:grayscale-0 hover:opacity-100 transition-all">
-                            <Check className="h-4 w-4 text-[#00E396]" />
+                            <Check className="h-4 w-4 text-teal" />
                             <span className="font-semibold">Lifetime Deal Pricing</span>
                         </div>
                     </motion.div>

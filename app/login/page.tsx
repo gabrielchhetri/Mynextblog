@@ -96,8 +96,7 @@ function LoginContent() {
 
             {/* ── LEFT PANEL ─────────────────────────────────────────── */}
             <div
-                className="hidden lg:flex w-1/2 relative items-center justify-center overflow-hidden p-12"
-                style={{ backgroundColor: "#0F1219" }}
+                className="hidden lg:flex w-1/2 relative items-center justify-center overflow-hidden p-12 bg-surface"
             >
                 {/* Subtle grid */}
                 <div
@@ -111,24 +110,12 @@ function LoginContent() {
 
                 {/* Brand red glow: top right */}
                 <div
-                    className="absolute top-0 right-0 w-96 h-96 rounded-full pointer-events-none"
-                    style={{
-                        background: "#E8321A",
-                        opacity: 0.15,
-                        filter: "blur(100px)",
-                        transform: "translate(30%, -30%)",
-                    }}
+                    className="absolute top-0 right-0 w-96 h-96 rounded-full pointer-events-none bg-primary opacity-15 blur-[100px] translate-x-[30%] -translate-y-[30%]"
                 />
 
                 {/* Soft second glow: bottom left */}
                 <div
-                    className="absolute bottom-0 left-0 w-64 h-64 rounded-full pointer-events-none"
-                    style={{
-                        background: "#E8321A",
-                        opacity: 0.07,
-                        filter: "blur(80px)",
-                        transform: "translate(-30%, 30%)",
-                    }}
+                    className="absolute bottom-0 left-0 w-64 h-64 rounded-full pointer-events-none bg-primary opacity-7 blur-[80px] -translate-x-[30%] translate-y-[30%]"
                 />
 
                 <motion.div
@@ -139,12 +126,7 @@ function LoginContent() {
                 >
                     {/* Badge */}
                     <div
-                        className="inline-flex items-center rounded-full px-3 py-1 text-sm"
-                        style={{
-                            border: "1px solid rgba(232,50,26,0.3)",
-                            background: "rgba(232,50,26,0.1)",
-                            color: "#FF8070",
-                        }}
+                        className="inline-flex items-center rounded-full px-3 py-1 text-sm border border-primary/30 bg-primary/10 text-primary"
                     >
                         <Sparkles className="mr-2 h-3.5 w-3.5" />
                         AI Multi-Language Engine
@@ -161,8 +143,7 @@ function LoginContent() {
                             className="space-y-6"
                         >
                             <blockquote
-                                className="text-3xl font-bold leading-snug"
-                                style={{ color: "#FFFFFF" }}
+                                className="text-3xl font-bold leading-snug text-ink"
                             >
                                 &ldquo;{testimonial.quote}&rdquo;
                             </blockquote>
@@ -176,15 +157,11 @@ function LoginContent() {
                                         alt={testimonial.name}
                                         width={44}
                                         height={44}
-                                        className="rounded-full object-cover object-top"
-                                        style={{
-                                            boxShadow: "0 0 0 2px rgba(232,50,26,0.25), 0 0 0 4px rgba(232,50,26,0.08)",
-                                        }}
+                                        className="rounded-full object-cover object-top ring-2 ring-primary/25 ring-offset-2 ring-offset-primary/10"
                                     />
                                     {/* Verified dot */}
                                     <div
-                                        className="absolute -bottom-0.5 -right-0.5 h-3.5 w-3.5 rounded-full border-2 flex items-center justify-center"
-                                        style={{ background: "#2AB7A0", borderColor: "#0F1219" }}
+                                        className="absolute -bottom-0.5 -right-0.5 h-3.5 w-3.5 rounded-full border-2 flex items-center justify-center bg-teal border-surface"
                                     >
                                         <Check className="h-2 w-2 text-white" strokeWidth={3} />
                                     </div>
@@ -193,7 +170,7 @@ function LoginContent() {
                                 {/* Name + role */}
                                 <div>
                                     <div className="font-semibold text-white">{testimonial.name}</div>
-                                    <div className="text-sm" style={{ color: "rgba(255,255,255,0.45)" }}>
+                                    <div className="text-sm text-ink-soft/60">
                                         {testimonial.role}
                                     </div>
                                 </div>
@@ -207,14 +184,11 @@ function LoginContent() {
                             <button
                                 key={i}
                                 onClick={() => setActiveTestimonial(i)}
-                                className="h-1 rounded-full transition-all duration-300 cursor-pointer"
-                                style={{
-                                    width: i === activeTestimonial ? "24px" : "8px",
-                                    background:
-                                        i === activeTestimonial
-                                            ? "#E8321A"
-                                            : "rgba(255,255,255,0.15)",
-                                }}
+                                className={`h-1 rounded-full transition-all duration-300 cursor-pointer ${
+                                    i === activeTestimonial
+                                        ? "w-6 bg-primary"
+                                        : "w-2 bg-ink/15"
+                                }`}
                             />
                         ))}
                     </div>
@@ -304,7 +278,7 @@ function LoginContent() {
                             </div>
 
                             {error && (
-                                <div className="text-sm text-red-500 bg-red-50 border border-red-200 rounded-md px-3 py-2">
+                                <div className="text-sm text-destructive bg-destructive/10 border border-destructive/20 rounded-md px-3 py-2">
                                     {error}
                                 </div>
                             )}

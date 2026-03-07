@@ -15,8 +15,8 @@ const rows = [
 ]
 
 function StatusIndicator({ value, isMain }: { value: string, isMain?: boolean }) {
-    if (value === "✓") return <span className="text-teal-600 font-bold text-xl leading-none drop-shadow-sm">✓</span>
-    if (value === "✗") return <span className="text-red-500/80 text-xl leading-none font-medium">✕</span>
+    if (value === "✓") return <span className="text-accent font-bold text-xl leading-none drop-shadow-sm">✓</span>
+    if (value === "✗") return <span className="text-primary/80 text-xl leading-none font-medium">✕</span>
     if (value === "Partial") return <span className="text-amber-600 font-bold text-[13px] tracking-tight">Partial</span>
     if (value === "Basic") return <span className="text-muted-foreground/60 text-sm">Basic</span>
     return <span className={isMain ? "font-bold text-foreground" : "text-muted-foreground/60 text-sm"}>{value}</span>
