@@ -140,7 +140,7 @@ export function ResearchDialog({ open, onOpenChange }: ResearchDialogProps) {
                                     <div className="relative">
                                         <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
                                         <Input
-                                            className="pl-10 pr-[140px] h-12 text-lg shadow-sm focus-visible:ring-primary"
+                                            className="pl-10 pr-35 h-12 text-lg shadow-sm focus-visible:ring-primary"
                                             placeholder="Enter topic..."
                                             value={topic}
                                             onChange={(e) => setTopic(e.target.value)}

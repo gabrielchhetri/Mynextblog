@@ -60,7 +60,7 @@ export default function TrialPage() {
 
                         <Link
                             href="/signup?plan=trial"
-                            className="block w-full h-14 rounded-xl font-bold text-center leading-[3.5rem] bg-primary text-white hover:bg-primary/90 transition-all"
+                            className="block w-full h-14 rounded-xl font-bold text-center leading-14 bg-primary text-white hover:bg-primary/90 transition-all"
                         >
                             Start $1 Trial →
                         </Link>

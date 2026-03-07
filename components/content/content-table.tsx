@@ -131,7 +131,7 @@ export function ContentTable({ items, onDelete, onStatusChange, onMoveToWorkspac
                                 className="rounded border-muted-foreground/30 cursor-pointer"
                             />
                         </TableHead>
-                        <SortableHeader field="title" className="min-w-[250px]" sortConfig={sortConfig} onSort={toggleSort}>
+                        <SortableHeader field="title" className="min-w-62.5" sortConfig={sortConfig} onSort={toggleSort}>
                             Title
                         </SortableHeader>
                         <SortableHeader field="status" className="w-32" sortConfig={sortConfig} onSort={toggleSort}>

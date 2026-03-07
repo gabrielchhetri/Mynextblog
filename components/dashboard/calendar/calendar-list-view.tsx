@@ -66,14 +66,14 @@ export function CalendarListView({ events, onEventClick, onDelete }: CalendarLis
             <Table>
                 <TableHeader>
                     <TableRow className="hover:bg-transparent border-muted/10">
-                        <TableHead className="w-[40px] px-6">
+                        <TableHead className="w-10 px-6">
                             <Checkbox className="rounded-md border-muted/40 data-[state=checked]:bg-primary data-[state=checked]:border-primary" />
                         </TableHead>
-                        <TableHead className="min-w-[300px] font-bold text-[10px] uppercase tracking-widest text-muted-foreground py-5">Title & Content</TableHead>
+                        <TableHead className="min-w-75 font-bold text-[10px] uppercase tracking-widest text-muted-foreground py-5">Title & Content</TableHead>
                         <TableHead className="font-bold text-[10px] uppercase tracking-widest text-muted-foreground py-5">Status</TableHead>
                         <TableHead className="font-bold text-[10px] uppercase tracking-widest text-muted-foreground py-5">Date</TableHead>
                         <TableHead className="font-bold text-[10px] uppercase tracking-widest text-muted-foreground py-5">Type</TableHead>
-                        <TableHead className="w-[80px] text-right py-5 px-6"></TableHead>
+                        <TableHead className="w-20 text-right py-5 px-6"></TableHead>
                     </TableRow>
                 </TableHeader>
                 <TableBody>

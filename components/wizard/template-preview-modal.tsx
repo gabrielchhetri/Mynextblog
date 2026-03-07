@@ -90,7 +90,7 @@ export function TemplatePreviewModal({ template, isOpen, onOpenChange, onSelect 
                             "bg-background shadow-2xl transition-all duration-300 overflow-hidden rounded-md border",
                             viewMode === 'desktop' && "w-full h-full max-w-6xl",
                             viewMode === 'tablet' && "w-3xl h-[90%] aspect-3/4",
-                            viewMode === 'mobile' && "w-[375px] h-[90%] aspect-9/19"
+                            viewMode === 'mobile' && "w-93.75 h-[90%] aspect-9/19"
                         )}
                     >
                         {/* Simulated Iframe Content */}

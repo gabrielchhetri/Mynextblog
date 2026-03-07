@@ -227,7 +227,7 @@ export function CalendarView() {
                                 <Filter className="w-4 h-4 mr-2" />
                                 Filter
                                 {statusFilter !== 'all' && (
-                                    <Badge className="ml-2 h-4 min-w-[1rem] px-1 bg-primary text-[10px]">{statusFilter.charAt(0).toUpperCase()}</Badge>
+                                    <Badge className="ml-2 h-4 min-w-4 px-1 bg-primary text-[10px]">{statusFilter.charAt(0).toUpperCase()}</Badge>
                                 )}
                             </Button>
                         </DropdownMenuTrigger>

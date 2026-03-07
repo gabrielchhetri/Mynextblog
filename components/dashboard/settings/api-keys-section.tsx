@@ -140,7 +140,7 @@ export function ApiKeysSection() {
                             {apiKeys.map((apiKey) => (
                                 <div key={apiKey.id} className="p-6 hover:bg-muted/5 transition-colors group">
                                     <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-                                        <div className="space-y-2 flex-grow max-w-2xl">
+                                        <div className="space-y-2 grow max-w-2xl">
                                             <div className="flex items-center gap-2">
                                                 <span className="text-sm font-black tracking-tight">{apiKey.name}</span>
                                                 <Badge variant="secondary" className="bg-muted/20 text-muted-foreground border-none text-[8px] font-black tracking-widest px-1.5 py-0">v1.2</Badge>
