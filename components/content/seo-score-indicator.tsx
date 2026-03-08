@@ -83,7 +83,7 @@ export function SeoScoreCell({ score }: { score: number }) {
     return (
         <div className="flex items-center gap-2">
             {/* Progress bar */}
-            <div className="w-16 h-1.5 rounded-full bg-muted overflow-hidden">
+            <div className="w-16 h-1.5 rounded-full bg-surface overflow-hidden">
                 <div
                     className={cn(
                         "h-full rounded-full transition-all duration-300",

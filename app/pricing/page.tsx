@@ -27,14 +27,14 @@ export default function PricingPage() {
                 "url": "https://mynextblog.com/pricing"
             }} />
 
-            <div className="min-h-screen flex flex-col bg-background">
+            <div className="min-h-screen flex flex-col bg-bg">
                 <Navbar />
 
                 <main className="flex-1">
                     {/* Hero Section */}
                     <section className="relative bg-linear-to-br from-sidebar via-sidebar/95 to-sidebar/90 text-white py-32 overflow-hidden">
                         <div className="absolute inset-0 opacity-10">
-                            <div className="absolute top-20 left-10 w-72 h-72 bg-primary rounded-full blur-3xl"></div>
+                            <div className="absolute top-20 left-10 w-72 h-72 bg-violet rounded-full blur-3xl"></div>
                             <div className="absolute bottom-20 right-10 w-96 h-96 bg-teal rounded-full blur-3xl"></div>
                         </div>
 
@@ -57,7 +57,7 @@ export default function PricingPage() {
                     </section>
 
                     {/* Pricing Cards */}
-                    <section className="py-24 bg-background">
+                    <section className="py-24 bg-bg">
                         <div className="max-w-7xl mx-auto px-6">
                             <div className="grid md:grid-cols-3 gap-8">
                                 <PricingCard
@@ -124,7 +124,7 @@ export default function PricingPage() {
                                     </div>
                                     <div className="text-left">
                                         <div className="font-bold">7-Day Money-Back Guarantee</div>
-                                        <div className="text-sm text-muted-foreground">Not satisfied? Get a full refund, no questions asked.</div>
+                                        <div className="text-sm text-ink-soft">Not satisfied? Get a full refund, no questions asked.</div>
                                     </div>
                                 </div>
                             </div>
@@ -161,9 +161,9 @@ export default function PricingPage() {
                                         a: "Yes! 7-day money-back guarantee, no questions asked. We're confident you'll love MyNextBlog."
                                     }
                                 ].map((faq, i) => (
-                                    <div key={i} className="bg-white/3 backdrop-blur-xl border border-white/6 rounded-2xl p-6">
+                                    <div key={i} className="bg-white/2 backdrop-blur-xl border border-white/6 rounded-2xl p-6">
                                         <h3 className="text-lg font-black mb-3">{faq.q}</h3>
-                                        <p className="text-muted-foreground">{faq.a}</p>
+                                        <p className="text-ink-soft">{faq.a}</p>
                                     </div>
                                 ))}
                             </div>
@@ -171,21 +171,21 @@ export default function PricingPage() {
                     </section>
 
                     {/* CTA Section */}
-                    <section className="py-24 bg-linear-to-br from-primary/5 to-teal/5">
+                    <section className="py-24 bg-linear-to-br from-violet/5 to-teal/5">
                         <div className="max-w-4xl mx-auto px-6 text-center">
                             <h2 className="text-4xl md:text-5xl font-black mb-6">
                                 Ready to Automate Your Blog?
                             </h2>
-                            <p className="text-xl text-muted-foreground mb-8">
+                            <p className="text-xl text-ink-soft mb-8">
                                 Join thousands of bloggers saving 10+ hours per week with AI automation.
                             </p>
                             <Link
                                 href="/dashboard"
-                                className="inline-flex items-center justify-center h-14 px-8 font-bold rounded-xl bg-primary text-white hover:bg-primary/90 transition-colors"
+                                className="inline-flex items-center justify-center h-14 px-8 font-bold rounded-xl bg-violet text-white hover:bg-violet/90 transition-colors"
                             >
                                 Start Your Free Trial →
                             </Link>
-                            <p className="text-sm text-muted-foreground mt-4">
+                            <p className="text-sm text-ink-soft mt-4">
                                 No credit card required • 7-day free trial • Cancel anytime
                             </p>
                         </div>

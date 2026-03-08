@@ -135,7 +135,7 @@ export default function FAQPage() {
                 ]
             }} />
 
-            <div className="min-h-screen flex flex-col bg-background">
+            <div className="min-h-screen flex flex-col bg-bg">
                 <Navbar />
                 <main className="flex-1">
                     {/* Hero Section */}
@@ -156,12 +156,12 @@ export default function FAQPage() {
                             {faqs.map((faq, i) => (
                                 <div
                                     key={i}
-                                    className="bg-white/3 backdrop-blur-xl border border-white/6 rounded-2xl p-8 hover:border-primary/30 transition-all"
+                                    className="bg-white/2 backdrop-blur-xl border border-white/6 rounded-2xl p-8 hover:border-violet/30 transition-all"
                                 >
                                     <h2 className="text-xl font-black mb-4 text-ink">
                                         {faq.question}
                                     </h2>
-                                    <p className="text-muted-foreground leading-relaxed">
+                                    <p className="text-ink-soft leading-relaxed">
                                         {faq.answer}
                                     </p>
                                 </div>
@@ -169,14 +169,14 @@ export default function FAQPage() {
                         </div>
 
                         {/* CTA Section */}
-                        <div className="mt-16 text-center bg-linear-to-br from-primary/5 to-primary/10 rounded-2xl p-12">
+                        <div className="mt-16 text-center bg-linear-to-br from-violet/5 to-violet/10 rounded-2xl p-12">
                             <h2 className="text-3xl font-black mb-4">Still have questions?</h2>
-                            <p className="text-muted-foreground mb-6">
+                            <p className="text-ink-soft mb-6">
                                 Our team is here to help you get started with AI-powered blogging.
                             </p>
                             <a
                                 href="mailto:support@mynextblog.com"
-                                className="inline-flex items-center justify-center h-12 px-8 font-bold rounded-xl bg-primary text-white hover:bg-primary/90 transition-colors"
+                                className="inline-flex items-center justify-center h-12 px-8 font-bold rounded-xl bg-violet text-white hover:bg-violet/90 transition-colors"
                             >
                                 Contact Support
                             </a>

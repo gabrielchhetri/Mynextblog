@@ -17,13 +17,13 @@ export const EditorFloatingMenu = (props: EditorFloatingMenuProps) => {
     return (
         <FloatingMenu
             {...props}
-            className="flex w-fit items-center rounded-md border border-white/6 bg-white/3 backdrop-blur-xl shadow-md p-1 gap-1"
+            className="flex w-fit items-center rounded-md border border-white/6 bg-white/2 shadow-md p-1 gap-1"
             tippyOptions={{ duration: 100 }}
         >
             <Button
                 variant="ghost"
                 size="sm"
-                className="gap-2 text-purple-400 hover:text-purple-300 hover:bg-purple-500/10"
+                className="gap-2 text-violet hover:text-violet/80 hover:bg-violet/10"
                 onClick={() => {
                     // Trigger AI action (to be implemented more fully)
                     editor.chain().focus().insertContent("✨ Generative AI placeholder...").run()

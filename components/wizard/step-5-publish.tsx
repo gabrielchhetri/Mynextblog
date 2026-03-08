@@ -66,7 +66,7 @@ export function Step5Publish() {
             <div className="flex items-center justify-between">
                 <div>
                     <h1 className="text-3xl font-bold tracking-tight">Ready to Launch?</h1>
-                    <p className="text-muted-foreground">Finalize your SEO and scheduling before going live.</p>
+                    <p className="text-ink-muted">Finalize your SEO and scheduling before going live.</p>
                 </div>
                 <div className="flex gap-2">
                     <Button variant="outline" onClick={() => { }}>Save as Draft</Button>
@@ -103,9 +103,9 @@ export function Step5Publish() {
                                     value={generatedContent.title}
                                     onChange={(e) => setGeneratedContent({ ...generatedContent, title: e.target.value })}
                                 />
-                                <div className="flex justify-between text-xs text-muted-foreground">
+                                <div className="flex justify-between text-xs text-ink-muted">
                                     <span>Recommended: 50-60 characters</span>
-                                    <span className={generatedContent.title.length > 60 ? "text-red-500" : "text-green-500"}>
+                                    <span className={generatedContent.title.length > 60 ? "text-rose" : "text-green"}>
                                         {generatedContent.title.length} chars
                                     </span>
                                 </div>
@@ -118,26 +118,26 @@ export function Step5Publish() {
                                     onChange={(e) => setGeneratedContent({ ...generatedContent, metaDescription: e.target.value })}
                                     rows={3}
                                 />
-                                <div className="flex justify-between text-xs text-muted-foreground">
+                                <div className="flex justify-between text-xs text-ink-muted">
                                     <span>Recommended: 150-160 characters</span>
-                                    <span className={generatedContent.metaDescription.length > 160 ? "text-red-500" : "text-green-500"}>
+                                    <span className={generatedContent.metaDescription.length > 160 ? "text-rose" : "text-green"}>
                                         {generatedContent.metaDescription.length} chars
                                     </span>
                                 </div>
                             </div>
 
                             {/* Search Preview */}
-                            <div className="mt-4 p-4 bg-white/4 rounded-lg border border-white/6">
-                                <h4 className="text-xs font-semibold uppercase text-muted-foreground mb-2">Google Search Preview</h4>
+                            <div className="mt-4 p-4 bg-white/2 rounded-lg border border-white/6">
+                                <h4 className="text-xs font-semibold uppercase text-ink-muted mb-2">Google Search Preview</h4>
                                 <div className="space-y-1 max-w-150">
-                                    <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                                    <div className="flex items-center gap-2 text-sm text-ink-muted">
                                         <div className="w-6 h-6 bg-gray-200 rounded-full flex items-center justify-center text-[10px]">L</div>
                                         <span>mynextblog.com › blog › {generatedContent.title.toLowerCase().replace(/\s+/g, '-')}</span>
                                     </div>
                                     <div className="text-xl text-blue-600 hover:underline cursor-pointer truncate">
                                         {generatedContent.title}
                                     </div>
-                                    <div className="text-sm text-foreground/80 line-clamp-2">
+                                    <div className="text-sm text-ink/80 line-clamp-2">
                                         {new Date().toDateString()} : {generatedContent.metaDescription}
                                     </div>
                                 </div>
@@ -210,24 +210,24 @@ export function Step5Publish() {
                             <CardTitle>Schedule</CardTitle>
                         </CardHeader>
                         <CardContent className="space-y-4">
-                            <div className="flex items-center justify-between p-3 border border-white/6 rounded-lg bg-white/3 cursor-pointer hover:bg-white/6 transition-colors"
+                            <div className="flex items-center justify-between p-3 border border-white/6 rounded-lg bg-white/2 cursor-pointer hover:bg-white/6 transition-colors"
                                 onClick={() => setPublishMode('now')}
                             >
                                 <div className="flex items-center gap-3">
-                                    <div className={cn("w-4 h-4 rounded-full border flex items-center justify-center", publishMode === 'now' ? "border-primary" : "border-muted-foreground")}>
-                                        {publishMode === 'now' && <div className="w-2 h-2 rounded-full bg-primary" />}
+                                    <div className={cn("w-4 h-4 rounded-full border flex items-center justify-center", publishMode === 'now' ? "border-violet" : "border-ink-muted")}>
+                                        {publishMode === 'now' && <div className="w-2 h-2 rounded-full bg-violet" />}
                                     </div>
                                     <span className="font-medium">Publish Immediately</span>
                                 </div>
                             </div>
 
                             <div className="space-y-3">
-                                <div className="flex items-center justify-between p-3 border border-white/6 rounded-lg bg-white/3 cursor-pointer hover:bg-white/6 transition-colors"
+                                <div className="flex items-center justify-between p-3 border border-white/6 rounded-lg bg-white/2 cursor-pointer hover:bg-white/6 transition-colors"
                                     onClick={() => setPublishMode('schedule')}
                                 >
                                     <div className="flex items-center gap-3">
-                                        <div className={cn("w-4 h-4 rounded-full border flex items-center justify-center", publishMode === 'schedule' ? "border-primary" : "border-muted-foreground")}>
-                                            {publishMode === 'schedule' && <div className="w-2 h-2 rounded-full bg-primary" />}
+                                        <div className={cn("w-4 h-4 rounded-full border flex items-center justify-center", publishMode === 'schedule' ? "border-violet" : "border-ink-muted")}>
+                                            {publishMode === 'schedule' && <div className="w-2 h-2 rounded-full bg-violet" />}
                                         </div>
                                         <span className="font-medium">Schedule for Later</span>
                                     </div>
@@ -241,7 +241,7 @@ export function Step5Publish() {
                                                     variant={"outline"}
                                                     className={cn(
                                                         "w-full justify-start text-left font-normal",
-                                                        !date && "text-muted-foreground"
+                                                        !date && "text-ink-muted"
                                                     )}
                                                 >
                                                     <CalendarIcon className="mr-2 h-4 w-4" />
@@ -270,21 +270,21 @@ export function Step5Publish() {
                         <CardContent className="space-y-4">
                             <div className="flex items-center justify-between">
                                 <div className="flex items-center gap-2">
-                                    <Globe className="w-4 h-4 text-muted-foreground" />
+                                    <Globe className="w-4 h-4 text-ink-muted" />
                                     <Label>Primary Blog</Label>
                                 </div>
                                 <Switch checked disabled />
                             </div>
                             <div className="flex items-center justify-between">
                                 <div className="flex items-center gap-2">
-                                    <Mail className="w-4 h-4 text-muted-foreground" />
+                                    <Mail className="w-4 h-4 text-ink-muted" />
                                     <Label>Newsletter</Label>
                                 </div>
                                 <Switch />
                             </div>
                             <div className="flex items-center justify-between">
                                 <div className="flex items-center gap-2">
-                                    <Twitter className="w-4 h-4 text-muted-foreground" />
+                                    <Twitter className="w-4 h-4 text-ink-muted" />
                                     <Label>Auto-tweet</Label>
                                 </div>
                                 <Switch />

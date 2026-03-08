@@ -121,7 +121,7 @@ export function SmartIdeasDialog({ open, onOpenChange }: SmartIdeasDialogProps) 
                                 onKeyDown={(e) => e.key === "Enter" && handleGenerate()}
                             />
                         </div>
-                        <div className="bg-muted/30 p-4 rounded-lg border border-dashed flex gap-3 text-sm text-muted-foreground">
+                        <div className="bg-surface/30 p-4 rounded-lg border border-dashed flex gap-3 text-sm text-ink-muted">
                             <TrendingUp className="h-5 w-5 shrink-0" />
                             <p>Pro Tip: Be specific. Instead of &quot;Marketing&quot;, try &quot;B2B Content Marketing for Startups&quot;.</p>
                         </div>
@@ -132,25 +132,25 @@ export function SmartIdeasDialog({ open, onOpenChange }: SmartIdeasDialogProps) 
                             {ideas.map((idea, i) => (
                                 <Card
                                     key={i}
-                                    className="cursor-pointer hover:border-primary/50 hover:bg-muted/10 transition-colors group"
+                                    className="cursor-pointer hover:border-violet/50 hover:bg-surface/10 transition-colors group"
                                     onClick={() => handleSelectIdea(idea.title)}
                                 >
                                     <CardContent className="p-4 flex items-center justify-between">
                                         <div className="space-y-1">
-                                            <h4 className="font-semibold text-foreground group-hover:text-primary transition-colors">{idea.title}</h4>
+                                            <h4 className="font-semibold text-ink group-hover:text-violet transition-colors">{idea.title}</h4>
                                             <div className="flex gap-2 text-xs">
-                                                <span className={`px-2 py-0.5 rounded-full bg-muted font-medium ${idea.potential === "High Viral" ? "text-amber-500 bg-amber-500/10" :
-                                                    idea.potential === "Trending" ? "text-blue-500 bg-blue-500/10" :
-                                                        "text-muted-foreground"
+                                                <span className={`px-2 py-0.5 rounded-full bg-surface font-medium ${idea.potential === "High Viral" ? "text-gold bg-gold/10" :
+                                                    idea.potential === "Trending" ? "text-sky bg-sky/10" :
+                                                        "text-ink-muted"
                                                     }`}>
                                                     {idea.potential}
                                                 </span>
-                                                <span className="text-muted-foreground border-l pl-2">{idea.difficulty}</span>
+                                                <span className="text-ink-muted border-l pl-2">{idea.difficulty}</span>
                                             </div>
                                         </div>
                                         <div className="text-center shrink-0 ml-4">
-                                            <div className="text-xl font-bold text-green-500">{idea.score}</div>
-                                            <div className="text-[10px] text-muted-foreground uppercase">Score</div>
+                                            <div className="text-xl font-bold text-green">{idea.score}</div>
+                                            <div className="text-[10px] text-ink-muted uppercase">Score</div>
                                         </div>
                                     </CardContent>
                                 </Card>

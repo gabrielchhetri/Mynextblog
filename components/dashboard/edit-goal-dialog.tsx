@@ -28,7 +28,7 @@ export function EditGoalDialog({ open, onOpenChange, currentGoal, onSave }: Edit
             <DialogContent className="sm:max-w-[425px]">
                 <DialogHeader>
                     <DialogTitle className="flex items-center gap-2">
-                        <Target className="w-5 h-5 text-primary" />
+                        <Target className="w-5 h-5 text-violet" />
                         Set Monthly Goal
                     </DialogTitle>
                     <DialogDescription>
@@ -41,7 +41,7 @@ export function EditGoalDialog({ open, onOpenChange, currentGoal, onSave }: Edit
                             <Label htmlFor="goal" className="text-base font-medium">
                                 Target Posts
                             </Label>
-                            <span className="text-2xl font-bold text-primary tabular-nums">
+                            <span className="text-2xl font-bold text-violet tabular-nums">
                                 {goal}
                             </span>
                         </div>
@@ -54,18 +54,18 @@ export function EditGoalDialog({ open, onOpenChange, currentGoal, onSave }: Edit
                             onValueChange={(value) => setGoal(value[0])}
                             className="py-2"
                         />
-                        <div className="flex justify-between text-xs text-muted-foreground">
+                        <div className="flex justify-between text-xs text-ink-muted">
                             <span>1 post</span>
                             <span>50 posts</span>
                         </div>
                     </div>
 
-                    <div className="rounded-lg bg-muted/50 p-4 border border-dashed">
+                    <div className="rounded-lg bg-surface/50 p-4 border border-dashed">
                         <div className="flex items-start gap-3">
                             <Trophy className="w-5 h-5 text-amber-500 mt-0.5" />
                             <div className="space-y-1">
                                 <p className="text-sm font-medium">Achievement Strategy</p>
-                                <p className="text-xs text-muted-foreground">
+                                <p className="text-xs text-ink-muted">
                                     {goal < 5 ?
                                         "Great start! Consistency is key." :
                                         goal < 15 ?

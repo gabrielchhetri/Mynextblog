@@ -87,9 +87,9 @@ export function HeroVisual() {
                                 { icon: Calendar, active: false },
                                 { icon: Users, active: false },
                             ].map((item, i) => (
-                                <div key={i} className={`h-8 rounded-md flex items-center gap-3 px-2 ${item.active ? 'bg-primary/20 text-primary' : 'text-neutral-500'}`}>
+                                <div key={i} className={`h-8 rounded-md flex items-center gap-3 px-2 ${item.active ? 'bg-violet/20 text-violet' : 'text-neutral-500'}`}>
                                     <item.icon className="h-4 w-4" />
-                                    <div className={`h-2 rounded-sm ${item.active ? 'w-20 bg-primary/40' : 'w-16 bg-neutral-700'}`} />
+                                    <div className={`h-2 rounded-sm ${item.active ? 'w-20 bg-violet/40' : 'w-16 bg-neutral-700'}`} />
                                 </div>
                             ))}
                         </div>
@@ -115,7 +115,7 @@ export function HeroVisual() {
                                     initial={{ height: 0 }}
                                     animate={{ height: `${h}%` }}
                                     transition={{ duration: 1, delay: 0.5 + (i * 0.05), ease: "easeOut" }}
-                                    className="w-full bg-linear-to-t from-primary/20 to-primary/60 rounded-t-sm"
+                                    className="w-full bg-linear-to-t from-violet/20 to-violet/60 rounded-t-sm"
                                 />
                             ))}
                         </div>

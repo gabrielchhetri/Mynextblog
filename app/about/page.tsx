@@ -99,7 +99,7 @@ export default function AboutPage() {
             role: "Chief Content Officer",
             bio: "The only team member who never sleeps. Three AI models working together: Claude Haiku researches, Claude Sonnet writes, FLUX illustrates.",
             initials: "🤖",
-            gradient: "from-primary to-violet-600",
+            gradient: "from-violet to-violet-600",
             linkedin: null,
             twitter: null
         }
@@ -133,13 +133,13 @@ export default function AboutPage() {
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
             />
 
-            <div className="min-h-screen bg-background text-foreground font-sans overflow-x-hidden selection:bg-primary/20">
+            <div className="min-h-screen bg-bg text-ink font-sans overflow-x-hidden selection:bg-violet/20">
                 <Navbar />
 
                 {/* Hero Section */}
                 <section className="pt-32 pb-20 relative overflow-hidden">
                     <div className="absolute inset-0 pointer-events-none -z-10">
-                        <div className="absolute top-0 left-1/4 w-150 h-150 bg-primary/10 rounded-full blur-[120px] animate-pulse" />
+                        <div className="absolute top-0 left-1/4 w-150 h-150 bg-violet/10 rounded-full blur-[120px] animate-pulse" />
                         <div className="absolute bottom-0 right-1/4 w-125 h-125 bg-blue-500/10 rounded-full blur-[100px]" />
                     </div>
 
@@ -149,7 +149,7 @@ export default function AboutPage() {
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.5 }}
                         >
-                            <Badge variant="outline" className="mb-8 py-1.5 px-4 text-sm font-medium border-primary/20 bg-primary/10 text-primary">
+                            <Badge variant="outline" className="mb-8 py-1.5 px-4 text-sm font-medium border-violet/20 bg-violet/10 text-violet">
                                 Our Mission
                             </Badge>
 
@@ -158,7 +158,7 @@ export default function AboutPage() {
                                 One Pipeline. Six Languages.
                             </h1>
 
-                            <p className="text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto leading-relaxed mb-12">
+                            <p className="text-xl md:text-2xl text-ink-soft max-w-3xl mx-auto leading-relaxed mb-12">
                                 While others generate English-only content with single AI models, we combine Claude Haiku for research, Claude Sonnet 4.6 for writing, and FLUX AI for images. All in 6 native languages, in one pipeline.
                             </p>
                         </motion.div>
@@ -174,10 +174,10 @@ export default function AboutPage() {
                                     transition={{ delay: i * 0.1 }}
                                     className="text-center"
                                 >
-                                    <div className="text-3xl md:text-4xl font-black text-foreground mb-1 tabular-nums">
-                                        {stat.value}<span className="text-primary">{stat.suffix}</span>
+                                    <div className="text-3xl md:text-4xl font-black text-ink mb-1 tabular-nums">
+                                        {stat.value}<span className="text-violet">{stat.suffix}</span>
                                     </div>
-                                    <div className="text-sm text-muted-foreground uppercase tracking-wider font-medium">{stat.label}</div>
+                                    <div className="text-sm text-ink-soft uppercase tracking-wider font-medium">{stat.label}</div>
                                 </motion.div>
                             ))}
                         </div>
@@ -187,7 +187,7 @@ export default function AboutPage() {
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
                             transition={{ delay: 0.5 }}
-                            className="mt-8 flex flex-wrap items-center justify-center gap-6 text-muted-foreground"
+                            className="mt-8 flex flex-wrap items-center justify-center gap-6 text-ink-soft"
                         >
                             <div className="flex items-center gap-6 opacity-60">
                                 <span className="font-semibold tracking-wide">Product Hunt</span>
@@ -208,7 +208,7 @@ export default function AboutPage() {
                             className="text-center mb-16"
                         >
                             <h2 className="text-4xl md:text-5xl font-black mb-4">What We Stand For</h2>
-                            <p className="text-xl text-muted-foreground">The principles that guide everything we build</p>
+                            <p className="text-xl text-ink-soft">The principles that guide everything we build</p>
                         </motion.div>
 
                         <div className="grid md:grid-cols-3 gap-8">
@@ -219,13 +219,13 @@ export default function AboutPage() {
                                     whileInView={{ opacity: 1, y: 0 }}
                                     viewport={{ once: true }}
                                     transition={{ delay: i * 0.1 }}
-                                    className="group p-8 rounded-3xl bg-background border border-white/6 hover:border-primary/50 transition-all duration-300 hover:shadow-xl hover:shadow-primary/5"
+                                    className="group p-8 rounded-3xl bg-bg border border-white/6 hover:border-violet/50 transition-all duration-300 hover:shadow-xl hover:shadow-violet/5"
                                 >
                                     <div className={`h-14 w-14 rounded-2xl bg-linear-to-br ${val.gradient} flex items-center justify-center mb-6 text-white group-hover:scale-110 transition-transform duration-300`}>
                                         {val.icon}
                                     </div>
                                     <h3 className="text-2xl font-bold mb-4">{val.title}</h3>
-                                    <p className="text-muted-foreground leading-relaxed text-lg">
+                                    <p className="text-ink-soft leading-relaxed text-lg">
                                         {val.desc}
                                     </p>
                                 </motion.div>
@@ -249,7 +249,7 @@ export default function AboutPage() {
 
                         <div className="relative">
                             {/* Timeline line */}
-                            <div className="absolute left-8 md:left-1/2 top-0 bottom-0 w-px bg-linear-to-b from-primary via-primary/50 to-transparent" />
+                            <div className="absolute left-8 md:left-1/2 top-0 bottom-0 w-px bg-linear-to-b from-violet via-violet/50 to-transparent" />
 
                             {timeline.map((item, i) => (
                                 <motion.div
@@ -263,13 +263,13 @@ export default function AboutPage() {
                                 >
                                     {/* Content */}
                                     <div className={`flex-1 ${i % 2 === 0 ? 'md:text-right' : 'md:text-left'} pl-20 md:pl-0`}>
-                                        <span className="text-sm font-medium text-primary">{item.date}</span>
+                                        <span className="text-sm font-medium text-violet">{item.date}</span>
                                         <h3 className="text-xl font-bold mt-1 mb-2">{item.title}</h3>
-                                        <p className="text-muted-foreground">{item.desc}</p>
+                                        <p className="text-ink-soft">{item.desc}</p>
                                     </div>
 
                                     {/* Node */}
-                                    <div className="absolute left-4 md:left-1/2 md:-translate-x-1/2 w-8 h-8 rounded-full bg-primary/10 border-2 border-primary flex items-center justify-center text-primary">
+                                    <div className="absolute left-4 md:left-1/2 md:-translate-x-1/2 w-8 h-8 rounded-full bg-violet/10 border-2 border-violet flex items-center justify-center text-violet">
                                         {item.icon}
                                     </div>
 
@@ -284,24 +284,24 @@ export default function AboutPage() {
                 {/* Story Section */}
                 <section className="py-32 relative overflow-hidden bg-white/2">
                     <div className="container mx-auto px-6 max-w-5xl">
-                        <div className="relative z-10 bg-background p-8 md:p-16 rounded-[3rem] border border-white/6 shadow-2xl">
+                        <div className="relative z-10 bg-bg p-8 md:p-16 rounded-3xl border border-white/6 shadow-2xl">
                             <div className="absolute top-0 right-0 p-12 opacity-10 pointer-events-none">
-                                <Sparkles className="w-64 h-64 text-primary" />
+                                <Sparkles className="w-64 h-64 text-violet" />
                             </div>
 
                             <div className="max-w-3xl">
                                 <Badge variant="outline" className="mb-6">The Origin Story</Badge>
                                 <h2 className="text-4xl md:text-6xl font-black mb-8 tracking-tight">
-                                    Just Two Friends<br />with a <span className="text-primary">Problem</span>.
+                                    Just Two Friends<br />with a <span className="text-violet">Problem</span>.
                                 </h2>
-                                <div className="space-y-6 text-xl text-muted-foreground leading-relaxed">
+                                <div className="space-y-6 text-xl text-ink-soft leading-relaxed">
                                     <p>
-                                        MyNextBlog wasn&apos;t born in a boardroom. It started in a coffee shop in <strong className="text-foreground">November 2025</strong>,
+                                        MyNextBlog wasn&apos;t born in a boardroom. It started in a coffee shop in <strong className="text-ink">November 2025</strong>,
                                         after we spent an entire afternoon fact-checking an AI-generated article for a client.
                                         <em> Half of it was made up.</em>
                                     </p>
                                     <p>
-                                        We realized that for AI to be truly useful, it needs to start with <strong className="text-foreground">real research</strong>.
+                                        We realized that for AI to be truly useful, it needs to start with <strong className="text-ink">real research</strong>.
                                         Not pattern matching. Not hallucinations. So we spent nights and weekends
                                         building a pipeline that researches first with Claude Haiku, then writes with Claude Sonnet 4.6.
                                         The output quality speaks for itself.
@@ -309,7 +309,7 @@ export default function AboutPage() {
                                     <p>
                                         We&apos;re not a massive corporation backed by $100M in VC. We&apos;re just two engineers who want to contribute
                                         something positive to the AI content space. We bootstrap, we iterate, we ship.
-                                        <strong className="text-foreground"> And we hope you find it useful.</strong>
+                                        <strong className="text-ink"> And we hope you find it useful.</strong>
                                     </p>
                                 </div>
                             </div>
@@ -328,7 +328,7 @@ export default function AboutPage() {
                         >
                             <Badge variant="outline" className="mb-4">The Team</Badge>
                             <h2 className="text-4xl md:text-5xl font-black mb-4">Meet the Humans (and AI)</h2>
-                            <p className="text-xl text-muted-foreground">A small team with an outsized mission</p>
+                            <p className="text-xl text-ink-soft">A small team with an outsized mission</p>
                         </motion.div>
 
                         <div className="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
@@ -339,7 +339,7 @@ export default function AboutPage() {
                                     whileInView={{ opacity: 1, y: 0 }}
                                     viewport={{ once: true }}
                                     transition={{ delay: i * 0.1 }}
-                                    className="group p-6 rounded-2xl bg-white/3 backdrop-blur-xl border border-white/6 hover:border-primary/30 transition-all text-center"
+                                    className="group p-6 rounded-2xl bg-white/2 backdrop-blur-xl border border-white/6 hover:border-violet/30 transition-all text-center"
                                 >
                                     {/* Avatar */}
                                     <div className={`mx-auto mb-4 h-20 w-20 rounded-full bg-linear-to-br ${member.gradient} flex items-center justify-center text-white text-2xl font-bold ring-4 ring-background shadow-lg`}>
@@ -347,20 +347,20 @@ export default function AboutPage() {
                                     </div>
 
                                     <h3 className="text-xl font-bold">{member.name}</h3>
-                                    <p className="text-sm text-primary font-medium mb-3">{member.role}</p>
-                                    <p className="text-muted-foreground text-sm leading-relaxed mb-4">{member.bio}</p>
+                                    <p className="text-sm text-violet font-medium mb-3">{member.role}</p>
+                                    <p className="text-ink-soft text-sm leading-relaxed mb-4">{member.bio}</p>
 
                                     {/* Social links */}
                                     {(member.linkedin || member.twitter) && (
                                         <div className="flex items-center justify-center gap-3">
                                             {member.linkedin && (
-                                                <a href={member.linkedin} className="p-2 rounded-full hover:bg-white/6 transition-colors">
-                                                    <Linkedin className="w-4 h-4 text-muted-foreground" />
+                                                <a href={member.linkedin} className="p-2 rounded-full hover:bg-white/4 transition-colors">
+                                                    <Linkedin className="w-4 h-4 text-ink-soft" />
                                                 </a>
                                             )}
                                             {member.twitter && (
-                                                <a href={member.twitter} className="p-2 rounded-full hover:bg-white/6 transition-colors">
-                                                    <Twitter className="w-4 h-4 text-muted-foreground" />
+                                                <a href={member.twitter} className="p-2 rounded-full hover:bg-white/4 transition-colors">
+                                                    <Twitter className="w-4 h-4 text-ink-soft" />
                                                 </a>
                                             )}
                                         </div>
@@ -376,12 +376,12 @@ export default function AboutPage() {
                     <div className="absolute inset-0 opacity-20 bg-[url('/grid.svg')] bg-center mask-[linear-gradient(180deg,white,rgba(255,255,255,0))]" />
 
                     <div className="container mx-auto px-6 text-center max-w-4xl relative z-10">
-                        <Badge variant="outline" className="mb-6 py-1.5 px-4 text-sm font-medium border-background/20 bg-background/10 text-background">The Manifesto</Badge>
+                        <Badge variant="outline" className="mb-6 py-1.5 px-4 text-sm font-medium border-bg/20 bg-bg/10 text-bg">The Manifesto</Badge>
                         <h2 className="text-4xl md:text-7xl font-black mb-12 tracking-tight">We Believe the Internet <br />Deserves Better.</h2>
                         <p className="text-background/70 text-2xl leading-relaxed mb-20 font-light">
                             We are entering an era of infinite AI-generated content. Most of it will be generic, repetitive, and obviously artificial.
                             <br /><br />
-                            We pledge to never build tools that spam. We build tools that <strong className="text-background font-bold underline decoration-primary decoration-4 underline-offset-4">research first, write second</strong>.
+                            We pledge to never build tools that spam. We build tools that <strong className="text-background font-bold underline decoration-violet decoration-4 underline-offset-4">research first, write second</strong>.
                         </p>
 
                         <div className="grid md:grid-cols-3 gap-6 text-left">
@@ -405,9 +405,9 @@ export default function AboutPage() {
                                 <motion.div
                                     key={i}
                                     whileHover={{ y: -5 }}
-                                    className="p-8 rounded-3xl bg-background/10 border border-background/20 backdrop-blur-sm"
+                                    className="p-8 rounded-3xl bg-bg/10 border border-bg/20 backdrop-blur-sm"
                                 >
-                                    <div className="mb-4 text-primary">{item.icon}</div>
+                                    <div className="mb-4 text-violet">{item.icon}</div>
                                     <h3 className="font-bold text-xl mb-3 text-background">{item.title}</h3>
                                     <p className="text-background/70 leading-relaxed">{item.desc}</p>
                                 </motion.div>
@@ -419,7 +419,7 @@ export default function AboutPage() {
                 {/* CTA Section */}
                 <section className="py-24 relative overflow-hidden">
                     <div className="absolute inset-0 pointer-events-none -z-10">
-                        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-200 h-200 bg-primary/5 rounded-full blur-[100px]" />
+                        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-200 h-200 bg-violet/5 rounded-full blur-[100px]" />
                     </div>
 
                     <div className="container mx-auto px-6 text-center max-w-3xl">
@@ -429,13 +429,13 @@ export default function AboutPage() {
                             viewport={{ once: true }}
                         >
                             <h2 className="text-4xl md:text-6xl font-black mb-6">Ready to Join Us?</h2>
-                            <p className="text-xl text-muted-foreground mb-10">
+                            <p className="text-xl text-ink-soft mb-10">
                                 Whether you want to try MyNextBlog or work with us, we&apos;d love to hear from you.
                             </p>
 
                             {/* Dual CTAs */}
                             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
-                                <Button asChild size="lg" className="bg-primary hover:bg-primary/90 shadow-lg shadow-primary/25 text-lg px-8 font-bold">
+                                <Button asChild size="lg" className="bg-violet hover:bg-violet/90 shadow-lg shadow-violet/25 text-lg px-8 font-bold">
                                     <Link href="/signup?trial=true">
                                         Start $1 Pro Trial
                                         <ArrowRight className="ml-2 h-5 w-5" />
@@ -451,12 +451,12 @@ export default function AboutPage() {
 
                             {/* Personal touch */}
                             <div className="border-t border-white/6 pt-8">
-                                <p className="text-muted-foreground mb-3">
+                                <p className="text-ink-soft mb-3">
                                     Or reach out directly. We read every email
                                 </p>
                                 <a
                                     href="mailto:hello@mynextblog.com"
-                                    className="inline-flex items-center gap-2 text-primary hover:underline font-medium"
+                                    className="inline-flex items-center gap-2 text-violet hover:underline font-medium"
                                 >
                                     <Mail className="w-4 h-4" />
                                     hello@mynextblog.com

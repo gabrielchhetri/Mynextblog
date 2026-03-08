@@ -54,10 +54,10 @@ export function AnalyticsDashboard() {
                                     </div>
                                 </div>
                                 <div className="space-y-1">
-                                    <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">{kpi.label}</p>
+                                    <p className="text-[10px] font-black uppercase tracking-widest text-ink-muted/60">{kpi.label}</p>
                                     <div className="flex items-baseline gap-1">
                                         <h3 className="text-2xl font-black tracking-tightest">{kpi.value}</h3>
-                                        {kpi.sub && <span className="text-[10px] font-bold text-muted-foreground">{kpi.sub}</span>}
+                                        {kpi.sub && <span className="text-[10px] font-bold text-ink-muted">{kpi.sub}</span>}
                                     </div>
                                 </div>
                             </CardContent>
@@ -70,7 +70,7 @@ export function AnalyticsDashboard() {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                 <Card className="border-white/6 shadow-sm bg-white/3 backdrop-blur-xl">
                     <CardHeader>
-                        <CardTitle className="text-xs uppercase font-black tracking-widest text-muted-foreground">Traffic Growth</CardTitle>
+                        <CardTitle className="text-xs uppercase font-black tracking-widest text-ink-muted">Traffic Growth</CardTitle>
                     </CardHeader>
                     <CardContent className="h-75">
                         <ResponsiveContainer width="100%" height="100%">
@@ -117,7 +117,7 @@ export function AnalyticsDashboard() {
 
                 <Card className="border-white/6 shadow-sm bg-white/3 backdrop-blur-xl">
                     <CardHeader>
-                        <CardTitle className="text-xs uppercase font-black tracking-widest text-muted-foreground">Content Output</CardTitle>
+                        <CardTitle className="text-xs uppercase font-black tracking-widest text-ink-muted">Content Output</CardTitle>
                     </CardHeader>
                     <CardContent className="h-75">
                         <ResponsiveContainer width="100%" height="100%">

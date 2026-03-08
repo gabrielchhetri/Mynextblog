@@ -24,7 +24,7 @@ export function BlogShare({ title, horizontal }: BlogShareProps) {
 
     return (
         <div className={`flex ${horizontal ? 'flex-row' : 'flex-col'} gap-4 items-center`}>
-            {!horizontal && <div className="text-xs font-bold uppercase tracking-wider text-muted-foreground mb-2 text-center">Share</div>}
+            {!horizontal && <div className="text-xs font-bold uppercase tracking-wider text-ink-muted mb-2 text-center">Share</div>}
 
             <Button
                 variant="outline"
@@ -47,7 +47,7 @@ export function BlogShare({ title, horizontal }: BlogShareProps) {
             <Button
                 variant="outline"
                 size="icon"
-                className="rounded-full h-12 w-12 hover:bg-primary/10 hover:text-primary hover:border-primary/30 transition-colors"
+                className="rounded-full h-12 w-12 hover:bg-violet/10 hover:text-violet hover:border-violet/30 transition-colors"
                 onClick={handleCopy}
             >
                 {copied ? <Check className="h-5 w-5" /> : <LinkIcon className="h-5 w-5" />}

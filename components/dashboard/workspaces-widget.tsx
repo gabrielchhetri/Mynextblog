@@ -92,7 +92,7 @@ function WorkspaceCard({ workspace, onSwitch, onDelete, onUpdate, onGenerate, on
             <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                className="p-3 rounded-xl border border-primary/20 bg-primary/5 space-y-3"
+                className="p-3 rounded-xl border border-violet/20 bg-violet/5 space-y-3"
                 onClick={(e) => e.stopPropagation()}
             >
                 <p className="text-xs font-bold text-ink">Edit Workspace</p>
@@ -106,8 +106,8 @@ function WorkspaceCard({ workspace, onSwitch, onDelete, onUpdate, onGenerate, on
                                 key={emoji}
                                 onClick={() => setEditEmoji(emoji)}
                                 className={`h-8 w-8 rounded-lg text-base flex items-center justify-center transition-all ${editEmoji === emoji
-                                    ? 'bg-primary/10 ring-2 ring-primary/30 scale-110'
-                                    : 'bg-bg border border-border hover:bg-muted'
+                                    ? 'bg-violet/10 ring-2 ring-violet/30 scale-110'
+                                    : 'bg-bg border border-border hover:bg-surface'
                                     }`}
                             >
                                 {emoji}
@@ -146,7 +146,7 @@ function WorkspaceCard({ workspace, onSwitch, onDelete, onUpdate, onGenerate, on
                         <button
                             key={color}
                             onClick={() => setEditColor(color)}
-                            className={`h-6 w-6 rounded-md shadow-sm transition-transform ${editColor === color ? 'scale-125 ring-2 ring-primary/50' : 'hover:scale-110'
+                            className={`h-6 w-6 rounded-md shadow-sm transition-transform ${editColor === color ? 'scale-125 ring-2 ring-violet/50' : 'hover:scale-110'
                                 }`}
                             style={{ background: color }}
                         />
@@ -157,7 +157,7 @@ function WorkspaceCard({ workspace, onSwitch, onDelete, onUpdate, onGenerate, on
                 <div className="flex gap-2">
                     <Button
                         size="sm"
-                        className="flex-1 h-8 text-xs font-bold bg-primary hover:bg-primary/90"
+                        className="flex-1 h-8 text-xs font-bold bg-violet hover:bg-violet/90"
                         onClick={handleSave}
                         disabled={!editName.trim() || isSaving}
                     >
@@ -211,7 +211,7 @@ function WorkspaceCard({ workspace, onSwitch, onDelete, onUpdate, onGenerate, on
                             </span>
                             <button
                                 onClick={handleEditClick}
-                                className="p-1.5 rounded-lg hover:bg-muted text-ink-muted hover:text-ink transition-all opacity-0 group-hover:opacity-100"
+                                className="p-1.5 rounded-lg hover:bg-surface text-ink-muted hover:text-ink transition-all opacity-0 group-hover:opacity-100"
                             >
                                 <Pencil className="h-3 w-3" />
                             </button>
@@ -223,7 +223,7 @@ function WorkspaceCard({ workspace, onSwitch, onDelete, onUpdate, onGenerate, on
                             </span>
                             <button
                                 onClick={handleEditClick}
-                                className="p-1.5 rounded-lg hover:bg-muted text-ink-muted hover:text-ink transition-all opacity-0 group-hover:opacity-100"
+                                className="p-1.5 rounded-lg hover:bg-surface text-ink-muted hover:text-ink transition-all opacity-0 group-hover:opacity-100"
                             >
                                 <Pencil className="h-3 w-3" />
                             </button>
@@ -284,7 +284,7 @@ function WorkspaceCard({ workspace, onSwitch, onDelete, onUpdate, onGenerate, on
                     <div className="grid grid-cols-2 gap-2 mt-1">
                         <button
                             onClick={(e) => { e.stopPropagation(); onGenerate() }}
-                            className="flex items-center justify-center gap-1.5 py-2 rounded-lg bg-primary/5 border border-primary/20 text-primary text-xs font-bold hover:bg-primary/10 transition-colors"
+                            className="flex items-center justify-center gap-1.5 py-2 rounded-lg bg-violet/5 border border-violet/20 text-violet text-xs font-bold hover:bg-violet/10 transition-colors"
                         >
                             <Zap className="h-3.5 w-3.5" />
                             Generate Post
@@ -345,7 +345,7 @@ export function WorkspacesWidget() {
                 </div>
                 <Button
                     size="sm"
-                    className="h-8 text-xs font-bold bg-primary hover:bg-primary/90"
+                    className="h-8 text-xs font-bold bg-violet hover:bg-violet/90"
                     onClick={() => setShowCreateForm(true)}
                 >
                     <Plus className="h-3.5 w-3.5 mr-1.5" />
@@ -384,7 +384,7 @@ export function WorkspacesWidget() {
                         exit={{ opacity: 0, height: 0 }}
                         className="overflow-hidden"
                     >
-                        <div className="p-3 rounded-xl border border-primary/20 bg-primary/5 space-y-3 mt-2">
+                        <div className="p-3 rounded-xl border border-violet/20 bg-violet/5 space-y-3 mt-2">
                             <p className="text-xs font-bold text-ink">New Workspace</p>
 
                             {/* Emoji picker */}
@@ -396,8 +396,8 @@ export function WorkspacesWidget() {
                                             key={emoji}
                                             onClick={() => setNewEmoji(emoji)}
                                             className={`h-8 w-8 rounded-lg text-base flex items-center justify-center transition-all ${newEmoji === emoji
-                                                ? 'bg-primary/10 ring-2 ring-primary/30 scale-110'
-                                                : 'bg-bg border border-border hover:bg-muted'
+                                                ? 'bg-violet/10 ring-2 ring-violet/30 scale-110'
+                                                : 'bg-bg border border-border hover:bg-surface'
                                                 }`}
                                         >
                                             {emoji}
@@ -435,7 +435,7 @@ export function WorkspacesWidget() {
                                     <button
                                         key={color}
                                         onClick={() => setNewColor(color)}
-                                        className={`h-6 w-6 rounded-md shadow-sm transition-transform ${newColor === color ? 'scale-125 ring-2 ring-primary/50' : 'hover:scale-110'
+                                        className={`h-6 w-6 rounded-md shadow-sm transition-transform ${newColor === color ? 'scale-125 ring-2 ring-violet/50' : 'hover:scale-110'
                                             }`}
                                         style={{ background: color }}
                                     />
@@ -445,7 +445,7 @@ export function WorkspacesWidget() {
                             <div className="flex gap-2">
                                 <Button
                                     size="sm"
-                                    className="flex-1 h-8 text-xs font-bold bg-primary hover:bg-primary/90"
+                                    className="flex-1 h-8 text-xs font-bold bg-violet hover:bg-violet/90"
                                     onClick={handleCreate}
                                     disabled={!newName.trim() || isSaving}
                                 >
@@ -471,7 +471,7 @@ export function WorkspacesWidget() {
             {!showCreateForm && (
                 <button
                     onClick={() => setShowCreateForm(true)}
-                    className="w-full flex items-center gap-2 p-3 rounded-xl border border-dashed border-border text-ink-muted hover:border-primary/30 hover:text-primary transition-all text-sm font-bold mt-2"
+                    className="w-full flex items-center gap-2 p-3 rounded-xl border border-dashed border-border text-ink-muted hover:border-violet/30 hover:text-violet transition-all text-sm font-bold mt-2"
                 >
                     <Plus className="h-4 w-4" />
                     New Workspace

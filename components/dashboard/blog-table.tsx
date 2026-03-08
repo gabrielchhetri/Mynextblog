@@ -80,7 +80,7 @@ export function BlogTable({ data, onDelete, onStatusChange }: BlogTableProps) {
                     }
                     onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
                     aria-label="Select all"
-                    className="translate-y-0.5 rounded-md border-muted-foreground/30"
+                    className="translate-y-0.5 rounded-md border-ink-muted/30"
                 />
             ),
             cell: ({ row }) => (
@@ -88,7 +88,7 @@ export function BlogTable({ data, onDelete, onStatusChange }: BlogTableProps) {
                     checked={row.getIsSelected()}
                     onCheckedChange={(value) => row.toggleSelected(!!value)}
                     aria-label="Select row"
-                    className="translate-y-0.5 rounded-md border-muted-foreground/30"
+                    className="translate-y-0.5 rounded-md border-ink-muted/30"
                 />
             ),
             enableSorting: false,
@@ -115,15 +115,15 @@ export function BlogTable({ data, onDelete, onStatusChange }: BlogTableProps) {
                         className="flex flex-col gap-0.5 max-w-75 cursor-pointer group"
                         onClick={() => router.push(`/editor/${item.id}`)}
                     >
-                        <span className="font-bold text-sm truncate group-hover:text-primary transition-colors">
+                        <span className="font-bold text-sm truncate group-hover:text-violet transition-colors">
                             {item.title || "Untitled Post"}
                         </span>
                         <div className="flex items-center gap-2">
-                            <span className="text-[10px] text-muted-foreground uppercase font-black tracking-widest leading-none">
+                            <span className="text-[10px] text-ink-muted uppercase font-black tracking-widest leading-none">
                                 {item.wordCount || 0} words
                             </span>
                             {item.slug && (
-                                <span className="text-[10px] text-primary/60 font-medium truncate">
+                                <span className="text-[10px] text-violet/60 font-medium truncate">
                                     /{item.slug}
                                 </span>
                             )}
@@ -168,7 +168,7 @@ export function BlogTable({ data, onDelete, onStatusChange }: BlogTableProps) {
             cell: ({ row }) => {
                 const date = new Date(row.getValue("updatedAt"))
                 return (
-                    <div className="text-[10px] font-bold text-muted-foreground uppercase whitespace-nowrap">
+                    <div className="text-[10px] font-bold text-ink-muted uppercase whitespace-nowrap">
                         {date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
                     </div>
                 )
@@ -195,7 +195,7 @@ export function BlogTable({ data, onDelete, onStatusChange }: BlogTableProps) {
                             </Button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end" className="w-40 rounded-xl">
-                            <DropdownMenuLabel className="text-xs uppercase font-black text-muted-foreground tracking-widest">Actions</DropdownMenuLabel>
+                            <DropdownMenuLabel className="text-xs uppercase font-black text-ink-muted tracking-widest">Actions</DropdownMenuLabel>
                             <DropdownMenuItem onClick={() => router.push(`/editor/${item.id}`)}>
                                 <Pencil className="mr-2 h-4 w-4" /> Edit
                             </DropdownMenuItem>
@@ -250,20 +250,20 @@ export function BlogTable({ data, onDelete, onStatusChange }: BlogTableProps) {
         <div className="w-full space-y-4">
             <div className="flex flex-col md:flex-row items-start md:items-center gap-4 py-2">
                 <div className="relative flex-1 max-w-sm">
-                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground/50" />
+                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-ink-muted/50" />
                     <Input
                         placeholder="Search all posts..."
                         value={(table.getColumn("title")?.getFilterValue() as string) ?? ""}
                         onChange={(event) =>
                             table.getColumn("title")?.setFilterValue(event.target.value)
                         }
-                        className="pl-10 h-10 border-white/6 rounded-xl bg-white/3 shadow-sm focus:ring-primary/20"
+                        className="pl-10 h-10 border-white/6 rounded-xl bg-white/2 shadow-sm focus:ring-violet/20"
                     />
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">
-                    <div className="flex items-center gap-2 bg-card border border-muted-foreground/20 rounded-xl px-3 h-10 shadow-sm">
-                        <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">View:</span>
+                    <div className="flex items-center gap-2 bg-surface border border-ink-muted/20 rounded-xl px-3 h-10 shadow-sm">
+                        <span className="text-[10px] font-black uppercase tracking-widest text-ink-muted/60">View:</span>
                         <DropdownMenu>
                             <DropdownMenuTrigger asChild>
                                 <Button variant="ghost" size="sm" className="h-7 px-2 text-xs font-bold hover:bg-transparent">
@@ -299,8 +299,8 @@ export function BlogTable({ data, onDelete, onStatusChange }: BlogTableProps) {
                         </DropdownMenu>
                     </div>
 
-                    <div className="flex items-center gap-2 bg-card border border-muted-foreground/20 rounded-xl px-3 h-10 shadow-sm">
-                        <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">Status:</span>
+                    <div className="flex items-center gap-2 bg-surface border border-ink-muted/20 rounded-xl px-3 h-10 shadow-sm">
+                        <span className="text-[10px] font-black uppercase tracking-widest text-ink-muted/60">Status:</span>
                         <DropdownMenu>
                             <DropdownMenuTrigger asChild>
                                 <Button variant="ghost" size="sm" className="h-7 px-2 text-xs font-bold hover:bg-transparent">
@@ -317,8 +317,8 @@ export function BlogTable({ data, onDelete, onStatusChange }: BlogTableProps) {
                         </DropdownMenu>
                     </div>
 
-                    <div className="flex items-center gap-2 bg-card border border-muted-foreground/20 rounded-xl px-3 h-10 shadow-sm">
-                        <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">Language:</span>
+                    <div className="flex items-center gap-2 bg-surface border border-ink-muted/20 rounded-xl px-3 h-10 shadow-sm">
+                        <span className="text-[10px] font-black uppercase tracking-widest text-ink-muted/60">Language:</span>
                         <DropdownMenu>
                             <DropdownMenuTrigger asChild>
                                 <Button variant="ghost" size="sm" className="h-7 px-2 text-xs font-bold hover:bg-transparent">
@@ -336,14 +336,14 @@ export function BlogTable({ data, onDelete, onStatusChange }: BlogTableProps) {
                 </div>
             </div>
 
-            <div className="rounded-2xl border border-white/6 bg-white/3 backdrop-blur-xl overflow-hidden shadow-sm">
+            <div className="rounded-2xl border border-white/6 bg-white/2 overflow-hidden shadow-sm">
                 <Table>
                     <TableHeader className="bg-white/2">
                         {table.getHeaderGroups().map((headerGroup) => (
                             <TableRow key={headerGroup.id} className="hover:bg-transparent">
                                 {headerGroup.headers.map((header) => {
                                     return (
-                                        <TableHead key={header.id} className="text-[10px] font-black uppercase tracking-widest text-muted-foreground h-12">
+                                        <TableHead key={header.id} className="text-[10px] font-black uppercase tracking-widest text-ink-muted h-12">
                                             {header.isPlaceholder
                                                 ? null
                                                 : flexRender(
@@ -362,7 +362,7 @@ export function BlogTable({ data, onDelete, onStatusChange }: BlogTableProps) {
                                 <TableRow
                                     key={row.id}
                                     data-state={row.getIsSelected() && "selected"}
-                                    className="hover:bg-muted border-muted/20"
+                                    className="hover:bg-surface border-white/6"
                                 >
                                     {row.getVisibleCells().map((cell) => (
                                         <TableCell key={cell.id} className="py-4">
@@ -380,12 +380,12 @@ export function BlogTable({ data, onDelete, onStatusChange }: BlogTableProps) {
                                     colSpan={columns.length}
                                     className="h-32 text-center"
                                 >
-                                    <div className="p-4 border-b border-muted/20 flex items-center justify-between bg-card">
-                                        <div className="p-4 rounded-full bg-muted/20 mb-2">
-                                            <FileText className="h-8 w-8 text-muted-foreground/30" />
+                                    <div className="p-4 border-b border-white/6 flex items-center justify-between bg-surface">
+                                        <div className="p-4 rounded-full bg-surface/20 mb-2">
+                                            <FileText className="h-8 w-8 text-ink-muted/30" />
                                         </div>
-                                        <span className="text-sm font-bold text-foreground">No posts found.</span>
-                                        <p className="text-xs text-muted-foreground font-medium">Start your first campaign to see content here.</p>
+                                        <span className="text-sm font-bold text-ink">No posts found.</span>
+                                        <p className="text-xs text-ink-muted font-medium">Start your first campaign to see content here.</p>
                                         <Button
                                             variant="outline"
                                             size="sm"
@@ -403,7 +403,7 @@ export function BlogTable({ data, onDelete, onStatusChange }: BlogTableProps) {
             </div>
 
             <div className="flex items-center justify-end space-x-2 py-4">
-                <div className="flex-1 text-[10px] font-bold text-muted-foreground uppercase tracking-widest">
+                <div className="flex-1 text-[10px] font-bold text-ink-muted uppercase tracking-widest">
                     {table.getFilteredSelectedRowModel().rows.length} of{" "}
                     {table.getFilteredRowModel().rows.length} row(s) selected.
                 </div>

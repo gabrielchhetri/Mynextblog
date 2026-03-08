@@ -61,16 +61,16 @@ ${data.trendingAngles?.map(a => `- ${a}`).join('\n')}
                         <CheckCircle2 className="w-5 h-5 text-green-500" />
                         Research Complete
                     </h3>
-                    <p className="text-xs text-muted-foreground flex items-center gap-1.5 mt-0.5">
+                    <p className="text-xs text-ink-muted flex items-center gap-1.5 mt-0.5">
                         <span className="inline-block w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
                         Synapse verified {data.sources?.length || 0} high-authority sources
                     </p>
                 </div>
                 <div className="flex gap-2">
-                    <Button variant="ghost" size="sm" onClick={copyToClipboard} className="h-8 hover:bg-primary/10 hover:text-primary transition-colors">
+                    <Button variant="ghost" size="sm" onClick={copyToClipboard} className="h-8 hover:bg-violet/10 hover:text-violet transition-colors">
                         <Copy className="w-3.5 h-3.5 mr-2" /> Copy
                     </Button>
-                    <Button variant="outline" size="sm" onClick={onReset} className="h-8 border-primary/20 hover:bg-primary/5">
+                    <Button variant="outline" size="sm" onClick={onReset} className="h-8 border-violet/20 hover:bg-violet/5">
                         <History className="w-3.5 h-3.5 mr-2" /> New
                     </Button>
                 </div>
@@ -80,13 +80,13 @@ ${data.trendingAngles?.map(a => `- ${a}`).join('\n')}
                 <div className="space-y-8 pb-8">
                     {/* Summary Section */}
                     <div className="relative group">
-                        <div className="absolute -left-2 top-0 bottom-0 w-1 bg-primary/20 rounded-full group-hover:bg-primary/40 transition-colors" />
-                        <h4 className="font-semibold mb-3 flex items-center gap-2 text-primary uppercase text-[11px] tracking-widest px-2">
+                        <div className="absolute -left-2 top-0 bottom-0 w-1 bg-violet/20 rounded-full group-hover:bg-violet/40 transition-colors" />
+                        <h4 className="font-semibold mb-3 flex items-center gap-2 text-violet uppercase text-[11px] tracking-widest px-2">
                             <Quote className="w-3 h-3" /> Executive Analysis
                         </h4>
-                        <div className="text-sm leading-relaxed text-foreground/90 px-2 space-y-4">
+                        <div className="text-sm leading-relaxed text-ink/90 px-2 space-y-4">
                             {data.summary?.split('\n\n').map((paragraph, idx) => (
-                                <p key={idx} className="first-letter:text-2xl first-letter:font-bold first-letter:mr-1 first-letter:float-left first-letter:text-primary/80">
+                                <p key={idx} className="first-letter:text-2xl first-letter:font-bold first-letter:mr-1 first-letter:float-left first-letter:text-violet/80">
                                     {paragraph}
                                 </p>
                             )) || "No summary generated."}
@@ -105,12 +105,12 @@ ${data.trendingAngles?.map(a => `- ${a}`).join('\n')}
                                     initial={{ opacity: 0, x: -10 }}
                                     animate={{ opacity: 1, x: 0 }}
                                     transition={{ delay: i * 0.05 }}
-                                    className="relative flex items-start gap-4 p-4 bg-muted/20 border border-primary/10 rounded-xl hover:bg-muted/40 hover:border-primary/20 transition-all group"
+                                    className="relative flex items-start gap-4 p-4 bg-surface/20 border border-violet/10 rounded-xl hover:bg-surface/40 hover:border-violet/20 transition-all group"
                                 >
-                                    <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center shrink-0 text-xs font-bold text-primary group-hover:scale-110 transition-transform">
+                                    <div className="w-8 h-8 rounded-lg bg-violet/10 flex items-center justify-center shrink-0 text-xs font-bold text-violet group-hover:scale-110 transition-transform">
                                         {i + 1}
                                     </div>
-                                    <p className="text-sm leading-snug font-medium text-foreground/80">{point}</p>
+                                    <p className="text-sm leading-snug font-medium text-ink/80">{point}</p>
                                 </motion.div>
                             ))}
                         </div>
@@ -132,7 +132,7 @@ ${data.trendingAngles?.map(a => `- ${a}`).join('\n')}
                                         initial={{ opacity: 0 }}
                                         animate={{ opacity: 1 }}
                                         transition={{ delay: 0.3 + i * 0.03 }}
-                                        className="group flex flex-col p-3 rounded-xl border border-transparent bg-muted/10 hover:bg-background hover:border-primary/20 hover:shadow-sm transition-all"
+                                        className="group flex flex-col p-3 rounded-xl border border-transparent bg-surface/10 hover:bg-bg hover:border-violet/20 hover:shadow-sm transition-all"
                                     >
                                         <div className="flex items-center justify-between mb-1.5">
                                             <div className="flex items-center gap-2 overflow-hidden">
@@ -144,20 +144,20 @@ ${data.trendingAngles?.map(a => `- ${a}`).join('\n')}
                                                     className="rounded-sm shrink-0"
                                                     unoptimized
                                                 />
-                                                <h5 className="font-semibold text-xs truncate group-hover:text-primary transition-colors">
+                                                <h5 className="font-semibold text-xs truncate group-hover:text-violet transition-colors">
                                                     {source.title}
                                                 </h5>
                                             </div>
-                                            <Badge variant="outline" className="text-[9px] h-4 px-1 leading-none uppercase tracking-tighter shrink-0 border-primary/20 text-primary">
+                                            <Badge variant="outline" className="text-[9px] h-4 px-1 leading-none uppercase tracking-tighter shrink-0 border-violet/20 text-violet">
                                                 {source.authority || "Verified"}
                                             </Badge>
                                         </div>
                                         {source.snippet && (
-                                            <p className="text-[11px] text-muted-foreground line-clamp-2 leading-normal mb-1">
+                                            <p className="text-[11px] text-ink-muted line-clamp-2 leading-normal mb-1">
                                                 {source.snippet}
                                             </p>
                                         )}
-                                        <span className="text-[9px] font-mono text-primary/50 truncate">
+                                        <span className="text-[9px] font-mono text-violet/50 truncate">
                                             {source.url.replace(/^https?:\/\/(www\.)?/, '')}
                                         </span>
                                     </motion.a>
@@ -185,7 +185,7 @@ ${data.trendingAngles?.map(a => `- ${a}`).join('\n')}
             </ScrollArea>
 
             <div className="pt-5 border-t mt-auto shrink-0 px-1">
-                <Button className="w-full h-12 text-base font-semibold shadow-xl shadow-primary/25 bg-primary hover:bg-primary/90 transition-all active:scale-[0.98]" onClick={onCreateDraft}>
+                <Button className="w-full h-12 text-base font-semibold shadow-xl shadow-violet/25 bg-violet hover:bg-violet/90 transition-all active:scale-[0.98]" onClick={onCreateDraft}>
                     <Sparkles className="mr-2 h-4 w-4" /> Initialize Writer (Lumina-Pro)
                 </Button>
             </div>

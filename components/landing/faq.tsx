@@ -54,17 +54,17 @@ const faqs = [
 
 function FAQItem({ faq, isOpen, toggle }: { faq: FaqItem, isOpen: boolean, toggle: () => void }) {
     return (
-        <div className="border-b border-border/10">
+        <div className="border-b border-white/6">
             <button
                 onClick={toggle}
-                className="w-full py-6 flex items-center justify-between text-left group hover:bg-white/2 rounded-lg px-2 -mx-2 transition-colors"
+                className="w-full py-5 flex items-center justify-between text-left group hover:bg-white/2 rounded-lg px-2 -mx-2 transition-colors"
             >
-                <span className="text-lg font-bold tracking-tight group-hover:text-primary transition-colors">{faq.q}</span>
+                <span className="text-base font-bold tracking-tight group-hover:text-violet transition-colors">{faq.q}</span>
                 <motion.div
                     animate={{ rotate: isOpen ? 45 : 0 }}
                     className="shrink-0 ml-4"
                 >
-                    <Plus className="h-5 w-5 text-muted-foreground" />
+                    <Plus className="h-5 w-5 text-ink-muted" />
                 </motion.div>
             </button>
             <AnimatePresence>
@@ -76,7 +76,7 @@ function FAQItem({ faq, isOpen, toggle }: { faq: FaqItem, isOpen: boolean, toggl
                         transition={{ duration: 0.3, ease: "easeInOut" }}
                         className="overflow-hidden"
                     >
-                        <p className="pb-6 text-muted-foreground leading-relaxed max-w-3xl">
+                        <p className="pb-6 text-ink-soft leading-relaxed max-w-3xl">
                             {faq.a}
                         </p>
                     </motion.div>
@@ -90,11 +90,11 @@ export function FAQ() {
     const [openIndex, setOpenIndex] = useState<number | null>(0)
 
     return (
-        <section id="faq" className="py-24 md:py-32 bg-background">
+        <section id="faq" className="py-20 md:py-28">
             <div className="container mx-auto px-6">
                 <div className="max-w-3xl mx-auto">
-                    <span className="text-xs font-black uppercase tracking-widest text-primary/60 mb-4 block">FAQ</span>
-                    <h2 className="text-3xl md:text-5xl font-black tracking-tighter mb-12">Common questions, <br /><span className="text-muted-foreground/80">direct answers.</span></h2>
+                    <span className="text-xs font-bold uppercase tracking-widest text-violet/60 mb-3 block">FAQ</span>
+                    <h2 className="text-3xl md:text-5xl font-black tracking-tighter mb-10 font-display">Common questions, <br /><span className="text-ink-muted">direct answers.</span></h2>
 
                     <div className="divide-y divide-border/10">
                         {faqs.map((faq, i) => (

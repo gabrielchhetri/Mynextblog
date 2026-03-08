@@ -262,7 +262,7 @@ function NewCampaignPageContent() {
                 </Button>
                 <div>
                     <h1 className="text-3xl font-black">Generate New Blog Post</h1>
-                    <p className="text-muted-foreground">
+                    <p className="text-ink-muted">
                         AI-powered content creation with Claude Sonnet 4.6 and FLUX AI
                     </p>
                 </div>
@@ -270,11 +270,11 @@ function NewCampaignPageContent() {
 
             {/* Credits Display */}
             {profile && (
-                <Card className="p-4 mb-6 border-l-4 border-l-primary">
+                <Card className="p-4 mb-6 border-l-4 border-l-violet">
                     <div className="flex items-center justify-between">
                         <div>
                             <p className="text-sm font-bold">Credits Remaining</p>
-                            <p className="text-2xl font-black text-primary">{profile.credits_remaining}</p>
+                            <p className="text-2xl font-black text-violet">{profile.credits_remaining}</p>
                         </div>
                         <Button
                             variant="outline"
@@ -303,7 +303,7 @@ function NewCampaignPageContent() {
                                 className="h-14 text-lg"
                                 autoFocus
                             />
-                            <p className="text-xs text-muted-foreground mt-2">
+                            <p className="text-xs text-ink-muted mt-2">
                                 Be specific for better results. AI will research and write a complete blog post.
                             </p>
                         </div>
@@ -353,7 +353,7 @@ function NewCampaignPageContent() {
                             Generate Blog Post with AI
                         </Button>
 
-                        <div className="text-center text-xs text-muted-foreground">
+                        <div className="text-center text-xs text-ink-muted">
                             This will use 1 credit • Takes about 60-90 seconds
                         </div>
                     </div>
@@ -368,7 +368,7 @@ function NewCampaignPageContent() {
                             <h2 className="text-2xl font-black mb-2">
                                 Generating Your Blog Post
                             </h2>
-                            <p className="text-muted-foreground">
+                            <p className="text-ink-muted">
                                 AI is working its magic... This takes about 60-90 seconds
                             </p>
                         </div>
@@ -386,17 +386,17 @@ function NewCampaignPageContent() {
                                         animate={{ opacity: 1, x: 0 }}
                                         transition={{ delay: index * 0.1 }}
                                         className={`flex items-start gap-4 p-4 rounded-xl border-2 transition-all ${isActive
-                                            ? 'border-primary bg-primary/5'
+                                            ? 'border-violet bg-violet/5'
                                             : isComplete
                                                 ? 'border-teal bg-teal/5'
-                                                : 'border-border bg-muted'
+                                                : 'border-border bg-surface'
                                             }`}
                                     >
                                         <div className={`h-10 w-10 rounded-xl flex items-center justify-center shrink-0 ${isActive
-                                            ? 'bg-primary text-white'
+                                            ? 'bg-violet text-white'
                                             : isComplete
                                                 ? 'bg-teal text-white'
-                                                : 'bg-muted-foreground/20'
+                                                : 'bg-ink-muted/20'
                                             }`}>
                                             {isActive && <Loader2 className="h-5 w-5 animate-spin" />}
                                             {isComplete && <CheckCircle2 className="h-5 w-5" />}
@@ -407,12 +407,12 @@ function NewCampaignPageContent() {
                                             <div className="flex items-center justify-between mb-1">
                                                 <h3 className="font-bold">{stepInfo.title}</h3>
                                                 {stepInfo.model && (
-                                                    <span className="text-xs font-bold text-primary px-2 py-1 bg-primary/10 rounded-full">
+                                                    <span className="text-xs font-bold text-violet px-2 py-1 bg-violet/10 rounded-full">
                                                         {stepInfo.model}
                                                     </span>
                                                 )}
                                             </div>
-                                            <p className="text-sm text-muted-foreground">
+                                            <p className="text-sm text-ink-muted">
                                                 {stepInfo.description}
                                             </p>
                                         </div>
@@ -441,14 +441,14 @@ function NewCampaignPageContent() {
                             <h2 className="text-2xl font-black mb-2">
                                 Blog Post Generated!
                             </h2>
-                            <p className="text-muted-foreground">
+                            <p className="text-ink-muted">
                                 Redirecting to editor...
                             </p>
                         </div>
 
                         {title && (
-                            <div className="p-4 bg-muted rounded-xl">
-                                <p className="text-sm text-muted-foreground mb-1">Title</p>
+                            <div className="p-4 bg-surface rounded-xl">
+                                <p className="text-sm text-ink-muted mb-1">Title</p>
                                 <p className="font-bold">{title}</p>
                             </div>
                         )}
@@ -466,7 +466,7 @@ function NewCampaignPageContent() {
 
                         <div>
                             <h2 className="text-2xl font-black mb-2">Generation Failed</h2>
-                            <p className="text-muted-foreground mb-4">{error}</p>
+                            <p className="text-ink-muted mb-4">{error}</p>
                             <Button onClick={() => setCurrentStep('idle')}>
                                 Try Again
                             </Button>
@@ -482,7 +482,7 @@ export default function NewCampaignPage() {
     return (
         <Suspense fallback={
             <div className="flex items-center justify-center h-64">
-                <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
+                <Loader2 className="h-8 w-8 animate-spin text-ink-muted" />
             </div>
         }>
             <NewCampaignPageContent />

@@ -84,7 +84,7 @@ export function UpgradePrompt({
 
                             {/* Benefits */}
                             <div className="p-6 space-y-4">
-                                <p className="text-sm font-medium text-muted-foreground">
+                                <p className="text-sm font-medium text-ink-muted">
                                     What you&apos;ll get with {requiredPlan}:
                                 </p>
                                 <ul className="space-y-2">
@@ -96,8 +96,8 @@ export function UpgradePrompt({
                                             transition={{ delay: 0.1 + index * 0.05 }}
                                             className="flex items-center gap-2 text-sm"
                                         >
-                                            <div className="w-5 h-5 rounded-full bg-primary/10 flex items-center justify-center">
-                                                <Check className="h-3 w-3 text-primary" />
+                                            <div className="w-5 h-5 rounded-full bg-violet/10 flex items-center justify-center">
+                                                <Check className="h-3 w-3 text-violet" />
                                             </div>
                                             {benefit}
                                         </motion.li>
@@ -124,7 +124,7 @@ export function UpgradePrompt({
                                 </Button>
 
                                 {/* Trust badge */}
-                                <div className="flex items-center justify-center gap-2 text-xs text-muted-foreground">
+                                <div className="flex items-center justify-center gap-2 text-xs text-ink-muted">
                                     <Shield className="h-3 w-3" />
                                     <span>30-day money-back guarantee</span>
                                 </div>

@@ -37,7 +37,7 @@ export default function PrivacyPage() {
     }
 
     return (
-        <div className="min-h-screen bg-background text-foreground font-sans selection:bg-primary/20">
+        <div className="min-h-screen bg-bg text-ink font-sans selection:bg-violet/20">
             <Navbar />
 
             <section className="pt-32 pb-20 container mx-auto px-6 max-w-7xl">
@@ -46,23 +46,23 @@ export default function PrivacyPage() {
                     {/* Sidebar TOC */}
                     <aside className="hidden md:block w-64 shrink-0 relative">
                         <div className="sticky top-32">
-                            <h4 className="font-bold mb-4 text-sm uppercase tracking-wider text-muted-foreground">Contents</h4>
-                            <nav className="space-y-1 border-l border-muted/50 pl-4 max-h-[60vh] overflow-y-auto">
+                            <h4 className="font-bold mb-4 text-sm uppercase tracking-wider text-ink-soft">Contents</h4>
+                            <nav className="space-y-1 border-l border-surface/50 pl-4 max-h-[60vh] overflow-y-auto">
                                 {sections.map((section) => (
                                     <button
                                         key={section.id}
                                         onClick={() => scrollToSection(section.id)}
-                                        className="block text-sm text-muted-foreground hover:text-primary transition-colors text-left py-1"
+                                        className="block text-sm text-ink-soft hover:text-violet transition-colors text-left py-1"
                                     >
                                         {section.title}
                                     </button>
                                 ))}
                             </nav>
-                            <div className="mt-8 pt-8 border-t border-muted/50 space-y-3">
-                                <Link href="/terms" className="text-sm font-medium text-foreground hover:text-primary transition-colors flex items-center gap-2">
+                            <div className="mt-8 pt-8 border-t border-surface/50 space-y-3">
+                                <Link href="/terms" className="text-sm font-medium text-ink hover:text-violet transition-colors flex items-center gap-2">
                                     <FileText className="h-4 w-4" /> Terms of Service
                                 </Link>
-                                <Link href="/cookies" className="text-sm font-medium text-foreground hover:text-primary transition-colors flex items-center gap-2">
+                                <Link href="/cookies" className="text-sm font-medium text-ink hover:text-violet transition-colors flex items-center gap-2">
                                     <FileText className="h-4 w-4" /> Cookie Policy
                                 </Link>
                             </div>
@@ -72,21 +72,21 @@ export default function PrivacyPage() {
                     {/* Content */}
                     <div className="flex-1 max-w-3xl">
                         <div className="mb-12">
-                            <Badge variant="outline" className="mb-4 border-primary/20 bg-primary/5 text-primary">
+                            <Badge variant="outline" className="mb-4 border-violet/20 bg-violet/5 text-violet">
                                 Legal
                             </Badge>
                             <h1 className="text-4xl md:text-5xl font-black tracking-tight mb-6">Privacy Policy</h1>
-                            <div className="flex flex-wrap gap-4 text-sm text-muted-foreground">
-                                <span>Last Updated: <strong className="text-foreground">{lastUpdated}</strong></span>
+                            <div className="flex flex-wrap gap-4 text-sm text-ink-soft">
+                                <span>Last Updated: <strong className="text-ink">{lastUpdated}</strong></span>
                                 <span>•</span>
-                                <span>Effective: <strong className="text-foreground">{effectiveDate}</strong></span>
+                                <span>Effective: <strong className="text-ink">{effectiveDate}</strong></span>
                             </div>
                         </div>
 
                         {/* TL;DR Summary Box */}
-                        <div className="bg-primary/5 border border-primary/20 rounded-2xl p-6 mb-12">
+                        <div className="bg-violet/5 border border-violet/20 rounded-2xl p-6 mb-12">
                             <h3 className="font-bold text-lg mb-3 flex items-center gap-2">
-                                <Shield className="h-5 w-5 text-primary" />
+                                <Shield className="h-5 w-5 text-violet" />
                                 Privacy at a Glance
                             </h3>
                             <ul className="space-y-2 text-sm">
@@ -97,7 +97,7 @@ export default function PrivacyPage() {
                             </ul>
                         </div>
 
-                        <div className="prose prose-lg dark:prose-invert max-w-none prose-headings:scroll-mt-32 prose-a:text-primary space-y-8">
+                        <div className="prose prose-lg dark:prose-invert max-w-none prose-headings:scroll-mt-32 prose-a:text-violet space-y-8">
 
                             {/* 1. Introduction */}
                             <section>
@@ -147,7 +147,7 @@ export default function PrivacyPage() {
                             <section>
                                 <h2 id="ai-processing" className="flex items-center gap-3">
                                     4. AI and Automated Processing
-                                    <Badge className="bg-primary/10 text-primary border-0">Zero-Training Policy</Badge>
+                                    <Badge className="bg-violet/10 text-violet border-0">Zero-Training Policy</Badge>
                                 </h2>
 
                                 <div className="bg-green-500/10 border border-green-500/20 rounded-xl p-6 not-prose my-6">
@@ -187,7 +187,7 @@ export default function PrivacyPage() {
                             {/* 5. Multilingual & Global Processing */}
                             <section>
                                 <h2 id="multilingual" className="flex items-center gap-3">
-                                    <Globe className="h-6 w-6 text-primary" />
+                                    <Globe className="h-6 w-6 text-violet" />
                                     5. Multilingual & Global Processing
                                 </h2>
                                 <p>
@@ -220,7 +220,7 @@ export default function PrivacyPage() {
 
                                 <div className="bg-white/4 border border-white/6 rounded-xl p-6 not-prose my-6">
                                     <h4 className="font-bold mb-2">Third-Party Services</h4>
-                                    <p className="text-sm text-muted-foreground mb-0">
+                                    <p className="text-sm text-ink-soft mb-0">
                                         All third-party service providers are bound by confidentiality obligations and data processing agreements. They only access your data as necessary to perform their services.
                                     </p>
                                 </div>
@@ -243,7 +243,7 @@ export default function PrivacyPage() {
                             {/* 8. Data Retention */}
                             <section>
                                 <h2 id="data-retention" className="flex items-center gap-3">
-                                    <Clock className="h-6 w-6 text-primary" />
+                                    <Clock className="h-6 w-6 text-violet" />
                                     8. Data Retention
                                 </h2>
                                 <p>We retain your data for as long as necessary to provide our services:</p>
@@ -262,7 +262,7 @@ export default function PrivacyPage() {
                             {/* 9. Data Security */}
                             <section>
                                 <h2 id="data-security" className="flex items-center gap-3">
-                                    <Lock className="h-6 w-6 text-primary" />
+                                    <Lock className="h-6 w-6 text-violet" />
                                     9. Data Security
                                 </h2>
                                 <p>We implement industry-standard security measures:</p>
@@ -281,7 +281,7 @@ export default function PrivacyPage() {
                             {/* 10. International Transfers */}
                             <section>
                                 <h2 id="international" className="flex items-center gap-3">
-                                    <Globe className="h-6 w-6 text-primary" />
+                                    <Globe className="h-6 w-6 text-violet" />
                                     10. International Transfers
                                 </h2>
                                 <p>
@@ -300,7 +300,7 @@ export default function PrivacyPage() {
                             {/* 11. Your Privacy Rights */}
                             <section>
                                 <h2 id="your-rights" className="flex items-center gap-3">
-                                    <Users className="h-6 w-6 text-primary" />
+                                    <Users className="h-6 w-6 text-violet" />
                                     11. Your Privacy Rights
                                 </h2>
                                 <p>Depending on your location, you may have the right to:</p>

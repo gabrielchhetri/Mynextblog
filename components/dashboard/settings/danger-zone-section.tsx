@@ -52,7 +52,7 @@ export function DangerZoneSection() {
                         </div>
                         <div>
                             <h3 className="text-xl font-bold tracking-tight text-destructive">Termination Protocol</h3>
-                            <p className="text-xs text-muted-foreground font-medium mt-1">Irrevocable actions regarding your account integrity and data.</p>
+                            <p className="text-xs text-ink-muted font-medium mt-1">Irrevocable actions regarding your account integrity and data.</p>
                         </div>
                     </div>
                 </div>
@@ -62,7 +62,7 @@ export function DangerZoneSection() {
                     <div className="p-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6 hover:bg-destructive/1 transition-colors">
                         <div className="space-y-1">
                             <h4 className="text-sm font-black tracking-tight">Purge Application Cache</h4>
-                            <p className="text-[11px] text-muted-foreground font-medium max-w-md">
+                            <p className="text-[11px] text-ink-muted font-medium max-w-md">
                                 Clear localized session data and refresh the publishing engine. This will not affect your cloud-stored content.
                             </p>
                         </div>
@@ -82,13 +82,13 @@ export function DangerZoneSection() {
                     <div className="p-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6 hover:bg-destructive/1 transition-colors">
                         <div className="space-y-1">
                             <h4 className="text-sm font-black tracking-tight">Generate Data Archive</h4>
-                            <p className="text-[11px] text-muted-foreground font-medium max-w-md">
+                            <p className="text-[11px] text-ink-muted font-medium max-w-md">
                                 Request a complete JSON export of your personas, publishing history, and API configurations.
                             </p>
                         </div>
                         <Button
                             variant="outline"
-                            className="rounded-xl font-bold text-[10px] h-10 px-6 border-muted/30 hover:bg-muted/10 transition-all"
+                            className="rounded-xl font-bold text-[10px] h-10 px-6 border-surface/30 hover:bg-surface/10 transition-all"
                             onClick={() => {
                                 setAction("export")
                                 setIsConfirmOpen(true)
@@ -102,7 +102,7 @@ export function DangerZoneSection() {
                     <div className="p-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6 bg-destructive/3 hover:bg-destructive/5 transition-colors">
                         <div className="space-y-1">
                             <h4 className="text-sm font-black tracking-tight text-destructive-foreground">Deactivate Primary Account</h4>
-                            <p className="text-[11px] text-muted-foreground font-medium max-w-md">
+                            <p className="text-[11px] text-ink-muted font-medium max-w-md">
                                 Irreversibly delete your profile, all connected platforms, and generated content. This action cannot be undone.
                             </p>
                         </div>
@@ -128,19 +128,19 @@ export function DangerZoneSection() {
                             {action === "export" && "Archive Generation"}
                             {action === "delete" && "Final Account Termination"}
                         </AlertDialogTitle>
-                        <AlertDialogDescription className="text-sm font-medium text-muted-foreground">
+                        <AlertDialogDescription className="text-sm font-medium text-ink-muted">
                             {action === "reset" && "This will clear all local session tokens and reset the UI state. You will need to log in again."}
                             {action === "export" && "We are preparing your data archive. A download link will be sent to your registered email address."}
                             {action === "delete" && "This is your final warning. All data associated with this account will be permanently obliterated from our servers."}
                         </AlertDialogDescription>
                     </AlertDialogHeader>
                     <AlertDialogFooter className="gap-2">
-                        <AlertDialogCancel className="rounded-xl font-bold text-xs h-11 border-muted/30">ABORT</AlertDialogCancel>
+                        <AlertDialogCancel className="rounded-xl font-bold text-xs h-11 border-surface/30">ABORT</AlertDialogCancel>
                         <AlertDialogAction
                             onClick={handleConfirm}
                             className={cn(
                                 "rounded-xl font-black text-xs h-11 px-8 shadow-lg",
-                                action === "delete" ? "bg-destructive hover:bg-destructive/90 shadow-destructive/20" : "bg-primary hover:bg-primary/90 shadow-primary/20"
+                                action === "delete" ? "bg-destructive hover:bg-destructive/90 shadow-destructive/20" : "bg-violet hover:bg-violet/90 shadow-violet/20"
                             )}
                         >
                             {action === "delete" ? "CONFIRM TERMINATION" : "PROCEED"}

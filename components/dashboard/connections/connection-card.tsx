@@ -62,7 +62,7 @@ export function ConnectionCard({
     return (
         <Card
             className={cn(
-                "flex flex-col transition-all duration-500 hover:shadow-2xl hover:shadow-foreground/4 cursor-pointer group rounded-2xl border-muted/30 bg-card relative overflow-hidden hover:-translate-y-1",
+                "flex flex-col transition-all duration-500 hover:shadow-2xl hover:shadow-ink/4 cursor-pointer group rounded-2xl border-surface/30 bg-card relative overflow-hidden hover:-translate-y-1",
                 isConnected && "ring-1 ring-emerald-500/20"
             )}
             onClick={onClick}
@@ -88,7 +88,7 @@ export function ConnectionCard({
                     )}
                 </div>
 
-                <CardTitle className="mt-6 text-xl font-bold tracking-tight group-hover:text-primary transition-colors text-foreground">
+                <CardTitle className="mt-6 text-xl font-bold tracking-tight group-hover:text-violet transition-colors text-ink">
                     {platform.name}
                 </CardTitle>
                 <CardDescription className="line-clamp-2 text-xs font-medium leading-relaxed mt-1">
@@ -99,9 +99,9 @@ export function ConnectionCard({
             {/* Connected Stats */}
             {isConnected && (
                 <CardContent className="pb-3 pt-0 relative z-10">
-                    <div className="flex flex-col gap-2 p-3 bg-muted rounded-xl border border-muted-foreground/5">
+                    <div className="flex flex-col gap-2 p-3 bg-surface rounded-xl border border-ink-muted/5">
                         <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-tighter">
-                            <span className="text-muted-foreground/60 flex items-center gap-1">
+                            <span className="text-ink-muted/60 flex items-center gap-1">
                                 <Clock className="w-3 h-3" />
                                 {connection.lastSync
                                     ? formatDistanceToNow(new Date(connection.lastSync), { addSuffix: true })
@@ -113,7 +113,7 @@ export function ConnectionCard({
                             </span>
                         </div>
                         {connection.accountName && (
-                            <p className="text-[10px] text-muted-foreground/80 font-medium truncate">
+                            <p className="text-[10px] text-ink-muted/80 font-medium truncate">
                                 {connection.accountName}
                             </p>
                         )}
@@ -138,7 +138,7 @@ export function ConnectionCard({
                                 <Button
                                     variant="ghost"
                                     size="icon"
-                                    className="h-9 w-9 rounded-xl hover:bg-muted/50"
+                                    className="h-9 w-9 rounded-xl hover:bg-surface/50"
                                     onClick={(e) => { e.stopPropagation(); onTest(); }}
                                 >
                                     <RefreshCw className="w-4 h-4" />

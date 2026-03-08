@@ -41,15 +41,15 @@ export function Logos() {
                             transition={{ delay: i * 0.1 }}
                             className="flex items-center gap-3 text-center"
                         >
-                            <div className="p-2 rounded-lg bg-primary/10">
-                                <stat.icon className="h-5 w-5 text-primary" />
+                            <div className="p-2 rounded-lg bg-violet/10">
+                                <stat.icon className="h-5 w-5 text-violet" />
                             </div>
                             <div className="text-left">
                                 <div className="text-2xl font-bold">
                                     {stat.value}
                                     {stat.suffix && <span className="text-gold">{stat.suffix}</span>}
                                 </div>
-                                <div className="text-xs text-muted-foreground">{stat.label}</div>
+                                <div className="text-xs text-ink-soft">{stat.label}</div>
                             </div>
                         </motion.div>
                     ))}
@@ -57,12 +57,12 @@ export function Logos() {
             </motion.div>
 
             <div className="container mx-auto px-6 mb-8 text-center">
-                <p className="text-xs font-bold text-muted-foreground uppercase tracking-widest">Trusted by industry leaders</p>
+                <p className="text-xs font-bold text-ink-soft uppercase tracking-widest">Trusted by industry leaders</p>
             </div>
             <div className="relative flex overflow-x-hidden group">
                 <div className="animate-marquee whitespace-nowrap flex items-center gap-16 px-8">
                     {scrollingLogos.map((logo, i) => (
-                        <div key={i} className="flex items-center gap-3 text-muted-foreground/60 font-medium text-xl hover:text-foreground transition-colors cursor-default">
+                        <div key={i} className="flex items-center gap-3 text-ink-faint font-medium text-xl hover:text-ink transition-colors cursor-default">
                             <logo.icon className="h-8 w-8" />
                             {logo.name}
                         </div>
@@ -71,7 +71,7 @@ export function Logos() {
 
                 <div className="absolute top-0 animate-marquee2 whitespace-nowrap flex items-center gap-16 px-8">
                     {scrollingLogos.map((logo, i) => (
-                        <div key={`${i}-2`} className="flex items-center gap-3 text-muted-foreground/60 font-medium text-xl hover:text-foreground transition-colors cursor-default">
+                        <div key={`${i}-2`} className="flex items-center gap-3 text-ink-faint font-medium text-xl hover:text-ink transition-colors cursor-default">
                             <logo.icon className="h-8 w-8" />
                             {logo.name}
                         </div>

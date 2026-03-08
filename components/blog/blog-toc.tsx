@@ -44,10 +44,10 @@ export function BlogTOC({ headings }: BlogTOCProps) {
     if (headings.length === 0) return null
 
     return (
-        <nav className="space-y-1 relative border-l border-muted/30 ml-2">
+        <nav className="space-y-1 relative border-l border-white/6 ml-2">
             {/* Progress Line */}
             <motion.div
-                className="absolute -left-px top-0 w-0.5 bg-primary h-6 rounded-full"
+                className="absolute -left-px top-0 w-0.5 bg-violet h-6 rounded-full"
                 animate={{
                     top: (() => {
                         const index = headings.findIndex(h => h.id === activeId)
@@ -61,9 +61,9 @@ export function BlogTOC({ headings }: BlogTOCProps) {
                     key={heading.id}
                     href={`#${heading.id}`}
                     onClick={(e) => handleClick(e, heading.id)}
-                    className={`block py-2 pl-6 text-sm transition-all duration-300 border-l-2 border-transparent hover:text-primary ${activeId === heading.id
-                            ? "text-primary font-medium scale-105 origin-left"
-                            : "text-muted-foreground"
+                    className={`block py-2 pl-6 text-sm transition-all duration-300 border-l-2 border-transparent hover:text-violet ${activeId === heading.id
+                            ? "text-violet font-medium scale-105 origin-left"
+                            : "text-ink-muted"
                         }`}
                 >
                     {heading.title}

@@ -53,7 +53,7 @@ export default function PaymentSuccessPage() {
                 transition={{ duration: 0.5, type: "spring" }}
                 className="max-w-md w-full"
             >
-                <div className="bg-white/3 backdrop-blur-xl rounded-3xl border border-white/6 shadow-2xl overflow-hidden">
+                <div className="bg-white/2 rounded-3xl border border-white/6 shadow-2xl overflow-hidden">
                     {/* Success Icon */}
                     <div className="p-8 text-center">
                         <motion.div
@@ -65,29 +65,29 @@ export default function PaymentSuccessPage() {
                             <CheckCircle className="h-10 w-10 text-teal" />
                         </motion.div>
 
-                        <h1 className="text-3xl font-black tracking-tight mb-2">
+                        <h1 className="text-3xl font-black tracking-tight mb-2 font-display">
                             Payment Successful!
                         </h1>
-                        <p className="text-muted-foreground font-medium mb-8">
+                        <p className="text-ink-muted font-medium mb-8">
                             Your credits have been added to your account
                         </p>
 
                         {/* Credits Display */}
-                        <div className="bg-linear-to-br from-primary/10 to-primary/5 rounded-2xl p-6 mb-6 border border-primary/20">
+                        <div className="bg-linear-to-br from-violet/10 to-violet/5 rounded-2xl p-6 mb-6 border border-violet/20">
                             <div className="flex items-center justify-center gap-3 mb-2">
-                                <Zap className="h-6 w-6 text-primary" />
-                                <span className="text-sm font-bold uppercase tracking-wider text-muted-foreground">
+                                <Zap className="h-6 w-6 text-violet" />
+                                <span className="text-sm font-bold uppercase tracking-wider text-ink-muted">
                                     Available Credits
                                 </span>
                             </div>
                             {isLoading ? (
-                                <Loader2 className="h-8 w-8 animate-spin text-primary mx-auto" />
+                                <Loader2 className="h-8 w-8 animate-spin text-violet mx-auto" />
                             ) : (
                                 <motion.div
                                     initial={{ scale: 0.5, opacity: 0 }}
                                     animate={{ scale: 1, opacity: 1 }}
                                     transition={{ delay: 0.3 }}
-                                    className="text-5xl font-black text-primary"
+                                    className="text-5xl font-black text-violet"
                                 >
                                     {credits ?? 0}
                                 </motion.div>
@@ -95,7 +95,7 @@ export default function PaymentSuccessPage() {
                         </div>
 
                         {/* Receipt Info */}
-                        <div className="text-xs text-muted-foreground space-y-1 mb-6">
+                        <div className="text-xs text-ink-muted space-y-1 mb-6">
                             <p>✓ Credits never expire</p>
                             <p>✓ Receipt sent to your email</p>
                             <p>✓ Start generating content immediately</p>
@@ -105,7 +105,7 @@ export default function PaymentSuccessPage() {
                         <div className="space-y-3">
                             <Button
                                 onClick={() => router.push('/dashboard/new')}
-                                className="w-full h-12 font-bold bg-primary"
+                                className="w-full h-12 font-bold bg-violet"
                             >
                                 Generate Your First Post
                                 <ArrowRight className="ml-2 h-4 w-4" />

@@ -11,7 +11,7 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
     return (
         <div className="flex min-h-screen items-center justify-center flex-col gap-4 p-8 text-center">
             <h2 className="text-2xl font-semibold">Something went wrong</h2>
-            <p className="text-muted-foreground max-w-md">
+            <p className="text-ink-muted max-w-md">
                 An unexpected error occurred. Please try again or contact support if the problem persists.
             </p>
             <Button onClick={reset}>Try again</Button>

@@ -9,7 +9,6 @@ import { Input } from "@/components/ui/input"
 import { ArrowRight, Check, Sparkles } from "lucide-react"
 import { motion } from "framer-motion"
 import { User } from "@supabase/supabase-js"
-import Image from "next/image"
 
 export function HeroV2() {
     const [user, setUser] = useState<User | null>(null)
@@ -45,7 +44,7 @@ export function HeroV2() {
                         y: [0, 50, 0],
                     }}
                     transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}
-                    className="absolute left-[10%] top-[20%] h-125 w-125 rounded-full bg-primary/10 blur-[120px]"
+                    className="absolute left-[10%] top-[20%] h-125 w-125 rounded-full bg-violet/10 blur-[120px]"
                 />
                 <motion.div
                     animate={{
@@ -67,7 +66,7 @@ export function HeroV2() {
                         <motion.div
                             initial={{ opacity: 0, y: 10 }}
                             animate={{ opacity: 1, y: 0 }}
-                            className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-4 py-1.5 text-sm font-semibold text-primary mb-8"
+                            className="inline-flex items-center gap-2 rounded-full border border-violet/20 bg-violet/10 px-4 py-1.5 text-sm font-semibold text-violet mb-8"
                         >
                             <Sparkles className="h-3 w-3" />
                             Trusted by 1,200+ Content Leads
@@ -81,7 +80,7 @@ export function HeroV2() {
                             className="text-5xl md:text-7xl font-black tracking-tight leading-[1.05] mb-6"
                         >
                             From keyword to{" "}
-                            <span className="text-transparent bg-clip-text bg-linear-to-r from-primary to-red-600 italic">
+                            <span className="text-transparent bg-clip-text bg-linear-to-r from-violet to-red-600 italic">
                                 publish-ready
                             </span>{" "}
                             blog post in one click.
@@ -92,7 +91,7 @@ export function HeroV2() {
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.8, delay: 0.2 }}
-                            className="text-xl text-muted-foreground mb-8 leading-relaxed max-w-xl"
+                            className="text-xl text-ink-soft mb-8 leading-relaxed max-w-xl"
                         >
                             Claude Sonnet 4.6 writes SEO-optimized articles, FLUX AI generates unique images, and we export clean HTML to WordPress, Ghost, Medium, and 5 more platforms.
                         </motion.p>
@@ -107,7 +106,7 @@ export function HeroV2() {
                             {user ? (
                                 <Link href="/dashboard" className="block">
                                     <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
-                                        <Button size="lg" className="w-full h-14 text-lg rounded-full font-bold shadow-lg shadow-primary/25 hover:shadow-primary/40 transition-all">
+                                        <Button size="lg" className="w-full h-14 text-lg rounded-full font-bold shadow-lg shadow-violet/25 hover:shadow-violet/40 transition-all">
                                             Go to Dashboard <ArrowRight className="ml-2 h-5 w-5" />
                                         </Button>
                                     </motion.div>
@@ -122,7 +121,7 @@ export function HeroV2() {
                                             placeholder="Enter your work email"
                                             value={email}
                                             onChange={(e) => setEmail(e.target.value)}
-                                            className="h-14 px-6 text-lg rounded-full border-2 border-muted-foreground/20 bg-background focus:border-primary"
+                                            className="h-14 px-6 text-lg rounded-full border-2 border-ink-muted/20 bg-bg focus:border-violet"
                                             required
                                         />
                                     </div>
@@ -131,7 +130,7 @@ export function HeroV2() {
                                             type="submit"
                                             size="lg"
                                             disabled={isSubmitting}
-                                            className="h-14 px-8 text-lg rounded-full font-bold shadow-lg shadow-primary/25 hover:shadow-primary/40 transition-all whitespace-nowrap bg-primary hover:bg-primary/90"
+                                            className="h-14 px-8 text-lg rounded-full font-bold shadow-lg shadow-violet/25 hover:shadow-violet/40 transition-all whitespace-nowrap bg-violet hover:bg-violet/90"
                                         >
                                             {isSubmitting ? "..." : "Start Free Trial"}
                                             <ArrowRight className="ml-2 h-5 w-5" />
@@ -146,7 +145,7 @@ export function HeroV2() {
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
                             transition={{ delay: 0.6 }}
-                            className="flex flex-wrap items-center gap-6 text-sm text-muted-foreground"
+                            className="flex flex-wrap items-center gap-6 text-sm text-ink-soft"
                         >
                             <div className="flex items-center gap-1.5">
                                 <Check className="h-4 w-4 text-teal-500" />
@@ -163,21 +162,20 @@ export function HeroV2() {
                         </motion.div>
                     </div>
 
-                    {/* Right: Hero Illustration */}
+                    {/* Right: Hero Visual */}
                     <motion.div
                         initial={{ opacity: 0, scale: 0.9 }}
                         animate={{ opacity: 1, scale: 1 }}
                         transition={{ duration: 1, delay: 0.3 }}
                         className="relative hidden lg:block"
                     >
-                        <Image
-                            src="/images/landing/hero/hero-illustration.png"
-                            alt="AI-powered blog content pipeline: laptop with floating articles, language flags, and AI symbols"
-                            width={1200}
-                            height={1000}
-                            priority
-                            className="w-full h-auto"
-                        />
+                        <div className="aspect-square max-w-lg mx-auto rounded-3xl bg-white/2 border border-white/6 flex items-center justify-center">
+                            <div className="text-center p-12">
+                                <div className="text-6xl mb-4">✨</div>
+                                <p className="text-lg font-bold text-ink-soft">AI-Powered Pipeline</p>
+                                <p className="text-sm text-ink-muted mt-2">Research → Write → Illustrate → Publish</p>
+                            </div>
+                        </div>
                     </motion.div>
                 </div>
             </div>

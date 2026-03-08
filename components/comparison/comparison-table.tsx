@@ -20,45 +20,48 @@ export function ComparisonTable({
     ]
 
     return (
-        <section className="py-24 bg-bg">
-            <div className="max-w-7xl mx-auto px-6">
-                <h2 className="text-4xl font-black text-center mb-16">
-                    Feature Comparison
-                </h2>
+        <section className="py-20 md:py-28">
+            <div className="max-w-4xl mx-auto px-6">
+                <div className="text-center mb-14">
+                    <span className="text-xs font-bold uppercase tracking-widest text-violet/60 mb-3 block">Feature Matrix</span>
+                    <h2 className="text-3xl md:text-5xl font-black tracking-tighter font-display">
+                        Feature Comparison
+                    </h2>
+                </div>
 
-                <div className="bg-white/3 backdrop-blur-xl border border-white/6 rounded-3xl overflow-hidden">
+                <div className="border border-white/6 rounded-2xl overflow-hidden">
                     <table className="w-full">
                         <thead>
-                            <tr className="border-b border-white/6 bg-white/4">
-                                <th className="text-left p-6 font-black">Feature</th>
-                                <th className="text-center p-6 font-black text-primary">MyNextBlog</th>
-                                <th className="text-center p-6 font-black">{competitor.name}</th>
+                            <tr className="border-b border-white/6 bg-white/2">
+                                <th className="text-left p-5 font-bold text-sm text-ink-soft">Feature</th>
+                                <th className="text-center p-5 font-bold text-sm text-violet">MyNextBlog</th>
+                                <th className="text-center p-5 font-bold text-sm text-ink-soft">{competitor.name}</th>
                             </tr>
                         </thead>
                         <tbody>
                             {features.map((feature, i) => (
-                                <tr key={i} className="border-b border-border last:border-0">
-                                    <td className="p-6 font-semibold">{feature.name}</td>
-                                    <td className="p-6 text-center">
+                                <tr key={i} className="border-b border-white/4 last:border-0 hover:bg-white/1 transition-colors">
+                                    <td className="p-5 text-sm font-medium">{feature.name}</td>
+                                    <td className="p-5 text-center">
                                         {typeof feature.auto === 'boolean' ? (
                                             feature.auto ? (
-                                                <Check className="h-6 w-6 text-teal mx-auto" />
+                                                <Check className="h-5 w-5 text-teal mx-auto" />
                                             ) : (
-                                                <X className="h-6 w-6 text-red-500 mx-auto" />
+                                                <X className="h-5 w-5 text-rose mx-auto" />
                                             )
                                         ) : (
-                                            <span className="font-bold text-primary">{feature.auto}</span>
+                                            <span className="text-sm font-bold text-violet">{feature.auto}</span>
                                         )}
                                     </td>
-                                    <td className="p-6 text-center">
+                                    <td className="p-5 text-center">
                                         {typeof feature.comp === 'boolean' ? (
                                             feature.comp ? (
-                                                <Check className="h-6 w-6 text-teal mx-auto" />
+                                                <Check className="h-5 w-5 text-teal mx-auto" />
                                             ) : (
-                                                <X className="h-6 w-6 text-muted-foreground mx-auto" />
+                                                <X className="h-5 w-5 text-ink-faint mx-auto" />
                                             )
                                         ) : (
-                                            <span className="font-bold">{feature.comp}</span>
+                                            <span className="text-sm font-semibold">{feature.comp}</span>
                                         )}
                                     </td>
                                 </tr>

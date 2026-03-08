@@ -108,7 +108,7 @@ export function ConnectionDetailsPanel({
                         animate={{ x: 0 }}
                         exit={{ x: '100%' }}
                         transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-                        className="fixed right-0 top-0 bottom-0 w-full max-w-lg bg-background border-l border-border shadow-2xl z-50 flex flex-col"
+                        className="fixed right-0 top-0 bottom-0 w-full max-w-lg bg-bg border-l border-border shadow-2xl z-50 flex flex-col"
                     >
                         {/* Header */}
                         <div className="flex items-center justify-between px-6 py-5 border-b border-border">
@@ -137,15 +137,15 @@ export function ConnectionDetailsPanel({
 
                                 {/* Stats */}
                                 <div className="grid grid-cols-2 gap-3">
-                                    <div className="p-4 rounded-2xl bg-muted border border-muted/50">
-                                        <div className="flex items-center gap-2 text-muted-foreground/60 mb-2">
+                                    <div className="p-4 rounded-2xl bg-surface border border-surface/50">
+                                        <div className="flex items-center gap-2 text-ink-muted/60 mb-2">
                                             <Check className="w-3.5 h-3.5" />
                                             <span className="text-[10px] font-bold uppercase tracking-wider">Posts Published</span>
                                         </div>
                                         <p className="text-3xl font-black tracking-tight">{successCount}</p>
                                     </div>
-                                    <div className="p-4 rounded-2xl bg-muted border border-muted/50">
-                                        <div className="flex items-center gap-2 text-muted-foreground/60 mb-2">
+                                    <div className="p-4 rounded-2xl bg-surface border border-surface/50">
+                                        <div className="flex items-center gap-2 text-ink-muted/60 mb-2">
                                             <Clock className="w-3.5 h-3.5" />
                                             <span className="text-[10px] font-bold uppercase tracking-wider">Last Activity</span>
                                         </div>
@@ -161,14 +161,14 @@ export function ConnectionDetailsPanel({
 
                                 {/* Automation */}
                                 <div className="space-y-3">
-                                    <h3 className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground flex items-center gap-2">
+                                    <h3 className="text-[10px] font-bold uppercase tracking-[0.2em] text-ink-muted flex items-center gap-2">
                                         <Settings className="w-3.5 h-3.5" />
                                         Automation
                                     </h3>
-                                    <div className="flex items-center justify-between p-4 rounded-xl bg-muted border border-muted/50">
+                                    <div className="flex items-center justify-between p-4 rounded-xl bg-surface border border-surface/50">
                                         <div>
                                             <Label className="font-bold text-sm">Auto-publish on schedule</Label>
-                                            <p className="text-[10px] text-muted-foreground mt-0.5">
+                                            <p className="text-[10px] text-ink-muted mt-0.5">
                                                 Automatically push drafts when ready
                                             </p>
                                         </div>
@@ -184,20 +184,20 @@ export function ConnectionDetailsPanel({
 
                                 {/* Publish History */}
                                 <div className="space-y-3">
-                                    <h3 className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground flex items-center gap-2">
+                                    <h3 className="text-[10px] font-bold uppercase tracking-[0.2em] text-ink-muted flex items-center gap-2">
                                         <History className="w-3.5 h-3.5" />
                                         Publish History
                                     </h3>
 
                                     {isLoadingHistory ? (
                                         <div className="flex items-center justify-center py-8">
-                                            <Loader2 className="w-6 h-6 animate-spin text-muted-foreground" />
+                                            <Loader2 className="w-6 h-6 animate-spin text-ink-muted" />
                                         </div>
                                     ) : history.length === 0 ? (
-                                        <div className="p-6 rounded-2xl bg-muted border border-muted/50 text-center">
-                                            <History className="w-8 h-8 mx-auto text-muted-foreground/30 mb-2" />
-                                            <p className="text-xs font-bold text-muted-foreground">No publish history yet</p>
-                                            <p className="text-[10px] text-muted-foreground/60 mt-1">
+                                        <div className="p-6 rounded-2xl bg-surface border border-surface/50 text-center">
+                                            <History className="w-8 h-8 mx-auto text-ink-muted/30 mb-2" />
+                                            <p className="text-xs font-bold text-ink-muted">No publish history yet</p>
+                                            <p className="text-[10px] text-ink-muted/60 mt-1">
                                                 Posts published through this connection will appear here
                                             </p>
                                         </div>
@@ -206,7 +206,7 @@ export function ConnectionDetailsPanel({
                                             {history.map((item) => (
                                                 <div
                                                     key={item.id}
-                                                    className="flex items-center gap-4 p-3 rounded-xl bg-muted border border-muted/50 group hover:border-border transition-colors"
+                                                    className="flex items-center gap-4 p-3 rounded-xl bg-surface border border-surface/50 group hover:border-border transition-colors"
                                                 >
                                                     <div className={cn(
                                                         "w-1 h-8 rounded-full shrink-0",
@@ -216,7 +216,7 @@ export function ConnectionDetailsPanel({
                                                         <p className="text-xs font-bold truncate">
                                                             {(item as { drafts?: { title?: string } }).drafts?.title || 'Untitled Post'}
                                                         </p>
-                                                        <p className="text-[10px] text-muted-foreground/60 font-medium mt-0.5">
+                                                        <p className="text-[10px] text-ink-muted/60 font-medium mt-0.5">
                                                             {item.status === 'success' ? 'Published' : 'Failed'} • {format(new Date(item.published_at), 'MMM d, h:mm a')}
                                                         </p>
                                                     </div>
@@ -228,7 +228,7 @@ export function ConnectionDetailsPanel({
                                                             onClick={(e) => e.stopPropagation()}
                                                             className="opacity-0 group-hover:opacity-100 transition-opacity"
                                                         >
-                                                            <ExternalLink className="w-3.5 h-3.5 text-muted-foreground hover:text-primary transition-colors" />
+                                                            <ExternalLink className="w-3.5 h-3.5 text-ink-muted hover:text-violet transition-colors" />
                                                         </a>
                                                     )}
                                                     {item.status === 'failed' && (

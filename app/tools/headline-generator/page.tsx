@@ -69,15 +69,15 @@ export default function HeadlineGeneratorPage() {
     }
 
     return (
-        <div className="min-h-screen bg-background">
+        <div className="min-h-screen bg-bg">
             {/* Header */}
-            <header className="border-b bg-background sticky top-0 z-50">
+            <header className="border-b border-white/6 bg-bg sticky top-0 z-50">
                 <div className="container mx-auto px-6 h-16 flex items-center justify-between">
                     <Link href="/" className="flex items-center gap-2 font-bold text-xl">
-                        <div className="h-8 w-8 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+                        <div className="h-8 w-8 rounded-lg bg-violet/10 flex items-center justify-center text-violet">
                             <Sparkles className="h-5 w-5" />
                         </div>
-                        <span className="font-display font-black tracking-tight text-foreground text-xl">
+                        <span className="font-display font-black tracking-tight text-ink text-xl">
                             MyNextBlog
                         </span>
                     </Link>
@@ -94,13 +94,13 @@ export default function HeadlineGeneratorPage() {
                     animate={{ opacity: 1, y: 0 }}
                     className="text-center mb-12"
                 >
-                    <div className="inline-flex items-center rounded-full border px-4 py-1.5 text-sm font-semibold border-primary/20 bg-primary/5 text-primary mb-6">
+                    <div className="inline-flex items-center rounded-full border px-4 py-1.5 text-sm font-semibold border-violet/20 bg-violet/5 text-violet mb-6">
                         <Sparkles className="mr-2 h-4 w-4" /> Free Tool
                     </div>
                     <h1 className="text-4xl md:text-5xl font-black tracking-tight mb-4 font-display">
                         AI Blog Headline Generator
                     </h1>
-                    <p className="text-xl text-muted-foreground max-w-xl mx-auto">
+                    <p className="text-xl text-ink-muted max-w-xl mx-auto">
                         Generate click-worthy headlines for your blog posts in seconds.
                         100% free, no signup required.
                     </p>
@@ -112,7 +112,7 @@ export default function HeadlineGeneratorPage() {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.1 }}
                 >
-                    <Card className="border-2 border-primary/20 shadow-xl shadow-primary/5">
+                    <Card className="border-2 border-violet/20 shadow-xl shadow-violet/5">
                         <CardContent className="p-6">
                             <form onSubmit={handleGenerate} className="space-y-4">
                                 <div>
@@ -132,7 +132,7 @@ export default function HeadlineGeneratorPage() {
                                     type="submit"
                                     size="lg"
                                     disabled={isGenerating || !topic.trim()}
-                                    className="w-full h-14 text-lg rounded-xl bg-primary hover:opacity-90 font-bold"
+                                    className="w-full h-14 text-lg rounded-xl bg-violet hover:opacity-90 font-bold"
                                 >
                                     {isGenerating ? (
                                         <>
@@ -168,7 +168,7 @@ export default function HeadlineGeneratorPage() {
                                     animate={{ opacity: 1, x: 0 }}
                                     transition={{ delay: index * 0.1 }}
                                 >
-                                    <Card className="group hover:border-primary/30 transition-colors">
+                                    <Card className="group hover:border-violet/30 transition-colors">
                                         <CardContent className="p-4 flex items-center justify-between gap-4">
                                             <p className="font-medium">{headline}</p>
                                             <Button
@@ -193,17 +193,17 @@ export default function HeadlineGeneratorPage() {
                                 initial={{ opacity: 0 }}
                                 animate={{ opacity: 1 }}
                                 transition={{ delay: 0.6 }}
-                                className="mt-8 p-6 rounded-2xl bg-linear-to-br from-primary/10 to-accent/10 border border-primary/20 text-center"
+                                className="mt-8 p-6 rounded-2xl bg-linear-to-br from-violet/10 to-teal/10 border border-violet/20 text-center"
                             >
                                 <h3 className="text-xl font-bold mb-2">
                                     Love these headlines?
                                 </h3>
-                                <p className="text-muted-foreground mb-4">
+                                <p className="text-ink-muted mb-4">
                                     Generate unlimited headlines + full blog posts with MyNextBlog.
                                     Start free, no credit card required.
                                 </p>
                                 <Link href="/signup">
-                                    <Button size="lg" className="rounded-full bg-primary hover:opacity-90 font-bold">
+                                    <Button size="lg" className="rounded-full bg-violet hover:opacity-90 font-bold">
                                         Start my free trial
                                         <ArrowRight className="ml-2 h-4 w-4" />
                                     </Button>
@@ -236,10 +236,10 @@ export default function HeadlineGeneratorPage() {
             </main>
 
             {/* Footer */}
-            <footer className="border-t py-8 mt-16">
-                <div className="container mx-auto px-6 text-center text-sm text-muted-foreground">
+            <footer className="border-t border-white/6 py-8 mt-16">
+                <div className="container mx-auto px-6 text-center text-sm text-ink-muted">
                     <p>Part of the MyNextBlog suite of free content tools.</p>
-                    <Link href="/" className="text-primary hover:underline">
+                    <Link href="/" className="text-violet hover:underline">
                         Learn more about MyNextBlog →
                     </Link>
                 </div>

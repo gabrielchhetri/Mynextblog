@@ -60,7 +60,7 @@ export function Step3Preview() {
             <div className="flex items-center justify-between">
                 <div>
                     <h1 className="text-3xl font-bold tracking-tight">Quality Assessment</h1>
-                    <p className="text-muted-foreground">Review your generated masterpiece before editing.</p>
+                    <p className="text-ink-muted">Review your generated masterpiece before editing.</p>
                 </div>
                 <div className="flex items-center gap-3">
                     <Button variant="outline" className="gap-2 hidden md:flex">
@@ -86,12 +86,12 @@ export function Step3Preview() {
                     { label: "Readability", value: metrics.readability, sub: "Well-structured", icon: FileText, color: "text-amber-500" },
                     { label: "Word Count", value: metrics.wordCount, sub: "Post length", icon: Edit, color: "text-purple-500" },
                 ].map((m, i) => (
-                    <Card key={i} className="border-white/6 bg-white/3 backdrop-blur-xl shadow-sm">
+                    <Card key={i} className="border-white/6 bg-white/2 shadow-sm">
                         <CardContent className="p-6 flex flex-col items-center justify-center text-center space-y-1">
                             <m.icon className={`w-5 h-5 ${m.color} mb-2`} />
                             <div className="text-2xl font-bold tracking-tight">{m.value}</div>
-                            <div className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">{m.label}</div>
-                            <div className="text-[10px] text-muted-foreground/60">{m.sub}</div>
+                            <div className="text-[10px] font-bold uppercase tracking-widest text-ink-muted">{m.label}</div>
+                            <div className="text-[10px] text-ink-muted/60">{m.sub}</div>
                         </CardContent>
                     </Card>
                 ))}
@@ -102,9 +102,9 @@ export function Step3Preview() {
                 {/* Main Content Preview */}
                 <div className="lg:col-span-2 space-y-6">
                     <Card className="overflow-hidden">
-                        <div className="aspect-video bg-white/4 flex items-center justify-center text-muted-foreground border-b border-white/6 relative">
+                        <div className="aspect-video bg-white/2 flex items-center justify-center text-ink-muted border-b border-white/6 relative">
                             {/* Placeholder for Featured Image */}
-                            <div className="absolute inset-0 bg-linear-to-br from-primary/5 to-purple-500/5" />
+                            <div className="absolute inset-0 bg-linear-to-br from-violet/5 to-teal/5" />
                             <span className="flex items-center gap-2 relative z-10">
                                 <span className="text-sm font-medium">Featured Image Generated</span>
                             </span>
@@ -131,17 +131,17 @@ export function Step3Preview() {
                         </CardHeader>
                         <CardContent className="space-y-4">
                             <div className="space-y-1">
-                                <label className="text-xs font-medium text-muted-foreground">Title Tag</label>
+                                <label className="text-xs font-medium text-ink-muted">Title Tag</label>
                                 <p className="text-sm font-medium leading-tight">{generatedContent.title}</p>
                             </div>
                             <Separator />
                             <div className="space-y-1">
-                                <label className="text-xs font-medium text-muted-foreground">Meta Description</label>
-                                <p className="text-sm text-muted-foreground leading-snug">{generatedContent.metaDescription}</p>
+                                <label className="text-xs font-medium text-ink-muted">Meta Description</label>
+                                <p className="text-sm text-ink-muted leading-snug">{generatedContent.metaDescription}</p>
                             </div>
                             <Separator />
                             <div className="space-y-2">
-                                <label className="text-xs font-medium text-muted-foreground">Keywords & Tags</label>
+                                <label className="text-xs font-medium text-ink-muted">Keywords & Tags</label>
                                 <div className="flex flex-wrap gap-2">
                                     {generatedContent.tags.map(tag => (
                                         <Badge key={tag} variant="secondary">{tag}</Badge>

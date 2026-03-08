@@ -63,12 +63,12 @@ export function CreditEstimator({
     ]
 
     return (
-        <Card className="bg-linear-to-br from-primary/5 to-primary/10 border-primary/20 shadow-lg">
+        <Card className="bg-linear-to-br from-violet/5 to-violet/10 border-violet/20 shadow-lg">
             <CardContent className="p-4 space-y-4">
                 <div className="flex items-center justify-between">
                     {/* Breakdown */}
                     <div className="space-y-2">
-                        <div className="flex items-center gap-2 text-sm font-semibold text-primary">
+                        <div className="flex items-center gap-2 text-sm font-semibold text-violet">
                             <Zap className="w-4 h-4" />
                             Cost & Time Estimate
                         </div>
@@ -78,11 +78,11 @@ export function CreditEstimator({
                                 return (
                                     <div
                                         key={item.name}
-                                        className="flex items-center gap-2 text-xs text-muted-foreground bg-background px-2 py-1 rounded-md border border-border/50"
+                                        className="flex items-center gap-2 text-xs text-ink-muted bg-bg px-2 py-1 rounded-md border border-white/6"
                                     >
                                         <Icon className="w-3.5 h-3.5" />
                                         <span>{item.name}:</span>
-                                        <span className="font-medium text-foreground">{item.credits}</span>
+                                        <span className="font-medium text-ink">{item.credits}</span>
                                     </div>
                                 )
                             })}
@@ -95,7 +95,7 @@ export function CreditEstimator({
                             key={totalCredits}
                             initial={{ scale: 0.8, opacity: 0 }}
                             animate={{ scale: 1, opacity: 1 }}
-                            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-primary text-primary-foreground shadow-sm"
+                            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-violet text-white shadow-sm"
                         >
                             <Sparkles className="w-5 h-5" />
                             <div className="text-right">
@@ -105,7 +105,7 @@ export function CreditEstimator({
                         </motion.div>
 
                         {/* Time Estimator UI */}
-                        <div className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground px-2">
+                        <div className="flex items-center gap-1.5 text-xs font-medium text-ink-muted px-2">
                             <Clock className="w-3.5 h-3.5" />
                             <span>Est: {timeMap[researchDepth]}</span>
                         </div>

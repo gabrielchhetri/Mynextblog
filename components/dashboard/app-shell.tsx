@@ -139,7 +139,7 @@ export function DashboardAppShell({ children }: { children: React.ReactNode }) {
                     <motion.aside
                         initial={false}
                         animate={{ width: isExpanded ? 260 : 68 }}
-                        className="hidden md:flex flex-col border-r border-white/[0.06] bg-[#080810]/95 backdrop-blur-2xl h-screen fixed left-0 top-0 z-40 overflow-hidden"
+                        className="hidden md:flex flex-col border-r border-white/6 bg-[#080810]/95 backdrop-blur-2xl h-screen fixed left-0 top-0 z-40 overflow-hidden"
                         transition={{ type: "spring", damping: 25, stiffness: 200 }}
                     >
                         {/* Subtle sidebar gradient overlay */}
@@ -179,16 +179,16 @@ export function DashboardAppShell({ children }: { children: React.ReactNode }) {
                                                 <div
                                                     className={`flex items-center gap-3 px-3 py-2 rounded-xl transition-all duration-200 group relative ${isActive
                                                         ? "bg-violet/10 text-white font-semibold"
-                                                        : "text-white/60 hover:text-white hover:bg-white/[0.04]"
+                                                        : "text-white/60 hover:text-white hover:bg-white/4"
                                                         }`}>
-                                                    <item.icon className={`h-[18px] w-[18px] shrink-0 transition-colors duration-200 ${isActive ? "text-violet" : "group-hover:text-white/80"}`} />
+                                                    <item.icon className={`h-4.5 w-4.5 shrink-0 transition-colors duration-200 ${isActive ? "text-violet" : "group-hover:text-white/80"}`} />
                                                     {isExpanded && (
                                                         <div className="flex-1 flex items-center justify-between min-w-0">
                                                             <span className="text-[13px] truncate">{item.name}</span>
                                                             {item.badge && (
                                                                 <span className={`text-[9px] font-mono font-bold px-1.5 py-0.5 rounded-md ${isActive
                                                                     ? "bg-violet/20 text-violet"
-                                                                    : "bg-white/[0.06] text-white/40"
+                                                                    : "bg-white/6 text-white/40"
                                                                     }`}>
                                                                     {item.badge}
                                                                 </span>
@@ -203,7 +203,7 @@ export function DashboardAppShell({ children }: { children: React.ReactNode }) {
                                                     {isActive && (
                                                         <motion.div
                                                             layoutId="active-indicator"
-                                                            className="absolute -left-2.5 w-[3px] h-5 bg-violet rounded-r-full shadow-[0_0_10px_rgba(139,92,246,0.6)]"
+                                                            className="absolute -left-2.5 w-0.75 h-5 bg-violet rounded-r-full shadow-[0_0_10px_rgba(139,92,246,0.6)]"
                                                             transition={{ type: "spring", damping: 25, stiffness: 300 }}
                                                         />
                                                     )}
@@ -217,7 +217,7 @@ export function DashboardAppShell({ children }: { children: React.ReactNode }) {
                                                     <TooltipTrigger asChild>
                                                         {NavItem}
                                                     </TooltipTrigger>
-                                                    <TooltipContent side="right" className="max-w-50 text-[11px] font-medium bg-surface-2 border-white/[0.06] text-white/80 shadow-2xl">
+                                                    <TooltipContent side="right" className="max-w-50 text-[11px] font-medium bg-surface-2 border-white/6 text-white/80 shadow-2xl">
                                                         {item.tooltip}
                                                     </TooltipContent>
                                                 </Tooltip>
@@ -242,7 +242,7 @@ export function DashboardAppShell({ children }: { children: React.ReactNode }) {
                             </div>
                         )}
 
-                        <div className="p-3 mt-auto border-t border-white/[0.04] shrink-0 relative z-10">
+                        <div className="p-3 mt-auto border-t border-white/4 shrink-0 relative z-10">
                             <Button
                                 variant="ghost"
                                 className={`w-full text-white/50 hover:text-white hover:bg-white/5 transition-all ${isExpanded ? "justify-start px-3 gap-3" : "justify-center px-0"}`}
@@ -261,7 +261,7 @@ export function DashboardAppShell({ children }: { children: React.ReactNode }) {
                         className="flex-1 flex flex-col min-w-0 relative"
                     >
                         {/* Topbar */}
-                        <header className="h-(--topbar-h) bg-surface/80 backdrop-blur-xl border-b border-white/[0.06] sticky top-0 z-30 flex items-center justify-between px-6 shrink-0">
+                        <header className="h-(--topbar-h) bg-surface/80 backdrop-blur-xl border-b border-white/6 sticky top-0 z-30 flex items-center justify-between px-6 shrink-0">
                             <div className="flex items-center gap-4">
                                 <h1 className="text-sm font-semibold tracking-tight text-ink">
                                     {getNavGroups(counts).flatMap(g => g.items).find(i => i.href === pathname)?.name || "Dashboard"}
@@ -273,15 +273,15 @@ export function DashboardAppShell({ children }: { children: React.ReactNode }) {
                                 {profile && (
                                     <button
                                         onClick={() => setShowCreditsModal(true)}
-                                        className="hidden sm:flex items-center gap-2 px-3 py-1.5 bg-white/[0.04] border border-white/[0.06] rounded-full hover:bg-white/[0.06] transition-colors group"
+                                        className="hidden sm:flex items-center gap-2 px-3 py-1.5 bg-white/4 border border-white/6 rounded-full hover:bg-white/6 transition-colors group"
                                     >
                                         <Zap className="h-3.5 w-3.5 text-teal" />
                                         <span className="text-[11px] font-semibold text-ink tabular-nums">
                                             {profile.credits_remaining ?? 0}
                                         </span>
-                                        <div className="h-3 w-16 bg-white/[0.06] rounded-full overflow-hidden">
+                                        <div className="h-3 w-16 bg-white/6 rounded-full overflow-hidden">
                                             <div
-                                                className="h-full bg-gradient-to-r from-violet to-teal rounded-full transition-all duration-500"
+                                                className="h-full bg-linear-to-r from-violet to-teal rounded-full transition-all duration-500"
                                                 style={{ width: `${creditPercent}%` }}
                                             />
                                         </div>
@@ -289,12 +289,12 @@ export function DashboardAppShell({ children }: { children: React.ReactNode }) {
                                     </button>
                                 )}
 
-                                <div className="h-6 w-px bg-white/[0.06] mx-1 hidden sm:block" />
+                                <div className="h-6 w-px bg-white/6 mx-1 hidden sm:block" />
 
                                 {/* User Menu */}
                                 <DropdownMenu>
                                     <DropdownMenuTrigger asChild>
-                                        <Button variant="ghost" className="flex items-center gap-2 px-2 py-1.5 h-auto hover:bg-white/[0.04] transition-colors rounded-xl group">
+                                        <Button variant="ghost" className="flex items-center gap-2 px-2 py-1.5 h-auto hover:bg-white/4 transition-colors rounded-xl group">
                                             <div className="h-8 w-8 rounded-lg shrink-0 flex items-center justify-center font-display font-bold text-sm text-white shadow-md"
                                                 style={{ background: 'linear-gradient(135deg, #8B5CF6, #6D28D9)' }}
                                             >
@@ -313,13 +313,13 @@ export function DashboardAppShell({ children }: { children: React.ReactNode }) {
                                     </DropdownMenuTrigger>
 
                                     <DropdownMenuContent
-                                        className="w-72 bg-[#12131E] border-white/[0.08] shadow-2xl shadow-black/40 rounded-2xl p-0 overflow-hidden"
+                                        className="w-72 bg-[#12131E] border-white/8 shadow-2xl shadow-black/40 rounded-2xl p-0 overflow-hidden"
                                         align="end"
                                         sideOffset={8}
                                     >
                                         {/* Profile Header */}
                                         <div className="p-4 relative overflow-hidden">
-                                            <div className="absolute inset-0 bg-gradient-to-br from-violet/10 via-transparent to-teal/5" />
+                                            <div className="absolute inset-0 bg-linear-to-br from-violet/10 via-transparent to-teal/5" />
                                             <div className="relative flex items-center gap-3">
                                                 <div
                                                     className="h-11 w-11 rounded-xl flex items-center justify-center font-display font-bold text-base text-white shadow-lg shrink-0"
@@ -351,7 +351,7 @@ export function DashboardAppShell({ children }: { children: React.ReactNode }) {
                                             </div>
 
                                             {/* Credits bar */}
-                                            <div className="relative mt-3 p-2.5 rounded-lg bg-white/[0.04] border border-white/[0.06]">
+                                            <div className="relative mt-3 p-2.5 rounded-lg bg-white/4 border border-white/6">
                                                 <div className="flex items-center justify-between mb-1.5">
                                                     <span className="text-[10px] font-mono font-medium text-white/40 uppercase tracking-wider">Credits</span>
                                                     <div className="flex items-center gap-1.5">
@@ -370,24 +370,24 @@ export function DashboardAppShell({ children }: { children: React.ReactNode }) {
                                                         </button>
                                                     </div>
                                                 </div>
-                                                <div className="h-1 w-full bg-white/[0.06] rounded-full overflow-hidden">
+                                                <div className="h-1 w-full bg-white/6 rounded-full overflow-hidden">
                                                     <div
-                                                        className="h-full bg-gradient-to-r from-violet to-teal rounded-full transition-all duration-500"
+                                                        className="h-full bg-linear-to-r from-violet to-teal rounded-full transition-all duration-500"
                                                         style={{ width: `${creditPercent}%` }}
                                                     />
                                                 </div>
                                             </div>
                                         </div>
 
-                                        <DropdownMenuSeparator className="bg-white/[0.06] mx-3" />
+                                        <DropdownMenuSeparator className="bg-white/6 mx-3" />
 
                                         {/* Menu Items */}
                                         <div className="p-1.5 space-y-0.5">
                                             <DropdownMenuItem
                                                 onClick={() => router.push('/dashboard/settings?tab=profile')}
-                                                className="flex items-center gap-3 px-3 py-2.5 rounded-xl cursor-pointer hover:bg-white/[0.04] focus:bg-white/[0.04] data-highlighted:bg-white/[0.04] data-highlighted:text-ink transition-colors"
+                                                className="flex items-center gap-3 px-3 py-2.5 rounded-xl cursor-pointer hover:bg-white/4 focus:bg-white/4 data-highlighted:bg-white/4 data-highlighted:text-ink transition-colors"
                                             >
-                                                <div className="h-7 w-7 rounded-lg bg-white/[0.04] border border-white/[0.06] flex items-center justify-center shrink-0">
+                                                <div className="h-7 w-7 rounded-lg bg-white/4 border border-white/6 flex items-center justify-center shrink-0">
                                                     <User className="h-3.5 w-3.5 text-white/50" />
                                                 </div>
                                                 <div className="flex-1">
@@ -398,9 +398,9 @@ export function DashboardAppShell({ children }: { children: React.ReactNode }) {
 
                                             <DropdownMenuItem
                                                 onClick={() => router.push('/dashboard/settings?tab=billing')}
-                                                className="flex items-center gap-3 px-3 py-2.5 rounded-xl cursor-pointer hover:bg-white/[0.04] focus:bg-white/[0.04] data-highlighted:bg-white/[0.04] data-highlighted:text-ink transition-colors"
+                                                className="flex items-center gap-3 px-3 py-2.5 rounded-xl cursor-pointer hover:bg-white/4 focus:bg-white/4 data-highlighted:bg-white/4 data-highlighted:text-ink transition-colors"
                                             >
-                                                <div className="h-7 w-7 rounded-lg bg-white/[0.04] border border-white/[0.06] flex items-center justify-center shrink-0">
+                                                <div className="h-7 w-7 rounded-lg bg-white/4 border border-white/6 flex items-center justify-center shrink-0">
                                                     <CreditCard className="h-3.5 w-3.5 text-white/50" />
                                                 </div>
                                                 <div className="flex-1">
@@ -411,9 +411,9 @@ export function DashboardAppShell({ children }: { children: React.ReactNode }) {
 
                                             <DropdownMenuItem
                                                 onClick={() => router.push('/dashboard/settings?tab=general')}
-                                                className="flex items-center gap-3 px-3 py-2.5 rounded-xl cursor-pointer hover:bg-white/[0.04] focus:bg-white/[0.04] data-highlighted:bg-white/[0.04] data-highlighted:text-ink transition-colors"
+                                                className="flex items-center gap-3 px-3 py-2.5 rounded-xl cursor-pointer hover:bg-white/4 focus:bg-white/4 data-highlighted:bg-white/4 data-highlighted:text-ink transition-colors"
                                             >
-                                                <div className="h-7 w-7 rounded-lg bg-white/[0.04] border border-white/[0.06] flex items-center justify-center shrink-0">
+                                                <div className="h-7 w-7 rounded-lg bg-white/4 border border-white/6 flex items-center justify-center shrink-0">
                                                     <Settings className="h-3.5 w-3.5 text-white/50" />
                                                 </div>
                                                 <div className="flex-1">
@@ -423,7 +423,7 @@ export function DashboardAppShell({ children }: { children: React.ReactNode }) {
                                             </DropdownMenuItem>
                                         </div>
 
-                                        <DropdownMenuSeparator className="bg-white/[0.06] mx-3" />
+                                        <DropdownMenuSeparator className="bg-white/6 mx-3" />
 
                                         {/* Refer a Friend */}
                                         <div className="p-1.5">
@@ -432,7 +432,7 @@ export function DashboardAppShell({ children }: { children: React.ReactNode }) {
                                                     navigator.clipboard.writeText(`${window.location.origin}?ref=${user?.id?.slice(0, 8)}`)
                                                     toast.success('Referral link copied!')
                                                 }}
-                                                className="flex items-center gap-3 px-3 py-2.5 rounded-xl cursor-pointer hover:bg-white/[0.04] focus:bg-white/[0.04] data-highlighted:bg-white/[0.04] data-highlighted:text-ink transition-colors"
+                                                className="flex items-center gap-3 px-3 py-2.5 rounded-xl cursor-pointer hover:bg-white/4 focus:bg-white/4 data-highlighted:bg-white/4 data-highlighted:text-ink transition-colors"
                                             >
                                                 <div className="h-7 w-7 rounded-lg bg-violet/10 border border-violet/15 flex items-center justify-center shrink-0">
                                                     <Sparkles className="h-3.5 w-3.5 text-violet" />
@@ -444,7 +444,7 @@ export function DashboardAppShell({ children }: { children: React.ReactNode }) {
                                             </DropdownMenuItem>
                                         </div>
 
-                                        <DropdownMenuSeparator className="bg-white/[0.06] mx-3" />
+                                        <DropdownMenuSeparator className="bg-white/6 mx-3" />
 
                                         {/* Sign Out */}
                                         <div className="p-1.5">
@@ -475,7 +475,7 @@ export function DashboardAppShell({ children }: { children: React.ReactNode }) {
                     </motion.div>
 
                     {/* Mobile Header */}
-                    <div className="md:hidden fixed top-0 left-0 right-0 h-(--topbar-h) bg-surface/90 backdrop-blur-xl border-b border-white/[0.06] z-50 flex items-center justify-between px-4">
+                    <div className="md:hidden fixed top-0 left-0 right-0 h-(--topbar-h) bg-surface/90 backdrop-blur-xl border-b border-white/6 z-50 flex items-center justify-between px-4">
                         <div className="flex items-center gap-3">
                             <Button variant="ghost" size="icon" className="text-white/60 hover:text-white" onClick={() => setIsMobileMenuOpen(true)}>
                                 <Menu className="h-5 w-5" />
@@ -485,7 +485,7 @@ export function DashboardAppShell({ children }: { children: React.ReactNode }) {
                         <div className="flex items-center gap-2">
                             <button
                                 onClick={() => setShowCreditsModal(true)}
-                                className="flex items-center gap-1.5 px-2 py-1 rounded-full bg-white/[0.04] border border-white/[0.06]"
+                                className="flex items-center gap-1.5 px-2 py-1 rounded-full bg-white/4 border border-white/6"
                             >
                                 <Zap className="h-3 w-3 text-teal" />
                                 <span className="text-[10px] font-semibold text-ink tabular-nums">{profile?.credits_remaining ?? 0}</span>
@@ -515,11 +515,11 @@ export function DashboardAppShell({ children }: { children: React.ReactNode }) {
                                     animate={{ x: 0 }}
                                     exit={{ x: "-100%" }}
                                     transition={{ type: "spring", damping: 25, stiffness: 200 }}
-                                    className="fixed inset-y-0 left-0 w-72 bg-[#080810]/98 backdrop-blur-2xl border-r border-white/[0.06] z-70 md:hidden flex flex-col"
+                                    className="fixed inset-y-0 left-0 w-72 bg-[#080810]/98 backdrop-blur-2xl border-r border-white/6 z-70 md:hidden flex flex-col"
                                 >
                                     <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(139,92,246,0.04),transparent_60%)] pointer-events-none" />
 
-                                    <div className="h-(--topbar-h) flex items-center justify-between px-5 border-b border-white/[0.06] relative z-10">
+                                    <div className="h-(--topbar-h) flex items-center justify-between px-5 border-b border-white/6 relative z-10">
                                         <Logo color="white" />
                                         <Button variant="ghost" size="icon" className="text-white/40 hover:text-white" onClick={() => setIsMobileMenuOpen(false)}>
                                             <X className="h-5 w-5" />
@@ -542,14 +542,14 @@ export function DashboardAppShell({ children }: { children: React.ReactNode }) {
                                                         <Link key={item.href} href={item.href} className="block" onClick={() => setIsMobileMenuOpen(false)}>
                                                             <div className={`flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-200 ${isActive
                                                                 ? "bg-violet/10 text-white font-medium"
-                                                                : "text-white/50 active:bg-white/[0.04]"
+                                                                : "text-white/50 active:bg-white/4"
                                                                 }`}>
                                                                 <item.icon className={`h-4 w-4 shrink-0 ${isActive ? "text-violet" : "text-white/40"}`} />
                                                                 <span className="text-[13px] truncate flex-1">{item.name}</span>
                                                                 {item.badge && (
                                                                     <span className={`text-[9px] font-mono font-bold px-1.5 py-0.5 rounded-md ${isActive
                                                                         ? "bg-violet/20 text-violet"
-                                                                        : "bg-white/[0.06] text-white/30"
+                                                                        : "bg-white/6 text-white/30"
                                                                         }`}>
                                                                         {item.badge}
                                                                     </span>
@@ -562,7 +562,7 @@ export function DashboardAppShell({ children }: { children: React.ReactNode }) {
                                         ))}
                                     </nav>
 
-                                    <div className="p-4 border-t border-white/[0.04] mt-auto relative z-10">
+                                    <div className="p-4 border-t border-white/4 mt-auto relative z-10">
                                         <Button
                                             variant="ghost"
                                             className="w-full justify-start text-white/40 hover:text-white hover:bg-white/5 gap-3"

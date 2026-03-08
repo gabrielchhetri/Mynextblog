@@ -90,14 +90,14 @@ export function ConnectWidget() {
         PLATFORM_CONFIG[platform?.toLowerCase()] || PLATFORM_CONFIG.default
 
     return (
-        <Card className="border-white/[0.06] bg-white/[0.03] backdrop-blur-xl overflow-hidden">
+        <Card className="border-white/6 bg-white/3 backdrop-blur-xl overflow-hidden">
             {/* Header */}
-            <div className="p-4 border-b border-white/[0.06] flex items-center justify-between">
+            <div className="p-4 border-b border-white/6 flex items-center justify-between">
                 <h3 className="text-sm font-display font-bold text-ink">Connections</h3>
                 <Button
                     variant="ghost"
                     size="icon"
-                    className="h-8 w-8 text-ink-muted hover:text-primary transition-colors"
+                    className="h-8 w-8 text-ink-muted hover:text-violet transition-colors"
                     onClick={() => router.push('/dashboard/connections')}
                 >
                     <Plus className="h-4 w-4" />
@@ -123,7 +123,7 @@ export function ConnectWidget() {
                             <div className="h-14 w-14 rounded-2xl bg-bg border-2 border-dashed border-border flex items-center justify-center mx-auto">
                                 <Plug className="h-6 w-6 text-ink-muted" />
                             </div>
-                            <div className="absolute -top-1 -right-1 h-5 w-5 rounded-full bg-primary flex items-center justify-center shadow-lg shadow-primary/30">
+                            <div className="absolute -top-1 -right-1 h-5 w-5 rounded-full bg-violet flex items-center justify-center shadow-lg shadow-violet/30">
                                 <Plus className="h-3 w-3 text-white" />
                             </div>
                         </div>
@@ -135,7 +135,7 @@ export function ConnectWidget() {
                         </div>
                         <Button
                             size="sm"
-                            className="h-8 text-[11px] font-bold shadow-lg shadow-primary/20 gap-1.5 bg-primary hover:bg-primary/90"
+                            className="h-8 text-[11px] font-bold shadow-lg shadow-violet/20 gap-1.5 bg-violet hover:bg-violet/90"
                             onClick={() => router.push('/dashboard/connections')}
                         >
                             <Plus className="h-3.5 w-3.5" />
@@ -177,7 +177,7 @@ export function ConnectWidget() {
                                     <div className="flex items-center gap-1.5 shrink-0">
                                         <div className={`flex items-center gap-1 text-[9px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-md ${isActive
                                                 ? 'text-teal bg-teal/10 border border-teal/15'
-                                                : 'text-white/30 bg-white/[0.04] border border-white/[0.06]'
+                                                : 'text-white/30 bg-white/4 border border-white/6'
                                             }`}>
                                             {isActive
                                                 ? <Wifi className="h-2.5 w-2.5" />
@@ -194,7 +194,7 @@ export function ConnectWidget() {
                         {/* Add more */}
                         <button
                             onClick={() => router.push('/dashboard/connections')}
-                            className="w-full flex items-center gap-2 p-2.5 rounded-xl border border-dashed border-border text-ink-muted hover:border-primary/30 hover:text-primary transition-all text-[11px] font-bold mt-1"
+                            className="w-full flex items-center gap-2 p-2.5 rounded-xl border border-dashed border-border text-ink-muted hover:border-violet/30 hover:text-violet transition-all text-[11px] font-bold mt-1"
                         >
                             <Plus className="h-3.5 w-3.5" />
                             Add Connection

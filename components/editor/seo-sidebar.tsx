@@ -109,12 +109,12 @@ export function SeoSidebar({ editor, isOpen }: SeoSidebarProps) {
                     initial={{ width: 0, opacity: 0 }}
                     animate={{ width: 320, opacity: 1 }}
                     exit={{ width: 0, opacity: 0 }}
-                    className="border-l border-white/6 bg-white/3 backdrop-blur-xl h-full overflow-y-auto shrink-0"
+                    className="border-l border-white/6 bg-white/2 h-full overflow-y-auto shrink-0"
                 >
                     <div className="p-4 space-y-6">
                         <div className="flex items-center justify-between">
                             <h2 className="font-semibold flex items-center gap-2">
-                                <Target className="w-4 h-4 text-primary" />
+                                <Target className="w-4 h-4 text-violet" />
                                 SEO Assistant
                             </h2>
                             <Badge variant={score > 80 ? "default" : "secondary"}>
@@ -124,7 +124,7 @@ export function SeoSidebar({ editor, isOpen }: SeoSidebarProps) {
 
                         {/* Overall Score */}
                         <div className="space-y-2">
-                            <div className="flex justify-between text-xs text-muted-foreground">
+                            <div className="flex justify-between text-xs text-ink-muted">
                                 <span>Optimization Level</span>
                                 <span>{score}%</span>
                             </div>
@@ -132,10 +132,10 @@ export function SeoSidebar({ editor, isOpen }: SeoSidebarProps) {
                         </div>
 
                         {/* Auto-Fix Button (V2 Feature) */}
-                        <div className="p-3 bg-primary/10 rounded-lg border border-primary/20">
+                        <div className="p-3 bg-violet/10 rounded-lg border border-violet/20">
                             <div className="flex items-center justify-between mb-2">
                                 <span className="text-xs font-medium">Quick Optimization</span>
-                                <Wand2 className="w-3 h-3 text-primary" />
+                                <Wand2 className="w-3 h-3 text-violet" />
                             </div>
                             <Button
                                 size="sm"
@@ -182,14 +182,14 @@ export function SeoSidebar({ editor, isOpen }: SeoSidebarProps) {
                         </div>
 
                         {/* Insights Card */}
-                        <Card className="bg-white/4 border-white/6 shadow-none rounded-2xl">
+                        <Card className="bg-white/2 border-white/6 shadow-none rounded-2xl">
                             <CardHeader className="p-4 pb-2">
-                                <CardTitle className="text-[10px] font-black uppercase tracking-widest flex gap-2 text-muted-foreground/60">
+                                <CardTitle className="text-[10px] font-black uppercase tracking-widest flex gap-2 text-ink-muted/60">
                                     <AlertCircle className="w-3.5 h-3.5" />
                                     AI Insights
                                 </CardTitle>
                             </CardHeader>
-                            <CardContent className="p-4 pt-2 text-[11px] font-medium text-muted-foreground leading-relaxed space-y-3">
+                            <CardContent className="p-4 pt-2 text-[11px] font-medium text-ink-muted leading-relaxed space-y-3">
                                 {stats.wordCount < 600 && (
                                     <p>• Your content is a bit short. Aim for at least 600 words for better depth.</p>
                                 )}
@@ -207,18 +207,18 @@ export function SeoSidebar({ editor, isOpen }: SeoSidebarProps) {
 
                         {/* Publish & Export Actions */}
                         <div className="space-y-3 pt-4 border-t border-white/6">
-                            <h3 className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60 px-1">Publish & Export</h3>
+                            <h3 className="text-[10px] font-black uppercase tracking-widest text-ink-muted/60 px-1">Publish & Export</h3>
                             <div className="grid grid-cols-1 gap-2">
                                 <Button variant="outline" className="w-full justify-start h-10 rounded-xl font-bold text-xs border-white/6 hover:bg-white/6">
-                                    <Globe className="w-4 h-4 mr-3 text-primary" />
+                                    <Globe className="w-4 h-4 mr-3 text-violet" />
                                     Publish to WordPress
                                 </Button>
                                 <Button variant="outline" className="w-full justify-start h-10 rounded-xl font-bold text-xs border-white/6 hover:bg-white/6">
-                                    <CheckCircle2 className="w-4 h-4 mr-3 text-emerald-500" />
+                                    <CheckCircle2 className="w-4 h-4 mr-3 text-green" />
                                     Export to HTML
                                 </Button>
                                 <Button variant="outline" className="w-full justify-start h-10 rounded-xl font-bold text-xs border-white/6 hover:bg-white/6">
-                                    <Wand2 className="w-4 h-4 mr-3 text-purple-500" />
+                                    <Wand2 className="w-4 h-4 mr-3 text-violet" />
                                     Copy to Clipboard
                                 </Button>
                             </div>
@@ -246,15 +246,15 @@ function CheckItem({ label, checked, meta }: { label: string, checked: boolean, 
         <div className="flex items-start gap-2">
             <div className={cn(
                 "mt-0.5 w-4 h-4 rounded-full flex items-center justify-center border",
-                checked ? "bg-green-500 border-green-500 text-white" : "border-muted-foreground/30"
+                checked ? "bg-green border-green text-white" : "border-ink-faint"
             )}>
                 {checked && <CheckCircle2 className="w-3 h-3" />}
             </div>
             <div className="flex-1">
-                <p className={cn("text-xs font-medium", checked ? "text-foreground" : "text-muted-foreground")}>
+                <p className={cn("text-xs font-medium", checked ? "text-ink" : "text-ink-muted")}>
                     {label}
                 </p>
-                {meta && <p className="text-[10px] text-muted-foreground">{meta}</p>}
+                {meta && <p className="text-[10px] text-ink-muted">{meta}</p>}
             </div>
         </div>
     )

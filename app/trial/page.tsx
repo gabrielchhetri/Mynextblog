@@ -17,18 +17,18 @@ export default function TrialPage() {
             <main className="flex-1 py-24">
                 <div className="max-w-3xl mx-auto px-6">
                     <div className="text-center mb-12">
-                        <h1 className="text-5xl font-black mb-4">
+                        <h1 className="text-5xl font-black mb-4 font-display">
                             Try MyNextBlog for $1
                         </h1>
-                        <p className="text-xl text-muted-foreground">
+                        <p className="text-xl text-ink-muted">
                             Test all features risk-free. Upgrade to lifetime access anytime.
                         </p>
                     </div>
 
-                    <div className="bg-white/3 backdrop-blur-xl border-2 border-primary rounded-3xl p-8 mb-8">
+                    <div className="bg-white/2 border-2 border-violet rounded-3xl p-8 mb-8">
                         <div className="text-center mb-8">
                             <div className="text-6xl font-black mb-2">$1</div>
-                            <p className="text-muted-foreground">One-time payment</p>
+                            <p className="text-ink-muted">One-time payment</p>
                         </div>
 
                         <ul className="space-y-4 mb-8">
@@ -60,13 +60,13 @@ export default function TrialPage() {
 
                         <Link
                             href="/signup?plan=trial"
-                            className="block w-full h-14 rounded-xl font-bold text-center leading-14 bg-primary text-white hover:bg-primary/90 transition-all"
+                            className="block w-full h-14 rounded-xl font-bold text-center leading-14 bg-violet text-white hover:bg-violet/90 transition-all"
                         >
                             Start $1 Trial →
                         </Link>
                     </div>
 
-                    <div className="text-center text-sm text-muted-foreground">
+                    <div className="text-center text-sm text-ink-muted">
                         <p className="mb-4">
                             After your trial, upgrade to lifetime access:
                         </p>

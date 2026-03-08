@@ -62,7 +62,7 @@ export const EditorDragHandle = ({ editor }: EditorDragHandleProps) => {
 
     return (
         <div
-            className="absolute left-2 w-6 h-6 flex items-center justify-center cursor-grab text-muted-foreground hover:text-foreground hover:bg-muted rounded transition-all duration-200 z-50"
+            className="absolute left-2 w-6 h-6 flex items-center justify-center cursor-grab text-ink-muted hover:text-ink hover:bg-white/6 rounded transition-all duration-200 z-50"
             style={{
                 top: position,
                 transform: 'translateY(2px)' // Fine-tune alignment with text baseline

@@ -119,12 +119,12 @@ export function BlogQualityScore({
         <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="p-4 rounded-xl border bg-card"
+            className="p-4 rounded-xl border bg-surface"
         >
             {/* Main Score Gauge */}
             <div className="flex items-center justify-between mb-4">
                 <div>
-                    <p className="text-sm font-medium text-muted-foreground">Blog Quality Score</p>
+                    <p className="text-sm font-medium text-ink-muted">Blog Quality Score</p>
                     <p className={`text-xs ${scoreColor.text}`}>{scoreColor.label}</p>
                 </div>
                 <div className="relative">
@@ -142,7 +142,7 @@ export function BlogQualityScore({
                             opacity: 0.2
                         }}
                     >
-                        <div className="absolute inset-2 rounded-full bg-card flex items-center justify-center">
+                        <div className="absolute inset-2 rounded-full bg-surface flex items-center justify-center">
                             <span className={`text-xl font-bold ${scoreColor.text}`}>
                                 {metrics.overall}
                             </span>
@@ -152,7 +152,7 @@ export function BlogQualityScore({
             </div>
 
             {/* Progress Bar */}
-            <div className="relative h-2 bg-muted rounded-full overflow-hidden mb-4">
+            <div className="relative h-2 bg-surface rounded-full overflow-hidden mb-4">
                 <motion.div
                     initial={{ width: 0 }}
                     animate={{ width: `${metrics.overall}%` }}
@@ -164,7 +164,7 @@ export function BlogQualityScore({
             {/* Toggle Details */}
             <button
                 onClick={() => setShowDetails(!showDetails)}
-                className="w-full flex items-center justify-between text-sm text-muted-foreground hover:text-foreground transition-colors"
+                className="w-full flex items-center justify-between text-sm text-ink-muted hover:text-ink transition-colors"
             >
                 <span>Score Breakdown</span>
                 {showDetails ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
@@ -186,15 +186,15 @@ export function BlogQualityScore({
                                     <div key={item.label} className="space-y-1">
                                         <div className="flex items-center justify-between text-xs">
                                             <div className="flex items-center gap-2">
-                                                <item.icon className="h-3 w-3 text-muted-foreground" />
+                                                <item.icon className="h-3 w-3 text-ink-muted" />
                                                 <span>{item.label}</span>
-                                                <span className="text-muted-foreground">({item.weight})</span>
+                                                <span className="text-ink-muted">({item.weight})</span>
                                             </div>
                                             <span className={`font-medium ${itemColor.text}`}>
                                                 {item.score}/100
                                             </span>
                                         </div>
-                                        <div className="rounded-2xl border border-muted/30 bg-card overflow-hidden">
+                                        <div className="rounded-2xl border border-white/6 bg-surface overflow-hidden">
                                             <motion.div
                                                 initial={{ width: 0 }}
                                                 animate={{ width: `${item.score}%` }}
@@ -218,8 +218,8 @@ export function BlogQualityScore({
                                     Auto-Optimize
                                 </Button>
                             ) : (
-                                <div className="p-8 rounded-2xl border border-muted/30 bg-card relative overflow-hidden group">
-                                    <p className="text-xs text-muted-foreground mb-2">
+                                <div className="p-8 rounded-2xl border border-white/6 bg-surface relative overflow-hidden group">
+                                    <p className="text-xs text-ink-muted mb-2">
                                         Unlock AI Auto-Optimize with Pro
                                     </p>
                                     <Button variant="outline" size="sm" className="text-xs">

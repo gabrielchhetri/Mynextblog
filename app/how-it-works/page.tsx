@@ -73,7 +73,7 @@ export default function HowItWorksPage() {
                 }))
             }} />
 
-            <div className="min-h-screen flex flex-col bg-background">
+            <div className="min-h-screen flex flex-col bg-bg">
                 <Navbar />
 
                 <main className="flex-1">
@@ -81,7 +81,7 @@ export default function HowItWorksPage() {
                     <section className="relative bg-linear-to-br from-sidebar via-sidebar/95 to-sidebar/90 text-white py-32 overflow-hidden">
                         {/* Decorative background elements */}
                         <div className="absolute inset-0 opacity-10">
-                            <div className="absolute top-20 left-10 w-72 h-72 bg-primary rounded-full blur-3xl"></div>
+                            <div className="absolute top-20 left-10 w-72 h-72 bg-violet rounded-full blur-3xl"></div>
                             <div className="absolute bottom-20 right-10 w-96 h-96 bg-teal rounded-full blur-3xl"></div>
                         </div>
 
@@ -105,13 +105,13 @@ export default function HowItWorksPage() {
                     </section>
 
                     {/* Steps Section */}
-                    <section className="py-24 bg-background">
+                    <section className="py-24 bg-bg">
                         <div className="max-w-7xl mx-auto px-6">
                             <div className="text-center mb-16">
                                 <h2 className="text-4xl md:text-5xl font-black mb-4">
                                     5 Steps to Publish-Ready Content
                                 </h2>
-                                <p className="text-xl text-muted-foreground">
+                                <p className="text-xl text-ink-soft">
                                     No technical skills required. Choose your topic, template, and language. We handle the rest.
                                 </p>
                             </div>
@@ -125,11 +125,11 @@ export default function HowItWorksPage() {
                                         {/* Visual Side */}
                                         <div className="flex-1">
                                             <div className="relative">
-                                                <div className="absolute -inset-4 bg-linear-to-r from-primary/20 to-teal/20 rounded-3xl blur-2xl"></div>
-                                                <div className="relative bg-white/3 backdrop-blur-xl border-2 border-white/6 rounded-3xl p-12 flex items-center justify-center">
+                                                <div className="absolute -inset-4 bg-linear-to-r from-violet/20 to-teal/20 rounded-3xl blur-2xl"></div>
+                                                <div className="relative bg-white/2 backdrop-blur-xl border-2 border-white/6 rounded-3xl p-12 flex items-center justify-center">
                                                     <div className="relative">
-                                                        <div className="absolute inset-0 bg-linear-to-br from-primary/20 to-teal/20 rounded-full blur-xl"></div>
-                                                        <div className="relative h-32 w-32 rounded-full bg-linear-to-br from-primary to-teal flex items-center justify-center">
+                                                        <div className="absolute inset-0 bg-linear-to-br from-violet/20 to-teal/20 rounded-full blur-xl"></div>
+                                                        <div className="relative h-32 w-32 rounded-full bg-linear-to-br from-violet to-teal flex items-center justify-center">
                                                             <step.icon className="h-16 w-16 text-white" />
                                                         </div>
                                                     </div>
@@ -139,20 +139,20 @@ export default function HowItWorksPage() {
 
                                         {/* Content Side */}
                                         <div className="flex-1">
-                                            <div className="text-8xl font-black text-primary/10 mb-4">
+                                            <div className="text-8xl font-black text-violet/10 mb-4">
                                                 {step.number}
                                             </div>
 
                                             {/* AI Model Badge */}
-                                            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 mb-4">
-                                                <Cpu className="h-3 w-3 text-primary" />
-                                                <span className="text-xs font-bold text-primary">{step.model}</span>
+                                            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet/10 border border-violet/20 mb-4">
+                                                <Cpu className="h-3 w-3 text-violet" />
+                                                <span className="text-xs font-bold text-violet">{step.model}</span>
                                             </div>
 
                                             <h3 className="text-3xl font-black mb-4">
                                                 {step.title}
                                             </h3>
-                                            <p className="text-lg text-muted-foreground mb-6 leading-relaxed">
+                                            <p className="text-lg text-ink-soft mb-6 leading-relaxed">
                                                 {step.description}
                                             </p>
                                             <ul className="space-y-3">
@@ -177,89 +177,89 @@ export default function HowItWorksPage() {
                                 <h2 className="text-4xl md:text-5xl font-black mb-4">
                                     The AI Behind Your Content
                                 </h2>
-                                <p className="text-xl text-muted-foreground">
+                                <p className="text-xl text-ink-soft">
                                     We use the best AI models for each specific task
                                 </p>
                             </div>
 
                             <div className="grid md:grid-cols-2 gap-8">
-                                <div className="bg-white/3 backdrop-blur-xl border border-white/6 rounded-2xl p-8">
+                                <div className="bg-white/2 backdrop-blur-xl border border-white/6 rounded-2xl p-8">
                                     <div className="flex items-start gap-4 mb-6">
-                                        <div className="h-12 w-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
-                                            <Sparkles className="h-6 w-6 text-primary" />
+                                        <div className="h-12 w-12 rounded-xl bg-violet/10 flex items-center justify-center shrink-0">
+                                            <Sparkles className="h-6 w-6 text-violet" />
                                         </div>
                                         <div>
                                             <h3 className="text-xl font-black mb-1">Claude Sonnet 4.6</h3>
-                                            <p className="text-sm text-primary font-bold">Content Writing</p>
+                                            <p className="text-sm text-violet font-bold">Content Writing</p>
                                         </div>
                                     </div>
-                                    <p className="text-muted-foreground mb-4">
+                                    <p className="text-ink-soft mb-4">
                                         Anthropic&apos;s flagship model released October 2024. The best combination of speed and intelligence for long-form content generation in 6 native languages.
                                     </p>
                                     <div className="flex gap-2 flex-wrap">
-                                        <span className="px-3 py-1 rounded-full bg-primary/10 text-xs font-bold">Extended Thinking</span>
-                                        <span className="px-3 py-1 rounded-full bg-primary/10 text-xs font-bold">200K Context</span>
-                                        <span className="px-3 py-1 rounded-full bg-primary/10 text-xs font-bold">Fast</span>
+                                        <span className="px-3 py-1 rounded-full bg-violet/10 text-xs font-bold">Extended Thinking</span>
+                                        <span className="px-3 py-1 rounded-full bg-violet/10 text-xs font-bold">200K Context</span>
+                                        <span className="px-3 py-1 rounded-full bg-violet/10 text-xs font-bold">Fast</span>
                                     </div>
                                 </div>
 
-                                <div className="bg-white/3 backdrop-blur-xl border border-white/6 rounded-2xl p-8">
+                                <div className="bg-white/2 backdrop-blur-xl border border-white/6 rounded-2xl p-8">
                                     <div className="flex items-start gap-4 mb-6">
-                                        <div className="h-12 w-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
-                                            <Palette className="h-6 w-6 text-primary" />
+                                        <div className="h-12 w-12 rounded-xl bg-violet/10 flex items-center justify-center shrink-0">
+                                            <Palette className="h-6 w-6 text-violet" />
                                         </div>
                                         <div>
                                             <h3 className="text-xl font-black mb-1">FLUX AI Suite</h3>
-                                            <p className="text-sm text-primary font-bold">Image Generation</p>
+                                            <p className="text-sm text-violet font-bold">Image Generation</p>
                                         </div>
                                     </div>
-                                    <p className="text-muted-foreground mb-4">
+                                    <p className="text-ink-soft mb-4">
                                         State-of-the-art image models from Black Forest Labs. Tier-based quality: Schnell (Starter), Dev (Pro), Pro (Agency). Contextual images matched to your content.
                                     </p>
                                     <div className="flex gap-2 flex-wrap">
-                                        <span className="px-3 py-1 rounded-full bg-primary/10 text-xs font-bold">1-10s Generation</span>
-                                        <span className="px-3 py-1 rounded-full bg-primary/10 text-xs font-bold">16:9 Optimized</span>
-                                        <span className="px-3 py-1 rounded-full bg-primary/10 text-xs font-bold">WebP</span>
+                                        <span className="px-3 py-1 rounded-full bg-violet/10 text-xs font-bold">1-10s Generation</span>
+                                        <span className="px-3 py-1 rounded-full bg-violet/10 text-xs font-bold">16:9 Optimized</span>
+                                        <span className="px-3 py-1 rounded-full bg-violet/10 text-xs font-bold">WebP</span>
                                     </div>
                                 </div>
 
-                                <div className="bg-white/3 backdrop-blur-xl border border-white/6 rounded-2xl p-8">
+                                <div className="bg-white/2 backdrop-blur-xl border border-white/6 rounded-2xl p-8">
                                     <div className="flex items-start gap-4 mb-6">
-                                        <div className="h-12 w-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
-                                            <Cpu className="h-6 w-6 text-primary" />
+                                        <div className="h-12 w-12 rounded-xl bg-violet/10 flex items-center justify-center shrink-0">
+                                            <Cpu className="h-6 w-6 text-violet" />
                                         </div>
                                         <div>
                                             <h3 className="text-xl font-black mb-1">Claude Haiku 4.5</h3>
-                                            <p className="text-sm text-primary font-bold">Research & SEO</p>
+                                            <p className="text-sm text-violet font-bold">Research & SEO</p>
                                         </div>
                                     </div>
-                                    <p className="text-muted-foreground mb-4">
+                                    <p className="text-ink-soft mb-4">
                                         Ultra-fast model for real-time topic research, SEO meta generation, and keyword analysis. Researches natively in your selected language before writing begins.
                                     </p>
                                     <div className="flex gap-2 flex-wrap">
-                                        <span className="px-3 py-1 rounded-full bg-primary/10 text-xs font-bold">Fastest</span>
-                                        <span className="px-3 py-1 rounded-full bg-primary/10 text-xs font-bold">Cost-Effective</span>
-                                        <span className="px-3 py-1 rounded-full bg-primary/10 text-xs font-bold">200K Context</span>
+                                        <span className="px-3 py-1 rounded-full bg-violet/10 text-xs font-bold">Fastest</span>
+                                        <span className="px-3 py-1 rounded-full bg-violet/10 text-xs font-bold">Cost-Effective</span>
+                                        <span className="px-3 py-1 rounded-full bg-violet/10 text-xs font-bold">200K Context</span>
                                     </div>
                                 </div>
 
-                                <div className="bg-white/3 backdrop-blur-xl border border-white/6 rounded-2xl p-8">
+                                <div className="bg-white/2 backdrop-blur-xl border border-white/6 rounded-2xl p-8">
                                     <div className="flex items-start gap-4 mb-6">
-                                        <div className="h-12 w-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
-                                            <FileText className="h-6 w-6 text-primary" />
+                                        <div className="h-12 w-12 rounded-xl bg-violet/10 flex items-center justify-center shrink-0">
+                                            <FileText className="h-6 w-6 text-violet" />
                                         </div>
                                         <div>
                                             <h3 className="text-xl font-black mb-1">Ideogram v2</h3>
-                                            <p className="text-sm text-primary font-bold">Text in Images</p>
+                                            <p className="text-sm text-violet font-bold">Text in Images</p>
                                         </div>
                                     </div>
-                                    <p className="text-muted-foreground mb-4">
+                                    <p className="text-ink-soft mb-4">
                                         Specialized model for generating images with readable text. Auto-selected for &quot;Top 10&quot; lists, quotes, and statistics. Ensures text legibility in generated images.
                                     </p>
                                     <div className="flex gap-2 flex-wrap">
-                                        <span className="px-3 py-1 rounded-full bg-primary/10 text-xs font-bold">Typography</span>
-                                        <span className="px-3 py-1 rounded-full bg-primary/10 text-xs font-bold">Smart Detection</span>
-                                        <span className="px-3 py-1 rounded-full bg-primary/10 text-xs font-bold">Auto Mode</span>
+                                        <span className="px-3 py-1 rounded-full bg-violet/10 text-xs font-bold">Typography</span>
+                                        <span className="px-3 py-1 rounded-full bg-violet/10 text-xs font-bold">Smart Detection</span>
+                                        <span className="px-3 py-1 rounded-full bg-violet/10 text-xs font-bold">Auto Mode</span>
                                     </div>
                                 </div>
                             </div>
@@ -267,13 +267,13 @@ export default function HowItWorksPage() {
                     </section>
 
                     {/* Benefits Section */}
-                    <section className="py-24 bg-background">
+                    <section className="py-24 bg-bg">
                         <div className="max-w-7xl mx-auto px-6">
                             <div className="text-center mb-16">
                                 <h2 className="text-4xl md:text-5xl font-black mb-4">
                                     Why Use AI for Blog Content?
                                 </h2>
-                                <p className="text-xl text-muted-foreground">
+                                <p className="text-xl text-ink-soft">
                                     Save time, improve consistency, and scale your content production.
                                 </p>
                             </div>
@@ -296,14 +296,14 @@ export default function HowItWorksPage() {
                                         stat: "8"
                                     }
                                 ].map((benefit, i) => (
-                                    <div key={i} className="bg-white/3 backdrop-blur-xl border border-white/6 rounded-2xl p-8 text-center hover:border-primary/30 transition-all">
-                                        <div className="text-6xl font-black text-primary mb-4">
+                                    <div key={i} className="bg-white/2 backdrop-blur-xl border border-white/6 rounded-2xl p-8 text-center hover:border-violet/30 transition-all">
+                                        <div className="text-6xl font-black text-violet mb-4">
                                             {benefit.stat}
                                         </div>
                                         <h3 className="text-xl font-black mb-3">
                                             {benefit.title}
                                         </h3>
-                                        <p className="text-muted-foreground">
+                                        <p className="text-ink-soft">
                                             {benefit.description}
                                         </p>
                                     </div>
@@ -313,29 +313,29 @@ export default function HowItWorksPage() {
                     </section>
 
                     {/* CTA Section */}
-                    <section className="py-24 bg-linear-to-br from-primary/5 to-teal/5">
+                    <section className="py-24 bg-linear-to-br from-violet/5 to-teal/5">
                         <div className="max-w-4xl mx-auto px-6 text-center">
                             <h2 className="text-4xl md:text-5xl font-black mb-6">
                                 Ready to Create Better Content?
                             </h2>
-                            <p className="text-xl text-muted-foreground mb-8">
+                            <p className="text-xl text-ink-soft mb-8">
                                 Join 5,000+ creators using Claude Sonnet 4.6 and FLUX AI to produce publish-ready blog content in 6 languages.
                             </p>
                             <div className="flex flex-col sm:flex-row gap-4 justify-center">
                                 <Link
                                     href="/signup?trial=true"
-                                    className="inline-flex items-center justify-center h-14 px-8 font-bold rounded-xl bg-primary text-white hover:bg-primary/90 transition-colors"
+                                    className="inline-flex items-center justify-center h-14 px-8 font-bold rounded-xl bg-violet text-white hover:bg-violet/90 transition-colors"
                                 >
                                     Start $1 Trial (17 Credits) →
                                 </Link>
                                 <Link
                                     href="/pricing"
-                                    className="inline-flex items-center justify-center h-14 px-8 font-bold rounded-xl border-2 border-border hover:border-primary transition-colors"
+                                    className="inline-flex items-center justify-center h-14 px-8 font-bold rounded-xl border-2 border-white/6 hover:border-violet transition-colors"
                                 >
                                     View Pricing
                                 </Link>
                             </div>
-                            <p className="text-sm text-muted-foreground mt-4">
+                            <p className="text-sm text-ink-soft mt-4">
                                 $1 for 7 days • 17 credits included • Lifetime access from $49 • 7-day refund guarantee
                             </p>
                         </div>

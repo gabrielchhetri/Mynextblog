@@ -47,10 +47,10 @@ export function GenerationModal({ open, onOpenChange }: GenerationModalProps) {
 
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
-            <DialogContent className="max-w-4xl max-h-[90vh] overflow-hidden flex flex-col rounded-3xl border-none shadow-2xl bg-background">
+            <DialogContent className="max-w-4xl max-h-[90vh] overflow-hidden flex flex-col rounded-3xl border-none shadow-2xl bg-bg">
                 <DialogHeader className="px-2 pt-2">
                     <DialogTitle className="text-xl font-black uppercase tracking-tightest">Create New Campaign</DialogTitle>
-                    <DialogDescription className="text-xs font-bold uppercase tracking-widest text-muted-foreground/60">
+                    <DialogDescription className="text-xs font-bold uppercase tracking-widest text-ink-muted/60">
                         Follow the steps to generate high-quality AI content.
                     </DialogDescription>
                 </DialogHeader>

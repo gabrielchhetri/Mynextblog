@@ -21,9 +21,9 @@ export function WizardStepper({ currentStep, setStep }: WizardStepperProps) {
         <div className="w-full max-w-2xl mx-auto px-4">
             <div className="relative flex justify-between items-center">
                 {/* Connecting Lines */}
-                <div className="absolute top-1/2 left-0 w-full h-[1px] bg-muted -z-10 -translate-y-1/2">
+                <div className="absolute top-1/2 left-0 w-full h-[1px] bg-white/6 -z-10 -translate-y-1/2">
                     <motion.div
-                        className="h-full bg-primary"
+                        className="h-full bg-violet"
                         initial={{ width: "0%" }}
                         animate={{ width: `${((currentStep - 1) / (steps.length - 1)) * 100}%` }}
                         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
@@ -43,10 +43,10 @@ export function WizardStepper({ currentStep, setStep }: WizardStepperProps) {
                                 className={`
                                     w-8 h-8 rounded-full flex items-center justify-center border transition-all duration-300 z-10
                                     ${isActive
-                                        ? "bg-primary border-primary text-primary-foreground scale-110 shadow-lg shadow-primary/25"
+                                        ? "bg-violet border-violet text-white scale-110 shadow-lg shadow-violet/25"
                                         : isCompleted
-                                            ? "bg-primary border-primary text-primary-foreground"
-                                            : "bg-background border-muted text-muted-foreground"
+                                            ? "bg-violet border-violet text-white"
+                                            : "bg-bg border-white/6 text-ink-muted"
                                     }
                                 `}
                             >
@@ -58,7 +58,7 @@ export function WizardStepper({ currentStep, setStep }: WizardStepperProps) {
                             </button>
                             <span className={`
                                 absolute top-10 text-[10px] font-bold uppercase tracking-widest whitespace-nowrap transition-colors duration-300
-                                ${isActive ? "text-primary" : "text-muted-foreground/60"}
+                                ${isActive ? "text-violet" : "text-ink-muted/60"}
                             `}>
                                 {step.label}
                             </span>

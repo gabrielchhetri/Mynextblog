@@ -97,16 +97,16 @@ export function OnboardingChecklist({
                 exit={{ opacity: 0, y: -20 }}
                 transition={{ delay: 0.3 }}
             >
-                <Card className="border-2 border-dashed border-primary/30 bg-linear-to-br from-primary/5 to-transparent backdrop-blur-xl">
+                <Card className="border-2 border-dashed border-violet/30 bg-linear-to-br from-violet/5 to-transparent backdrop-blur-xl">
                     <CardHeader className="pb-2">
                         <div className="flex items-center justify-between">
                             <div className="flex items-center gap-3">
-                                <div className="p-2 rounded-lg bg-primary/10">
-                                    <Sparkles className="w-5 h-5 text-primary" />
+                                <div className="p-2 rounded-lg bg-violet/10">
+                                    <Sparkles className="w-5 h-5 text-violet" />
                                 </div>
                                 <div>
-                                    <CardTitle className="text-sm font-black uppercase tracking-widest text-primary">Getting Started</CardTitle>
-                                    <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mt-1">
+                                    <CardTitle className="text-sm font-black uppercase tracking-widest text-violet">Getting Started</CardTitle>
+                                    <p className="text-[10px] font-bold text-ink-muted uppercase tracking-widest mt-1">
                                         {completedCount} of {items.length} steps completed
                                     </p>
                                 </div>
@@ -161,30 +161,30 @@ export function OnboardingChecklist({
                                                     transition={{ delay: 0.1 * index }}
                                                     className={`flex items-center gap-3 p-3 rounded-lg transition-all ${item.completed
                                                         ? 'bg-green-500/10 border border-green-500/20'
-                                                        : 'bg-muted/30 hover:bg-muted/50 border border-transparent'
+                                                        : 'bg-surface/30 hover:bg-surface/50 border border-transparent'
                                                         }`}
                                                 >
                                                     {/* Status icon */}
                                                     {item.completed ? (
                                                         <CheckCircle2 className="w-5 h-5 text-green-500 shrink-0" />
                                                     ) : (
-                                                        <Circle className="w-5 h-5 text-muted-foreground shrink-0" />
+                                                        <Circle className="w-5 h-5 text-ink-muted shrink-0" />
                                                     )}
 
                                                     {/* Icon */}
-                                                    <div className={`p-2 rounded-lg ${item.completed ? 'bg-green-500/20' : 'bg-muted'
+                                                    <div className={`p-2 rounded-lg ${item.completed ? 'bg-green-500/20' : 'bg-surface'
                                                         }`}>
-                                                        <Icon className={`w-4 h-4 ${item.completed ? 'text-green-600' : 'text-muted-foreground'
+                                                        <Icon className={`w-4 h-4 ${item.completed ? 'text-green-600' : 'text-ink-muted'
                                                             }`} />
                                                     </div>
 
                                                     {/* Text */}
                                                     <div className="flex-1 min-w-0">
-                                                        <p className={`font-black tracking-tightest text-sm ${item.completed ? 'line-through text-muted-foreground/50' : ''
+                                                        <p className={`font-black tracking-tightest text-sm ${item.completed ? 'line-through text-ink-muted/50' : ''
                                                             }`}>
                                                             {item.title}
                                                         </p>
-                                                        <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/60 truncate mt-0.5">
+                                                        <p className="text-[10px] font-bold uppercase tracking-widest text-ink-muted/60 truncate mt-0.5">
                                                             {item.description}
                                                         </p>
                                                     </div>

@@ -22,25 +22,25 @@ export function ContentStats({ drafts }: ContentStatsProps) {
             label: "Total Posts",
             value: drafts.length,
             icon: FileText,
-            color: "text-blue-500",
-            bg: "bg-blue-500/10",
-            glow: "shadow-blue-500/20",
+            color: "text-sky",
+            bg: "bg-sky/10",
+            glow: "shadow-sky/20",
         },
         {
             label: "Published",
             value: publishedCount,
             icon: TrendingUp,
-            color: "text-emerald-500",
-            bg: "bg-emerald-500/10",
-            glow: "shadow-emerald-500/20",
+            color: "text-green",
+            bg: "bg-green/10",
+            glow: "shadow-green/20",
         },
         {
             label: "Total Views",
             value: displayViews,
             icon: Eye,
-            color: "text-purple-500",
-            bg: "bg-purple-500/10",
-            glow: "shadow-purple-500/20",
+            color: "text-violet",
+            bg: "bg-violet/10",
+            glow: "shadow-violet/20",
         },
     ]
 
@@ -53,11 +53,11 @@ export function ContentStats({ drafts }: ContentStatsProps) {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: i * 0.1, duration: 0.4 }}
                 >
-                    <Card className="border-white/6 bg-white/3 backdrop-blur-xl overflow-hidden group hover:shadow-2xl hover:shadow-foreground/3 transition-all duration-500">
+                    <Card className="border-white/6 bg-white/2 overflow-hidden group hover:shadow-2xl hover:shadow-ink/3 transition-all duration-500">
                         <CardContent className="p-0">
                             <div className="p-6 flex items-center justify-between relative">
                                 <div className="space-y-1">
-                                    <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">{stat.label}</p>
+                                    <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-ink-muted">{stat.label}</p>
                                     <h3 className="text-3xl font-bold tracking-tight">{stat.value}</h3>
                                 </div>
                                 <div className={cn(

@@ -28,11 +28,11 @@ export function ContentEmptyState({ type = 'empty', onCreateNew }: ContentEmptyS
                 animate={{ opacity: 1, y: 0 }}
                 className="flex flex-col items-center justify-center py-16 px-4 text-center"
             >
-                <div className="w-16 h-16 rounded-full bg-muted flex items-center justify-center mb-4">
-                    <FileText className="w-8 h-8 text-muted-foreground" />
+                <div className="w-16 h-16 rounded-full bg-surface flex items-center justify-center mb-4">
+                    <FileText className="w-8 h-8 text-ink-muted" />
                 </div>
                 <h3 className="text-lg font-semibold mb-2">No matching content</h3>
-                <p className="text-muted-foreground max-w-sm mb-6">
+                <p className="text-ink-muted max-w-sm mb-6">
                     Try adjusting your filters or search query to find what you&apos;re looking for.
                 </p>
                 <Button variant="outline" onClick={() => window.location.reload()}>
@@ -46,21 +46,21 @@ export function ContentEmptyState({ type = 'empty', onCreateNew }: ContentEmptyS
         <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="flex flex-col items-center justify-center py-20 px-4 text-center bg-linear-to-b from-muted/20 to-transparent rounded-2xl border border-dashed"
+            className="flex flex-col items-center justify-center py-20 px-4 text-center bg-linear-to-b from-surface/20 to-transparent rounded-2xl border border-dashed"
         >
             {/* Illustration */}
             <div className="relative mb-8">
-                <div className="w-24 h-24 rounded-2xl bg-linear-to-br from-primary/20 to-primary/5 flex items-center justify-center">
-                    <Sparkles className="w-12 h-12 text-primary" />
+                <div className="w-24 h-24 rounded-2xl bg-linear-to-br from-violet/20 to-violet/5 flex items-center justify-center">
+                    <Sparkles className="w-12 h-12 text-violet" />
                 </div>
-                <div className="absolute -top-2 -right-2 w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
-                    <Plus className="w-4 h-4 text-primary" />
+                <div className="absolute -top-2 -right-2 w-8 h-8 rounded-full bg-violet/10 flex items-center justify-center">
+                    <Plus className="w-4 h-4 text-violet" />
                 </div>
             </div>
 
             {/* Content */}
             <h2 className="text-2xl font-bold mb-3">Start creating content</h2>
-            <p className="text-muted-foreground max-w-md mb-8 text-balance">
+            <p className="text-ink-muted max-w-md mb-8 text-balance">
                 Your content library is empty. Generate your first AI-powered blog post
                 and watch your library grow.
             </p>
@@ -69,7 +69,7 @@ export function ContentEmptyState({ type = 'empty', onCreateNew }: ContentEmptyS
             <div className="flex flex-col sm:flex-row items-center gap-3">
                 <Button
                     onClick={handleCreate}
-                    className="bg-linear-to-r from-primary to-purple-600 hover:opacity-90 shadow-lg shadow-primary/25"
+                    className="bg-linear-to-r from-violet to-teal hover:opacity-90 shadow-lg shadow-violet/25"
                 >
                     <Sparkles className="w-4 h-4 mr-2" />
                     Create your first post
@@ -81,7 +81,7 @@ export function ContentEmptyState({ type = 'empty', onCreateNew }: ContentEmptyS
             </div>
 
             {/* Hint */}
-            <p className="text-xs text-muted-foreground mt-8">
+            <p className="text-xs text-ink-muted mt-8">
                 💡 Tip: Our AI can generate complete blog posts from just a topic or keyword
             </p>
         </motion.div>

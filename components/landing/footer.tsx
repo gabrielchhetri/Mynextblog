@@ -3,27 +3,69 @@
 import Link from "next/link"
 import { Logo } from "@/components/brand/logo"
 
+const footerLinks = {
+    Product: [
+        { href: "/how-it-works", label: "How It Works" },
+        { href: "/features", label: "Features" },
+        { href: "/pricing", label: "Pricing" },
+        { href: "/changelog", label: "Changelog" },
+        { href: "/docs", label: "Docs" },
+    ],
+    Resources: [
+        { href: "/blog", label: "Blog" },
+        { href: "/faq", label: "FAQ" },
+        { href: "/tools/headline-generator", label: "Headline Generator" },
+        { href: "/about", label: "About" },
+        { href: "/contact", label: "Contact" },
+    ],
+    Legal: [
+        { href: "/privacy", label: "Privacy" },
+        { href: "/terms", label: "Terms" },
+        { href: "/cookies", label: "Cookies" },
+    ],
+}
+
 export function Footer() {
     return (
-        <footer className="bg-background border-t border-white/4 pt-16 pb-8">
-            <div className="container mx-auto px-6">
-                <div className="flex flex-col items-center text-center">
-                    <Logo className="mb-8" />
+        <footer className="border-t border-white/6 bg-[#0A0A12]">
+            <div className="max-w-7xl mx-auto px-6 pt-16 pb-8">
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-10 mb-14">
+                    {/* Brand column */}
+                    <div className="col-span-2 md:col-span-1">
+                        <Logo link className="mb-5" />
+                        <p className="text-sm text-ink-muted leading-relaxed max-w-xs">
+                            AI-powered blog automation. Research, write, and publish — all in one pipeline.
+                        </p>
+                    </div>
 
-                    <nav className="flex flex-wrap justify-center gap-x-8 gap-y-4 mb-12 text-sm font-bold uppercase tracking-widest text-muted-foreground">
-                        <Link href="/how-it-works" className="hover:text-primary transition-colors">How It Works</Link>
-                        <Link href="/features" className="hover:text-primary transition-colors">Features</Link>
-                        <Link href="/pricing" className="hover:text-primary transition-colors">Pricing</Link>
-                        <Link href="/faq" className="hover:text-primary transition-colors">FAQ</Link>
-                        <Link href="/blog" className="hover:text-primary transition-colors">Blog</Link>
-                        <Link href="/changelog" className="hover:text-primary transition-colors">Changelog</Link>
-                        <Link href="/privacy" className="hover:text-primary transition-colors">Privacy</Link>
-                        <Link href="/terms" className="hover:text-primary transition-colors">Terms</Link>
-                        <Link href="/about" className="hover:text-primary transition-colors">About</Link>
-                    </nav>
+                    {/* Link columns */}
+                    {Object.entries(footerLinks).map(([category, links]) => (
+                        <div key={category}>
+                            <h4 className="text-xs font-bold uppercase tracking-widest text-ink-soft mb-4">{category}</h4>
+                            <ul className="space-y-2.5">
+                                {links.map((link) => (
+                                    <li key={link.href}>
+                                        <Link
+                                            href={link.href}
+                                            className="text-sm text-ink-muted hover:text-ink transition-colors"
+                                        >
+                                            {link.label}
+                                        </Link>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    ))}
+                </div>
 
-                    <div className="pt-8 border-t border-border/10 w-full text-[11px] font-black uppercase tracking-[0.3em] text-muted-foreground/40">
-                        &copy; 2025 MyNextBlog. All rights reserved.
+                {/* Bottom bar */}
+                <div className="pt-8 border-t border-white/6 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <p className="text-xs text-ink-muted">
+                        &copy; {new Date().getFullYear()} MyNextBlog. All rights reserved.
+                    </p>
+                    <div className="flex items-center gap-1 text-xs text-ink-faint">
+                        <span className="inline-block h-1.5 w-1.5 rounded-full bg-teal animate-pulse" />
+                        All systems operational
                     </div>
                 </div>
             </div>

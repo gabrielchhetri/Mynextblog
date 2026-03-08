@@ -58,10 +58,10 @@ export function Step1Topic() {
         <div className="max-w-4xl mx-auto space-y-12 animate-in fade-in slide-in-from-bottom-4 duration-700">
             {/* Header */}
             <div className="text-center space-y-3">
-                <h1 className="text-5xl font-extrabold tracking-tight bg-linear-to-b from-foreground to-foreground/70 bg-clip-text text-transparent">
+                <h1 className="text-5xl font-extrabold tracking-tight font-display bg-linear-to-b from-ink to-ink/70 bg-clip-text text-transparent">
                     What are we building today?
                 </h1>
-                <p className="text-muted-foreground text-lg max-w-xl mx-auto">
+                <p className="text-ink-muted text-lg max-w-xl mx-auto">
                     Enter a topic or a brief description. Our AI agents will handle the research, drafting, and optimization.
                 </p>
             </div>
@@ -69,7 +69,7 @@ export function Step1Topic() {
             {/* Main Input & Content Type */}
             <div className="space-y-6">
                 <div className="relative group">
-                    <div className="absolute -inset-1 bg-linear-to-r from-primary/20 to-purple-500/20 rounded-4xl blur opacity-25 group-focus-within:opacity-100 transition-opacity duration-500" />
+                    <div className="absolute -inset-1 bg-linear-to-r from-violet/20 to-teal/20 rounded-4xl blur opacity-25 group-focus-within:opacity-100 transition-opacity duration-500" />
                     <div className="relative">
                         <Textarea
                             id="topic-description"
@@ -77,10 +77,10 @@ export function Step1Topic() {
                             value={topic}
                             onChange={(e) => setTopic(e.target.value)}
                             placeholder="e.g. The future of AI in medical diagnostics..."
-                            className="min-h-40 text-2xl font-medium p-8 rounded-3xl resize-none shadow-2xl border-white/6 bg-white/3 focus-visible:ring-primary/20 transition-all"
+                            className="min-h-40 text-2xl font-medium p-8 rounded-3xl resize-none shadow-2xl border-white/6 bg-white/2 focus-visible:ring-violet/20 transition-all"
                         />
-                        <div className="absolute top-6 right-6 p-2 rounded-full bg-primary/10">
-                            <Sparkles className="w-5 h-5 text-primary" />
+                        <div className="absolute top-6 right-6 p-2 rounded-full bg-violet/10">
+                            <Sparkles className="w-5 h-5 text-violet" />
                         </div>
                     </div>
                 </div>
@@ -98,7 +98,7 @@ export function Step1Topic() {
                                 <button
                                     key={i}
                                     onClick={() => setTopic(s)}
-                                    className="px-4 py-2 rounded-full bg-white/6 border border-white/8 text-xs font-semibold hover:bg-primary/10 hover:border-primary/30 hover:text-primary transition-all flex items-center gap-2"
+                                    className="px-4 py-2 rounded-full bg-white/4 border border-white/6 text-xs font-semibold hover:bg-violet/10 hover:border-violet/30 hover:text-violet transition-all flex items-center gap-2"
                                 >
                                     <Sparkles className="w-3 h-3" />
                                     {s}
@@ -112,19 +112,19 @@ export function Step1Topic() {
             {/* Content Type Selector - Integrated more tightly */}
             <div className="pt-4 border-t border-white/6">
                 <div className="flex items-center justify-between mb-6">
-                    <h3 className="text-sm font-bold uppercase tracking-widest text-muted-foreground">Content Format</h3>
+                    <h3 className="text-sm font-bold uppercase tracking-widest text-ink-muted">Content Format</h3>
                 </div>
                 <ContentTypeSelector selectedType={contentType} onSelect={setContentType} />
             </div>
 
             {/* Configuration Panel */}
-            <div className="max-w-3xl mx-auto bg-white/3 backdrop-blur-xl border border-white/6 rounded-2xl shadow-sm overflow-hidden">
+            <div className="max-w-3xl mx-auto bg-white/2 border border-white/6 rounded-2xl shadow-sm overflow-hidden">
                 <div className="p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
 
                     {/* Language Selection - NEW BUILD GATE */}
                     <div className="space-y-2">
                         <Label className="flex items-center gap-2">
-                            <Globe className="w-3.5 h-3.5 text-primary" />
+                            <Globe className="w-3.5 h-3.5 text-violet" />
                             Native Language
                         </Label>
                         <LanguageSelector
@@ -136,20 +136,20 @@ export function Step1Topic() {
 
                     {/* Model Profile - NEW BUILD GATE */}
                     <div className="space-y-2">
-                        <Label className="flex items-center gap-2 text-primary font-bold">
+                        <Label className="flex items-center gap-2 text-violet font-bold">
                             <Zap className="w-3.5 h-3.5" />
                             Model Profile
                         </Label>
-                        <div className="grid grid-cols-2 gap-2 bg-white/6 p-1 rounded-xl">
+                        <div className="grid grid-cols-2 gap-2 bg-white/4 p-1 rounded-xl">
                             <button
                                 onClick={() => updateConfig({ modelProfile: 'standard' })}
-                                className={`py-1.5 px-3 rounded-lg text-xs font-black uppercase tracking-widest transition-all ${config.modelProfile === 'standard' ? 'bg-background text-primary shadow-sm' : 'text-muted-foreground hover:text-foreground'}`}
+                                className={`py-1.5 px-3 rounded-lg text-xs font-black uppercase tracking-widest transition-all ${config.modelProfile === 'standard' ? 'bg-bg text-violet shadow-sm' : 'text-ink-muted hover:text-ink'}`}
                             >
                                 Standard
                             </button>
                             <button
                                 onClick={() => updateConfig({ modelProfile: 'premium' })}
-                                className={`py-1.5 px-3 rounded-lg text-xs font-black uppercase tracking-widest transition-all ${config.modelProfile === 'premium' ? 'bg-primary text-primary-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'}`}
+                                className={`py-1.5 px-3 rounded-lg text-xs font-black uppercase tracking-widest transition-all ${config.modelProfile === 'premium' ? 'bg-violet text-white shadow-sm' : 'text-ink-muted hover:text-ink'}`}
                             >
                                 Premium
                             </button>
@@ -163,7 +163,7 @@ export function Step1Topic() {
                             value={config.length}
                             onValueChange={(v) => updateConfig({ length: v as "quick" | "standard" | "comprehensive" })}
                         >
-                            <SelectTrigger className="rounded-xl border-muted/20">
+                            <SelectTrigger className="rounded-xl border-white/6">
                                 <SelectValue />
                             </SelectTrigger>
                             <SelectContent className="rounded-xl">
@@ -181,7 +181,7 @@ export function Step1Topic() {
                             value={config.style}
                             onValueChange={(v) => updateConfig({ style: v as "professional" | "conversational" | "technical" | "casual" | "academic" })}
                         >
-                            <SelectTrigger className="rounded-xl border-muted/20">
+                            <SelectTrigger className="rounded-xl border-white/6">
                                 <SelectValue />
                             </SelectTrigger>
                             <SelectContent className="rounded-xl">
@@ -195,10 +195,10 @@ export function Step1Topic() {
                     </div>
 
                     {/* QA Queue Toggle - NEW BUILD GATE */}
-                    <div className="md:col-span-2 p-4 rounded-xl border border-primary/20 bg-primary/5 flex items-center justify-between">
+                    <div className="md:col-span-2 p-4 rounded-xl border border-violet/20 bg-violet/5 flex items-center justify-between">
                         <div className="space-y-0.5">
                             <Label htmlFor="qa-queue" className="cursor-pointer font-bold text-sm">Review Results First (QA Layer)</Label>
-                            <p className="text-xs text-muted-foreground">Send to manual audit queue before final publishing.</p>
+                            <p className="text-xs text-ink-muted">Send to manual audit queue before final publishing.</p>
                         </div>
                         <Switch
                             id="qa-queue"
@@ -212,7 +212,7 @@ export function Step1Topic() {
                 <div className="px-6 pb-2">
                     <button
                         onClick={() => setShowAdvanced(!showAdvanced)}
-                        className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors font-medium"
+                        className="flex items-center gap-2 text-sm text-ink-muted hover:text-ink transition-colors font-medium"
                     >
                         <ChevronDown className={`w-4 h-4 transition-transform ${showAdvanced ? 'rotate-180' : ''}`} />
                         SEO & Advanced Controls
@@ -231,24 +231,24 @@ export function Step1Topic() {
                             <div className="p-6 space-y-6">
                                 {/* SEO Section */}
                                 <div className="space-y-4">
-                                    <div className="flex items-center gap-2 text-sm font-semibold text-primary">
+                                    <div className="flex items-center gap-2 text-sm font-semibold text-violet">
                                         <Target className="w-4 h-4" />
                                         SEO Optimization
                                     </div>
 
                                     {/* Primary Keyword */}
                                     <div className="space-y-2">
-                                        <Label className="flex items-center gap-2 font-bold text-xs uppercase tracking-tight text-muted-foreground/70">
-                                            <Hash className="w-3.5 h-3.5 text-muted-foreground" />
+                                        <Label className="flex items-center gap-2 font-bold text-xs uppercase tracking-tight text-ink-muted/70">
+                                            <Hash className="w-3.5 h-3.5 text-ink-muted" />
                                             Target Keywords
                                         </Label>
                                         <Input
                                             placeholder="e.g. AI content generation"
                                             value={config.primaryKeyword}
                                             onChange={(e) => updateConfig({ primaryKeyword: e.target.value })}
-                                            className="rounded-xl border-muted/20 font-medium"
+                                            className="rounded-xl border-white/6 font-medium"
                                         />
-                                        <p className="text-[10px] text-muted-foreground font-medium uppercase tracking-tight">Main keywords to optimize for Google ranking</p>
+                                        <p className="text-[10px] text-ink-muted font-medium uppercase tracking-tight">Main keywords to optimize for Google ranking</p>
                                     </div>
 
                                     {/* Secondary Keywords */}
@@ -258,7 +258,7 @@ export function Step1Topic() {
                                             placeholder="blog automation, AI writing tools, content marketing"
                                             value={config.secondaryKeywords?.join(', ') || ''}
                                             onChange={(e) => updateConfig({ secondaryKeywords: e.target.value.split(',').map(s => s.trim()).filter(Boolean) })}
-                                            className="rounded-xl border-muted/20"
+                                            className="rounded-xl border-white/6"
                                         />
                                     </div>
                                 </div>
@@ -266,7 +266,7 @@ export function Step1Topic() {
                                 {/* Reference Article */}
                                 <div className="space-y-2">
                                     <Label className="flex items-center gap-2">
-                                        <Link2 className="w-3.5 h-3.5 text-muted-foreground" />
+                                        <Link2 className="w-3.5 h-3.5 text-ink-muted" />
                                         Reference Article (Optional)
                                     </Label>
                                     <Input
@@ -274,9 +274,9 @@ export function Step1Topic() {
                                         placeholder="https://example.com/article-for-context"
                                         value={config.referenceUrl}
                                         onChange={(e) => updateConfig({ referenceUrl: e.target.value })}
-                                        className="rounded-xl border-muted/20"
+                                        className="rounded-xl border-white/6"
                                     />
-                                    <p className="text-xs text-muted-foreground">Provide an article URL for style and context reference</p>
+                                    <p className="text-xs text-ink-muted">Provide an article URL for style and context reference</p>
                                 </div>
 
                                 {/* Tone Slider */}
@@ -290,22 +290,22 @@ export function Step1Topic() {
                                             step={1}
                                             className="w-full"
                                         />
-                                        <div className="flex justify-between text-[10px] font-black uppercase tracking-widest text-muted-foreground">
-                                            <span className={config.toneSlider < 30 ? 'text-primary' : ''}>Formal</span>
-                                            <span className={config.toneSlider >= 30 && config.toneSlider <= 70 ? 'text-primary' : ''}>Balanced</span>
-                                            <span className={config.toneSlider > 70 ? 'text-primary' : ''}>Casual</span>
+                                        <div className="flex justify-between text-[10px] font-black uppercase tracking-widest text-ink-muted">
+                                            <span className={config.toneSlider < 30 ? 'text-violet' : ''}>Formal</span>
+                                            <span className={config.toneSlider >= 30 && config.toneSlider <= 70 ? 'text-violet' : ''}>Balanced</span>
+                                            <span className={config.toneSlider > 70 ? 'text-violet' : ''}>Casual</span>
                                         </div>
                                     </div>
                                 </div>
 
                                 {/* Internal Linking */}
-                                <div className="flex items-center justify-between p-4 bg-background rounded-xl border">
+                                <div className="flex items-center justify-between p-4 bg-bg rounded-xl border">
                                     <div className="space-y-0.5">
                                         <Label htmlFor="internal-links" className="cursor-pointer flex items-center gap-2">
-                                            <Link2 className="w-4 h-4 text-primary" />
+                                            <Link2 className="w-4 h-4 text-violet" />
                                             Auto Internal Linking
                                         </Label>
-                                        <p className="text-xs text-muted-foreground">Automatically add links to your existing blog posts</p>
+                                        <p className="text-xs text-ink-muted">Automatically add links to your existing blog posts</p>
                                     </div>
                                     <Switch
                                         id="internal-links"
@@ -346,20 +346,20 @@ export function Step1Topic() {
                 <div className="bg-white/6 p-8 border-t border-white/6 flex flex-col sm:flex-row items-center justify-between gap-8">
                     <div className="flex gap-10">
                         <div className="flex flex-col">
-                            <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground mb-1">Estimated Cost</span>
-                            <div className="flex items-center gap-1.5 text-primary font-black text-xl">
+                            <span className="text-[10px] font-black uppercase tracking-widest text-ink-muted mb-1">Estimated Cost</span>
+                            <div className="flex items-center gap-1.5 text-violet font-black text-xl">
                                 <Zap className="w-5 h-5 fill-current" />
                                 <span>{config.includeElements.actionableTips ? '13' : '10'} Credits</span>
                             </div>
                         </div>
                         <div className="flex flex-col">
-                            <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground mb-1">Pipeline</span>
+                            <span className="text-[10px] font-black uppercase tracking-widest text-ink-muted mb-1">Pipeline</span>
                             <div className="flex items-center gap-1 font-bold text-sm">
-                                <span className="text-blue-500">G</span>
-                                <ChevronRight className="w-3 h-3 text-muted-foreground/30" />
-                                <span className="text-purple-500">C</span>
-                                <ChevronRight className="w-3 h-3 text-muted-foreground/30" />
-                                <span className="text-orange-500">F</span>
+                                <span className="text-sky">G</span>
+                                <ChevronRight className="w-3 h-3 text-ink-faint" />
+                                <span className="text-violet">C</span>
+                                <ChevronRight className="w-3 h-3 text-ink-faint" />
+                                <span className="text-gold">F</span>
                             </div>
                         </div>
                     </div>
@@ -368,7 +368,7 @@ export function Step1Topic() {
                         size="lg"
                         onClick={nextStep}
                         disabled={!topic.trim()}
-                        className="w-full sm:w-auto px-12 h-14 rounded-2xl text-sm font-black uppercase tracking-widest bg-linear-to-r from-primary to-purple-600 hover:scale-[1.02] transition-transform shadow-2xl shadow-primary/20"
+                        className="w-full sm:w-auto px-12 h-14 rounded-2xl text-sm font-black uppercase tracking-widest bg-linear-to-r from-violet to-teal hover:scale-[1.02] transition-transform shadow-2xl shadow-violet/20"
                     >
                         Generate Draft Now
                         <Sparkles className="w-4 h-4 ml-2" />

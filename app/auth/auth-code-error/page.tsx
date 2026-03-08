@@ -13,18 +13,18 @@ function AuthErrorContent() {
     const errorCode = searchParams.get("error_code")
 
     return (
-        <div className="flex h-screen w-full flex-col items-center justify-center gap-6 bg-background text-foreground p-4">
+        <div className="flex h-screen w-full flex-col items-center justify-center gap-6 bg-bg text-ink p-4">
             <div className="h-20 w-20 rounded-full bg-red-500/10 flex items-center justify-center text-red-500">
                 <AlertCircle className="h-10 w-10" />
             </div>
 
             <div className="text-center space-y-2 max-w-md">
-                <h1 className="text-3xl font-bold">Authentication Error</h1>
-                <p className="text-muted-foreground">
+                <h1 className="text-3xl font-bold font-display">Authentication Error</h1>
+                <p className="text-ink-muted">
                     {errorDescription || "There was an error signing you in. The link may be invalid or expired."}
                 </p>
                 {(errorCode || error) && (
-                    <div className="mt-4 p-3 bg-muted rounded-lg text-xs font-mono text-left overflow-auto max-w-full">
+                    <div className="mt-4 p-3 bg-white/4 rounded-lg text-xs font-mono text-left overflow-auto max-w-full">
                         {errorCode && <div>Code: {errorCode}</div>}
                         {error && <div>Type: {error}</div>}
                     </div>

@@ -17,37 +17,37 @@ const docsContent: Record<string, { title: string, subtitle: string, content: Re
         title: "Introduction to MyNextBlog",
         subtitle: "Getting Started",
         content: (
-            <div className="space-y-6 text-muted-foreground leading-relaxed">
+            <div className="space-y-6 text-ink-soft leading-relaxed">
                 <p>
                     <strong>MyNextBlog</strong> is the world&apos;s most advanced <strong>AI writing assistant</strong> designed for SEO professionals, agencies, and content marketers. Unlike standard LLMs that generate generic text, MyNextBlog utilizes a multi-agent system to research, verify, and write high-ranking content.
                 </p>
 
-                <div className="p-6 bg-primary/5 border border-primary/10 rounded-2xl my-6">
-                    <h4 className="text-foreground font-bold mb-2">The Problem with Generic AI</h4>
+                <div className="p-6 bg-violet/5 border border-violet/10 rounded-2xl my-6">
+                    <h4 className="text-ink font-bold mb-2">The Problem with Generic AI</h4>
                     <p className="text-sm">
                         Standard AI tools rely on frozen training data. They cannot cite recent events, often hallucinate statistics, and produce &quot;fluff&quot; that Google&apos;s algorithm penalizes.
                     </p>
                 </div>
 
-                <h3 className="text-2xl font-bold text-foreground mt-8 mb-4">The MyNextBlog Advantage</h3>
+                <h3 className="text-2xl font-bold text-ink mt-8 mb-4">The MyNextBlog Advantage</h3>
                 <p>
                     Our proprietary <strong>Deep Research Engine</strong> acts like a human journalist. It browses the live internet, analyzes top-ranking pages (SERP analysis), and synthesizes unique insights before writing a single word.
                 </p>
 
                 <div className="grid md:grid-cols-2 gap-4 my-8 not-prose">
-                    <div className="p-4 rounded-xl bg-background border">
-                        <h4 className="font-bold text-foreground mb-2">Standard LLMs</h4>
+                    <div className="p-4 rounded-xl bg-bg border">
+                        <h4 className="font-bold text-ink mb-2">Standard LLMs</h4>
                         <ul className="text-sm space-y-1 list-disc pl-4">
                             <li>Outdated Knowledge</li>
                             <li>No Citations</li>
                             <li>Repetitive Phrasing</li>
                         </ul>
                     </div>
-                    <div className="p-4 rounded-xl bg-background border ring-1 ring-primary">
-                        <h4 className="font-bold text-foreground mb-2">MyNextBlog</h4>
+                    <div className="p-4 rounded-xl bg-bg border ring-1 ring-violet">
+                        <h4 className="font-bold text-ink mb-2">MyNextBlog</h4>
                         <ul className="text-sm space-y-1 list-disc pl-4">
                             <li>Real-time Web Access</li>
-                            <li><strong className="text-primary">Source Links & Citations</strong></li>
+                            <li><strong className="text-violet">Source Links & Citations</strong></li>
                             <li>SEO-Optimized Structure</li>
                         </ul>
                     </div>
@@ -59,31 +59,31 @@ const docsContent: Record<string, { title: string, subtitle: string, content: Re
         title: "Quickstart Guide",
         subtitle: "Getting Started",
         content: (
-            <div className="space-y-6 text-muted-foreground leading-relaxed">
+            <div className="space-y-6 text-ink-soft leading-relaxed">
                 <p>Follow this guide to generate your first SEO-optimized article in under 2 minutes.</p>
 
                 <div className="space-y-8 mt-8">
-                    <div className="relative pl-8 border-l-2 border-primary/20">
-                        <span className="absolute -left-2 top-0 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-primary-foreground">1</span>
-                        <h4 className="text-foreground font-bold text-lg mb-2">Create an Account</h4>
-                        <p>Sign up using Google or Email. <span className="text-primary font-medium">Tip:</span> You&apos;ll strictly need a <strong>Basic plan</strong> or higher to access advanced image generation features.</p>
+                    <div className="relative pl-8 border-l-2 border-violet/20">
+                        <span className="absolute -left-2 top-0 flex h-4 w-4 items-center justify-center rounded-full bg-violet text-[10px] font-bold text-violet-foreground">1</span>
+                        <h4 className="text-ink font-bold text-lg mb-2">Create an Account</h4>
+                        <p>Sign up using Google or Email. <span className="text-violet font-medium">Tip:</span> You&apos;ll strictly need a <strong>Basic plan</strong> or higher to access advanced image generation features.</p>
                     </div>
 
-                    <div className="relative pl-8 border-l-2 border-primary/20">
-                        <span className="absolute -left-2 top-0 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-primary-foreground">2</span>
-                        <h4 className="text-foreground font-bold text-lg mb-2">Start a New Draft</h4>
+                    <div className="relative pl-8 border-l-2 border-violet/20">
+                        <span className="absolute -left-2 top-0 flex h-4 w-4 items-center justify-center rounded-full bg-violet text-[10px] font-bold text-violet-foreground">2</span>
+                        <h4 className="text-ink font-bold text-lg mb-2">Start a New Draft</h4>
                         <p>Navigate to your Dashboard and click <strong>&quot;New Post&quot;</strong>. Enter your target keyword (e.g., <em>&quot;Best AI Marketing Tools 2026&quot;</em>).</p>
                     </div>
 
-                    <div className="relative pl-8 border-l-2 border-primary/20">
-                        <span className="absolute -left-2 top-0 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-primary-foreground">3</span>
-                        <h4 className="text-foreground font-bold text-lg mb-2">Configure Agents</h4>
+                    <div className="relative pl-8 border-l-2 border-violet/20">
+                        <span className="absolute -left-2 top-0 flex h-4 w-4 items-center justify-center rounded-full bg-violet text-[10px] font-bold text-violet-foreground">3</span>
+                        <h4 className="text-ink font-bold text-lg mb-2">Configure Agents</h4>
                         <p>Select <strong>&quot;Deep Research&quot;</strong> mode. This instructs the Researcher Agent to spend ~30-60 seconds analyzing the top 10 Google results for your keyword.</p>
                     </div>
 
-                    <div className="relative pl-8 border-l-2 border-primary/20">
-                        <span className="absolute -left-2 top-0 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-primary-foreground">4</span>
-                        <h4 className="text-foreground font-bold text-lg mb-2">Review & Export</h4>
+                    <div className="relative pl-8 border-l-2 border-violet/20">
+                        <span className="absolute -left-2 top-0 flex h-4 w-4 items-center justify-center rounded-full bg-violet text-[10px] font-bold text-violet-foreground">4</span>
+                        <h4 className="text-ink font-bold text-lg mb-2">Review & Export</h4>
                         <p>Watch the Writer Agent stream the content. Once complete, use the Editor to make final tweaks, then export as <strong>Markdown</strong>, <strong>HTML</strong>, or publish directly to your CMS.</p>
                     </div>
                 </div>
@@ -94,31 +94,31 @@ const docsContent: Record<string, { title: string, subtitle: string, content: Re
         title: "Core Concepts",
         subtitle: "Getting Started",
         content: (
-            <div className="space-y-6 text-muted-foreground leading-relaxed">
-                <h3 className="text-xl font-bold text-foreground">Agentic Workflow</h3>
+            <div className="space-y-6 text-ink-soft leading-relaxed">
+                <h3 className="text-xl font-bold text-ink">Agentic Workflow</h3>
                 <p>
                     MyNextBlog is built on a multi-agent architecture. Instead of a single prompt (&quot;Write a blog post&quot;), we orchestrate a team of specialized AI agents:
                 </p>
                 <ul className="grid gap-4 md:grid-cols-2 mt-4">
                     <li className="p-4 border rounded-xl bg-card">
-                        <strong className="block text-foreground mb-1">Synapse (Deep Researcher)</strong>
+                        <strong className="block text-ink mb-1">Synapse (Deep Researcher)</strong>
                         Browses the web, reads pages, and extracts key facts.
                     </li>
                     <li className="p-4 border rounded-xl bg-card">
-                        <strong className="block text-foreground mb-1">Lumina-Pro (Writer)</strong>
+                        <strong className="block text-ink mb-1">Lumina-Pro (Writer)</strong>
                         Synthesizes research into a cohesive, engaging narrative.
                     </li>
                     <li className="p-4 border rounded-xl bg-card">
-                        <strong className="block text-foreground mb-1">SEO Analyst</strong>
+                        <strong className="block text-ink mb-1">SEO Analyst</strong>
                         Optimizes headings, keywords, and meta tags.
                     </li>
                     <li className="p-4 border rounded-xl bg-card">
-                        <strong className="block text-foreground mb-1">Chroma-XL (Artist)</strong>
+                        <strong className="block text-ink mb-1">Chroma-XL (Artist)</strong>
                         Generates context-aware feature images.
                     </li>
                 </ul>
 
-                <h3 className="text-xl font-bold text-foreground mt-8">Credits System</h3>
+                <h3 className="text-xl font-bold text-ink mt-8">Credits System</h3>
                 <p>
                     Usage is measured in Credits to account for the variable compute costs of different models. A standard 1,000-word article with Deep Research typically consumes <strong>1 credit</strong>. Image generation costs <strong>0.2 credits</strong> per image.
                 </p>
@@ -129,26 +129,26 @@ const docsContent: Record<string, { title: string, subtitle: string, content: Re
         title: "Deep Web Search",
         subtitle: "Research Engine",
         content: (
-            <div className="space-y-6 text-muted-foreground leading-relaxed">
+            <div className="space-y-6 text-ink-soft leading-relaxed">
                 <p>
                     The core differentiator of MyNextBlog is its ability to access the <strong>real-time web</strong>. This ensures your content is always fresh, factual, and relevant.
                 </p>
-                <h3 className="text-xl font-bold text-foreground mt-4">The Research Pipeline</h3>
-                <div className="pl-4 border-l-2 border-muted space-y-4">
+                <h3 className="text-xl font-bold text-ink mt-4">The Research Pipeline</h3>
+                <div className="pl-4 border-l-2 border-surface space-y-4">
                     <div>
-                        <strong className="text-foreground block">1. Intent Analysis</strong>
+                        <strong className="text-ink block">1. Intent Analysis</strong>
                         The AI analyzes your keyword to understand searcher intent (Informational vs. Commercial).
                     </div>
                     <div>
-                        <strong className="text-foreground block">2. Multi-Query Generation</strong>
+                        <strong className="text-ink block">2. Multi-Query Generation</strong>
                         We generate 3-5 disparate search queries to cover different angles of the topic.
                     </div>
                     <div>
-                        <strong className="text-foreground block">3. Autonomous Browsing</strong>
+                        <strong className="text-ink block">3. Autonomous Browsing</strong>
                         Our headless browsers visit the top 10 search results, bypassing ads and cookie banners to read the raw text.
                     </div>
                     <div>
-                        <strong className="text-foreground block">4. Fact Extraction</strong>
+                        <strong className="text-ink block">4. Fact Extraction</strong>
                         Key statistics, quotes, and arguments are extracted and stored in a vector database for the Writer Agent.
                     </div>
                 </div>
@@ -159,16 +159,16 @@ const docsContent: Record<string, { title: string, subtitle: string, content: Re
         title: "Source Citations",
         subtitle: "Research Engine",
         content: (
-            <div className="space-y-6 text-muted-foreground leading-relaxed">
+            <div className="space-y-6 text-ink-soft leading-relaxed">
                 <p>
                     In the age of AI, verifiable truth is the ultimate currency. MyNextBlog automatically cites its sources, adding <strong>trust signals</strong> that readers and search engines love.
                 </p>
 
-                <div className="p-4 bg-muted/20 rounded-lg border my-4 font-serif italic text-foreground/80">
-                    &quot;According to a 2024 study by TechCrunch <span className="text-primary cursor-pointer">[1]</span>, AI adoption has increased by 40% year-over-year...&quot;
+                <div className="p-4 bg-white/4/20 rounded-lg border my-4 font-serif italic text-ink-soft">
+                    &quot;According to a 2024 study by TechCrunch <span className="text-violet cursor-pointer">[1]</span>, AI adoption has increased by 40% year-over-year...&quot;
                 </div>
 
-                <h3 className="text-lg font-bold text-foreground mt-6">SEO Benefits</h3>
+                <h3 className="text-lg font-bold text-ink mt-6">SEO Benefits</h3>
                 <p>
                     These footnotes are automatically linked to the original URL. Outbound links to authoritative sites are a known positive ranking factor for Google, indicating that your content is well-researched.
                 </p>
@@ -179,7 +179,7 @@ const docsContent: Record<string, { title: string, subtitle: string, content: Re
         title: "Trust Score Algorithm",
         subtitle: "Research Engine",
         content: (
-            <div className="space-y-6 text-muted-foreground leading-relaxed">
+            <div className="space-y-6 text-ink-soft leading-relaxed">
                 <p>
                     Not all websites are created equal. Our proprietary <strong>Cosmic Trust™</strong> algorithm evaluates every source before we use it in your article.
                 </p>
@@ -188,14 +188,14 @@ const docsContent: Record<string, { title: string, subtitle: string, content: Re
                     <div className="flex items-start gap-3 p-3 rounded-lg bg-green-500/5 border border-green-500/20">
                         <Check className="h-5 w-5 text-green-500 mt-0.5" />
                         <div>
-                            <strong className="block text-foreground text-sm">High Authority (Accepted)</strong>
+                            <strong className="block text-ink text-sm">High Authority (Accepted)</strong>
                             <span className="text-sm">Major news outlets (NYT, BBC), Academic journals (.edu), Government sites (.gov), Industry leaders.</span>
                         </div>
                     </div>
                     <div className="flex items-start gap-3 p-3 rounded-lg bg-red-500/5 border border-red-500/20">
                         <div className="h-5 w-5 rounded-full bg-red-500/20 flex items-center justify-center shrink-0 text-red-600 font-bold text-xs mt-0.5">✕</div>
                         <div>
-                            <strong className="block text-foreground text-sm">Low Quality (Rejected)</strong>
+                            <strong className="block text-ink text-sm">Low Quality (Rejected)</strong>
                             <span className="text-sm">Anonymous forums, social media comment sections, known clickbait farms, unsecure sites.</span>
                         </div>
                     </div>
@@ -207,7 +207,7 @@ const docsContent: Record<string, { title: string, subtitle: string, content: Re
         title: "Authentication",
         subtitle: "API Reference",
         content: (
-            <div className="space-y-6 text-muted-foreground leading-relaxed">
+            <div className="space-y-6 text-ink-soft leading-relaxed">
                 <p>The MyNextBlog API uses <strong>Bearer Token</strong> authentication. All requests must be made over HTTPS.</p>
 
                 <div className="bg-zinc-950 text-zinc-100 p-4 rounded-xl font-mono text-sm border border-zinc-800 overflow-x-auto">
@@ -226,12 +226,12 @@ const docsContent: Record<string, { title: string, subtitle: string, content: Re
         title: "Endpoints",
         subtitle: "API Reference",
         content: (
-            <div className="space-y-10 text-muted-foreground leading-relaxed">
+            <div className="space-y-10 text-ink-soft leading-relaxed">
                 {/* Research Endpoint */}
                 <div>
                     <div className="flex items-center gap-3 mb-4">
                         <span className="px-2 py-1 bg-blue-500/10 text-blue-500 text-xs font-bold rounded uppercase">POST</span>
-                        <h3 className="text-lg font-bold text-foreground font-mono">/v1/research</h3>
+                        <h3 className="text-lg font-bold text-ink font-mono">/v1/research</h3>
                     </div>
                     <p className="mb-4">Performs a deep web search on a topic and returns structured research notes with citations.</p>
 
@@ -249,7 +249,7 @@ const docsContent: Record<string, { title: string, subtitle: string, content: Re
                 <div>
                     <div className="flex items-center gap-3 mb-4">
                         <span className="px-2 py-1 bg-blue-500/10 text-blue-500 text-xs font-bold rounded uppercase">POST</span>
-                        <h3 className="text-lg font-bold text-foreground font-mono">/v1/write</h3>
+                        <h3 className="text-lg font-bold text-ink font-mono">/v1/write</h3>
                     </div>
                     <p className="mb-4">Generates a full blog post. Can optionally accept a \`research_id\` from a previous research step.</p>
                     <div className="bg-zinc-950 text-zinc-100 p-4 rounded-xl font-mono text-xs border border-zinc-800 overflow-x-auto">
@@ -268,11 +268,11 @@ const docsContent: Record<string, { title: string, subtitle: string, content: Re
         title: "Rate Limits",
         subtitle: "API Reference",
         content: (
-            <div className="space-y-6 text-muted-foreground leading-relaxed">
+            <div className="space-y-6 text-ink-soft leading-relaxed">
                 <p>We enforce rate limits to ensure stability for all users. Limits are applied based on your subscription tier.</p>
                 <div className="overflow-hidden rounded-xl border bg-card">
                     <table className="w-full text-sm text-left">
-                        <thead className="bg-white/4 text-foreground font-medium">
+                        <thead className="bg-white/4 text-ink font-medium">
                             <tr>
                                 <th className="p-4">Tier</th>
                                 <th className="p-4">Requests / min</th>
@@ -304,7 +304,7 @@ const docsContent: Record<string, { title: string, subtitle: string, content: Re
                     </table>
                 </div>
                 <p className="text-sm">
-                    Need higher limits? <span className="text-primary cursor-pointer hover:underline">Contact Sales</span> for Enterprise plans.
+                    Need higher limits? <span className="text-violet cursor-pointer hover:underline">Contact Sales</span> for Enterprise plans.
                 </p>
             </div>
         )
@@ -332,8 +332,8 @@ const DocsNavItem = ({
         className={cn(
             "cursor-pointer transition-colors px-3 py-1.5 rounded-md text-sm",
             isActive
-                ? "text-primary font-medium bg-primary/10"
-                : "text-muted-foreground hover:text-foreground hover:bg-white/4"
+                ? "text-violet font-medium bg-violet/10"
+                : "text-ink-soft hover:text-ink hover:bg-white/4"
         )}
     >
         {name}
@@ -356,10 +356,10 @@ const DocsSidebar = ({
 }) => (
     <div className="space-y-6">
         <div className="relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-ink-soft" />
             <Input
                 placeholder="Search documentation..."
-                className="pl-9 bg-muted/30 border-muted focus-visible:ring-primary"
+                className="pl-9 bg-white/4/30 border-surface focus-visible:ring-violet"
                 value={searchQuery}
                 onChange={(e) => onSearchChange(e.target.value)}
             />
@@ -367,13 +367,13 @@ const DocsSidebar = ({
 
         {Object.entries(filteredSections).map(([category, items]) => (
             <div key={category}>
-                <h4 className="font-bold mb-3 flex items-center gap-2 text-xs uppercase tracking-wider text-foreground/70">
+                <h4 className="font-bold mb-3 flex items-center gap-2 text-xs uppercase tracking-wider text-ink/70">
                     {category === "Getting Started" && <Book className="h-3 w-3" />}
                     {category === "Research Engine" && <FileText className="h-3 w-3" />}
                     {category === "API Reference" && <Code className="h-3 w-3" />}
                     {category}
                 </h4>
-                <div className="space-y-0.5 pl-3 border-l border-muted/50 ml-1">
+                <div className="space-y-0.5 pl-3 border-l border-surface/50 ml-1">
                     {items.map(item => (
                         <DocsNavItem
                             key={item}
@@ -387,7 +387,7 @@ const DocsSidebar = ({
         ))}
 
         {Object.keys(filteredSections).length === 0 && (
-            <div className="text-center py-8 text-sm text-muted-foreground">
+            <div className="text-center py-8 text-sm text-ink-soft">
                 No results found for &quot;{searchQuery}&quot;
             </div>
         )}
@@ -420,7 +420,7 @@ export default function DocsPage() {
 
 
     return (
-        <div className="min-h-screen bg-background text-foreground flex flex-col font-sans selection:bg-primary/20">
+        <div className="min-h-screen bg-bg text-ink flex flex-col font-sans selection:bg-violet/20">
             <Navbar />
 
             <main className="flex-1 pt-24">
@@ -450,7 +450,7 @@ export default function DocsPage() {
                             <SheetTrigger asChild>
                                 <Button variant="outline" className="w-full justify-between">
                                     <span className="flex items-center gap-2"><MenuIcon className="h-4 w-4" /> Menu</span>
-                                    <span className="text-muted-foreground text-xs">{activeTab}</span>
+                                    <span className="text-ink-soft text-xs">{activeTab}</span>
                                 </Button>
                             </SheetTrigger>
                             <SheetContent side="left" className="w-[80vw] sm:w-[350px]">
@@ -473,18 +473,18 @@ export default function DocsPage() {
                     {/* Content Area */}
                     <div className="flex-1 pb-20 max-w-4xl">
                         {/* Breadcrumb */}
-                        <div className="flex items-center gap-2 text-xs text-muted-foreground mb-6 uppercase tracking-wider font-medium">
+                        <div className="flex items-center gap-2 text-xs text-ink-soft mb-6 uppercase tracking-wider font-medium">
                             <span>Docs</span>
                             <ChevronRight className="h-3 w-3" />
                             <span>{docsContent[activeTab].subtitle}</span>
                         </div>
 
-                        <div className="p-8 md:p-12 rounded-[2rem] bg-white/3 backdrop-blur-xl border border-white/6 shadow-sm min-h-150 relative overflow-hidden">
+                        <div className="p-8 md:p-12 rounded-[2rem] bg-white/2 backdrop-blur-xl border border-white/6 shadow-sm min-h-150 relative overflow-hidden">
                             {/* Background Glow */}
-                            <div className="absolute top-0 right-0 p-32 bg-primary/5 rounded-full blur-[80px] -translate-y-1/2 translate-x-1/2 pointer-events-none" />
+                            <div className="absolute top-0 right-0 p-32 bg-violet/5 rounded-full blur-[80px] -translate-y-1/2 translate-x-1/2 pointer-events-none" />
 
                             <div className="mb-10 border-b pb-8 relative z-10">
-                                <Badge variant="outline" className="mb-4 border-primary/20 bg-primary/5 text-primary">
+                                <Badge variant="outline" className="mb-4 border-violet/20 bg-violet/5 text-violet">
                                     {docsContent[activeTab].subtitle}
                                 </Badge>
                                 <h1 className="text-4xl md:text-5xl font-black tracking-tight">{docsContent[activeTab].title}</h1>

@@ -79,7 +79,7 @@ function SignupForm() {
     return (
         <div className="flex min-h-screen w-full">
             {/* Left Panel: Visual/Benefits */}
-            <div className="hidden lg:flex w-1/2 relative items-center justify-center overflow-hidden p-12 bg-surface">
+            <div className="hidden lg:flex w-1/2 relative items-center justify-center overflow-hidden p-12 bg-[#10111A]">
 
                 {/* Subtle grid */}
                 <div className="absolute inset-0 opacity-10"
@@ -90,11 +90,11 @@ function SignupForm() {
                 />
 
                 {/* Brand red glow, bottom left */}
-                <div className="absolute bottom-0 left-0 w-125 h-125 rounded-full blur-[120px] opacity-20 pointer-events-none bg-primary -translate-x-[30%] translate-y-[30%]"
+                <div className="absolute bottom-0 left-0 w-125 h-125 rounded-full blur-[120px] opacity-20 pointer-events-none bg-violet -translate-x-[30%] translate-y-[30%]"
                 />
 
                 {/* Subtle second glow: top right */}
-                <div className="absolute top-0 right-0 w-64 h-64 rounded-full blur-[80px] opacity-10 pointer-events-none bg-primary translate-x-[30%] -translate-y-[30%]"
+                <div className="absolute top-0 right-0 w-64 h-64 rounded-full blur-[80px] opacity-10 pointer-events-none bg-teal translate-x-[30%] -translate-y-[30%]"
                 />
 
                 <motion.div
@@ -104,7 +104,7 @@ function SignupForm() {
                     className="relative z-10 max-w-lg space-y-8"
                 >
                     {/* Badge */}
-                    <div className="inline-flex items-center rounded-full px-3 py-1 text-sm border border-primary/30 bg-primary/10 text-primary">
+                    <div className="inline-flex items-center rounded-full px-3 py-1 text-sm border border-violet/30 bg-violet/10 text-violet">
                         <Sparkles className="mr-2 h-3.5 w-3.5" />
                         $1 Pro Trial (Limited LTD Access)
                     </div>
@@ -113,7 +113,7 @@ function SignupForm() {
                     <h2 className="font-black tracking-tighter leading-none text-ink"
                         style={{ fontSize: 'clamp(3rem, 6vw, 5rem)' }}>
                         Autonomous Blogging in{' '}
-                        <span className="text-primary">6 Native</span>{' '}
+                        <span className="text-violet">6 Native</span>{' '}
                         Languages.
                     </h2>
 
@@ -132,8 +132,8 @@ function SignupForm() {
                                 transition={{ delay: 0.4 + i * 0.1 }}
                                 className="flex items-center gap-3 text-ink-soft"
                             >
-                                <div className="h-5 w-5 rounded-full flex items-center justify-center shrink-0 bg-primary/15 border border-primary/30">
-                                    <Check className="h-3 w-3 text-primary" />
+                                <div className="h-5 w-5 rounded-full flex items-center justify-center shrink-0 bg-violet/15 border border-violet/30">
+                                    <Check className="h-3 w-3 text-violet" />
                                 </div>
                                 <span className="text-sm font-medium">{item}</span>
                             </motion.li>
@@ -148,17 +148,17 @@ function SignupForm() {
             </div>
 
             {/* Right Panel: Form */}
-            <div className="flex w-full lg:w-1/2 items-center justify-center bg-background p-8">
+            <div className="flex w-full lg:w-1/2 items-center justify-center bg-bg p-8">
                 <motion.div
                     initial={{ opacity: 0, x: 20 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.5 }}
-                    className="mx-auto w-full max-w-105 space-y-8 p-8 rounded-3xl bg-white/3 backdrop-blur-xl border border-white/6"
+                    className="mx-auto w-full max-w-105 space-y-8 p-8 rounded-3xl bg-white/2 border border-white/6"
                 >
                     <div className="space-y-2 text-center">
                         <Logo className="justify-center mb-6" />
-                        <h1 className="text-3xl font-bold tracking-tight">Create an account</h1>
-                        <p className="text-muted-foreground">Start your 7-day $1 Pro Trial</p>
+                        <h1 className="text-3xl font-bold tracking-tight font-display">Create an account</h1>
+                        <p className="text-ink-muted">Start your 7-day $1 Pro Trial</p>
                     </div>
 
                     <div className="grid gap-4">
@@ -171,21 +171,21 @@ function SignupForm() {
                             Sign up with Google
                         </Button>
 
-                        <div className="text-center text-xs text-muted-foreground uppercase tracking-widest">Or with email</div>
+                        <div className="text-center text-xs text-ink-muted uppercase tracking-widest">Or with email</div>
 
                         {step === 'verify' ? (
                             <motion.div
                                 initial={{ opacity: 0, scale: 0.9 }}
                                 animate={{ opacity: 1, scale: 1 }}
-                                className="p-6 rounded-2xl bg-primary/10 border border-primary/20 text-center space-y-4"
+                                className="p-6 rounded-2xl bg-violet/10 border border-violet/20 text-center space-y-4"
                             >
-                                <div className="h-12 w-12 rounded-full bg-primary/20 flex items-center justify-center mx-auto text-primary">
+                                <div className="h-12 w-12 rounded-full bg-violet/20 flex items-center justify-center mx-auto text-violet">
                                     <Mail className="h-6 w-6" />
                                 </div>
                                 <div>
                                     <h3 className="font-bold text-lg">Check your email</h3>
-                                    <p className="text-muted-foreground text-sm mt-2">
-                                        We&apos;ve sent a confirmation link to <span className="font-semibold text-foreground">{email}</span>.
+                                    <p className="text-ink-muted text-sm mt-2">
+                                        We&apos;ve sent a confirmation link to <span className="font-semibold text-ink">{email}</span>.
                                     </p>
                                 </div>
                                 <Button
@@ -239,7 +239,7 @@ function SignupForm() {
                                         <option value="other">Other</option>
                                     </select>
                                 </div>
-                                {error && <div className="text-sm text-red-500">{error}</div>}
+                                {error && <div className="text-sm text-rose bg-rose/10 border border-rose/20 rounded-md px-3 py-2">{error}</div>}
                                 <Button type="submit" className="w-full h-11" disabled={isLoading}>
                                     {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                                     Create Account <ArrowRight className="ml-2 h-4 w-4" />
@@ -248,8 +248,8 @@ function SignupForm() {
                         )}
                     </div>
 
-                    <div className="text-center text-sm text-muted-foreground">
-                        Already have an account? <Link href="/login" className="font-semibold text-primary hover:underline">Sign in</Link>
+                    <div className="text-center text-sm text-ink-muted">
+                        Already have an account? <Link href="/login" className="font-semibold text-violet hover:underline">Sign in</Link>
                     </div>
                 </motion.div>
             </div >
@@ -259,7 +259,7 @@ function SignupForm() {
 
 export default function SignupPage() {
     return (
-        <Suspense fallback={<div className="flex min-h-screen items-center justify-center"><Loader2 className="h-8 w-8 animate-spin text-muted-foreground" /></div>}>
+        <Suspense fallback={<div className="flex min-h-screen items-center justify-center"><Loader2 className="h-8 w-8 animate-spin text-ink-muted" /></div>}>
             <SignupForm />
         </Suspense>
     )

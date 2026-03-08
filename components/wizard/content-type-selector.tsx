@@ -70,7 +70,7 @@ export function ContentTypeSelector({ selectedType, onSelect }: ContentTypeSelec
     return (
         <div className="space-y-4">
             <div className="flex items-center gap-2 text-sm font-medium">
-                <Sparkles className="w-4 h-4 text-primary" />
+                <Sparkles className="w-4 h-4 text-violet" />
                 <span>What are you creating?</span>
             </div>
 
@@ -86,8 +86,8 @@ export function ContentTypeSelector({ selectedType, onSelect }: ContentTypeSelec
                             whileHover={{ scale: 1.02 }}
                             whileTap={{ scale: 0.98 }}
                             className={`relative p-4 rounded-xl border-2 transition-all text-left ${isSelected
-                                    ? 'border-primary bg-primary/5 shadow-lg'
-                                    : 'border-white/6 hover:border-primary/50 bg-white/3'
+                                    ? 'border-violet bg-violet/5 shadow-lg'
+                                    : 'border-white/6 hover:border-violet/50 bg-white/2'
                                 }`}
                         >
                             {/* Icon */}
@@ -97,7 +97,7 @@ export function ContentTypeSelector({ selectedType, onSelect }: ContentTypeSelec
 
                             {/* Content */}
                             <h3 className="font-semibold text-sm mb-1">{type.name}</h3>
-                            <p className="text-xs text-muted-foreground line-clamp-2">
+                            <p className="text-xs text-ink-muted line-clamp-2">
                                 {type.description}
                             </p>
 
@@ -111,7 +111,7 @@ export function ContentTypeSelector({ selectedType, onSelect }: ContentTypeSelec
                             {isSelected && (
                                 <motion.div
                                     layoutId="selectedIndicator"
-                                    className="absolute top-2 right-2 w-3 h-3 rounded-full bg-primary"
+                                    className="absolute top-2 right-2 w-3 h-3 rounded-full bg-violet"
                                     initial={false}
                                     transition={{ type: "spring", stiffness: 500, damping: 30 }}
                                 />

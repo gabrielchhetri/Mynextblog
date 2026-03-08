@@ -27,7 +27,7 @@ export default function ResearchPage() {
                         repeat: Infinity,
                         ease: "linear"
                     }}
-                    className="absolute -top-[20%] -left-[10%] w-[70%] h-[70%] bg-primary/20 blur-[120px] rounded-full mix-blend-screen opacity-50"
+                    className="absolute -top-[20%] -left-[10%] w-[70%] h-[70%] bg-violet/20 blur-[120px] rounded-full mix-blend-screen opacity-50"
                 />
                 <motion.div
                     animate={{
@@ -41,7 +41,7 @@ export default function ResearchPage() {
                         repeat: Infinity,
                         ease: "linear"
                     }}
-                    className="absolute -bottom-[20%] -right-[10%] w-[60%] h-[60%] bg-purple-500/20 blur-[120px] rounded-full mix-blend-screen opacity-50"
+                    className="absolute -bottom-[20%] -right-[10%] w-[60%] h-[60%] bg-teal/20 blur-[120px] rounded-full mix-blend-screen opacity-50"
                 />
             </div>
 
@@ -51,10 +51,10 @@ export default function ResearchPage() {
                     animate={{ opacity: 1, y: 0 }}
                     className="flex flex-col gap-2"
                 >
-                    <h1 className="text-4xl lg:text-5xl font-black tracking-tightest bg-linear-to-r from-foreground to-foreground/50 bg-clip-text text-transparent">
+                    <h1 className="text-4xl lg:text-5xl font-black tracking-tightest font-display bg-linear-to-r from-ink to-ink/50 bg-clip-text text-transparent">
                         Research Your Next Best-Seller
                     </h1>
-                    <p className="text-muted-foreground font-medium text-lg max-w-2xl leading-relaxed">
+                    <p className="text-ink-muted font-medium text-lg max-w-2xl leading-relaxed">
                         Use our Gemini-powered research agent to find high-traffic keywords and trending topics with military-grade precision.
                     </p>
                 </motion.div>
@@ -66,10 +66,10 @@ export default function ResearchPage() {
                         transition={{ delay: 0.1 }}
                         className="lg:col-span-2 space-y-8"
                     >
-                        <Card className="border border-white/10 shadow-2xl bg-card rounded-[2.5rem] overflow-hidden group">
+                        <Card className="border border-white/6 shadow-2xl bg-surface rounded-[2.5rem] overflow-hidden group">
                             <div className="absolute inset-0 bg-linear-to-br from-white/5 to-transparent pointer-events-none" />
                             <CardHeader className="p-10 pb-4">
-                                <div className="flex items-center gap-2 text-primary mb-2">
+                                <div className="flex items-center gap-2 text-violet mb-2">
                                     <Search className="w-5 h-5" />
                                     <span className="text-[10px] font-black uppercase tracking-[0.3em]">Deep Intelligence v2.0</span>
                                 </div>
@@ -78,23 +78,23 @@ export default function ResearchPage() {
                             <CardContent className="p-10 pt-4 space-y-8">
                                 <div className="space-y-6">
                                     <div className="space-y-3">
-                                        <Label className="text-[10px] font-black uppercase tracking-[0.15em] text-muted-foreground/60 px-1">Primary Topic or Niche</Label>
+                                        <Label className="text-[10px] font-black uppercase tracking-[0.15em] text-ink-muted/60 px-1">Primary Topic or Niche</Label>
                                         <Input
                                             id="research-topic"
                                             name="topic"
                                             placeholder="e.g. Sustainable Fashion, AI in Healthcare..."
-                                            className="h-16 rounded-2xl text-lg font-bold border-muted-foreground/10 bg-background focus:bg-background transition-all shadow-inner-sm"
+                                            className="h-16 rounded-2xl text-lg font-bold border-white/6 bg-bg focus:bg-bg transition-all shadow-inner-sm"
                                         />
                                     </div>
 
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                                         <div className="space-y-3">
-                                            <Label className="text-[10px] font-black uppercase tracking-[0.15em] text-muted-foreground/60 flex items-center gap-2 px-1">
-                                                <Globe className="w-3.5 h-3.5 text-primary" />
+                                            <Label className="text-[10px] font-black uppercase tracking-[0.15em] text-ink-muted/60 flex items-center gap-2 px-1">
+                                                <Globe className="w-3.5 h-3.5 text-violet" />
                                                 Output Language
                                             </Label>
                                             <Select defaultValue="en">
-                                                <SelectTrigger className="h-14 rounded-2xl border-muted-foreground/10 bg-background font-bold transition-all hover:bg-background">
+                                                <SelectTrigger className="h-14 rounded-2xl border-white/6 bg-bg font-bold transition-all hover:bg-bg">
                                                     <SelectValue placeholder="Select Language" />
                                                 </SelectTrigger>
                                                 <SelectContent className="rounded-2xl border-white/10">
@@ -106,19 +106,19 @@ export default function ResearchPage() {
                                             </Select>
                                         </div>
                                         <div className="space-y-3">
-                                            <Label className="text-[10px] font-black uppercase tracking-[0.15em] text-muted-foreground/60 flex items-center gap-2 px-1">
-                                                <Target className="w-3.5 h-3.5 text-primary" />
+                                            <Label className="text-[10px] font-black uppercase tracking-[0.15em] text-ink-muted/60 flex items-center gap-2 px-1">
+                                                <Target className="w-3.5 h-3.5 text-violet" />
                                                 Core Keywords
                                             </Label>
                                             <Input
                                                 placeholder="Keyword 1, Keyword 2..."
-                                                className="h-14 rounded-2xl border-muted-foreground bg-background font-bold focus:bg-background transition-all shadow-inner-sm"
+                                                className="h-14 rounded-2xl border-white/6 bg-bg font-bold focus:bg-bg transition-all shadow-inner-sm"
                                             />
                                         </div>
                                     </div>
                                 </div>
 
-                                <Button className="w-full h-16 rounded-3xl text-sm font-black uppercase tracking-widest bg-linear-to-r from-primary to-purple-600 hover:scale-[1.02] active:scale-[0.98] transition-all shadow-2xl shadow-primary/30">
+                                <Button className="w-full h-16 rounded-3xl text-sm font-black uppercase tracking-widest bg-linear-to-r from-violet to-teal hover:scale-[1.02] active:scale-[0.98] transition-all shadow-2xl shadow-violet/30">
                                     Initiate Deep Research Flow
                                     <Sparkles className="w-4 h-4 ml-3" />
                                 </Button>
@@ -127,7 +127,7 @@ export default function ResearchPage() {
 
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                             <motion.div whileHover={{ y: -5 }} transition={{ type: "spring", stiffness: 300 }}>
-                                <Card className="border border-white/5 bg-card rounded-4xl h-full group">
+                                <Card className="border border-white/4 bg-surface rounded-4xl h-full group">
                                     <CardHeader className="p-8">
                                         <div className="p-4 rounded-2xl bg-blue-500/10 w-fit mb-5 text-blue-500 shadow-inner-sm transition-transform group-hover:scale-110 group-hover:rotate-6">
                                             <TrendingUp className="w-6 h-6" />
@@ -138,7 +138,7 @@ export default function ResearchPage() {
                                 </Card>
                             </motion.div>
                             <motion.div whileHover={{ y: -5 }} transition={{ type: "spring", stiffness: 300 }}>
-                                <Card className="border border-white/5 bg-card rounded-4xl h-full group">
+                                <Card className="border border-white/4 bg-surface rounded-4xl h-full group">
                                     <CardHeader className="p-8">
                                         <div className="p-4 rounded-2xl bg-purple-500/10 w-fit mb-5 text-purple-500 shadow-inner-sm transition-transform group-hover:scale-110 group-hover:-rotate-6">
                                             <Brain className="w-6 h-6" />
@@ -157,11 +157,11 @@ export default function ResearchPage() {
                         transition={{ delay: 0.2 }}
                         className="space-y-6"
                     >
-                        <Card className="border border-primary/10 bg-primary/5 rounded-[2.5rem] overflow-hidden">
+                        <Card className="border border-violet/10 bg-violet/5 rounded-[2.5rem] overflow-hidden">
                             <CardHeader className="p-10">
                                 <CardTitle className="text-xl font-black flex items-center gap-3">
-                                    <div className="p-2 rounded-lg bg-primary/20">
-                                        <Zap className="w-5 h-5 text-primary fill-current" />
+                                    <div className="p-2 rounded-lg bg-violet/20">
+                                        <Zap className="w-5 h-5 text-violet fill-current" />
                                     </div>
                                     Pro Strategies
                                 </CardTitle>
@@ -178,23 +178,23 @@ export default function ResearchPage() {
                                         className="flex gap-5 group cursor-help"
                                         whileHover={{ x: 5 }}
                                     >
-                                        <div className="w-8 h-8 rounded-xl bg-primary/20 flex items-center justify-center shrink-0 font-black text-xs text-primary shadow-inner-sm group-hover:bg-primary group-hover:text-white transition-colors">
+                                        <div className="w-8 h-8 rounded-xl bg-violet/20 flex items-center justify-center shrink-0 font-black text-xs text-violet shadow-inner-sm group-hover:bg-violet group-hover:text-white transition-colors">
                                             {i + 1}
                                         </div>
-                                        <p className="text-sm font-bold text-muted-foreground group-hover:text-foreground transition-colors leading-relaxed italic">&quot;{tip}&quot;</p>
+                                        <p className="text-sm font-bold text-ink-muted group-hover:text-ink transition-colors leading-relaxed italic">&quot;{tip}&quot;</p>
                                     </motion.div>
                                 ))}
                             </CardContent>
                         </Card>
 
-                        <Card className="border-none shadow-2xl bg-linear-to-br from-primary via-primary to-purple-700 text-white rounded-[2.5rem] overflow-hidden relative">
+                        <Card className="border-none shadow-2xl bg-linear-to-br from-violet via-violet to-teal text-white rounded-[2.5rem] overflow-hidden relative">
                             <div className="absolute top-0 right-0 p-10 opacity-10 pointer-events-none">
                                 <Sparkles className="w-32 h-32" />
                             </div>
                             <CardContent className="p-10 space-y-6 relative z-10">
                                 <h3 className="text-2xl font-black leading-tight tracking-tightest">Found your golden keyword?</h3>
                                 <p className="text-white/80 font-bold text-sm leading-relaxed">Ready to dominate the search results? Head back to the command center to start the generation flow.</p>
-                                <Button variant="secondary" className="w-full h-14 rounded-2xl font-black uppercase tracking-widest text-[11px] shadow-2xl shadow-black/20 hover:bg-ink hover:text-primary transition-all">
+                                <Button variant="secondary" className="w-full h-14 rounded-2xl font-black uppercase tracking-widest text-[11px] shadow-2xl shadow-black/20 hover:bg-ink hover:text-violet transition-all">
                                     Return to Command Center
                                     <ArrowRight className="w-4 h-4 ml-3" />
                                 </Button>

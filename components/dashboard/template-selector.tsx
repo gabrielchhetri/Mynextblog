@@ -20,7 +20,7 @@ export function TemplateSelector({ onSelect, selectedTemplate }: TemplateSelecto
         <div className="space-y-4">
             <div>
                 <h3 className="text-lg font-black mb-2">Choose Your Blog Structure</h3>
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-ink-muted">
                     Select a template that best fits your content type. Each template has a proven structure for maximum engagement.
                 </p>
             </div>
@@ -35,13 +35,13 @@ export function TemplateSelector({ onSelect, selectedTemplate }: TemplateSelecto
                         <Card
                             key={template.id}
                             className={`p-6 cursor-pointer transition-all border-2 ${isSelected
-                                    ? 'border-primary bg-primary/5'
-                                    : 'border-border hover:border-primary/50'
+                                    ? 'border-violet bg-violet/5'
+                                    : 'border-border hover:border-violet/50'
                                 }`}
                             onClick={() => onSelect(template)}
                         >
                             <div className="flex items-start gap-4">
-                                <div className={`h-12 w-12 rounded-xl flex items-center justify-center shrink-0 ${isSelected ? 'bg-primary text-white' : 'bg-muted'
+                                <div className={`h-12 w-12 rounded-xl flex items-center justify-center shrink-0 ${isSelected ? 'bg-violet text-white' : 'bg-surface'
                                     }`}>
                                     <Icon className="h-6 w-6" />
                                 </div>
@@ -50,11 +50,11 @@ export function TemplateSelector({ onSelect, selectedTemplate }: TemplateSelecto
                                     <div className="flex items-start justify-between mb-2">
                                         <h4 className="font-black">{template.name}</h4>
                                         {isSelected && (
-                                            <CheckCircle2 className="h-5 w-5 text-primary shrink-0" />
+                                            <CheckCircle2 className="h-5 w-5 text-violet shrink-0" />
                                         )}
                                     </div>
 
-                                    <p className="text-sm text-muted-foreground mb-3">
+                                    <p className="text-sm text-ink-muted mb-3">
                                         {template.description}
                                     </p>
 
@@ -72,7 +72,7 @@ export function TemplateSelector({ onSelect, selectedTemplate }: TemplateSelecto
                                             e.stopPropagation()
                                             setExpandedId(isExpanded ? null : template.id)
                                         }}
-                                        className="text-xs font-bold text-primary flex items-center gap-1 hover:underline"
+                                        className="text-xs font-bold text-violet flex items-center gap-1 hover:underline"
                                     >
                                         View Structure
                                         <ChevronRight className={`h-3 w-3 transition-transform ${isExpanded ? 'rotate-90' : ''}`} />
@@ -92,7 +92,7 @@ export function TemplateSelector({ onSelect, selectedTemplate }: TemplateSelecto
                                         <div className="space-y-3 text-sm">
                                             <div>
                                                 <p className="font-bold mb-1">Introduction:</p>
-                                                <p className="text-muted-foreground text-xs">
+                                                <p className="text-ink-muted text-xs">
                                                     {template.structure.introduction}
                                                 </p>
                                             </div>
@@ -103,7 +103,7 @@ export function TemplateSelector({ onSelect, selectedTemplate }: TemplateSelecto
                                                     {template.structure.sections.map((section, i) => (
                                                         <li key={i} className="text-xs">
                                                             <span className="font-bold">{i + 1}. {section.title}</span>
-                                                            <span className="text-muted-foreground ml-2">({section.contentType})</span>
+                                                            <span className="text-ink-muted ml-2">({section.contentType})</span>
                                                         </li>
                                                     ))}
                                                 </ul>
@@ -122,7 +122,7 @@ export function TemplateSelector({ onSelect, selectedTemplate }: TemplateSelecto
 
                                             <div>
                                                 <p className="font-bold mb-1">Example topics:</p>
-                                                <ul className="text-xs text-muted-foreground space-y-1">
+                                                <ul className="text-xs text-ink-muted space-y-1">
                                                     {template.exampleTopics.slice(0, 2).map((example, i) => (
                                                         <li key={i}>• {example}</li>
                                                     ))}
@@ -138,7 +138,7 @@ export function TemplateSelector({ onSelect, selectedTemplate }: TemplateSelecto
             </div>
 
             {selectedTemplate && (
-                <div className="p-4 bg-primary/5 border border-primary/20 rounded-xl">
+                <div className="p-4 bg-violet/5 border border-violet/20 rounded-xl">
                     <p className="text-sm">
                         <strong>Selected:</strong> {selectedTemplate.name} - {selectedTemplate.description}
                     </p>

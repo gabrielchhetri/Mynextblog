@@ -71,7 +71,7 @@ export default function CookiesPage() {
     ]
 
     return (
-        <div className="min-h-screen bg-background text-foreground font-sans selection:bg-primary/20">
+        <div className="min-h-screen bg-bg text-ink font-sans selection:bg-violet/20">
             <Navbar />
 
             <section className="pt-32 pb-20 container mx-auto px-6 max-w-7xl">
@@ -80,23 +80,23 @@ export default function CookiesPage() {
                     {/* Sidebar TOC */}
                     <aside className="hidden md:block w-64 shrink-0 relative">
                         <div className="sticky top-32">
-                            <h4 className="font-bold mb-4 text-sm uppercase tracking-wider text-muted-foreground">Contents</h4>
-                            <nav className="space-y-1 border-l border-muted/50 pl-4 max-h-[60vh] overflow-y-auto">
+                            <h4 className="font-bold mb-4 text-sm uppercase tracking-wider text-ink-soft">Contents</h4>
+                            <nav className="space-y-1 border-l border-surface/50 pl-4 max-h-[60vh] overflow-y-auto">
                                 {sections.map((section) => (
                                     <button
                                         key={section.id}
                                         onClick={() => scrollToSection(section.id)}
-                                        className="block text-sm text-muted-foreground hover:text-primary transition-colors text-left py-1"
+                                        className="block text-sm text-ink-soft hover:text-violet transition-colors text-left py-1"
                                     >
                                         {section.title}
                                     </button>
                                 ))}
                             </nav>
-                            <div className="mt-8 pt-8 border-t border-muted/50 space-y-3">
-                                <Link href="/privacy" className="text-sm font-medium text-foreground hover:text-primary transition-colors flex items-center gap-2">
+                            <div className="mt-8 pt-8 border-t border-surface/50 space-y-3">
+                                <Link href="/privacy" className="text-sm font-medium text-ink hover:text-violet transition-colors flex items-center gap-2">
                                     <FileText className="h-4 w-4" /> Privacy Policy
                                 </Link>
-                                <Link href="/terms" className="text-sm font-medium text-foreground hover:text-primary transition-colors flex items-center gap-2">
+                                <Link href="/terms" className="text-sm font-medium text-ink hover:text-violet transition-colors flex items-center gap-2">
                                     <FileText className="h-4 w-4" /> Terms of Service
                                 </Link>
                             </div>
@@ -106,21 +106,21 @@ export default function CookiesPage() {
                     {/* Content */}
                     <div className="flex-1 max-w-3xl">
                         <div className="mb-12">
-                            <Badge variant="outline" className="mb-4 border-primary/20 bg-primary/5 text-primary">
+                            <Badge variant="outline" className="mb-4 border-violet/20 bg-violet/5 text-violet">
                                 Legal
                             </Badge>
                             <h1 className="text-4xl md:text-5xl font-black tracking-tight mb-6">Cookie Policy</h1>
-                            <div className="flex flex-wrap gap-4 text-sm text-muted-foreground">
-                                <span>Last Updated: <strong className="text-foreground">{lastUpdated}</strong></span>
+                            <div className="flex flex-wrap gap-4 text-sm text-ink-soft">
+                                <span>Last Updated: <strong className="text-ink">{lastUpdated}</strong></span>
                                 <span>•</span>
-                                <span>Effective: <strong className="text-foreground">{effectiveDate}</strong></span>
+                                <span>Effective: <strong className="text-ink">{effectiveDate}</strong></span>
                             </div>
                         </div>
 
                         {/* TL;DR Summary Box */}
-                        <div className="bg-primary/5 border border-primary/20 rounded-2xl p-6 mb-12">
+                        <div className="bg-violet/5 border border-violet/20 rounded-2xl p-6 mb-12">
                             <h3 className="font-bold text-lg mb-3 flex items-center gap-2">
-                                <Cookie className="h-5 w-5 text-primary" />
+                                <Cookie className="h-5 w-5 text-violet" />
                                 Cookie Policy at a Glance
                             </h3>
                             <ul className="space-y-2 text-sm">
@@ -131,7 +131,7 @@ export default function CookiesPage() {
                             </ul>
                         </div>
 
-                        <div className="prose prose-lg dark:prose-invert max-w-none prose-headings:scroll-mt-32 prose-a:text-primary space-y-8">
+                        <div className="prose prose-lg dark:prose-invert max-w-none prose-headings:scroll-mt-32 prose-a:text-violet space-y-8">
 
                             {/* 1. Introduction */}
                             <section>
@@ -147,7 +147,7 @@ export default function CookiesPage() {
                             {/* 2. What Are Cookies? */}
                             <section>
                                 <h2 id="what-are-cookies" className="flex items-center gap-3">
-                                    <Cookie className="h-6 w-6 text-primary" />
+                                    <Cookie className="h-6 w-6 text-violet" />
                                     2. What Are Cookies?
                                 </h2>
                                 <p>
@@ -180,7 +180,7 @@ export default function CookiesPage() {
                                     <Shield className="h-5 w-5 text-green-600" />
                                     Essential Cookies (Required)
                                 </h3>
-                                <p className="text-sm text-muted-foreground">
+                                <p className="text-sm text-ink-soft">
                                     These cookies are strictly necessary for the Service to function. You cannot opt out of essential cookies.
                                 </p>
 
@@ -195,10 +195,10 @@ export default function CookiesPage() {
                                         </thead>
                                         <tbody className="divide-y divide-muted/30">
                                             {essentialCookies.map((cookie, i) => (
-                                                <tr key={i} className="hover:bg-muted/20">
+                                                <tr key={i} className="hover:bg-white/4/20">
                                                     <td className="px-4 py-3 font-mono text-xs">{cookie.name}</td>
                                                     <td className="px-4 py-3">{cookie.purpose}</td>
-                                                    <td className="px-4 py-3 text-muted-foreground">{cookie.duration}</td>
+                                                    <td className="px-4 py-3 text-ink-soft">{cookie.duration}</td>
                                                 </tr>
                                             ))}
                                         </tbody>
@@ -209,7 +209,7 @@ export default function CookiesPage() {
                                     <ToggleLeft className="h-5 w-5 text-blue-600" />
                                     Analytics Cookies (Optional)
                                 </h3>
-                                <p className="text-sm text-muted-foreground">
+                                <p className="text-sm text-ink-soft">
                                     These cookies help us understand how visitors interact with our Service. You can opt out of analytics cookies.
                                 </p>
 
@@ -224,10 +224,10 @@ export default function CookiesPage() {
                                         </thead>
                                         <tbody className="divide-y divide-muted/30">
                                             {analyticsCookies.map((cookie, i) => (
-                                                <tr key={i} className="hover:bg-muted/20">
+                                                <tr key={i} className="hover:bg-white/4/20">
                                                     <td className="px-4 py-3 font-mono text-xs">{cookie.name}</td>
                                                     <td className="px-4 py-3">{cookie.purpose}</td>
-                                                    <td className="px-4 py-3 text-muted-foreground">{cookie.duration}</td>
+                                                    <td className="px-4 py-3 text-ink-soft">{cookie.duration}</td>
                                                 </tr>
                                             ))}
                                         </tbody>
@@ -250,7 +250,7 @@ export default function CookiesPage() {
                             {/* 4. Third-Party Cookies */}
                             <section>
                                 <h2 id="third-party" className="flex items-center gap-3">
-                                    <Globe className="h-6 w-6 text-primary" />
+                                    <Globe className="h-6 w-6 text-violet" />
                                     4. Third-Party Cookies
                                 </h2>
                                 <p>
@@ -286,7 +286,7 @@ export default function CookiesPage() {
                             {/* 5. How to Manage Cookies */}
                             <section>
                                 <h2 id="manage-cookies" className="flex items-center gap-3">
-                                    <Settings className="h-6 w-6 text-primary" />
+                                    <Settings className="h-6 w-6 text-violet" />
                                     5. How to Manage Cookies
                                 </h2>
                                 <p>

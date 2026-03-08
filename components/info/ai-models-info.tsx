@@ -21,7 +21,7 @@ export function AIModelsInfo() {
             purpose: "Content Writing",
             description: "Anthropic's flagship model (October 2024) writes your blog posts. Best combination of speed and intelligence for long-form content.",
             features: ["Extended thinking", "200K context window", "Fast generation"],
-            color: "text-primary"
+            color: "text-violet"
         },
         {
             name: "FLUX AI Suite",
@@ -53,7 +53,7 @@ export function AIModelsInfo() {
         <>
             <button
                 onClick={() => setOpen(true)}
-                className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors"
+                className="inline-flex items-center gap-2 text-sm text-ink-muted hover:text-violet transition-colors"
             >
                 <HelpCircle className="h-4 w-4" />
                 <span>Which AI models does MyNextBlog use?</span>
@@ -83,7 +83,7 @@ export function AIModelsInfo() {
                                     </div>
                                 </div>
 
-                                <p className="text-sm text-muted-foreground mb-4 leading-relaxed">
+                                <p className="text-sm text-ink-muted mb-4 leading-relaxed">
                                     {model.description}
                                 </p>
 
@@ -101,9 +101,9 @@ export function AIModelsInfo() {
                         ))}
                     </div>
 
-                    <div className="mt-6 p-4 bg-primary/5 border border-primary/20 rounded-xl">
-                        <p className="text-sm text-muted-foreground">
-                            <strong className="text-foreground">Smart Model Selection:</strong> MyNextBlog automatically selects the best model for each task. Content uses Claude Sonnet 4.6, images use your tier&apos;s FLUX model, and we auto-switch to Ideogram v2 when text is needed in images.
+                    <div className="mt-6 p-4 bg-violet/5 border border-violet/20 rounded-xl">
+                        <p className="text-sm text-ink-muted">
+                            <strong className="text-ink">Smart Model Selection:</strong> MyNextBlog automatically selects the best model for each task. Content uses Claude Sonnet 4.6, images use your tier&apos;s FLUX model, and we auto-switch to Ideogram v2 when text is needed in images.
                         </p>
                     </div>
                 </DialogContent>

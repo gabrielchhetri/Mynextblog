@@ -21,40 +21,40 @@ export function ContactForm() {
 
     if (isSent) {
         return (
-            <div className="h-full flex flex-col items-center justify-center text-center p-8 bg-primary/10 rounded-3xl border border-primary/20 animate-in fade-in zoom-in duration-300">
+            <div className="h-full flex flex-col items-center justify-center text-center p-8 bg-violet/10 rounded-3xl border border-violet/20 animate-in fade-in zoom-in duration-300">
                 <div className="h-16 w-16 bg-green-500 rounded-full flex items-center justify-center mb-6 shadow-xl shadow-green-500/20">
                     <Send className="h-8 w-8 text-white" />
                 </div>
                 <h3 className="text-2xl font-bold mb-2">Message Sent!</h3>
-                <p className="text-muted-foreground">We&apos;ll get back to you within 24 hours.</p>
+                <p className="text-ink-muted">We&apos;ll get back to you within 24 hours.</p>
                 <Button variant="outline" className="mt-8" onClick={() => setIsSent(false)}>Send another</Button>
             </div>
         )
     }
 
     return (
-        <form onSubmit={handleSubmit} className="space-y-6 p-8 bg-white/3 backdrop-blur-xl rounded-3xl border border-white/6 shadow-sm">
+        <form onSubmit={handleSubmit} className="space-y-6 p-8 bg-white/2 rounded-3xl border border-white/6 shadow-sm">
             <div className="grid md:grid-cols-2 gap-6">
                 <div className="space-y-2">
                     <Label htmlFor="name">Name</Label>
-                    <Input id="name" placeholder="John Doe" required className="bg-background" />
+                    <Input id="name" placeholder="John Doe" required className="bg-bg" />
                 </div>
                 <div className="space-y-2">
                     <Label htmlFor="email">Email</Label>
-                    <Input id="email" type="email" placeholder="john@example.com" required className="bg-background" />
+                    <Input id="email" type="email" placeholder="john@example.com" required className="bg-bg" />
                 </div>
             </div>
 
             <div className="space-y-2">
                 <Label htmlFor="subject">Subject</Label>
-                <Input id="subject" placeholder="Enterprise Inquiry..." required className="bg-background" />
+                <Input id="subject" placeholder="Enterprise Inquiry..." required className="bg-bg" />
             </div>
 
             <div className="space-y-2">
                 <Label htmlFor="message">Message</Label>
                 <textarea
                     id="message"
-                    className="flex min-h-37.5 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                    className="flex min-h-37.5 w-full rounded-md border border-input bg-bg px-3 py-2 text-sm ring-offset-bg placeholder:text-ink-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                     placeholder="Tell us how we can help..."
                     required
                 />

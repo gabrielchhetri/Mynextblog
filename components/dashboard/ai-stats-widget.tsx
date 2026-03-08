@@ -18,17 +18,17 @@ export function AIStatsWidget({ userId }: AIStatsWidgetProps) {
 
     return (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-            <Card className="p-6 border-l-4 border-l-primary">
+            <Card className="p-6 border-l-4 border-l-violet">
                 <div className="flex items-start justify-between mb-4">
-                    <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center">
-                        <Sparkles className="h-5 w-5 text-primary" />
+                    <div className="h-10 w-10 rounded-lg bg-violet/10 flex items-center justify-center">
+                        <Sparkles className="h-5 w-5 text-violet" />
                     </div>
                     <span className="text-xs font-bold text-teal bg-teal/10 px-2 py-1 rounded-full">
                         Claude 4.6
                     </span>
                 </div>
                 <div className="text-3xl font-black mb-1">{stats.postsGenerated}</div>
-                <div className="text-sm text-muted-foreground">AI Posts Generated</div>
+                <div className="text-sm text-ink-muted">AI Posts Generated</div>
             </Card>
 
             <Card className="p-6 border-l-4 border-l-teal">
@@ -41,7 +41,7 @@ export function AIStatsWidget({ userId }: AIStatsWidgetProps) {
                     </span>
                 </div>
                 <div className="text-3xl font-black mb-1">{stats.imagesCreated}</div>
-                <div className="text-sm text-muted-foreground">AI Images Created</div>
+                <div className="text-sm text-ink-muted">AI Images Created</div>
             </Card>
 
             <Card className="p-6 border-l-4 border-l-orange-500">
@@ -51,7 +51,7 @@ export function AIStatsWidget({ userId }: AIStatsWidgetProps) {
                     </div>
                 </div>
                 <div className="text-3xl font-black mb-1">{stats.timesSaved}h</div>
-                <div className="text-sm text-muted-foreground">Time Saved This Month</div>
+                <div className="text-sm text-ink-muted">Time Saved This Month</div>
             </Card>
 
             <Card className="p-6 border-l-4 border-l-blue-500">
@@ -61,7 +61,7 @@ export function AIStatsWidget({ userId }: AIStatsWidgetProps) {
                     </div>
                 </div>
                 <div className="text-3xl font-black mb-1">{stats.platformsPublished}</div>
-                <div className="text-sm text-muted-foreground">Platforms Connected</div>
+                <div className="text-sm text-ink-muted">Platforms Connected</div>
             </Card>
         </div>
     )

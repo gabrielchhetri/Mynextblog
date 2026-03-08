@@ -69,19 +69,19 @@ export function PostDetailModal({ isOpen, onClose, post, onDelete, onReschedule 
 
                 <div className="grid gap-4 py-4">
                     <div className="space-y-1">
-                        <h4 className="text-sm font-medium leading-none text-muted-foreground">Title</h4>
+                        <h4 className="text-sm font-medium leading-none text-ink-muted">Title</h4>
                         <p className="text-base font-semibold">{post.title}</p>
                     </div>
 
                     <div className="space-y-1">
-                        <h4 className="text-sm font-medium leading-none text-muted-foreground mb-2">Scheduled For</h4>
+                        <h4 className="text-sm font-medium leading-none text-ink-muted mb-2">Scheduled For</h4>
                         <Popover>
                             <PopoverTrigger asChild>
                                 <Button
                                     variant={"outline"}
                                     className={cn(
                                         "w-full justify-start text-left font-normal",
-                                        !date && "text-muted-foreground"
+                                        !date && "text-ink-muted"
                                     )}
                                 >
                                     <CalendarIcon className="mr-2 h-4 w-4" />

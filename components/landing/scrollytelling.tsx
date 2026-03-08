@@ -10,10 +10,10 @@ import { Search, PenLine, Sparkles, CheckCircle2, Globe, Send, BarChart2 } from 
 function DiscoveryVisual() {
     return (
         <div className="w-full h-full flex flex-col items-center justify-center p-8">
-            <div className="w-full max-w-sm bg-background border rounded-xl shadow-lg overflow-hidden">
-                <div className="h-10 border-b flex items-center px-4 bg-muted gap-2">
-                    <Search className="h-4 w-4 text-muted-foreground" />
-                    <div className="h-4 w-32 bg-muted rounded-full animate-pulse" />
+            <div className="w-full max-w-sm bg-bg border rounded-xl shadow-lg overflow-hidden">
+                <div className="h-10 border-b flex items-center px-4 bg-surface gap-2">
+                    <Search className="h-4 w-4 text-ink-soft" />
+                    <div className="h-4 w-32 bg-surface rounded-full animate-pulse" />
                 </div>
                 <div className="p-4 space-y-3">
                     {[1, 2, 3].map((i) => (
@@ -22,14 +22,14 @@ function DiscoveryVisual() {
                             initial={{ opacity: 0, x: -20 }}
                             whileInView={{ opacity: 1, x: 0 }}
                             transition={{ delay: i * 0.2 }}
-                            className="flex items-center gap-3 p-3 rounded-lg bg-primary/5 border border-primary/10"
+                            className="flex items-center gap-3 p-3 rounded-lg bg-violet/5 border border-violet/10"
                         >
                             <div className="h-8 w-8 rounded-full bg-blue-500/10 flex items-center justify-center">
                                 <Sparkles className="h-4 w-4 text-blue-500" />
                             </div>
                             <div className="space-y-1">
-                                <div className="h-3 w-24 bg-muted-foreground/20 rounded" />
-                                <div className="h-2 w-16 bg-muted-foreground/10 rounded" />
+                                <div className="h-3 w-24 bg-ink-muted/20 rounded" />
+                                <div className="h-2 w-16 bg-ink-muted/10 rounded" />
                             </div>
                         </motion.div>
                     ))}
@@ -46,17 +46,17 @@ function DiscoveryVisual() {
 function WritingVisual() {
     return (
         <div className="w-full h-full flex flex-col items-center justify-center p-8">
-            <div className="w-full max-w-md bg-background border rounded-xl shadow-xl overflow-hidden flex flex-col h-75">
-                <div className="h-10 bg-muted border-b flex items-center px-4 gap-2">
+            <div className="w-full max-w-md bg-bg border rounded-xl shadow-xl overflow-hidden flex flex-col h-75">
+                <div className="h-10 bg-surface border-b flex items-center px-4 gap-2">
                     <div className="flex gap-1.5">
                         <div className="w-3 h-3 rounded-full bg-red-400" />
                         <div className="w-3 h-3 rounded-full bg-amber-400" />
                         <div className="w-3 h-3 rounded-full bg-green-400" />
                     </div>
                 </div>
-                <div className="p-6 font-mono text-sm leading-relaxed text-muted-foreground">
+                <div className="p-6 font-mono text-sm leading-relaxed text-ink-soft">
                     <p>
-                        <span className="text-foreground font-semibold">The Future of AI Blogging</span>
+                        <span className="text-ink font-semibold">The Future of AI Blogging</span>
                     </p>
                     <br />
                     <p>
@@ -65,16 +65,16 @@ function WritingVisual() {
                         <motion.span
                             animate={{ opacity: [1, 0] }}
                             transition={{ repeat: Infinity, duration: 0.8 }}
-                            className="inline-block w-2 h-4 bg-primary align-middle ml-1"
+                            className="inline-block w-2 h-4 bg-violet align-middle ml-1"
                         />
                     </p>
                 </div>
-                <div className="mt-auto border-t p-3 flex justify-between items-center bg-muted">
+                <div className="mt-auto border-t p-3 flex justify-between items-center bg-surface">
                     <div className="flex gap-2">
-                        <div className="h-6 w-6 rounded hover:bg-muted flex items-center justify-center"><b className="serif">B</b></div>
-                        <div className="h-6 w-6 rounded hover:bg-muted flex items-center justify-center"><i className="serif">I</i></div>
+                        <div className="h-6 w-6 rounded hover:bg-surface-2 flex items-center justify-center"><b className="serif">B</b></div>
+                        <div className="h-6 w-6 rounded hover:bg-surface-2 flex items-center justify-center"><i className="serif">I</i></div>
                     </div>
-                    <div className="text-xs text-muted-foreground">Words: 142</div>
+                    <div className="text-xs text-ink-soft">Words: 142</div>
                 </div>
             </div>
         </div>
@@ -112,7 +112,7 @@ function SEOVisual() {
                 </svg>
                 <div className="absolute flex flex-col items-center">
                     <span className="text-5xl font-bold">98</span>
-                    <span className="text-sm text-muted-foreground uppercase tracking-wider font-semibold">Score</span>
+                    <span className="text-sm text-ink-soft uppercase tracking-wider font-semibold">Score</span>
                 </div>
             </div>
 
@@ -226,11 +226,11 @@ const FeatureText = ({
         <div className="h-[80vh] flex items-center">
             <motion.div style={{ opacity, scale }} className="space-y-6 max-w-lg">
                 <motion.h2
-                    className="text-4xl md:text-5xl font-bold tracking-tight text-foreground"
+                    className="text-4xl md:text-5xl font-bold tracking-tight text-ink"
                 >
                     {feature.title}
                 </motion.h2>
-                <p className="text-xl text-muted-foreground leading-relaxed">
+                <p className="text-xl text-ink-soft leading-relaxed">
                     {feature.description}
                 </p>
             </motion.div>
@@ -286,7 +286,7 @@ export function Scrollytelling() {
     })
 
     return (
-        <section id="process" className="bg-background relative">
+        <section id="process" className="bg-bg relative">
             <div ref={containerRef} className="container mx-auto px-6">
                 <div className="flex flex-col lg:flex-row gap-10">
 
@@ -305,16 +305,16 @@ export function Scrollytelling() {
 
                     {/* Right: Visual (Sticky) */}
                     <div className="hidden lg:flex lg:w-1/2 sticky top-0 h-screen items-center justify-center">
-                        <div className="relative w-full max-w-125 aspect-square bg-muted border rounded-3xl overflow-hidden shadow-2xl">
+                        <div className="relative w-full max-w-125 aspect-square bg-surface border rounded-3xl overflow-hidden shadow-2xl">
                             {/* Decorative Window Controls */}
-                            <div className="absolute top-0 left-0 right-0 h-10 bg-muted border-b flex items-center px-6 gap-2 z-20">
+                            <div className="absolute top-0 left-0 right-0 h-10 bg-surface border-b flex items-center px-6 gap-2 z-20">
                                 <div className="w-3 h-3 rounded-full bg-red-400" />
                                 <div className="w-3 h-3 rounded-full bg-amber-400" />
                                 <div className="w-3 h-3 rounded-full bg-green-400" />
                             </div>
 
                             {/* Content Area */}
-                            <div className="absolute inset-0 pt-10 bg-background">
+                            <div className="absolute inset-0 pt-10 bg-bg">
                                 {features.map((feature, index) => (
                                     <FeatureVisual
                                         key={index}

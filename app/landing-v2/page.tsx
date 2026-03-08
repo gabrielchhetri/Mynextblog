@@ -35,7 +35,7 @@ export default function LandingV2Page() {
                 "url": "https://mynextblog.com/landing-v2"
             }} />
 
-            <div className="flex flex-col min-h-screen bg-background text-foreground font-sans">
+            <div className="flex flex-col min-h-screen bg-bg text-ink font-sans">
                 <Navbar />
                 <main className="flex-1">
                     <HeroV2 />

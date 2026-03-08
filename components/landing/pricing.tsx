@@ -3,13 +3,14 @@ import { PricingCard } from "@/components/pricing/pricing-card"
 
 export function Pricing() {
     return (
-        <section id="pricing" className="py-24 bg-background">
+        <section id="pricing" className="py-20 md:py-28">
             <div className="max-w-7xl mx-auto px-6">
-                <div className="text-center mb-16">
-                    <h2 className="text-4xl md:text-5xl font-black mb-4">
+                <div className="text-center mb-14">
+                    <span className="text-xs font-bold uppercase tracking-widest text-violet/60 mb-3 block">Pricing</span>
+                    <h2 className="text-3xl md:text-5xl font-black mb-4 tracking-tighter font-display">
                         Simple, Transparent Pricing
                     </h2>
-                    <p className="text-xl text-muted-foreground">
+                    <p className="text-base text-ink-soft">
                         Pay once, use forever. All plans include lifetime access.
                     </p>
                 </div>
@@ -83,7 +84,7 @@ export function Pricing() {
                         </div>
                         <div className="text-left">
                             <div className="font-bold">7-Day Money-Back Guarantee</div>
-                            <div className="text-sm text-muted-foreground">Not satisfied? Get a full refund, no questions asked.</div>
+                            <div className="text-sm text-ink-muted">Not satisfied? Get a full refund, no questions asked.</div>
                         </div>
                     </div>
                 </div>

@@ -77,23 +77,23 @@ export function QuickActions() {
     }
 
     return (
-        <Card className="border-white/[0.06] bg-white/[0.03] backdrop-blur-xl overflow-hidden">
-            <div className="p-4 border-b border-white/[0.06] flex items-center justify-between">
+        <Card className="border-white/6 bg-white/3 overflow-hidden">
+            <div className="p-4 border-b border-white/6 flex items-center justify-between">
                 <h3 className="text-sm font-display font-bold text-ink">Quick Generate</h3>
-                <Sparkles className="h-4 w-4 text-primary" />
+                <Sparkles className="h-4 w-4 text-violet" />
             </div>
             <CardContent className="p-5 space-y-6">
                 <div className="relative group">
                     <Input
                         placeholder="What's your post about?"
-                        className="h-12 pr-12 text-sm bg-white/[0.03] border-white/[0.06] focus-visible:ring-violet/20 rounded-xl"
+                        className="h-12 pr-12 text-sm bg-white/3 border-white/6 focus-visible:ring-violet/20 rounded-xl"
                         value={topic}
                         onChange={(e) => setTopic(e.target.value)}
                         onKeyDown={handleKeyDown}
                     />
                     <Button
                         size="icon"
-                        className="absolute right-1.5 top-1.5 h-9 w-9 bg-primary hover:bg-primary/90 rounded-lg shadow-lg shadow-primary/20 transition-all active:scale-95"
+                        className="absolute right-1.5 top-1.5 h-9 w-9 bg-violet hover:bg-violet/90 rounded-lg shadow-lg shadow-violet/20 transition-all active:scale-95"
                         onClick={handleGenerate}
                     >
                         <Sparkles className="h-4 w-4 text-white" />
@@ -108,7 +108,7 @@ export function QuickActions() {
                         <button
                             onClick={() => fetchHotTopics(true)}
                             disabled={isLoadingTopics}
-                            className="text-ink-faint hover:text-primary transition-colors disabled:opacity-50"
+                            className="text-ink-faint hover:text-violet transition-colors disabled:opacity-50"
                             title="Refresh topics"
                         >
                             <RefreshCw className={`h-3 w-3 ${isLoadingTopics ? 'animate-spin' : ''}`} />
@@ -120,7 +120,7 @@ export function QuickActions() {
                             [80, 60, 90, 70].map((w, i) => (
                                 <div
                                     key={`skeleton-${i}`}
-                                    className="h-6 rounded-md bg-border animate-pulse"
+                                    className="h-6 rounded-md bg-white/6 animate-pulse"
                                     style={{ width: `${w}px` }}
                                 />
                             ))
@@ -131,7 +131,7 @@ export function QuickActions() {
                                     onClick={() => handleTopicClick(t)}
                                     whileHover={{ scale: 1.05 }}
                                     whileTap={{ scale: 0.95 }}
-                                    className="px-2.5 py-1 rounded-md bg-white/[0.03] border border-white/[0.06] text-[10px] font-bold text-white/50 hover:border-violet/20 hover:text-violet transition-colors"
+                                    className="px-2.5 py-1 rounded-md bg-white/3 border border-white/6 text-[10px] font-bold text-white/50 hover:border-violet/20 hover:text-violet transition-colors"
                                 >
                                     {t}
                                 </motion.button>

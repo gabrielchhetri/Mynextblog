@@ -32,7 +32,7 @@ export function WizardShell({ children }: WizardShellProps) {
     }
 
     return (
-        <div className="min-h-screen bg-linear-to-tr from-background via-background to-primary/5 text-foreground flex flex-col">
+        <div className="min-h-screen bg-linear-to-tr from-bg via-bg to-violet/5 text-ink flex flex-col">
             <div className="max-w-7xl mx-auto w-full px-4 py-8 lg:py-12 flex-1 flex flex-col">
                 <div className="mb-12">
                     <WizardStepper currentStep={currentStep} setStep={setStep} />

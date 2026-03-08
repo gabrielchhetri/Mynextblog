@@ -16,7 +16,7 @@ export function BlogPostContent({ post }: { post: BlogPost }) {
             {/* Header */}
             <header className="mb-12">
                 {post.category && (
-                    <span className="inline-block text-xs font-bold uppercase tracking-wider text-primary mb-4">
+                    <span className="inline-block text-xs font-bold uppercase tracking-wider text-violet mb-4">
                         {post.category}
                     </span>
                 )}
@@ -24,7 +24,7 @@ export function BlogPostContent({ post }: { post: BlogPost }) {
                     {post.title}
                 </h1>
 
-                <div className="flex items-center gap-6 text-sm text-muted-foreground mb-8">
+                <div className="flex items-center gap-6 text-sm text-ink-muted mb-8">
                     {post.published_at && (
                         <div className="flex items-center gap-2">
                             <Calendar className="h-4 w-4" />
@@ -58,24 +58,24 @@ export function BlogPostContent({ post }: { post: BlogPost }) {
                     prose-h2:text-3xl prose-h2:mt-12 prose-h2:mb-6
                     prose-h3:text-2xl prose-h3:mt-8 prose-h3:mb-4
                     prose-p:leading-relaxed prose-p:mb-6
-                    prose-a:text-primary prose-a:font-semibold prose-a:no-underline hover:prose-a:underline
+                    prose-a:text-violet prose-a:font-semibold prose-a:no-underline hover:prose-a:underline
                     prose-strong:font-bold prose-strong:text-ink
                     prose-ul:my-6 prose-ol:my-6
                     prose-li:my-2
                     prose-img:rounded-2xl prose-img:my-8
-                    prose-blockquote:border-l-4 prose-blockquote:border-primary prose-blockquote:pl-6 prose-blockquote:italic
-                    prose-code:text-primary prose-code:bg-white/6 prose-code:px-2 prose-code:py-1 prose-code:rounded"
+                    prose-blockquote:border-l-4 prose-blockquote:border-violet prose-blockquote:pl-6 prose-blockquote:italic
+                    prose-code:text-violet prose-code:bg-white/4 prose-code:px-2 prose-code:py-1 prose-code:rounded"
                 dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(renderContent(post.content)) }}
             />
 
             {/* Tags */}
             {post.tags && post.tags.length > 0 && (
-                <div className="mt-12 pt-8 border-t border-border">
+                <div className="mt-12 pt-8 border-t border-white/6">
                     <div className="flex flex-wrap gap-2">
                         {post.tags.map((tag) => (
                             <span
                                 key={tag}
-                                className="px-3 py-1 bg-white/6 rounded-full text-xs font-bold"
+                                className="px-3 py-1 bg-white/4 rounded-full text-xs font-bold"
                             >
                                 {tag}
                             </span>

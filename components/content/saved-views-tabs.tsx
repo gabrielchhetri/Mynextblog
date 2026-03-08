@@ -19,8 +19,8 @@ export function SavedViewsTabs() {
                     className={cn(
                         "px-4 py-2 text-sm font-medium rounded-md whitespace-nowrap transition-all",
                         activeViewId === view.id
-                            ? "bg-background text-foreground shadow-sm"
-                            : "text-muted-foreground hover:text-foreground hover:bg-background"
+                            ? "bg-bg text-ink shadow-sm"
+                            : "text-ink-muted hover:text-ink hover:bg-bg"
                     )}
                 >
                     {view.name}

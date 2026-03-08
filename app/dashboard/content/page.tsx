@@ -224,7 +224,7 @@ export default function ContentPage() {
     if (isLoading) {
         return (
             <div className="flex items-center justify-center min-h-[60vh]">
-                <Loader2 className="w-8 h-8 animate-spin text-primary" />
+                <Loader2 className="w-8 h-8 animate-spin text-violet" />
             </div>
         )
     }
@@ -234,8 +234,8 @@ export default function ContentPage() {
             {/* Page Header */}
             <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between py-2">
                 <div>
-                    <h1 className="text-4xl font-bold tracking-tight">Content Library</h1>
-                    <p className="text-muted-foreground mt-1 font-medium">
+                    <h1 className="text-4xl font-bold tracking-tight font-display">Content Library</h1>
+                    <p className="text-ink-muted mt-1 font-medium">
                         Manage, track, and optimize your publications.
                     </p>
                 </div>
@@ -243,14 +243,14 @@ export default function ContentPage() {
                     <Button
                         variant="outline"
                         onClick={handleContentRefresh}
-                        className="h-10 border-muted-foreground/10 hover:bg-muted/50 rounded-xl px-4 font-semibold text-xs"
+                        className="h-10 border-white/6 hover:bg-white/4 rounded-xl px-4 font-semibold text-xs"
                     >
-                        <RefreshCw className="mr-2 h-3.5 w-3.5 text-primary group-hover:animate-spin" />
+                        <RefreshCw className="mr-2 h-3.5 w-3.5 text-violet group-hover:animate-spin" />
                         Sync & Refresh
                     </Button>
                     <Button
                         onClick={handleNewPost}
-                        className="h-10 bg-primary hover:bg-primary/90 rounded-xl px-6 font-bold text-xs shadow-lg shadow-primary/20"
+                        className="h-10 bg-violet hover:bg-violet/90 rounded-xl px-6 font-bold text-xs shadow-lg shadow-violet/20"
                     >
                         <Plus className="mr-2 h-4 w-4" />
                         Create New
@@ -274,7 +274,7 @@ export default function ContentPage() {
                     <div className="flex flex-col lg:flex-row gap-4 items-center justify-between">
                         <SavedViewsTabs />
 
-                        <div className="flex items-center p-1 bg-muted/50 rounded-xl border border-muted-foreground/5">
+                        <div className="flex items-center p-1 bg-white/3 rounded-xl border border-white/6">
                             {[
                                 { id: 'table', label: 'Table', icon: ListIcon },
                                 { id: 'grid', label: 'Grid', icon: LayoutGrid },
@@ -286,8 +286,8 @@ export default function ContentPage() {
                                     // eslint-disable-next-line @typescript-eslint/no-explicit-any
                                     onClick={() => setViewMode(mode.id as any)}
                                     className={`h-8 px-4 text-xs font-medium transition-all duration-200 ${viewMode === mode.id
-                                        ? 'bg-background shadow-sm text-foreground'
-                                        : 'text-muted-foreground hover:text-foreground'
+                                        ? 'bg-bg shadow-sm text-ink'
+                                        : 'text-ink-muted hover:text-ink'
                                         }`}
                                 >
                                     <mode.icon className="w-3.5 h-3.5 mr-2" />
@@ -354,7 +354,7 @@ export default function ContentPage() {
                         <AlertDialogCancel>Cancel</AlertDialogCancel>
                         <AlertDialogAction
                             onClick={confirmDelete}
-                            className="bg-red-600 hover:bg-red-700"
+                            className="bg-rose hover:bg-rose/90"
                         >
                             Delete
                         </AlertDialogAction>

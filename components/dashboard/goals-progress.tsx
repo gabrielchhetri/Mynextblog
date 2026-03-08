@@ -49,11 +49,11 @@ export function GoalsProgress({
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
         >
-            <Card className="overflow-hidden border-white/6 bg-white/3 backdrop-blur-xl">
+            <Card className="overflow-hidden border-white/6 bg-white/2">
                 <CardHeader className="p-4 pb-2">
                     <div className="flex items-center justify-between">
-                        <CardTitle className="text-[10px] flex items-center gap-2 font-black uppercase tracking-widest text-muted-foreground/60">
-                            <Target className="w-4 h-4 text-primary" />
+                        <CardTitle className="text-[10px] flex items-center gap-2 font-black uppercase tracking-widest text-ink-muted/60">
+                            <Target className="w-4 h-4 text-violet" />
                             Monthly Goal
                         </CardTitle>
                         <Button variant="ghost" size="sm" className="h-8 text-[10px] px-3 rounded-lg" onClick={() => setIsDialogOpen(true)}>
@@ -100,8 +100,8 @@ export function GoalsProgress({
                             </svg>
                             {/* Center text */}
                             <div className="absolute inset-0 flex flex-col items-center justify-center">
-                                <span className="text-2xl font-black tracking-tightest leading-none text-foreground">{postsThisMonth}</span>
-                                <span className="text-[10px] font-black text-muted-foreground/40 uppercase tracking-widest mt-1">of {goal}</span>
+                                <span className="text-2xl font-black tracking-tightest leading-none text-ink">{postsThisMonth}</span>
+                                <span className="text-[10px] font-black text-ink-muted/40 uppercase tracking-widest mt-1">of {goal}</span>
                             </div>
                         </div>
 
@@ -117,8 +117,8 @@ export function GoalsProgress({
                                         </span>
                                     </div>
                                 ) : (
-                                    <p className="text-[11px] text-muted-foreground font-medium">
-                                        <span className="font-bold text-foreground">{remaining} more posts</span> to reach your goal
+                                    <p className="text-[11px] text-ink-muted font-medium">
+                                        <span className="font-bold text-ink">{remaining} more posts</span> to reach your goal
                                     </p>
                                 )}
                             </div>
@@ -132,7 +132,7 @@ export function GoalsProgress({
                                     <p className="font-black text-orange-600 dark:text-orange-400 text-xs tracking-tight">
                                         {currentStreak}-day streak!
                                     </p>
-                                    <p className="text-[10px] text-muted-foreground font-medium">
+                                    <p className="text-[10px] text-ink-muted font-medium">
                                         Keep publishing...
                                     </p>
                                 </div>
@@ -140,13 +140,13 @@ export function GoalsProgress({
 
                             {/* Progress bar */}
                             <div className="space-y-1.5 mt-1">
-                                <div className="flex justify-between text-[10px] text-muted-foreground font-black uppercase tracking-widest">
+                                <div className="flex justify-between text-[10px] text-ink-muted font-black uppercase tracking-widest">
                                     <span>{Math.round(progress)}% complete</span>
                                     <span>{new Date().toLocaleDateString('en-US', { month: 'short' })}</span>
                                 </div>
-                                <div className="h-1.5 rounded-full bg-muted/30 overflow-hidden shadow-inner-sm">
+                                <div className="h-1.5 rounded-full bg-surface/30 overflow-hidden shadow-inner-sm">
                                     <motion.div
-                                        className="h-full rounded-full bg-linear-to-r from-primary to-cyan-500"
+                                        className="h-full rounded-full bg-linear-to-r from-violet to-cyan-500"
                                         initial={{ width: 0 }}
                                         animate={{ width: `${progress}%` }}
                                         transition={{ duration: 1, ease: "easeOut" }}

@@ -179,24 +179,24 @@ export function CalendarView() {
                     <div className="flex items-center gap-2">
                         <h2 className="text-xl font-bold tracking-tight">
                             {format(currentDate, 'MMMM')}
-                            <span className="text-muted-foreground ml-2 font-medium">{format(currentDate, 'yyyy')}</span>
+                            <span className="text-ink-muted ml-2 font-medium">{format(currentDate, 'yyyy')}</span>
                         </h2>
-                        <div className="flex items-center gap-0.5 ml-4 p-1 bg-muted/50 rounded-lg">
-                            <Button variant="ghost" size="icon" onClick={prevMonth} className="h-7 w-7 hover:bg-background shadow-none">
+                        <div className="flex items-center gap-0.5 ml-4 p-1 bg-surface/50 rounded-lg">
+                            <Button variant="ghost" size="icon" onClick={prevMonth} className="h-7 w-7 hover:bg-bg shadow-none">
                                 <ChevronLeft className="w-4 h-4" />
                             </Button>
-                            <Button variant="ghost" size="icon" onClick={nextMonth} className="h-7 w-7 hover:bg-background shadow-none">
+                            <Button variant="ghost" size="icon" onClick={nextMonth} className="h-7 w-7 hover:bg-bg shadow-none">
                                 <ChevronRight className="w-4 h-4" />
                             </Button>
                         </div>
                     </div>
-                    <Button variant="outline" size="sm" onClick={resetToday} className="h-8 px-3 text-xs font-semibold rounded-lg bg-background shadow-sm border-muted-foreground/10">
+                    <Button variant="outline" size="sm" onClick={resetToday} className="h-8 px-3 text-xs font-semibold rounded-lg bg-bg shadow-sm border-ink-muted/10">
                         Today
                     </Button>
                 </div>
 
                 {/* Center: View Toggle (Mac-style tabs) */}
-                <div className="flex items-center p-1 bg-muted/50 rounded-xl border border-muted-foreground/5 self-center">
+                <div className="flex items-center p-1 bg-surface/50 rounded-xl border border-ink-muted/5 self-center">
                     {[
                         { id: 'month', label: 'Month', icon: LayoutGrid },
                         { id: 'kanban', label: 'Pipeline', icon: Columns },
@@ -209,8 +209,8 @@ export function CalendarView() {
                             // eslint-disable-next-line @typescript-eslint/no-explicit-any
                             onClick={() => setViewMode(mode.id as any)}
                             className={`h-8 px-4 text-xs font-medium transition-all duration-200 ${viewMode === mode.id
-                                ? 'bg-background shadow-sm text-foreground'
-                                : 'text-muted-foreground hover:text-foreground'
+                                ? 'bg-bg shadow-sm text-ink'
+                                : 'text-ink-muted hover:text-ink'
                                 }`}
                         >
                             <mode.icon className="w-3.5 h-3.5 mr-2" />
@@ -223,11 +223,11 @@ export function CalendarView() {
                 <div className="flex items-center gap-3">
                     <DropdownMenu>
                         <DropdownMenuTrigger asChild>
-                            <Button variant="ghost" size="sm" className="h-9 text-muted-foreground hover:text-foreground font-medium">
+                            <Button variant="ghost" size="sm" className="h-9 text-ink-muted hover:text-ink font-medium">
                                 <Filter className="w-4 h-4 mr-2" />
                                 Filter
                                 {statusFilter !== 'all' && (
-                                    <Badge className="ml-2 h-4 min-w-4 px-1 bg-primary text-[10px]">{statusFilter.charAt(0).toUpperCase()}</Badge>
+                                    <Badge className="ml-2 h-4 min-w-4 px-1 bg-violet text-[10px]">{statusFilter.charAt(0).toUpperCase()}</Badge>
                                 )}
                             </Button>
                         </DropdownMenuTrigger>
@@ -242,7 +242,7 @@ export function CalendarView() {
                         </DropdownMenuContent>
                     </DropdownMenu>
 
-                    <Button size="sm" className="h-9 rounded-xl bg-primary hover:bg-primary/90 shadow-lg shadow-primary/20 px-5 font-semibold" onClick={() => window.location.href = '/dashboard/new'}>
+                    <Button size="sm" className="h-9 rounded-xl bg-violet hover:bg-violet/90 shadow-lg shadow-violet/20 px-5 font-semibold" onClick={() => window.location.href = '/dashboard/new'}>
                         <Plus className="w-4 h-4 mr-2" />
                         New Post
                     </Button>
@@ -252,18 +252,18 @@ export function CalendarView() {
             {/* Calendar Container */}
             <div className="flex-1 flex flex-col min-h-175 relative">
                 {isLoading && (
-                    <div className="absolute inset-0 bg-background/50 z-10 flex items-center justify-center rounded-2xl">
-                        <Loader2 className="w-8 h-8 animate-spin text-primary" />
+                    <div className="absolute inset-0 bg-bg/50 z-10 flex items-center justify-center rounded-2xl">
+                        <Loader2 className="w-8 h-8 animate-spin text-violet" />
                     </div>
                 )}
 
                 {/* Month View */}
                 {viewMode === 'month' && (
-                    <div className="border border-muted/30 rounded-2xl overflow-hidden bg-card shadow-xl shadow-foreground/2 flex-1 flex flex-col">
+                    <div className="border border-surface/30 rounded-2xl overflow-hidden bg-card shadow-xl shadow-ink/2 flex-1 flex flex-col">
                         {/* Days Header */}
-                        <div className="grid grid-cols-7 border-b border-muted/30 bg-muted/5">
+                        <div className="grid grid-cols-7 border-b border-surface/30 bg-surface/5">
                             {weekDays.map(day => (
-                                <div key={day} className="py-4 text-center text-[10px] font-bold text-muted-foreground uppercase tracking-[0.2em]">
+                                <div key={day} className="py-4 text-center text-[10px] font-bold text-ink-muted uppercase tracking-[0.2em]">
                                     {day}
                                 </div>
                             ))}

@@ -22,25 +22,25 @@ export function PricingCard({
 }: PricingCardProps) {
     return (
         <div
-            className={`rounded-3xl p-8 relative transition-all backdrop-blur-xl ${popular
-                    ? 'bg-white/6 border-2 border-primary/50 shadow-[0_0_60px_-15px] shadow-primary/25 scale-105'
-                    : 'bg-white/3 border border-white/6 hover:border-primary/30 hover:shadow-[0_0_30px_-8px] hover:shadow-primary/10'
+            className={`rounded-2xl p-8 relative transition-all ${popular
+                    ? 'bg-white/4 border-2 border-violet/40 shadow-[0_0_60px_-15px] shadow-violet/20 scale-105'
+                    : 'bg-white/2 border border-white/6 hover:border-violet/20'
                 }`}
         >
             {popular && (
-                <div className="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 bg-primary text-white text-sm font-bold rounded-full uppercase tracking-wider shadow-lg shadow-primary/30">
+                <div className="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 bg-violet text-white text-sm font-bold rounded-full uppercase tracking-wider shadow-lg shadow-violet/30">
                     {badge || 'Most Popular'}
                 </div>
             )}
 
             {!popular && badge && (
-                <div className="inline-block px-3 py-1 rounded-full bg-muted text-xs font-bold uppercase tracking-wider mb-6">
+                <div className="inline-block px-3 py-1 rounded-full bg-white/4 border border-white/6 text-xs font-bold uppercase tracking-wider mb-6 text-ink-muted">
                     {badge}
                 </div>
             )}
 
             <h3 className="text-2xl font-black mb-2">{name}</h3>
-            <p className="text-sm text-muted-foreground mb-6">{description}</p>
+            <p className="text-sm text-ink-muted mb-6">{description}</p>
 
             {/* Price with exact styling from screenshot */}
             <div className="mb-6">
@@ -48,7 +48,7 @@ export function PricingCard({
                     <span className="text-[64px] leading-none font-black tracking-tighter" style={{ fontFamily: 'system-ui, -apple-system, sans-serif', fontWeight: 900 }}>
                         ${price}
                     </span>
-                    <span className="text-sm font-medium uppercase tracking-wider text-muted-foreground">
+                    <span className="text-sm font-medium uppercase tracking-wider text-ink-muted">
                         / lifetime
                     </span>
                 </div>
@@ -66,8 +66,8 @@ export function PricingCard({
             <Link
                 href={href}
                 className={`block w-full h-12 rounded-xl font-bold text-center leading-12 transition-all ${popular
-                        ? 'bg-primary text-white hover:bg-primary/90 shadow-lg'
-                        : 'border-2 border-border hover:border-primary'
+                        ? 'bg-violet text-white hover:bg-violet/90 shadow-lg shadow-violet/20'
+                        : 'border border-white/10 hover:border-violet/30 text-ink-soft hover:text-ink'
                     }`}
             >
                 Get {name} Access

@@ -108,26 +108,26 @@ export function CreditsTopUpModal({
                         transition={{ type: "spring", duration: 0.5 }}
                         className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-full max-w-2xl"
                     >
-                        <div className="relative bg-white/3 backdrop-blur-xl rounded-3xl border border-white/6 shadow-2xl overflow-hidden">
+                        <div className="relative bg-white/2 rounded-3xl border border-white/6 shadow-2xl overflow-hidden">
                             {/* Header */}
                             <div className="p-8 pb-6 border-b border-border">
                                 <button
                                     onClick={onClose}
-                                    className="absolute right-6 top-6 p-2 rounded-full hover:bg-muted transition-colors"
+                                    className="absolute right-6 top-6 p-2 rounded-full hover:bg-surface transition-colors"
                                 >
                                     <X className="h-5 w-5" />
                                 </button>
 
                                 <div className="flex items-center gap-3 mb-2">
-                                    <div className="h-12 w-12 rounded-2xl bg-primary/10 flex items-center justify-center">
-                                        <Zap className="h-6 w-6 text-primary" />
+                                    <div className="h-12 w-12 rounded-2xl bg-violet/10 flex items-center justify-center">
+                                        <Zap className="h-6 w-6 text-violet" />
                                     </div>
                                     <div>
                                         <h2 className="text-2xl font-black tracking-tight">
                                             Top Up Credits
                                         </h2>
-                                        <p className="text-sm text-muted-foreground font-medium">
-                                            You currently have <span className="font-bold text-primary">{currentCredits} credits</span>
+                                        <p className="text-sm text-ink-muted font-medium">
+                                            You currently have <span className="font-bold text-violet">{currentCredits} credits</span>
                                         </p>
                                     </div>
                                 </div>
@@ -144,13 +144,13 @@ export function CreditsTopUpModal({
                                             whileHover={{ scale: 1.02 }}
                                             whileTap={{ scale: 0.98 }}
                                             className={`relative p-6 rounded-2xl border-2 transition-all text-left ${isSelected
-                                                    ? 'border-primary bg-primary/5 shadow-lg shadow-primary/20'
-                                                    : 'border-border hover:border-border/60 bg-background'
+                                                    ? 'border-violet bg-violet/5 shadow-lg shadow-violet/20'
+                                                    : 'border-border hover:border-border/60 bg-bg'
                                                 }`}
                                         >
                                             {/* Badges */}
                                             {pack.popular && (
-                                                <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-primary text-white shadow-lg">
+                                                <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-violet text-white shadow-lg">
                                                     Most Popular
                                                 </div>
                                             )}
@@ -164,7 +164,7 @@ export function CreditsTopUpModal({
                                             {isSelected && (
                                                 <motion.div
                                                     layoutId="selected-pack"
-                                                    className="absolute top-4 right-4 h-6 w-6 rounded-full bg-primary flex items-center justify-center"
+                                                    className="absolute top-4 right-4 h-6 w-6 rounded-full bg-violet flex items-center justify-center"
                                                 >
                                                     <Check className="h-4 w-4 text-white" strokeWidth={3} />
                                                 </motion.div>
@@ -175,22 +175,22 @@ export function CreditsTopUpModal({
                                                     <span className="text-4xl font-black text-ink">
                                                         {pack.credits}
                                                     </span>
-                                                    <span className="text-sm font-bold text-muted-foreground">
+                                                    <span className="text-sm font-bold text-ink-muted">
                                                         credits
                                                     </span>
                                                 </div>
 
                                                 <div className="space-y-1">
-                                                    <div className="text-2xl font-black text-primary">
+                                                    <div className="text-2xl font-black text-violet">
                                                         ${pack.price}
                                                     </div>
-                                                    <p className="text-xs text-muted-foreground font-medium">
+                                                    <p className="text-xs text-ink-muted font-medium">
                                                         {pack.desc}
                                                     </p>
                                                 </div>
 
                                                 <div className="pt-2 border-t border-border/50">
-                                                    <p className="text-xs font-bold text-muted-foreground">
+                                                    <p className="text-xs font-bold text-ink-muted">
                                                         ${(pack.price / pack.credits).toFixed(2)} per credit
                                                     </p>
                                                 </div>
@@ -205,7 +205,7 @@ export function CreditsTopUpModal({
                                 <Button
                                     onClick={handlePurchase}
                                     disabled={!selectedPack || isProcessing}
-                                    className="w-full h-12 font-bold text-sm bg-primary hover:bg-primary/90"
+                                    className="w-full h-12 font-bold text-sm bg-violet hover:bg-violet/90"
                                 >
                                     {isProcessing ? (
                                         <>Processing...</>
@@ -219,7 +219,7 @@ export function CreditsTopUpModal({
                                     )}
                                 </Button>
 
-                                <div className="flex items-center justify-center gap-6 text-xs text-muted-foreground">
+                                <div className="flex items-center justify-center gap-6 text-xs text-ink-muted">
                                     <div className="flex items-center gap-2">
                                         <Check className="h-3 w-3 text-teal" />
                                         <span>Instant delivery</span>

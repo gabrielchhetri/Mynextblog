@@ -73,27 +73,27 @@ export function AIInsightsBanner() {
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
-                className="relative overflow-hidden rounded-xl bg-linear-to-r from-primary/10 via-primary/5 to-transparent border border-primary/20 backdrop-blur-xl p-4"
+                className="relative overflow-hidden rounded-xl bg-linear-to-r from-violet/10 via-violet/5 to-transparent border border-violet/20 backdrop-blur-xl p-4"
             >
                 {/* Sparkle decoration */}
                 <div className="absolute top-2 right-12 opacity-20">
-                    <Sparkles className="w-6 h-6 text-primary" />
+                    <Sparkles className="w-6 h-6 text-violet" />
                 </div>
 
                 <div className="flex items-start gap-4">
                     {/* Icon */}
-                    <div className={`p-2.5 rounded-lg bg-background border shadow-sm ${insight.color}`}>
+                    <div className={`p-2.5 rounded-lg bg-bg border shadow-sm ${insight.color}`}>
                         <Icon className="w-5 h-5" />
                     </div>
 
                     {/* Content */}
                     <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2 mb-1">
-                            <Sparkles className="w-4 h-4 text-primary" />
-                            <span className="text-xs font-medium text-primary uppercase tracking-wider">AI Insight</span>
+                            <Sparkles className="w-4 h-4 text-violet" />
+                            <span className="text-xs font-medium text-violet uppercase tracking-wider">AI Insight</span>
                         </div>
-                        <h3 className="font-semibold text-foreground">{insight.title}</h3>
-                        <p className="text-sm text-muted-foreground mt-0.5">{insight.description}</p>
+                        <h3 className="font-semibold text-ink">{insight.title}</h3>
+                        <p className="text-sm text-ink-muted mt-0.5">{insight.description}</p>
 
                         <div className="flex items-center gap-3 mt-3">
                             {insight.action && insight.href && (
@@ -110,7 +110,7 @@ export function AIInsightsBanner() {
                             <Button
                                 size="sm"
                                 variant="ghost"
-                                className="h-8 text-muted-foreground cursor-pointer"
+                                className="h-8 text-ink-muted cursor-pointer"
                                 onClick={nextInsight}
                             >
                                 Next tip ({currentInsight + 1}/{mockInsights.length})
@@ -122,7 +122,7 @@ export function AIInsightsBanner() {
                     <Button
                         variant="ghost"
                         size="icon"
-                        className="h-8 w-8 shrink-0 text-muted-foreground hover:text-foreground cursor-pointer"
+                        className="h-8 w-8 shrink-0 text-ink-muted hover:text-ink cursor-pointer"
                         onClick={() => setIsVisible(false)}
                     >
                         <X className="w-4 h-4" />
@@ -135,7 +135,7 @@ export function AIInsightsBanner() {
                         <button
                             key={i}
                             onClick={() => setCurrentInsight(i)}
-                            className={`w-1.5 h-1.5 rounded-full transition-all cursor-pointer ${i === currentInsight ? 'bg-primary w-4' : 'bg-primary/30'
+                            className={`w-1.5 h-1.5 rounded-full transition-all cursor-pointer ${i === currentInsight ? 'bg-violet w-4' : 'bg-violet/30'
                                 }`}
                         />
                     ))}

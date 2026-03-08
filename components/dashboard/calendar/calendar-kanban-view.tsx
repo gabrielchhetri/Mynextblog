@@ -24,7 +24,7 @@ interface CalendarKanbanViewProps {
 }
 
 const columns = [
-    { id: 'idea', label: 'Inspiration', color: 'bg-muted/10' },
+    { id: 'idea', label: 'Inspiration', color: 'bg-surface/10' },
     { id: 'draft', label: 'Drafts', color: 'bg-amber-500/3' },
     { id: 'review', label: 'Review', color: 'bg-purple-500/3' },
     { id: 'scheduled', label: 'Scheduled', color: 'bg-blue-500/3' },
@@ -58,19 +58,19 @@ export function CalendarKanbanView({ events, onEventClick, onDelete }: CalendarK
                     <div
                         key={column.id}
                         className={cn(
-                            "w-80 shrink-0 flex flex-col rounded-2xl border border-muted/30 overflow-hidden",
+                            "w-80 shrink-0 flex flex-col rounded-2xl border border-surface/30 overflow-hidden",
                             column.color
                         )}
                     >
                         {/* Column Header */}
-                        <div className="p-4 border-b border-muted/20 flex items-center justify-between bg-background">
+                        <div className="p-4 border-b border-surface/20 flex items-center justify-between bg-bg">
                             <div className="flex items-center gap-3">
-                                <h3 className="font-bold text-xs uppercase tracking-widest text-muted-foreground">{column.label}</h3>
-                                <div className="px-2 py-0.5 rounded-full bg-muted/50 text-[10px] font-bold">
+                                <h3 className="font-bold text-xs uppercase tracking-widest text-ink-muted">{column.label}</h3>
+                                <div className="px-2 py-0.5 rounded-full bg-surface/50 text-[10px] font-bold">
                                     {eventsByStatus[column.id].length}
                                 </div>
                             </div>
-                            <Button variant="ghost" size="icon" className="h-8 w-8 rounded-lg hover:bg-background">
+                            <Button variant="ghost" size="icon" className="h-8 w-8 rounded-lg hover:bg-bg">
                                 <Plus className="w-4 h-4" />
                             </Button>
                         </div>
@@ -78,7 +78,7 @@ export function CalendarKanbanView({ events, onEventClick, onDelete }: CalendarK
                         {/* Column Cards */}
                         <div className="flex-1 p-3 space-y-3 overflow-y-auto max-h-150 custom-scrollbar">
                             {eventsByStatus[column.id].length === 0 ? (
-                                <div className="h-32 border-2 border-dashed border-muted/50 rounded-xl flex items-center justify-center text-muted-foreground/40 text-xs font-medium italic">
+                                <div className="h-32 border-2 border-dashed border-surface/50 rounded-xl flex items-center justify-center text-ink-muted/40 text-xs font-medium italic">
                                     No items here
                                 </div>
                             ) : (
@@ -88,7 +88,7 @@ export function CalendarKanbanView({ events, onEventClick, onDelete }: CalendarK
                                     return (
                                         <Card
                                             key={event.id}
-                                            className="group cursor-pointer hover:shadow-xl hover:shadow-foreground/5 hover:-translate-y-0.5 transition-all duration-300 bg-background border-muted/40 overflow-hidden rounded-xl"
+                                            className="group cursor-pointer hover:shadow-xl hover:shadow-ink/5 hover:-translate-y-0.5 transition-all duration-300 bg-bg border-surface/40 overflow-hidden rounded-xl"
                                             onClick={() => onEventClick(event)}
                                         >
                                             <CardContent className="p-4">
@@ -100,13 +100,13 @@ export function CalendarKanbanView({ events, onEventClick, onDelete }: CalendarK
                                                                 column.id === 'draft' ? 'bg-amber-400' :
                                                                     column.id === 'review' ? 'bg-purple-400' :
                                                                         column.id === 'scheduled' ? 'bg-blue-400' :
-                                                                            column.id === 'published' ? 'bg-emerald-400' : 'bg-muted-foreground/30'
+                                                                            column.id === 'published' ? 'bg-emerald-400' : 'bg-ink-muted/30'
                                                             )} />
                                                             <p className="font-bold text-sm tracking-tight truncate leading-tight">
                                                                 {event.title || 'Untitled Post'}
                                                             </p>
                                                         </div>
-                                                        <div className="flex items-center gap-2 text-[10px] font-bold text-muted-foreground/60 uppercase tracking-tighter">
+                                                        <div className="flex items-center gap-2 text-[10px] font-bold text-ink-muted/60 uppercase tracking-tighter">
                                                             <FileText className="w-3 h-3" />
                                                             {format(dateObj, 'MMM d, yyyy')}
                                                         </div>

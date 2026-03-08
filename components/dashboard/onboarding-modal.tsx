@@ -114,9 +114,9 @@ export function OnboardingModal({
             <div className="flex flex-col items-center text-center space-y-6 py-4">
                 {/* Icon */}
                 <div
-                    className="h-16 w-16 rounded-2xl flex items-center justify-center bg-primary/12 border border-primary/20"
+                    className="h-16 w-16 rounded-2xl flex items-center justify-center bg-violet/12 border border-violet/20"
                 >
-                    <Sparkles className="h-8 w-8 text-primary" />
+                    <Sparkles className="h-8 w-8 text-violet" />
                 </div>
 
                 <div className="space-y-2">
@@ -151,7 +151,7 @@ export function OnboardingModal({
                         Skip for now
                     </Button>
                     <Button
-                        className="flex-1 gap-2 font-bold bg-primary"
+                        className="flex-1 gap-2 font-bold bg-violet"
                         onClick={() => setStep(1)}
                     >
                         Let&apos;s start <ArrowRight className="h-4 w-4" />
@@ -186,14 +186,14 @@ export function OnboardingModal({
                                     htmlFor={type.id}
                                     className={`flex items-center justify-between p-3 rounded-xl cursor-pointer transition-all text-sm font-medium border-[1.5px] ${
                                         isSelected
-                                            ? "border-primary bg-primary/6 text-primary"
-                                            : "border-border bg-transparent text-ink"
+                                            ? "border-violet bg-violet/6 text-violet"
+                                            : "border-white/6 bg-transparent text-ink"
                                     }`}
                                 >
                                     {type.label}
                                     {isSelected && (
                                         <div
-                                            className="h-4 w-4 rounded-full flex items-center justify-center shrink-0 bg-primary"
+                                            className="h-4 w-4 rounded-full flex items-center justify-center shrink-0 bg-violet"
                                         >
                                             <Check className="h-2.5 w-2.5 text-white" strokeWidth={3} />
                                         </div>
@@ -247,8 +247,8 @@ export function OnboardingModal({
                                     onClick={() => setData({ ...data, publishFrequency: freq.id })}
                                     className={`text-center py-2.5 px-1 rounded-xl text-xs font-bold transition-all border-[1.5px] ${
                                         isSelected
-                                            ? "border-primary bg-primary/6 text-primary"
-                                            : "border-border bg-transparent text-ink-muted"
+                                            ? "border-violet bg-violet/6 text-violet"
+                                            : "border-white/6 bg-transparent text-ink-muted"
                                     }`}
                                 >
                                     {freq.label}
@@ -280,15 +280,15 @@ export function OnboardingModal({
                                     }
                                     className={`w-full flex items-center gap-3 p-3 rounded-xl text-left transition-all border-[1.5px] ${
                                         isSelected
-                                            ? "border-primary bg-primary/6"
-                                            : "border-border bg-transparent"
+                                            ? "border-violet bg-violet/6"
+                                            : "border-white/6 bg-transparent"
                                     }`}
                                 >
                                     <div
                                         className={`h-4 w-4 rounded-full border flex items-center justify-center shrink-0 transition-all ${
                                             isSelected
-                                                ? "border-primary bg-primary"
-                                                : "border-border bg-transparent"
+                                                ? "border-violet bg-violet"
+                                                : "border-white/6 bg-transparent"
                                         }`}
                                     >
                                         {isSelected && (
@@ -297,7 +297,7 @@ export function OnboardingModal({
                                     </div>
                                     <span
                                         className={`text-sm font-medium ${
-                                            isSelected ? "text-primary" : "text-ink"
+                                            isSelected ? "text-violet" : "text-ink"
                                         }`}
                                     >
                                         {chal.label}
@@ -325,9 +325,9 @@ export function OnboardingModal({
                 </DialogHeader>
 
                 {/* Progress bar */}
-                <div className="h-1 w-full bg-border">
+                <div className="h-1 w-full bg-white/6">
                     <motion.div
-                        className="h-full rounded-full bg-primary"
+                        className="h-full rounded-full bg-violet"
                         initial={{ width: "0%" }}
                         animate={{ width: `${(step / (TOTAL_STEPS - 1)) * 100}%` }}
                         transition={{ duration: 0.3, ease: "easeOut" }}
@@ -346,7 +346,7 @@ export function OnboardingModal({
                                 <div
                                     key={i}
                                     className={`h-1.5 rounded-full transition-all duration-300 ${
-                                        i + 1 <= step ? "bg-primary" : "bg-border"
+                                        i + 1 <= step ? "bg-violet" : "bg-white/6"
                                     } ${i + 1 === step ? "w-5" : "w-1.5"}`}
                                 />
                             ))}
@@ -396,7 +396,7 @@ export function OnboardingModal({
                             </Button>
                             <Button
                                 size="sm"
-                                className="h-9 font-bold gap-1.5 px-5 bg-primary"
+                                className="h-9 font-bold gap-1.5 px-5 bg-violet"
                                 onClick={handleNext}
                                 disabled={!canAdvance || isSaving}
                             >

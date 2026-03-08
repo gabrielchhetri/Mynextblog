@@ -12,20 +12,20 @@ export default function UnsubscribePage({
             <div className="max-w-md w-full text-center space-y-4">
                 <h1 className="text-2xl font-bold">Unsubscribed</h1>
                 {email ? (
-                    <p className="text-muted-foreground">
+                    <p className="text-ink-muted">
                         <strong>{email}</strong> has been removed from our mailing list. You will no longer receive transactional emails from MyNextBlog.
                     </p>
                 ) : (
-                    <p className="text-muted-foreground">
+                    <p className="text-ink-muted">
                         You have been removed from our mailing list.
                     </p>
                 )}
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-ink-muted">
                     Note: You will still receive essential account and security notifications.
                 </p>
                 <Link
                     href="/dashboard"
-                    className="inline-block mt-4 text-sm font-medium text-primary hover:underline"
+                    className="inline-block mt-4 text-sm font-medium text-violet hover:underline"
                 >
                     Return to Dashboard
                 </Link>

@@ -87,7 +87,7 @@ export default async function BlogPage({
                             </div>
                         ) : (
                             <div className="text-center py-16">
-                                <p className="text-muted-foreground">No posts found in this category.</p>
+                                <p className="text-ink-soft">No posts found in this category.</p>
                             </div>
                         )}
                     </div>

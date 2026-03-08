@@ -75,13 +75,13 @@ export default function ChangelogPage() {
     ]
 
     return (
-        <div className="min-h-screen bg-background text-foreground flex flex-col font-sans overflow-x-hidden selection:bg-primary/20">
+        <div className="min-h-screen bg-bg text-ink flex flex-col font-sans overflow-x-hidden selection:bg-violet/20">
             <Navbar />
 
             <main className="flex-1 pt-32 pb-20 relative">
                 {/* Background Gradients */}
                 <div className="absolute inset-0 pointer-events-none overflow-hidden -z-10">
-                    <div className="absolute top-0 left-1/4 w-125 h-125 bg-primary/20 rounded-full blur-[120px] opacity-20 animate-pulse" />
+                    <div className="absolute top-0 left-1/4 w-125 h-125 bg-violet/20 rounded-full blur-[120px] opacity-20 animate-pulse" />
                     <div className="absolute bottom-1/4 right-1/4 w-100 h-100 bg-purple-500/20 rounded-full blur-[100px] opacity-20" />
                 </div>
 
@@ -90,7 +90,7 @@ export default function ChangelogPage() {
                         <motion.div
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
-                            className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/20 text-primary text-sm font-medium mb-6"
+                            className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet/20 text-violet text-sm font-medium mb-6"
                         >
                             <Sparkles className="w-4 h-4" />
                             <span>Product Updates</span>
@@ -107,7 +107,7 @@ export default function ChangelogPage() {
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: 0.2 }}
-                            className="text-xl text-muted-foreground max-w-2xl mx-auto"
+                            className="text-xl text-ink-soft max-w-2xl mx-auto"
                         >
                             Follow our journey as we build the future of AI-powered content creation.
                         </motion.p>
@@ -115,7 +115,7 @@ export default function ChangelogPage() {
 
                     <div className="space-y-16 relative">
                         {/* Continuous Line */}
-                        <div className="absolute left-[20px] md:left-[8.5rem] top-4 bottom-0 w-px bg-linear-to-b from-primary/50 via-primary/20 to-transparent" />
+                        <div className="absolute left-[20px] md:left-[8.5rem] top-4 bottom-0 w-px bg-linear-to-b from-violet/50 via-violet/20 to-transparent" />
 
                         {updates.map((update, i) => (
                             <motion.div
@@ -128,20 +128,20 @@ export default function ChangelogPage() {
                             >
                                 {/* Date Column */}
                                 <div className="hidden md:flex flex-col items-end text-right pt-1">
-                                    <span className="font-bold text-lg text-primary">{update.version}</span>
-                                    <span className="text-sm text-muted-foreground">{update.date}</span>
+                                    <span className="font-bold text-lg text-violet">{update.version}</span>
+                                    <span className="text-sm text-ink-soft">{update.date}</span>
                                 </div>
 
                                 {/* Content Column */}
                                 <div className="relative pl-12 md:pl-0">
                                     {/* Dot */}
-                                    <div className="absolute left-[16px] md:-left-[29px] top-2.5 h-2.5 w-2.5 rounded-full bg-background ring-4 ring-primary shadow-[0_0_10px_2px_rgba(var(--primary-rgb),0.5)] z-10" />
+                                    <div className="absolute left-[16px] md:-left-[29px] top-2.5 h-2.5 w-2.5 rounded-full bg-bg ring-4 ring-violet shadow-[0_0_10px_2px_rgba(139,92,246,0.5)] z-10" />
 
                                     {/* Card */}
-                                    <div className="group relative bg-background rounded-2xl border border-white/6 p-6 md:p-8 hover:border-primary/30 transition-all duration-300 hover:shadow-2xl hover:shadow-primary/5">
+                                    <div className="group relative bg-bg rounded-2xl border border-white/6 p-6 md:p-8 hover:border-violet/30 transition-all duration-300 hover:shadow-2xl hover:shadow-violet/5">
                                         <div className="flex flex-wrap items-center gap-3 mb-4 md:hidden">
-                                            <Badge variant="outline" className="font-mono border-primary/30 text-primary">{update.version}</Badge>
-                                            <span className="text-sm text-muted-foreground flex items-center gap-1.5">
+                                            <Badge variant="outline" className="font-mono border-violet/30 text-violet">{update.version}</Badge>
+                                            <span className="text-sm text-ink-soft flex items-center gap-1.5">
                                                 <Calendar className="w-3.5 h-3.5" />
                                                 {update.date}
                                             </span>
@@ -156,17 +156,17 @@ export default function ChangelogPage() {
                                             )}
                                         </div>
 
-                                        <p className="text-muted-foreground mb-6 leading-relaxed">
+                                        <p className="text-ink-soft mb-6 leading-relaxed">
                                             {update.desc}
                                         </p>
 
                                         <ul className="space-y-3">
                                             {update.changes.map((change, cI) => (
                                                 <li key={cI} className="flex items-start gap-3 text-sm group/item">
-                                                    <span className="text-primary mt-1.5 bg-primary/20 p-0.5 rounded-full">
+                                                    <span className="text-violet mt-1.5 bg-violet/20 p-0.5 rounded-full">
                                                         <ArrowRight className="w-3 h-3 group-hover/item:translate-x-0.5 transition-transform" />
                                                     </span>
-                                                    <span className="text-foreground/90">{change}</span>
+                                                    <span className="text-ink/90">{change}</span>
                                                 </li>
                                             ))}
                                         </ul>

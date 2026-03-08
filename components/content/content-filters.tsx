@@ -60,16 +60,16 @@ export function ContentFilters({ totalCount, filteredCount }: ContentFiltersProp
             <div className="flex flex-col sm:flex-row gap-3 items-start sm:items-center">
                 {/* Search */}
                 <div className="relative flex-1 max-w-md">
-                    <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                    <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-ink-muted" />
                     <Input
                         placeholder="Search by title, keyword, or tag..."
-                        className="pl-11 h-11 bg-white/4 border-white/6 focus:bg-background focus:ring-1 focus:ring-primary/20 transition-all rounded-xl"
+                        className="pl-11 h-11 bg-white/2 border-white/6 focus:bg-bg focus:ring-1 focus:ring-violet/20 transition-all rounded-xl"
                         value={searchValue}
                         onChange={(e) => handleSearchChange(e.target.value)}
                     />
                     {searchValue && (
                         <button
-                            className="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground p-1 hover:bg-muted/50 rounded-lg transition-colors"
+                            className="absolute right-4 top-1/2 -translate-y-1/2 text-ink-muted hover:text-ink p-1 hover:bg-white/6 rounded-lg transition-colors"
                             onClick={() => handleSearchChange('')}
                         >
                             <X className="h-4 w-4" />
@@ -87,12 +87,12 @@ export function ContentFilters({ totalCount, filteredCount }: ContentFiltersProp
                                 size="sm"
                                 className={cn(
                                     "gap-1.5",
-                                    filters.status?.length && "border-primary text-primary"
+                                    filters.status?.length && "border-violet text-violet"
                                 )}
                             >
                                 Status
                                 {filters.status?.length ? (
-                                    <span className="ml-1 px-1.5 py-0.5 text-xs bg-primary text-primary-foreground rounded-full">
+                                    <span className="ml-1 px-1.5 py-0.5 text-xs bg-violet text-white rounded-full">
                                         {filters.status.length}
                                     </span>
                                 ) : (
@@ -132,7 +132,7 @@ export function ContentFilters({ totalCount, filteredCount }: ContentFiltersProp
                                 className={cn(
                                     "gap-1.5",
                                     (filters.seoScoreMin !== undefined || filters.seoScoreMax !== undefined) &&
-                                    "border-primary text-primary"
+                                    "border-violet text-violet"
                                 )}
                             >
                                 SEO Score
@@ -183,7 +183,7 @@ export function ContentFilters({ totalCount, filteredCount }: ContentFiltersProp
                         <Filter className="h-3.5 w-3.5" />
                         More
                         {activeFilterCount > 0 && (
-                            <span className="ml-1 px-1.5 py-0.5 text-xs bg-muted rounded-full">
+                            <span className="ml-1 px-1.5 py-0.5 text-xs bg-surface rounded-full">
                                 {activeFilterCount}
                             </span>
                         )}
@@ -191,7 +191,7 @@ export function ContentFilters({ totalCount, filteredCount }: ContentFiltersProp
                 </div>
 
                 {/* Results count */}
-                <div className="text-sm text-muted-foreground ml-auto">
+                <div className="text-sm text-ink-muted ml-auto">
                     {filteredCount === totalCount
                         ? `${totalCount} items`
                         : `${filteredCount} of ${totalCount} items`
@@ -228,7 +228,7 @@ export function ContentFilters({ totalCount, filteredCount }: ContentFiltersProp
                         />
                     )}
                     <button
-                        className="text-xs text-muted-foreground hover:text-foreground transition-colors"
+                        className="text-xs text-ink-muted hover:text-ink transition-colors"
                         onClick={clearFilters}
                     >
                         Clear all
@@ -241,10 +241,10 @@ export function ContentFilters({ totalCount, filteredCount }: ContentFiltersProp
 
 function FilterPill({ label, onRemove }: { label: string; onRemove: () => void }) {
     return (
-        <span className="inline-flex items-center gap-1 px-2 py-1 text-xs bg-muted rounded-full">
+        <span className="inline-flex items-center gap-1 px-2 py-1 text-xs bg-surface rounded-full">
             {label}
             <button
-                className="hover:text-foreground transition-colors"
+                className="hover:text-ink transition-colors"
                 onClick={onRemove}
             >
                 <X className="h-3 w-3" />

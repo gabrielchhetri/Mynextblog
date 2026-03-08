@@ -1,6 +1,5 @@
 import { Competitor, MYNEXTBLOG_DATA } from '@/lib/comparison-types'
-import { Check, X, Star } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import { Star } from 'lucide-react'
 import Link from 'next/link'
 
 export function AlternativeComparison({
@@ -15,8 +14,6 @@ export function AlternativeComparison({
             name: 'MyNextBlog',
             pricing: MYNEXTBLOG_DATA.pricing,
             rating: MYNEXTBLOG_DATA.rating,
-            pros: MYNEXTBLOG_DATA.pros,
-            cons: MYNEXTBLOG_DATA.cons,
             best_for: MYNEXTBLOG_DATA.best_for,
             is_recommended: true,
         },
@@ -24,77 +21,74 @@ export function AlternativeComparison({
             name: alt.name,
             pricing: alt.pricing_starts_at || 0,
             rating: alt.rating || 0,
-            pros: alt.pros,
-            cons: alt.cons,
             best_for: alt.best_for,
             is_recommended: false,
         }))
     ]
 
     return (
-        <section className="py-24 bg-white/2">
-            <div className="max-w-7xl mx-auto px-6">
-                <h2 className="text-4xl font-black text-center mb-16">
-                    Top {competitor.name} Alternatives Compared
-                </h2>
+        <section className="py-20 md:py-28 border-y border-white/6">
+            <div className="max-w-5xl mx-auto px-6">
+                <div className="text-center mb-14">
+                    <span className="text-xs font-bold uppercase tracking-widest text-violet/60 mb-3 block">Comparison</span>
+                    <h2 className="text-3xl md:text-5xl font-black tracking-tighter mb-5 font-display">
+                        Top {competitor.name} Alternatives Compared
+                    </h2>
+                </div>
 
-                <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
                     {allOptions.map((option, i) => (
                         <div
                             key={i}
-                            className={`bg-white/3 backdrop-blur-xl border border-white/6 rounded-2xl p-6 flex flex-col ${option.is_recommended
-                                ? 'border-primary shadow-2xl shadow-primary/10 relative'
-                                : 'border-border'
-                                }`}
+                            className={`rounded-2xl p-6 flex flex-col transition-colors ${
+                                option.is_recommended
+                                    ? 'border-2 border-violet/30 bg-violet/[0.04] relative'
+                                    : 'border border-white/6 bg-white/2 hover:border-white/12'
+                            }`}
                         >
                             {option.is_recommended && (
-                                <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-primary text-white px-4 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
+                                <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-violet text-white px-4 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest">
                                     Recommended
                                 </div>
                             )}
 
-                            <h3 className="text-2xl font-black mb-2">{option.name}</h3>
+                            <h3 className="text-xl font-bold mb-3 mt-1">{option.name}</h3>
 
                             <div className="flex items-center gap-2 mb-4">
-                                <div className="flex items-center gap-1">
-                                    {[...Array(5)].map((_, i) => (
+                                <div className="flex items-center gap-0.5">
+                                    {[...Array(5)].map((_, j) => (
                                         <Star
-                                            key={i}
-                                            className={`h-4 w-4 ${i < Math.floor(option.rating)
-                                                ? 'fill-yellow-500 text-yellow-500'
-                                                : 'text-muted-foreground'
-                                                }`}
+                                            key={j}
+                                            className={`h-3.5 w-3.5 ${j < Math.floor(option.rating)
+                                                ? 'fill-gold text-gold'
+                                                : 'text-ink-faint'
+                                            }`}
                                         />
                                     ))}
                                 </div>
-                                <span className="text-sm font-bold">{option.rating}</span>
+                                <span className="text-xs font-bold text-ink-soft">{option.rating}</span>
                             </div>
 
                             <div className="mb-4">
                                 <span className="text-3xl font-black">${option.pricing}</span>
-                                <span className="text-muted-foreground">/mo</span>
+                                <span className="text-ink-muted text-sm">/mo</span>
                             </div>
 
-                            <div className="text-xs text-muted-foreground mb-6 flex-1">
+                            <p className="text-xs text-ink-muted leading-relaxed mb-6 flex-1">
                                 {option.best_for}
-                            </div>
+                            </p>
 
-                            {option.is_recommended && (
-                                <Link href="/dashboard">
-                                    <Button
-                                        className="w-full font-bold bg-primary"
-                                    >
-                                        Try MyNextBlog Free
-                                    </Button>
-                                </Link>
-                            )}
-                            {!option.is_recommended && (
-                                <Button
-                                    variant="outline"
-                                    className="w-full font-bold"
+                            {option.is_recommended ? (
+                                <Link
+                                    href="/signup"
+                                    className="block w-full text-center py-2.5 px-4 bg-violet text-white text-sm font-bold rounded-lg hover:bg-violet/90 transition-colors"
                                 >
-                                    Learn More
-                                </Button>
+                                    Try MyNextBlog Free
+                                </Link>
+                            ) : (
+                                <div className="block w-full text-center py-2.5 px-4 border border-white/6 text-sm font-semibold text-ink-soft rounded-lg bg-white/2">
+                                    Visit Website
+                                </div>
                             )}
                         </div>
                     ))}

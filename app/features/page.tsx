@@ -201,7 +201,7 @@ export default function FeaturesPage() {
                 ]
             }} />
 
-            <div className="min-h-screen flex flex-col bg-background">
+            <div className="min-h-screen flex flex-col bg-bg">
                 <Navbar />
 
                 <main className="flex-1">
@@ -209,7 +209,7 @@ export default function FeaturesPage() {
                     <section className="relative bg-linear-to-br from-sidebar via-sidebar/95 to-sidebar/90 text-white py-32 overflow-hidden">
                         {/* Decorative background */}
                         <div className="absolute inset-0 opacity-10">
-                            <div className="absolute top-20 left-10 w-72 h-72 bg-primary rounded-full blur-3xl"></div>
+                            <div className="absolute top-20 left-10 w-72 h-72 bg-violet rounded-full blur-3xl"></div>
                             <div className="absolute bottom-20 right-10 w-96 h-96 bg-teal rounded-full blur-3xl"></div>
                         </div>
 
@@ -233,46 +233,46 @@ export default function FeaturesPage() {
                     </section>
 
                     {/* AI Models Highlight Section */}
-                    <section className="py-16 bg-linear-to-br from-primary/5 to-teal/5">
+                    <section className="py-16 bg-linear-to-br from-violet/5 to-teal/5">
                         <div className="max-w-7xl mx-auto px-6">
                             <div className="text-center mb-12">
                                 <h2 className="text-3xl font-black mb-4">
                                     Built on the Latest AI Technology
                                 </h2>
-                                <p className="text-muted-foreground">
+                                <p className="text-ink-soft">
                                     We use the most advanced AI models for every step of content creation
                                 </p>
                             </div>
 
                             <div className="grid md:grid-cols-3 gap-6">
-                                <div className="bg-white/3 backdrop-blur-xl border border-white/6 rounded-2xl p-6">
-                                    <div className="h-12 w-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
-                                        <Sparkles className="h-6 w-6 text-primary" />
+                                <div className="bg-white/2 backdrop-blur-xl border border-white/6 rounded-2xl p-6">
+                                    <div className="h-12 w-12 rounded-xl bg-violet/10 flex items-center justify-center mb-4">
+                                        <Sparkles className="h-6 w-6 text-violet" />
                                     </div>
                                     <h3 className="text-xl font-black mb-2">Claude Sonnet 4.6</h3>
-                                    <p className="text-sm text-muted-foreground mb-3">Content Generation</p>
+                                    <p className="text-sm text-ink-soft mb-3">Content Generation</p>
                                     <p className="text-sm leading-relaxed">
                                         Anthropic&apos;s latest model writes engaging, SEO-optimized blog posts with natural flow and perfect structure.
                                     </p>
                                 </div>
 
-                                <div className="bg-white/3 backdrop-blur-xl border border-white/6 rounded-2xl p-6">
-                                    <div className="h-12 w-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
-                                        <Palette className="h-6 w-6 text-primary" />
+                                <div className="bg-white/2 backdrop-blur-xl border border-white/6 rounded-2xl p-6">
+                                    <div className="h-12 w-12 rounded-xl bg-violet/10 flex items-center justify-center mb-4">
+                                        <Palette className="h-6 w-6 text-violet" />
                                     </div>
                                     <h3 className="text-xl font-black mb-2">FLUX AI Models</h3>
-                                    <p className="text-sm text-muted-foreground mb-3">Image Generation</p>
+                                    <p className="text-sm text-ink-soft mb-3">Image Generation</p>
                                     <p className="text-sm leading-relaxed">
                                         Tier-based image quality: FLUX Schnell (Starter), FLUX Dev (Pro), FLUX Pro (Agency). Auto-switches to Ideogram v2 for text.
                                     </p>
                                 </div>
 
-                                <div className="bg-white/3 backdrop-blur-xl border border-white/6 rounded-2xl p-6">
-                                    <div className="h-12 w-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
-                                        <Cpu className="h-6 w-6 text-primary" />
+                                <div className="bg-white/2 backdrop-blur-xl border border-white/6 rounded-2xl p-6">
+                                    <div className="h-12 w-12 rounded-xl bg-violet/10 flex items-center justify-center mb-4">
+                                        <Cpu className="h-6 w-6 text-violet" />
                                     </div>
                                     <h3 className="text-xl font-black mb-2">Claude Haiku 4.5</h3>
-                                    <p className="text-sm text-muted-foreground mb-3">Research & SEO</p>
+                                    <p className="text-sm text-ink-soft mb-3">Research & SEO</p>
                                     <p className="text-sm leading-relaxed">
                                         Fast, efficient model handles topic research, image prompt generation, and SEO meta tag optimization.
                                     </p>
@@ -282,31 +282,31 @@ export default function FeaturesPage() {
                     </section>
 
                     {/* Features Grid */}
-                    <section className="py-24 bg-background">
+                    <section className="py-24 bg-bg">
                         <div className="max-w-7xl mx-auto px-6">
                             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
                                 {features.map((feature, index) => (
                                     <div
                                         key={index}
-                                        className="bg-white/3 backdrop-blur-xl border border-white/6 rounded-2xl p-8 hover:border-primary/30 hover:shadow-xl transition-all duration-300 group"
+                                        className="bg-white/2 backdrop-blur-xl border border-white/6 rounded-2xl p-8 hover:border-violet/30 hover:shadow-xl transition-all duration-300 group"
                                     >
                                         {/* Icon */}
-                                        <div className="h-12 w-12 rounded-xl bg-primary/10 flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors">
-                                            <feature.icon className="h-6 w-6 text-primary" />
+                                        <div className="h-12 w-12 rounded-xl bg-violet/10 flex items-center justify-center mb-6 group-hover:bg-violet/20 transition-colors">
+                                            <feature.icon className="h-6 w-6 text-violet" />
                                         </div>
 
                                         {/* Category Badge */}
-                                        <div className="text-xs font-bold uppercase tracking-wider text-primary mb-3">
+                                        <div className="text-xs font-bold uppercase tracking-wider text-violet mb-3">
                                             {feature.category}
                                         </div>
 
                                         {/* Title */}
-                                        <h3 className="text-xl font-black mb-3 group-hover:text-primary transition-colors">
+                                        <h3 className="text-xl font-black mb-3 group-hover:text-violet transition-colors">
                                             {feature.title}
                                         </h3>
 
                                         {/* Description */}
-                                        <p className="text-muted-foreground mb-6 leading-relaxed">
+                                        <p className="text-ink-soft mb-6 leading-relaxed">
                                             {feature.description}
                                         </p>
 
@@ -332,7 +332,7 @@ export default function FeaturesPage() {
                                 <h2 className="text-4xl md:text-5xl font-black mb-4">
                                     Publish Everywhere, Instantly
                                 </h2>
-                                <p className="text-xl text-muted-foreground">
+                                <p className="text-xl text-ink-soft">
                                     Native integrations with all major blogging platforms
                                 </p>
                             </div>
@@ -350,7 +350,7 @@ export default function FeaturesPage() {
                                 ].map((platform) => (
                                     <div
                                         key={platform.name}
-                                        className="bg-white/3 backdrop-blur-xl border border-white/6 rounded-2xl p-8 flex flex-col items-center justify-center hover:border-primary/30 transition-all group"
+                                        className="bg-white/2 backdrop-blur-xl border border-white/6 rounded-2xl p-8 flex flex-col items-center justify-center hover:border-violet/30 transition-all group"
                                     >
                                         <div className={`h-16 w-16 rounded-2xl ${platform.color} flex items-center justify-center mb-4 group-hover:scale-110 transition-transform`}>
                                             <span className="text-white font-black text-2xl">
@@ -365,29 +365,29 @@ export default function FeaturesPage() {
                     </section>
 
                     {/* CTA Section */}
-                    <section className="py-24 bg-linear-to-br from-primary/5 to-teal/5">
+                    <section className="py-24 bg-linear-to-br from-violet/5 to-teal/5">
                         <div className="max-w-4xl mx-auto px-6 text-center">
                             <h2 className="text-4xl md:text-5xl font-black mb-6">
                                 Ready to Experience All Features?
                             </h2>
-                            <p className="text-xl text-muted-foreground mb-8">
+                            <p className="text-xl text-ink-soft mb-8">
                                 Start your 7-day free trial and explore every feature risk-free.
                             </p>
                             <div className="flex flex-col sm:flex-row gap-4 justify-center">
                                 <Link
                                     href="/dashboard"
-                                    className="inline-flex items-center justify-center h-14 px-8 font-bold rounded-xl bg-primary text-white hover:bg-primary/90 transition-colors"
+                                    className="inline-flex items-center justify-center h-14 px-8 font-bold rounded-xl bg-violet text-white hover:bg-violet/90 transition-colors"
                                 >
                                     Start Free Trial →
                                 </Link>
                                 <Link
                                     href="/pricing"
-                                    className="inline-flex items-center justify-center h-14 px-8 font-bold rounded-xl border-2 border-border hover:border-primary transition-colors"
+                                    className="inline-flex items-center justify-center h-14 px-8 font-bold rounded-xl border-2 border-white/6 hover:border-violet transition-colors"
                                 >
                                     View Pricing
                                 </Link>
                             </div>
-                            <p className="text-sm text-muted-foreground mt-4">
+                            <p className="text-sm text-ink-soft mt-4">
                                 No credit card required • Full access to all features • Cancel anytime
                             </p>
                         </div>

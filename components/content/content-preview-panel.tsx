@@ -56,7 +56,7 @@ export function ContentPreviewPanel({ onStatusChange }: ContentPreviewPanelProps
                         animate={{ x: 0 }}
                         exit={{ x: '100%' }}
                         transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-                        className="fixed right-0 top-0 bottom-0 w-full max-w-lg bg-background border-l shadow-2xl z-50 flex flex-col"
+                        className="fixed right-0 top-0 bottom-0 w-full max-w-lg bg-bg border-l shadow-2xl z-50 flex flex-col"
                     >
                         {/* Header */}
                         <div className="flex items-center justify-between px-6 py-4 border-b">
@@ -129,7 +129,7 @@ export function ContentPreviewPanel({ onStatusChange }: ContentPreviewPanelProps
                                 {/* Tags */}
                                 {item.tags && item.tags.length > 0 && (
                                     <div className="space-y-2">
-                                        <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                                        <div className="flex items-center gap-2 text-sm text-ink-muted">
                                             <Tag className="w-4 h-4" />
                                             <span>Tags</span>
                                         </div>
@@ -137,7 +137,7 @@ export function ContentPreviewPanel({ onStatusChange }: ContentPreviewPanelProps
                                             {item.tags.map(tag => (
                                                 <span
                                                     key={tag}
-                                                    className="px-2.5 py-1 text-sm bg-muted rounded-full"
+                                                    className="px-2.5 py-1 text-sm bg-surface rounded-full"
                                                 >
                                                     {tag}
                                                 </span>
@@ -151,7 +151,7 @@ export function ContentPreviewPanel({ onStatusChange }: ContentPreviewPanelProps
                                 {/* Excerpt */}
                                 {item.excerpt && (
                                     <div className="space-y-2">
-                                        <h3 className="text-sm font-medium text-muted-foreground">Excerpt</h3>
+                                        <h3 className="text-sm font-medium text-ink-muted">Excerpt</h3>
                                         <p className="text-sm leading-relaxed">{item.excerpt}</p>
                                     </div>
                                 )}
@@ -159,9 +159,9 @@ export function ContentPreviewPanel({ onStatusChange }: ContentPreviewPanelProps
                                 {/* Content Preview */}
                                 {item.content && typeof item.content === 'string' && (
                                     <div className="space-y-2">
-                                        <h3 className="text-sm font-medium text-muted-foreground">Content Preview</h3>
+                                        <h3 className="text-sm font-medium text-ink-muted">Content Preview</h3>
                                         <div
-                                            className="prose prose-sm dark:prose-invert max-w-none text-muted-foreground"
+                                            className="prose prose-sm dark:prose-invert max-w-none text-ink-muted"
                                             dangerouslySetInnerHTML={{
                                                 __html: item.content.substring(0, 500) + '...'
                                             }}
@@ -173,7 +173,7 @@ export function ContentPreviewPanel({ onStatusChange }: ContentPreviewPanelProps
 
                         {/* Footer Actions */}
                         <div className="border-t p-4 flex items-center justify-between">
-                            <span className="text-xs text-muted-foreground">
+                            <span className="text-xs text-ink-muted">
                                 Created {format(new Date(item.createdAt), 'MMM d, yyyy')}
                             </span>
                             {item.status === 'published' && item.slug && (
@@ -205,7 +205,7 @@ function MetadataItem({
 }) {
     return (
         <div className="space-y-1">
-            <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
+            <div className="flex items-center gap-1.5 text-xs text-ink-muted">
                 <Icon className="w-3.5 h-3.5" />
                 {label}
             </div>

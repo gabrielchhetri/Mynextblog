@@ -64,15 +64,15 @@ const SortableHeader = ({
     return (
         <TableHead className={cn("cursor-pointer select-none group", className)}>
             <button
-                className="flex items-center gap-1 hover:text-foreground transition-colors"
+                className="flex items-center gap-1 hover:text-ink transition-colors"
                 onClick={() => onSort(field)}
             >
                 {children}
                 {isActive ? (
                     sortConfig.direction === 'asc' ? (
-                        <ArrowUp className="w-3.5 h-3.5 text-primary" />
+                        <ArrowUp className="w-3.5 h-3.5 text-violet" />
                     ) : (
-                        <ArrowDown className="w-3.5 h-3.5 text-primary" />
+                        <ArrowDown className="w-3.5 h-3.5 text-violet" />
                     )
                 ) : (
                     <ArrowUpDown className="w-3.5 h-3.5 opacity-0 group-hover:opacity-50 transition-opacity" />
@@ -116,10 +116,10 @@ export function ContentTable({ items, onDelete, onStatusChange, onMoveToWorkspac
     }
 
     return (
-        <div className="rounded-lg border border-white/6 bg-white/3 backdrop-blur-xl overflow-hidden">
+        <div className="rounded-lg border border-white/6 bg-white/2 overflow-hidden">
             <Table>
                 <TableHeader>
-                    <TableRow className="bg-white/4 hover:bg-white/4">
+                    <TableRow className="bg-white/2 hover:bg-white/2">
                         <TableHead className="w-12">
                             <input
                                 type="checkbox"
@@ -128,7 +128,7 @@ export function ContentTable({ items, onDelete, onStatusChange, onMoveToWorkspac
                                     if (el) el.indeterminate = someSelected
                                 }}
                                 onChange={handleSelectAll}
-                                className="rounded border-muted-foreground/30 cursor-pointer"
+                                className="rounded border-ink-muted/30 cursor-pointer"
                             />
                         </TableHead>
                         <SortableHeader field="title" className="min-w-62.5" sortConfig={sortConfig} onSort={toggleSort}>
@@ -162,8 +162,8 @@ export function ContentTable({ items, onDelete, onStatusChange, onMoveToWorkspac
                                 transition={{ delay: index * 0.02 }}
                                 className={cn(
                                     "group cursor-pointer border-b transition-colors",
-                                    "hover:bg-white/6",
-                                    isSelected && "bg-primary/5"
+                                    "hover:bg-white/4",
+                                    isSelected && "bg-violet/5"
                                 )}
                                 onClick={() => handleRowClick(item)}
                             >
@@ -172,12 +172,12 @@ export function ContentTable({ items, onDelete, onStatusChange, onMoveToWorkspac
                                         type="checkbox"
                                         checked={isSelected}
                                         onChange={() => toggleSelection(item.id)}
-                                        className="rounded border-muted-foreground/30 cursor-pointer"
+                                        className="rounded border-ink-muted/30 cursor-pointer"
                                     />
                                 </TableCell>
                                 <TableCell>
                                     <div className="flex flex-col gap-0.5">
-                                        <span className="font-medium line-clamp-1 group-hover:text-primary transition-colors">
+                                        <span className="font-medium line-clamp-1 group-hover:text-violet transition-colors">
                                             {item.title || "Untitled Draft"}
                                         </span>
                                         {item.tags && item.tags.length > 0 && (
@@ -185,13 +185,13 @@ export function ContentTable({ items, onDelete, onStatusChange, onMoveToWorkspac
                                                 {item.tags.slice(0, 2).map((tag) => (
                                                     <span
                                                         key={tag}
-                                                        className="text-xs text-muted-foreground bg-muted px-1.5 py-0.5 rounded"
+                                                        className="text-xs text-ink-muted bg-surface px-1.5 py-0.5 rounded"
                                                     >
                                                         {tag}
                                                     </span>
                                                 ))}
                                                 {item.tags.length > 2 && (
-                                                    <span className="text-xs text-muted-foreground">
+                                                    <span className="text-xs text-ink-muted">
                                                         +{item.tags.length - 2}
                                                     </span>
                                                 )}
@@ -210,17 +210,17 @@ export function ContentTable({ items, onDelete, onStatusChange, onMoveToWorkspac
                                     <SeoScoreCell score={item.seoScore} />
                                 </TableCell>
                                 <TableCell>
-                                    <span className="text-sm text-muted-foreground line-clamp-1">
+                                    <span className="text-sm text-ink-muted line-clamp-1">
                                         {item.targetKeyword || "-"}
                                     </span>
                                 </TableCell>
                                 <TableCell>
-                                    <span className="text-sm text-muted-foreground">
+                                    <span className="text-sm text-ink-muted">
                                         {formatDistanceToNow(new Date(item.updatedAt), { addSuffix: true })}
                                     </span>
                                 </TableCell>
                                 <TableCell>
-                                    <span className="text-sm text-muted-foreground tabular-nums">
+                                    <span className="text-sm text-ink-muted tabular-nums">
                                         {item.wordCount.toLocaleString()}
                                     </span>
                                 </TableCell>
@@ -294,7 +294,7 @@ export function ContentTable({ items, onDelete, onStatusChange, onMoveToWorkspac
                                             )}
                                             <DropdownMenuSeparator />
                                             <DropdownMenuItem
-                                                className="text-red-600 focus:text-red-600"
+                                                className="text-rose focus:text-rose"
                                                 onClick={() => onDelete?.(item.id)}
                                             >
                                                 <Trash2 className="w-4 h-4 mr-2" />

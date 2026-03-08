@@ -31,8 +31,8 @@ export function RecentDrafts({ drafts, isLoading, onDelete }: RecentDraftsProps)
     }))
 
     return (
-        <Card className="border-white/[0.06] bg-white/[0.03] backdrop-blur-xl overflow-hidden">
-            <div className="p-4 border-b border-white/[0.06] flex items-center justify-between">
+        <Card className="border-white/6 bg-white/3 backdrop-blur-xl overflow-hidden">
+            <div className="p-4 border-b border-white/6 flex items-center justify-between">
                 <h3 className="text-sm font-display font-bold text-ink">Recent Posts</h3>
                 <Button variant="outline" size="sm" className="h-8 text-[11px] font-bold" onClick={() => router.push('/dashboard/content')}>
                     View All
@@ -42,7 +42,7 @@ export function RecentDrafts({ drafts, isLoading, onDelete }: RecentDraftsProps)
                 <div className="overflow-x-auto">
                     <table className="w-full text-left border-collapse">
                         <thead>
-                            <tr className="border-b border-white/[0.04] bg-white/[0.02]">
+                            <tr className="border-b border-white/4 bg-white/2">
                                 <th className="px-5 py-3 text-[10px] font-mono font-medium uppercase tracking-wider text-white/35">Title</th>
                                 <th className="px-5 py-3 text-[10px] font-mono font-medium uppercase tracking-wider text-white/35">Status</th>
                                 <th className="px-5 py-3 text-[10px] font-mono font-medium uppercase tracking-wider text-white/35 text-center">Credits</th>
@@ -65,7 +65,7 @@ export function RecentDrafts({ drafts, isLoading, onDelete }: RecentDraftsProps)
                                                 <div className="h-16 w-16 rounded-2xl bg-bg border-2 border-dashed border-border flex items-center justify-center">
                                                     <FileText className="h-7 w-7 text-ink-faint" />
                                                 </div>
-                                                <div className="absolute -top-1 -right-1 h-6 w-6 rounded-full bg-primary flex items-center justify-center shadow-lg shadow-primary/30">
+                                                <div className="absolute -top-1 -right-1 h-6 w-6 rounded-full bg-violet flex items-center justify-center shadow-lg shadow-violet/30">
                                                     <span className="text-white text-xs font-black">+</span>
                                                 </div>
                                             </div>
@@ -77,7 +77,7 @@ export function RecentDrafts({ drafts, isLoading, onDelete }: RecentDraftsProps)
                                             </div>
                                             <Button
                                                 size="sm"
-                                                className="h-9 px-5 text-xs font-bold shadow-lg shadow-primary/20 gap-2 bg-primary hover:bg-primary/90"
+                                                className="h-9 px-5 text-xs font-bold shadow-lg shadow-violet/20 gap-2 bg-violet hover:bg-violet/90"
                                                 onClick={() => router.push('/dashboard/new')}
                                             >
                                                 <FileText className="h-3.5 w-3.5" />
@@ -99,7 +99,7 @@ export function RecentDrafts({ drafts, isLoading, onDelete }: RecentDraftsProps)
                                     <td className="px-5 py-4">
                                         <div className="flex items-center gap-3">
                                             <div className="h-8 w-8 rounded bg-surface-2 flex items-center justify-center shrink-0 group-hover:bg-surface-3 transition-colors">
-                                                <FileText className="h-4 w-4 text-ink-muted group-hover:text-primary transition-colors" />
+                                                <FileText className="h-4 w-4 text-ink-muted group-hover:text-violet transition-colors" />
                                             </div>
                                             <span className="text-xs font-bold text-ink truncate max-w-50">{draft.title || "Untitled draft"}</span>
                                         </div>

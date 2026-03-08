@@ -155,7 +155,7 @@ export function Step2Research() {
         <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in duration-500">
             {/* Header Status */}
             <div className="text-center space-y-4">
-                <Badge variant="outline" className="px-4 py-1.5 text-sm border-primary/20 bg-primary/10 text-primary">
+                <Badge variant="outline" className="px-4 py-1.5 text-sm border-violet/20 bg-violet/10 text-violet">
                     <Sparkles className="w-3.5 h-3.5 mr-2" />
                     MyNextBlog Engine Active
                 </Badge>
@@ -175,7 +175,7 @@ export function Step2Research() {
                                 {stage === 4 && "Illustrating..."}
                                 {stage >= 5 && "Finishing up..."}
                             </h1>
-                            <p className="text-muted-foreground font-medium max-w-lg mx-auto">
+                            <p className="text-ink-muted font-medium max-w-lg mx-auto">
                                 {stage <= 1 && "Gemini is researching your topic and fetching real-time sources..."}
                                 {stage === 2 && "Building a comprehensive outline and SEO strategy..."}
                                 {stage === 3 && "Claude is writing your post with a human-like tone and structure..."}
@@ -191,7 +191,7 @@ export function Step2Research() {
             <div className="grid grid-cols-5 gap-2 relative">
                 {/* Connecting Line */}
                 <div className="absolute top-4 left-0 w-full h-0.5 bg-white/6 -z-10" />
-                <div className="absolute top-4 left-0 h-0.5 bg-primary transition-all duration-1000 -z-10" style={{ width: `${((stage - 1) / 4) * 100}%` }} />
+                <div className="absolute top-4 left-0 h-0.5 bg-violet transition-all duration-1000 -z-10" style={{ width: `${((stage - 1) / 4) * 100}%` }} />
 
                 {[
                     { id: 1, label: "Research", icon: Search },
@@ -201,13 +201,13 @@ export function Step2Research() {
                     { id: 5, label: "SEO", icon: ShieldCheck }
                 ].map((s) => (
                     <div key={s.id} className="flex flex-col items-center gap-2">
-                        <div className={`w-8 h-8 rounded-full flex items-center justify-center border-2 transition-all duration-500 bg-background
-                            ${stage >= s.id ? 'border-primary text-primary shadow-sm shadow-primary/20' : 'border-muted text-muted-foreground'}
-                            ${stage === s.id ? 'scale-110 ring-4 ring-primary/10' : ''}
+                        <div className={`w-8 h-8 rounded-full flex items-center justify-center border-2 transition-all duration-500 bg-bg
+                            ${stage >= s.id ? 'border-violet text-violet shadow-sm shadow-violet/20' : 'border-white/6 text-ink-muted'}
+                            ${stage === s.id ? 'scale-110 ring-4 ring-violet/10' : ''}
                         `}>
                             <s.icon className="w-4 h-4" />
                         </div>
-                        <span className={`text-[10px] font-black uppercase tracking-widest transition-colors ${stage >= s.id ? 'text-primary' : 'text-muted-foreground/40'}`}>
+                        <span className={`text-[10px] font-black uppercase tracking-widest transition-colors ${stage >= s.id ? 'text-violet' : 'text-ink-muted/40'}`}>
                             {s.label}
                         </span>
                     </div>
@@ -215,11 +215,11 @@ export function Step2Research() {
             </div>
 
             {/* Main Progress Card */}
-            <Card className="p-0 border-primary/10 shadow-lg relative overflow-hidden bg-background">
+            <Card className="p-0 border-violet/10 shadow-lg relative overflow-hidden bg-bg">
                 <div className="grid md:grid-cols-5 h-125">
                     {/* Left: Log Stream */}
-                    <div className="md:col-span-2 p-6 border-r border-white/6 bg-white/3 flex flex-col">
-                        <div className="flex items-center gap-2 font-medium text-primary mb-4">
+                    <div className="md:col-span-2 p-6 border-r border-white/6 bg-white/2 flex flex-col">
+                        <div className="flex items-center gap-2 font-medium text-violet mb-4">
                             <Sparkles className="w-4 h-4" /> Agent Activity
                         </div>
                         <div className="flex-1 overflow-y-auto space-y-3 font-mono text-xs pr-2 custom-scrollbar">
@@ -229,17 +229,17 @@ export function Step2Research() {
                                         key={i}
                                         initial={{ opacity: 0, x: -10 }}
                                         animate={{ opacity: 1, x: 0 }}
-                                        className="flex items-start gap-2 text-muted-foreground"
+                                        className="flex items-start gap-2 text-ink-muted"
                                     >
-                                        <span className="text-primary/40 shrink-0">{new Date().toLocaleTimeString([], { hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' })}</span>
-                                        <span className={log.includes("Error") ? "text-red-500" : "text-foreground"}>{log}</span>
+                                        <span className="text-violet/40 shrink-0">{new Date().toLocaleTimeString([], { hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' })}</span>
+                                        <span className={log.includes("Error") ? "text-rose" : "text-ink"}>{log}</span>
                                     </motion.div>
                                 ))}
                             </AnimatePresence>
                             <div ref={(el) => el?.scrollIntoView({ behavior: 'smooth' })} />
                         </div>
                         <div className="mt-4 pt-4 border-t space-y-2">
-                            <div className="flex justify-between text-xs font-medium text-muted-foreground">
+                            <div className="flex justify-between text-xs font-medium text-ink-muted">
                                 <span>Total Progress</span>
                                 <span>{progress}%</span>
                             </div>
@@ -253,7 +253,7 @@ export function Step2Research() {
 
                         <div className="relative z-10 flex-1 flex flex-col">
                             <div className="flex items-center justify-between mb-6">
-                                <Badge variant="outline" className="bg-background">
+                                <Badge variant="outline" className="bg-bg">
                                     {stage === 3 ? "Live Drafting..." : "Preview"}
                                 </Badge>
                                 {stage >= 4 && (
@@ -264,13 +264,13 @@ export function Step2Research() {
                             </div>
 
                             {/* Content Window */}
-                            <div className="flex-1 bg-background rounded-xl border shadow-sm p-8 text-sm leading-relaxed overflow-hidden relative">
+                            <div className="flex-1 bg-bg rounded-xl border shadow-sm p-8 text-sm leading-relaxed overflow-hidden relative">
                                 {stage < 3 ? (
-                                    <div className="h-full flex flex-col items-center justify-center text-muted-foreground gap-4">
-                                        <div className="w-12 h-12 rounded-full bg-primary/5 flex items-center justify-center animate-pulse">
-                                            <Search className="w-6 h-6 text-primary" />
+                                    <div className="h-full flex flex-col items-center justify-center text-ink-muted gap-4">
+                                        <div className="w-12 h-12 rounded-full bg-violet/5 flex items-center justify-center animate-pulse">
+                                            <Search className="w-6 h-6 text-violet" />
                                         </div>
-                                        <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground/60">Gathering intelligence on &quot;{topic}&quot;...</p>
+                                        <p className="text-xs font-bold uppercase tracking-widest text-ink-muted/60">Gathering intelligence on &quot;{topic}&quot;...</p>
                                     </div>
                                 ) : (
                                     <div className="prose prose-sm max-w-none dark:prose-invert">
@@ -282,9 +282,9 @@ export function Step2Research() {
                                                     understanding the core dynamics is crucial. This article explores the key factors driving change...
                                                 </p>
                                                 <div className="space-y-2 opacity-50">
-                                                    <div className="h-4 bg-muted rounded w-full animate-pulse" />
-                                                    <div className="h-4 bg-muted rounded w-5/6 animate-pulse delay-75" />
-                                                    <div className="h-4 bg-muted rounded w-4/6 animate-pulse delay-150" />
+                                                    <div className="h-4 bg-surface rounded w-full animate-pulse" />
+                                                    <div className="h-4 bg-surface rounded w-5/6 animate-pulse delay-75" />
+                                                    <div className="h-4 bg-surface rounded w-4/6 animate-pulse delay-150" />
                                                 </div>
                                             </div>
                                         ) : (
@@ -300,8 +300,8 @@ export function Step2Research() {
                                                     that are reshaping the industry standard.
                                                 </p>
                                                 {/* Simulated image placement */}
-                                                <div className="my-4 h-32 bg-muted rounded-lg flex items-center justify-center border border-dashed">
-                                                    <ImageIcon className="w-6 h-6 text-muted-foreground" />
+                                                <div className="my-4 h-32 bg-surface rounded-lg flex items-center justify-center border border-dashed">
+                                                    <ImageIcon className="w-6 h-6 text-ink-muted" />
                                                 </div>
                                             </div>
                                         )}

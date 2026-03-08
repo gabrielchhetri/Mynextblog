@@ -35,7 +35,7 @@ export default function TermsPage() {
     }
 
     return (
-        <div className="min-h-screen bg-background text-foreground font-sans selection:bg-primary/20">
+        <div className="min-h-screen bg-bg text-ink font-sans selection:bg-violet/20">
             <Navbar />
 
             <section className="pt-32 pb-20 container mx-auto px-6 max-w-7xl">
@@ -44,23 +44,23 @@ export default function TermsPage() {
                     {/* Sidebar TOC */}
                     <aside className="hidden md:block w-64 shrink-0 relative">
                         <div className="sticky top-32">
-                            <h4 className="font-bold mb-4 text-sm uppercase tracking-wider text-muted-foreground">Contents</h4>
-                            <nav className="space-y-1 border-l border-muted/50 pl-4 max-h-[60vh] overflow-y-auto">
+                            <h4 className="font-bold mb-4 text-sm uppercase tracking-wider text-ink-soft">Contents</h4>
+                            <nav className="space-y-1 border-l border-surface/50 pl-4 max-h-[60vh] overflow-y-auto">
                                 {sections.map((section) => (
                                     <button
                                         key={section.id}
                                         onClick={() => scrollToSection(section.id)}
-                                        className="block text-sm text-muted-foreground hover:text-primary transition-colors text-left py-1"
+                                        className="block text-sm text-ink-soft hover:text-violet transition-colors text-left py-1"
                                     >
                                         {section.title}
                                     </button>
                                 ))}
                             </nav>
-                            <div className="mt-8 pt-8 border-t border-muted/50 space-y-3">
-                                <Link href="/privacy" className="text-sm font-medium text-foreground hover:text-primary transition-colors flex items-center gap-2">
+                            <div className="mt-8 pt-8 border-t border-surface/50 space-y-3">
+                                <Link href="/privacy" className="text-sm font-medium text-ink hover:text-violet transition-colors flex items-center gap-2">
                                     <FileText className="h-4 w-4" /> Privacy Policy
                                 </Link>
-                                <Link href="/cookies" className="text-sm font-medium text-foreground hover:text-primary transition-colors flex items-center gap-2">
+                                <Link href="/cookies" className="text-sm font-medium text-ink hover:text-violet transition-colors flex items-center gap-2">
                                     <FileText className="h-4 w-4" /> Cookie Policy
                                 </Link>
                             </div>
@@ -70,21 +70,21 @@ export default function TermsPage() {
                     {/* Content */}
                     <div className="flex-1 max-w-3xl">
                         <div className="mb-12">
-                            <Badge variant="outline" className="mb-4 border-primary/20 bg-primary/5 text-primary">
+                            <Badge variant="outline" className="mb-4 border-violet/20 bg-violet/5 text-violet">
                                 Legal
                             </Badge>
                             <h1 className="text-4xl md:text-5xl font-black tracking-tight mb-6">Terms of Service</h1>
-                            <div className="flex flex-wrap gap-4 text-sm text-muted-foreground">
-                                <span>Last Updated: <strong className="text-foreground">{lastUpdated}</strong></span>
+                            <div className="flex flex-wrap gap-4 text-sm text-ink-soft">
+                                <span>Last Updated: <strong className="text-ink">{lastUpdated}</strong></span>
                                 <span>•</span>
-                                <span>Effective: <strong className="text-foreground">{effectiveDate}</strong></span>
+                                <span>Effective: <strong className="text-ink">{effectiveDate}</strong></span>
                             </div>
                         </div>
 
                         {/* Key Terms Summary Box */}
-                        <div className="bg-primary/5 border border-primary/20 rounded-2xl p-6 mb-12">
+                        <div className="bg-violet/5 border border-violet/20 rounded-2xl p-6 mb-12">
                             <h3 className="font-bold text-lg mb-3 flex items-center gap-2">
-                                <Scale className="h-5 w-5 text-primary" />
+                                <Scale className="h-5 w-5 text-violet" />
                                 Terms at a Glance
                             </h3>
                             <ul className="space-y-2 text-sm">
@@ -95,7 +95,7 @@ export default function TermsPage() {
                             </ul>
                         </div>
 
-                        <div className="prose prose-lg dark:prose-invert max-w-none prose-headings:scroll-mt-32 prose-a:text-primary space-y-8">
+                        <div className="prose prose-lg dark:prose-invert max-w-none prose-headings:scroll-mt-32 prose-a:text-violet space-y-8">
 
                             {/* 1. Acceptance of Terms */}
                             <section>
@@ -123,7 +123,7 @@ export default function TermsPage() {
                             {/* 4. Lifetime Deals & One-Time Payments */}
                             <section>
                                 <h2 id="billing" className="flex items-center gap-3">
-                                    <CreditCard className="h-6 w-6 text-primary" />
+                                    <CreditCard className="h-6 w-6 text-violet" />
                                     4. Lifetime Deals & One-Time Payments
                                 </h2>
 
@@ -166,7 +166,7 @@ export default function TermsPage() {
 
                                 <div className="bg-white/4 border border-white/6 rounded-xl p-6 not-prose my-6">
                                     <h4 className="font-bold mb-2">No Recurring Fees</h4>
-                                    <p className="text-sm text-muted-foreground mb-0">
+                                    <p className="text-sm text-ink-soft mb-0">
                                         MyNextBlog is a one-time payment platform. We will never charge you a recurring monthly subscription fee for the base Lifetime Deal access.
                                     </p>
                                 </div>
@@ -191,7 +191,7 @@ export default function TermsPage() {
                             {/* 6. Intellectual Property */}
                             <section>
                                 <h2 id="ip" className="flex items-center gap-3">
-                                    <Shield className="h-6 w-6 text-primary" />
+                                    <Shield className="h-6 w-6 text-violet" />
                                     6. Intellectual Property
                                 </h2>
 
@@ -219,7 +219,7 @@ export default function TermsPage() {
                             {/* 7. AI-Generated Content */}
                             <section>
                                 <h2 id="ai-content" className="flex items-center gap-3">
-                                    <Bot className="h-6 w-6 text-primary" />
+                                    <Bot className="h-6 w-6 text-violet" />
                                     7. AI-Generated Content
                                     <Badge className="bg-amber-500/10 text-amber-600 dark:text-amber-400 border-0">Important</Badge>
                                 </h2>
@@ -343,7 +343,7 @@ export default function TermsPage() {
                             {/* 12. Dispute Resolution */}
                             <section>
                                 <h2 id="disputes" className="flex items-center gap-3">
-                                    <Gavel className="h-6 w-6 text-primary" />
+                                    <Gavel className="h-6 w-6 text-violet" />
                                     12. Dispute Resolution
                                 </h2>
 

@@ -70,7 +70,7 @@ export function ImageDialog({ open, onOpenChange }: ImageDialogProps) {
                     </div>
 
                     {imageUrl && (
-                        <div className="relative aspect-video rounded-lg overflow-hidden border bg-muted/50">
+                        <div className="relative aspect-video rounded-lg overflow-hidden border bg-surface/50">
                             {/* eslint-disable-next-line @next/next/no-img-element */}
                             <img src={imageUrl} alt={prompt} className="object-cover w-full h-full" />
                         </div>

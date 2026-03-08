@@ -188,12 +188,12 @@ export default function ConnectionsClient() {
             <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between py-2">
                 <div>
                     <div className="flex items-center gap-3">
-                        <h1 className="text-4xl font-bold tracking-tight">Connections</h1>
-                        <Badge variant="secondary" className="bg-primary/10 text-primary border-primary/20 text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-lg">
+                        <h1 className="text-4xl font-bold tracking-tight font-display">Connections</h1>
+                        <Badge variant="secondary" className="bg-violet/10 text-violet border-violet/20 text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-lg">
                             {connectedCount} Active
                         </Badge>
                     </div>
-                    <p className="text-muted-foreground mt-1 font-medium">
+                    <p className="text-ink-muted mt-1 font-medium">
                         Connect your publishing platforms and analytics tools.
                     </p>
                 </div>
@@ -209,8 +209,8 @@ export default function ConnectionsClient() {
                     { label: "Available", value: platforms.length, color: "text-amber-500", bg: "bg-amber-500/10", glow: "shadow-amber-500/20" },
                 ].map((stat, i) => (
                     <div key={i} className="group relative">
-                        <div className="p-6 rounded-2xl border border-white/6 bg-white/3 backdrop-blur-xl hover:shadow-2xl hover:shadow-foreground/3 transition-all duration-500 relative overflow-hidden">
-                            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground relative z-10">{stat.label}</p>
+                        <div className="p-6 rounded-2xl border border-white/6 bg-white/2 hover:shadow-2xl hover:shadow-foreground/3 transition-all duration-500 relative overflow-hidden">
+                            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-ink-muted relative z-10">{stat.label}</p>
                             <p className={cn("text-3xl font-bold tracking-tight mt-1 relative z-10", stat.color)}>{stat.value}</p>
 
                             <div className={cn(
@@ -224,7 +224,7 @@ export default function ConnectionsClient() {
 
             {/* Filters */}
             <div className="flex flex-col sm:flex-row gap-6 items-start sm:items-center justify-between">
-                <div className="flex items-center p-1 bg-muted rounded-xl border border-muted-foreground/5">
+                <div className="flex items-center p-1 bg-white/3 rounded-xl border border-white/6">
                     {[
                         { id: 'all', label: 'All', icon: Globe },
                         { id: 'cms', label: 'CMS', icon: Globe },
@@ -239,8 +239,8 @@ export default function ConnectionsClient() {
                             className={cn(
                                 "h-8 px-4 text-xs font-bold transition-all duration-200 gap-2",
                                 activeCategory === tab.id
-                                    ? 'bg-background shadow-sm text-foreground'
-                                    : 'text-muted-foreground hover:text-foreground'
+                                    ? 'bg-bg shadow-sm text-ink'
+                                    : 'text-ink-muted hover:text-ink'
                             )}
                         >
                             <tab.icon className="w-3.5 h-3.5" />
@@ -250,12 +250,12 @@ export default function ConnectionsClient() {
                 </div>
 
                 <div className="relative w-full sm:w-80">
-                    <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                    <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-muted" />
                     <Input
                         placeholder="Search connections..."
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
-                        className="pl-11 h-11 bg-muted border-muted-foreground/5 focus:bg-card transition-all rounded-xl shadow-inner-sm"
+                        className="pl-11 h-11 bg-white/3 border-white/6 focus:bg-surface transition-all rounded-xl shadow-inner-sm"
                         autoComplete="off"
                         autoCorrect="off"
                         spellCheck={false}
@@ -266,7 +266,7 @@ export default function ConnectionsClient() {
             {/* Platform Grid */}
             {isLoading ? (
                 <div className="flex items-center justify-center py-12">
-                    <Loader2 className="w-8 h-8 animate-spin text-muted-foreground" />
+                    <Loader2 className="w-8 h-8 animate-spin text-ink-muted" />
                 </div>
             ) : (
                 <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
@@ -303,9 +303,9 @@ export default function ConnectionsClient() {
             {/* Empty State */}
             {!isLoading && filteredPlatforms.length === 0 && (
                 <div className="text-center py-12">
-                    <Globe className="w-12 h-12 mx-auto text-muted-foreground/50 mb-4" />
+                    <Globe className="w-12 h-12 mx-auto text-ink-faint/50 mb-4" />
                     <h3 className="text-lg font-medium">No platforms found</h3>
-                    <p className="text-muted-foreground">
+                    <p className="text-ink-muted">
                         Try adjusting your search or category filter
                     </p>
                 </div>
@@ -349,7 +349,7 @@ export default function ConnectionsClient() {
                     </AlertDialogHeader>
                     <AlertDialogFooter>
                         <AlertDialogCancel>Cancel</AlertDialogCancel>
-                        <AlertDialogAction onClick={handleDisconnect} className="bg-red-600 hover:bg-red-700">
+                        <AlertDialogAction onClick={handleDisconnect} className="bg-rose hover:bg-rose/90">
                             Disconnect
                         </AlertDialogAction>
                     </AlertDialogFooter>

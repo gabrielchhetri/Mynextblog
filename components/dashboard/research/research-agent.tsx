@@ -48,18 +48,18 @@ export function ResearchAgent({ topic }: ResearchAgentProps) {
                 <motion.div
                     initial={{ scale: 0.8, opacity: 0 }}
                     animate={{ scale: 1, opacity: 1 }}
-                    className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 mb-4 relative"
+                    className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-violet/10 mb-4 relative"
                 >
-                    <div className="absolute inset-0 rounded-full border-4 border-primary/20 border-t-primary animate-spin" />
-                    <Sparkles className="w-8 h-8 text-primary" />
+                    <div className="absolute inset-0 rounded-full border-4 border-violet/20 border-t-violet animate-spin" />
+                    <Sparkles className="w-8 h-8 text-violet" />
                 </motion.div>
                 <h3 className="text-xl font-bold">Synapse is thinking...</h3>
-                <p className="text-muted-foreground mt-1">Researching: <span className="text-foreground font-medium">&quot;{topic}&quot;</span></p>
+                <p className="text-ink-muted mt-1">Researching: <span className="text-ink font-medium">&quot;{topic}&quot;</span></p>
             </div>
 
             <div className="space-y-4 relative">
                 {/* Connecting Line */}
-                <div className="absolute left-4.75 top-6 bottom-6 w-0.5 bg-muted -z-10" />
+                <div className="absolute left-4.75 top-6 bottom-6 w-0.5 bg-surface -z-10" />
 
                 {STEPS.map((step) => {
                     const isCompleted = currentStep > step.id
@@ -73,7 +73,7 @@ export function ResearchAgent({ topic }: ResearchAgentProps) {
                             animate={{ opacity: isCurrent || isCompleted ? 1 : 0.5, x: 0 }}
                             className={cn(
                                 "flex items-center gap-4 p-3 rounded-lg border bg-card transition-all duration-300",
-                                isCurrent && "border-primary/50 shadow-[0_0_15px_rgba(59,130,246,0.1)] scale-105",
+                                isCurrent && "border-violet/50 shadow-[0_0_15px_rgba(59,130,246,0.1)] scale-105",
                                 isCompleted && "border-green-500/20 bg-green-500/5",
                                 !isCurrent && !isCompleted && "opacity-40 grayscale"
                             )}
@@ -81,8 +81,8 @@ export function ResearchAgent({ topic }: ResearchAgentProps) {
                             <div className={cn(
                                 "w-10 h-10 rounded-full flex items-center justify-center shrink-0 border-2 transition-colors",
                                 isCompleted ? "bg-green-500 border-green-500 text-white" :
-                                    isCurrent ? "bg-background border-primary text-primary" :
-                                        "bg-muted border-transparent text-muted-foreground"
+                                    isCurrent ? "bg-bg border-violet text-violet" :
+                                        "bg-surface border-transparent text-ink-muted"
                             )}>
                                 {isCompleted ? (
                                     <CheckCircle2 className="w-5 h-5" />
@@ -97,8 +97,8 @@ export function ResearchAgent({ topic }: ResearchAgentProps) {
                                 <p className={cn(
                                     "font-medium text-sm",
                                     isCompleted ? "text-green-600 dark:text-green-400" :
-                                        isCurrent ? "text-primary" :
-                                            "text-muted-foreground"
+                                        isCurrent ? "text-violet" :
+                                            "text-ink-muted"
                                 )}>
                                     {step.label}
                                 </p>
@@ -108,7 +108,7 @@ export function ResearchAgent({ topic }: ResearchAgentProps) {
                                 <motion.div
                                     initial={{ scale: 0 }}
                                     animate={{ scale: 1 }}
-                                    className="w-2 h-2 rounded-full bg-primary animate-pulse"
+                                    className="w-2 h-2 rounded-full bg-violet animate-pulse"
                                 />
                             )}
                         </motion.div>

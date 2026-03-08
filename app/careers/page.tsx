@@ -125,7 +125,7 @@ export default function CareersPage() {
             role: "Your Role Here",
             quote: "This could be your testimonial. We're looking for people who ship, learn, and care about leaving the internet better than they found it.",
             initials: "?",
-            gradient: "from-primary to-violet-600"
+            gradient: "from-violet to-violet-600"
         }
     ]
 
@@ -169,13 +169,13 @@ export default function CareersPage() {
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jobPostingSchemas) }}
             />
 
-            <div className="min-h-screen bg-background text-foreground font-sans selection:bg-primary/20">
+            <div className="min-h-screen bg-bg text-ink font-sans selection:bg-violet/20">
                 <Navbar />
 
                 {/* Hero Section - Mission-first */}
                 <section className="pt-40 pb-20 relative overflow-hidden">
                     <div className="absolute inset-0 pointer-events-none -z-10">
-                        <div className="absolute top-0 left-1/4 w-125 h-125 bg-primary/10 rounded-full blur-[120px]" />
+                        <div className="absolute top-0 left-1/4 w-125 h-125 bg-violet/10 rounded-full blur-[120px]" />
                         <div className="absolute bottom-0 right-1/4 w-100 h-100 bg-purple-500/10 rounded-full blur-[100px]" />
                     </div>
 
@@ -189,20 +189,20 @@ export default function CareersPage() {
                                 Not Actively Hiring
                             </Badge>
                             <h1 className="text-5xl md:text-7xl font-black tracking-tight mb-8">
-                                Build the <span className="bg-linear-to-r from-primary to-purple-600 bg-clip-text text-transparent">Trust Layer</span> for the Global Web
+                                Build the <span className="bg-linear-to-r from-violet to-purple-600 bg-clip-text text-transparent">Trust Layer</span> for the Global Web
                             </h1>
-                            <p className="text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto mb-8 leading-relaxed">
+                            <p className="text-xl md:text-2xl text-ink-soft max-w-3xl mx-auto mb-8 leading-relaxed">
                                 We&apos;re a small team building AI that doesn&apos;t lie, now in 6 native languages. If you believe content should be verified, not hallucinated, helps us dominate global markets.
                             </p>
-                            <div className="flex flex-wrap justify-center gap-4 text-sm text-muted-foreground">
-                                <span className="flex items-center gap-2 bg-muted px-4 py-2 rounded-full">
-                                    <Globe className="h-4 w-4 text-primary" /> Remote-first
+                            <div className="flex flex-wrap justify-center gap-4 text-sm text-ink-soft">
+                                <span className="flex items-center gap-2 bg-white/4 px-4 py-2 rounded-full">
+                                    <Globe className="h-4 w-4 text-violet" /> Remote-first
                                 </span>
-                                <span className="flex items-center gap-2 bg-muted px-4 py-2 rounded-full">
-                                    <Users className="h-4 w-4 text-primary" /> 5 person team
+                                <span className="flex items-center gap-2 bg-white/4 px-4 py-2 rounded-full">
+                                    <Users className="h-4 w-4 text-violet" /> 5 person team
                                 </span>
-                                <span className="flex items-center gap-2 bg-muted px-4 py-2 rounded-full">
-                                    <Zap className="h-4 w-4 text-primary" /> Bootstrapped
+                                <span className="flex items-center gap-2 bg-white/4 px-4 py-2 rounded-full">
+                                    <Zap className="h-4 w-4 text-violet" /> Bootstrapped
                                 </span>
                             </div>
                         </motion.div>
@@ -219,8 +219,8 @@ export default function CareersPage() {
                             className="text-center mb-16"
                         >
                             <h2 className="text-4xl md:text-5xl font-black mb-6">Why MyNextBlog?</h2>
-                            <p className="text-xl text-muted-foreground leading-relaxed">
-                                We&apos;re not building another AI slop generator. We&apos;re building the <strong className="text-foreground">antidote</strong>.
+                            <p className="text-xl text-ink-soft leading-relaxed">
+                                We&apos;re not building another AI slop generator. We&apos;re building the <strong className="text-ink">antidote</strong>.
                             </p>
                         </motion.div>
 
@@ -229,12 +229,12 @@ export default function CareersPage() {
                                 initial={{ opacity: 0, x: -20 }}
                                 whileInView={{ opacity: 1, x: 0 }}
                                 viewport={{ once: true }}
-                                className="p-8 rounded-2xl bg-background border border-muted/50"
+                                className="p-8 rounded-2xl bg-bg border border-white/6"
                             >
                                 <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
                                     <span className="text-2xl">🚀</span> Ship code, not slides
                                 </h3>
-                                <p className="text-muted-foreground leading-relaxed">
+                                <p className="text-ink-soft leading-relaxed">
                                     We don&apos;t have managers of managers. No stakeholder alignment meetings.
                                     You&apos;ll push to production in your first week.
                                 </p>
@@ -244,12 +244,12 @@ export default function CareersPage() {
                                 initial={{ opacity: 0, x: 20 }}
                                 whileInView={{ opacity: 1, x: 0 }}
                                 viewport={{ once: true }}
-                                className="p-8 rounded-2xl bg-background border border-muted/50"
+                                className="p-8 rounded-2xl bg-bg border border-white/6"
                             >
                                 <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
                                     <span className="text-2xl">⏰</span> 40-hour weeks. Really.
                                 </h3>
-                                <p className="text-muted-foreground leading-relaxed">
+                                <p className="text-ink-soft leading-relaxed">
                                     Great work happens in focused sprints, not burnout marathons.
                                     We&apos;re building for the long term.
                                 </p>
@@ -260,12 +260,12 @@ export default function CareersPage() {
                                 whileInView={{ opacity: 1, x: 0 }}
                                 viewport={{ once: true }}
                                 transition={{ delay: 0.1 }}
-                                className="p-8 rounded-2xl bg-background border border-muted/50"
+                                className="p-8 rounded-2xl bg-bg border border-white/6"
                             >
                                 <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
                                     <span className="text-2xl">🎯</span> Solve hard problems
                                 </h3>
-                                <p className="text-muted-foreground leading-relaxed">
+                                <p className="text-ink-soft leading-relaxed">
                                     How do you verify an AI&apos;s claims? How do you build trust at scale?
                                     These are the problems we wake up to solve.
                                 </p>
@@ -276,12 +276,12 @@ export default function CareersPage() {
                                 whileInView={{ opacity: 1, x: 0 }}
                                 viewport={{ once: true }}
                                 transition={{ delay: 0.1 }}
-                                className="p-8 rounded-2xl bg-background border border-muted/50"
+                                className="p-8 rounded-2xl bg-bg border border-white/6"
                             >
                                 <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
                                     <span className="text-2xl">💰</span> Bootstrapped & profitable
                                 </h3>
-                                <p className="text-muted-foreground leading-relaxed">
+                                <p className="text-ink-soft leading-relaxed">
                                     No VC runway clock. No growth-at-all-costs pressure.
                                     We answer to customers, not investors.
                                 </p>
@@ -317,7 +317,7 @@ export default function CareersPage() {
                                         {value.icon}
                                     </div>
                                     <h3 className="font-bold mb-2">{value.title}</h3>
-                                    <p className="text-sm text-muted-foreground">{value.desc}</p>
+                                    <p className="text-sm text-ink-soft">{value.desc}</p>
                                 </motion.div>
                             ))}
                         </div>
@@ -335,7 +335,7 @@ export default function CareersPage() {
                         >
                             <Badge variant="outline" className="mb-4">Benefits</Badge>
                             <h2 className="text-4xl md:text-5xl font-black mb-4">Perks That Matter</h2>
-                            <p className="text-xl text-muted-foreground">No ping-pong tables. Just things that actually improve your life.</p>
+                            <p className="text-xl text-ink-soft">No ping-pong tables. Just things that actually improve your life.</p>
                         </motion.div>
 
                         <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
@@ -346,14 +346,14 @@ export default function CareersPage() {
                                     whileInView={{ opacity: 1, y: 0 }}
                                     viewport={{ once: true }}
                                     transition={{ delay: i * 0.05 }}
-                                    className="flex items-start gap-4 p-6 rounded-2xl bg-background border border-muted/50"
+                                    className="flex items-start gap-4 p-6 rounded-2xl bg-bg border border-white/6"
                                 >
-                                    <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary shrink-0">
+                                    <div className="h-10 w-10 rounded-lg bg-violet/10 flex items-center justify-center text-violet shrink-0">
                                         {benefit.icon}
                                     </div>
                                     <div>
                                         <h3 className="font-bold mb-1">{benefit.title}</h3>
-                                        <p className="text-sm text-muted-foreground">{benefit.desc}</p>
+                                        <p className="text-sm text-ink-soft">{benefit.desc}</p>
                                     </div>
                                 </motion.div>
                             ))}
@@ -372,12 +372,12 @@ export default function CareersPage() {
                         >
                             <Badge variant="outline" className="mb-4">Hiring Process</Badge>
                             <h2 className="text-4xl md:text-5xl font-black mb-4">What to Expect</h2>
-                            <p className="text-xl text-muted-foreground">No mystery. No 8-round interviews. Here&apos;s exactly how it works.</p>
+                            <p className="text-xl text-ink-soft">No mystery. No 8-round interviews. Here&apos;s exactly how it works.</p>
                         </motion.div>
 
                         <div className="relative">
                             {/* Vertical line */}
-                            <div className="absolute left-6 top-0 bottom-0 w-px bg-linear-to-b from-primary via-primary/50 to-transparent hidden md:block" />
+                            <div className="absolute left-6 top-0 bottom-0 w-px bg-linear-to-b from-violet via-violet/50 to-transparent hidden md:block" />
 
                             <div className="space-y-6">
                                 {hiringSteps.map((step, i) => (
@@ -389,20 +389,20 @@ export default function CareersPage() {
                                         transition={{ delay: i * 0.1 }}
                                         className="flex items-start gap-6"
                                     >
-                                        <div className="hidden md:flex h-12 w-12 rounded-full bg-primary/10 border-2 border-primary items-center justify-center text-primary font-bold shrink-0 z-10">
+                                        <div className="hidden md:flex h-12 w-12 rounded-full bg-violet/10 border-2 border-violet items-center justify-center text-violet font-bold shrink-0 z-10">
                                             {step.step}
                                         </div>
-                                        <div className="group p-6 rounded-2xl bg-white/3 border border-white/6 hover:border-primary/30 transition-all text-center">
+                                        <div className="group p-6 rounded-2xl bg-white/2 border border-white/6 hover:border-violet/30 transition-all text-center">
                                             <div className="flex items-center gap-3 mb-2">
-                                                <span className="md:hidden h-8 w-8 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-sm">
+                                                <span className="md:hidden h-8 w-8 rounded-full bg-violet/10 flex items-center justify-center text-violet font-bold text-sm">
                                                     {step.step}
                                                 </span>
                                                 <h3 className="font-bold text-lg">{step.title}</h3>
-                                                <span className="text-sm text-muted-foreground bg-muted px-2 py-0.5 rounded-full">
+                                                <span className="text-sm text-ink-soft bg-white/4 px-2 py-0.5 rounded-full">
                                                     {step.time}
                                                 </span>
                                             </div>
-                                            <p className="text-muted-foreground">{step.desc}</p>
+                                            <p className="text-ink-soft">{step.desc}</p>
                                         </div>
                                     </motion.div>
                                 ))}
@@ -443,9 +443,9 @@ export default function CareersPage() {
                                     whileInView={{ opacity: 1, y: 0 }}
                                     viewport={{ once: true }}
                                     transition={{ delay: i * 0.1 }}
-                                    className="p-8 rounded-2xl bg-background border border-muted/50"
+                                    className="p-8 rounded-2xl bg-bg border border-white/6"
                                 >
-                                    <p className="text-lg mb-6 leading-relaxed italic text-muted-foreground">
+                                    <p className="text-lg mb-6 leading-relaxed italic text-ink-soft">
                                         &quot;{t.quote}&quot;
                                     </p>
                                     <div className="flex items-center gap-4">
@@ -454,7 +454,7 @@ export default function CareersPage() {
                                         </div>
                                         <div>
                                             <div className="font-bold">{t.name}</div>
-                                            <div className="text-sm text-muted-foreground">{t.role}</div>
+                                            <div className="text-sm text-ink-soft">{t.role}</div>
                                         </div>
                                     </div>
                                 </motion.div>
@@ -474,7 +474,7 @@ export default function CareersPage() {
                         >
                             <Badge variant="outline" className="mb-4">Future Roles</Badge>
                             <h2 className="text-4xl md:text-5xl font-black">Where We&apos;re Headed</h2>
-                            <p className="mt-6 text-lg text-muted-foreground max-w-2xl mx-auto">
+                            <p className="mt-6 text-lg text-ink-soft max-w-2xl mx-auto">
                                 We&apos;re not actively hiring right now — but we&apos;re growing fast. These are the roles we anticipate opening in the near future. If one excites you, reach out early.
                             </p>
                         </motion.div>
@@ -496,33 +496,33 @@ export default function CareersPage() {
                                     viewport={{ once: true }}
                                     transition={{ delay: i * 0.1 }}
                                 >
-                                    <div className="group relative overflow-hidden rounded-[2rem] bg-background border border-muted/50 p-8 md:p-10 transition-all hover:border-primary/50 hover:shadow-2xl hover:shadow-primary/5">
+                                    <div className="group relative overflow-hidden rounded-[2rem] bg-bg border border-white/6 p-8 md:p-10 transition-all hover:border-violet/50 hover:shadow-2xl hover:shadow-violet/5">
                                         <div className="flex flex-col md:flex-row gap-8 md:items-start justify-between">
                                             <div className="flex-1">
                                                 <div className="flex items-center gap-3 mb-4">
                                                     <Badge variant="secondary" className="bg-secondary">{job.dept}</Badge>
-                                                    <span className="text-sm text-muted-foreground">•</span>
-                                                    <span className="text-sm text-muted-foreground font-medium">{job.type}</span>
+                                                    <span className="text-sm text-ink-soft">•</span>
+                                                    <span className="text-sm text-ink-soft font-medium">{job.type}</span>
                                                 </div>
-                                                <h3 className="text-2xl font-bold mb-4 group-hover:text-primary transition-colors">{job.title}</h3>
-                                                <p className="text-muted-foreground mb-6 leading-relaxed text-lg">
+                                                <h3 className="text-2xl font-bold mb-4 group-hover:text-violet transition-colors">{job.title}</h3>
+                                                <p className="text-ink-soft mb-6 leading-relaxed text-lg">
                                                     {job.description}
                                                 </p>
 
-                                                <div className="flex flex-wrap gap-4 text-sm text-muted-foreground mb-6">
-                                                    <div className="flex items-center gap-2 bg-muted px-3 py-1.5 rounded-full border border-muted/20">
-                                                        <MapPin className="h-4 w-4 text-primary" />
+                                                <div className="flex flex-wrap gap-4 text-sm text-ink-soft mb-6">
+                                                    <div className="flex items-center gap-2 bg-white/4 px-3 py-1.5 rounded-full border border-surface/20">
+                                                        <MapPin className="h-4 w-4 text-violet" />
                                                         {job.loc}
                                                     </div>
-                                                    <div className="flex items-center gap-2 bg-muted px-3 py-1.5 rounded-full border border-muted/20">
-                                                        <DollarSign className="h-4 w-4 text-primary" />
+                                                    <div className="flex items-center gap-2 bg-white/4 px-3 py-1.5 rounded-full border border-surface/20">
+                                                        <DollarSign className="h-4 w-4 text-violet" />
                                                         {job.salary} {job.equity && "+ Equity"}
                                                     </div>
                                                 </div>
 
                                                 <div className="flex gap-2">
                                                     {job.tags.map(tag => (
-                                                        <span key={tag} className="text-xs font-mono px-2 py-1 rounded bg-primary/5 text-primary border border-primary/10">
+                                                        <span key={tag} className="text-xs font-mono px-2 py-1 rounded bg-violet/5 text-violet border border-violet/10">
                                                             {tag}
                                                         </span>
                                                     ))}
@@ -543,9 +543,9 @@ export default function CareersPage() {
                         </div>
 
                         {/* No position callout */}
-                        <div className="mt-20 text-center p-12 rounded-[2rem] bg-white/3 border border-dashed border-white/6">
+                        <div className="mt-20 text-center p-12 rounded-[2rem] bg-white/2 border border-dashed border-white/6">
                             <h3 className="text-xl font-bold mb-4">Don&apos;t see your role?</h3>
-                            <p className="text-muted-foreground mb-8 text-lg max-w-2xl mx-auto">
+                            <p className="text-ink-soft mb-8 text-lg max-w-2xl mx-auto">
                                 We&apos;re always looking for exceptional people. If you&apos;re passionate about truthful AI, send us a note; we&apos;d love to chat.
                             </p>
                             <Button variant="outline" size="lg" className="rounded-full" asChild>

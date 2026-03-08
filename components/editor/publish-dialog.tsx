@@ -90,7 +90,7 @@ export function PublishDialog({ isOpen, onOpenChange, articleValues }: PublishDi
                     <div className="grid gap-4 py-4">
                         {connections.length === 0 ? (
                             <div className="text-center py-4 space-y-4">
-                                <p className="text-muted-foreground">No platforms connected.</p>
+                                <p className="text-ink-muted">No platforms connected.</p>
                                 <Button variant="outline" onClick={() => {
                                     onOpenChange(false)
                                     // In a real app navigate to connections
@@ -116,13 +116,13 @@ export function PublishDialog({ isOpen, onOpenChange, articleValues }: PublishDi
                                         </SelectContent>
                                     </Select>
                                 </div>
-                                <div className="text-sm text-muted-foreground bg-white/4 p-3 rounded-md">
+                                <div className="text-sm text-ink-muted bg-white/2 p-3 rounded-md">
                                     <p>Ready to publish <strong>&quot;{articleValues.title}&quot;</strong>.</p>
                                 </div>
                             </div>
                         )}
 
-                        {error && <div className="text-sm text-red-500">{error}</div>}
+                        {error && <div className="text-sm text-rose">{error}</div>}
                     </div>
                 ) : (
                     <div className="py-6 text-center space-y-4">
@@ -131,7 +131,7 @@ export function PublishDialog({ isOpen, onOpenChange, articleValues }: PublishDi
                         </div>
                         <div>
                             <h3 className="font-semibold text-lg">Published Successfully!</h3>
-                            <a href={successUrl} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline text-sm break-all">
+                            <a href={successUrl} target="_blank" rel="noopener noreferrer" className="text-violet hover:underline text-sm break-all">
                                 {successUrl}
                             </a>
                         </div>

@@ -39,16 +39,16 @@ export function HeadlineGenerator() {
     }
 
     return (
-        <section className="py-24 bg-muted/50">
+        <section className="py-24 bg-surface/50">
             <div className="container mx-auto px-6 max-w-4xl">
                 <div className="text-center mb-12">
-                    <span className="text-xs font-black uppercase tracking-widest text-primary mb-4 block">
+                    <span className="text-xs font-black uppercase tracking-widest text-violet mb-4 block">
                         Free Tool
                     </span>
                     <h2 className="text-4xl md:text-5xl font-black tracking-tight mb-4">
-                        Test the <span className="text-primary italic">Engine</span>
+                        Test the <span className="text-violet italic">Engine</span>
                     </h2>
-                    <p className="text-xl text-muted-foreground">
+                    <p className="text-xl text-ink-soft">
                         Enter your topic below. We&apos;ll generate 5 viral headline ideas using the same Claude 4.6 logic that powers our blog builder.
                     </p>
                 </div>
@@ -60,13 +60,13 @@ export function HeadlineGenerator() {
                                 placeholder="Your niche (e.g. Remote Work, SaaS Marketing)..."
                                 value={topic}
                                 onChange={(e) => setTopic(e.target.value)}
-                                className="h-14 px-6 text-lg rounded-2xl border-2 border-border focus:border-primary bg-background"
+                                className="h-14 px-6 text-lg rounded-2xl border-2 border-border focus:border-violet bg-bg"
                             />
                         </div>
                         <Button
                             onClick={generateHeadlines}
                             disabled={isGenerating || !topic}
-                            className="h-14 px-8 text-lg rounded-full font-bold bg-primary hover:bg-primary/90 shadow-lg shadow-primary/25 hover:shadow-primary/40 transition-all group"
+                            className="h-14 px-8 text-lg rounded-full font-bold bg-violet hover:bg-violet/90 shadow-lg shadow-violet/25 hover:shadow-violet/40 transition-all group"
                         >
                             {isGenerating ? (
                                 <Loader2 className="h-5 w-5 animate-spin" />
@@ -93,14 +93,14 @@ export function HeadlineGenerator() {
                                         initial={{ opacity: 0, x: -20 }}
                                         animate={{ opacity: 1, x: 0 }}
                                         transition={{ delay: idx * 0.1 }}
-                                        className="group p-5 rounded-xl border border-border bg-background hover:border-primary/30 hover:shadow-md transition-all flex items-center justify-between gap-4"
+                                        className="group p-5 rounded-xl border border-border bg-bg hover:border-violet/30 hover:shadow-md transition-all flex items-center justify-between gap-4"
                                     >
-                                        <span className="text-lg font-bold text-foreground leading-tight">{headline}</span>
+                                        <span className="text-lg font-bold text-ink leading-tight">{headline}</span>
                                         <Button
                                             variant="ghost"
                                             size="icon"
                                             onClick={() => copyToClipboard(headline, idx)}
-                                            className="shrink-0 text-muted-foreground hover:text-primary"
+                                            className="shrink-0 text-ink-soft hover:text-violet"
                                         >
                                             {copiedIndex === idx ? (
                                                 <Check className="h-5 w-5 text-teal-500" />
@@ -114,10 +114,10 @@ export function HeadlineGenerator() {
                                 <motion.div
                                     initial={{ opacity: 0 }}
                                     whileInView={{ opacity: 1 }}
-                                    className="mt-8 p-6 rounded-2xl bg-primary/5 border border-primary/10 text-center"
+                                    className="mt-8 p-6 rounded-2xl bg-violet/5 border border-violet/10 text-center"
                                 >
-                                    <p className="text-muted-foreground mb-4 font-medium">Like these? MyNextBlog can write the full articles for them in minutes.</p>
-                                    <Button asChild variant="outline" className="rounded-full border-primary text-primary hover:bg-primary hover:text-white font-bold">
+                                    <p className="text-ink-soft mb-4 font-medium">Like these? MyNextBlog can write the full articles for them in minutes.</p>
+                                    <Button asChild variant="outline" className="rounded-full border-violet text-violet hover:bg-violet hover:text-white font-bold">
                                         <Link href="/signup">
                                             Try the Full Builder <ArrowRight className="ml-2 h-4 w-4" />
                                         </Link>
@@ -125,7 +125,7 @@ export function HeadlineGenerator() {
                                 </motion.div>
                             </motion.div>
                         ) : (
-                            <div className="h-32 flex items-center justify-center border-2 border-dashed border-border rounded-2xl text-muted-foreground italic">
+                            <div className="h-32 flex items-center justify-center border-2 border-dashed border-border rounded-2xl text-ink-soft italic">
                                 Your generated ideas will appear here...
                             </div>
                         )}

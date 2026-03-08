@@ -22,7 +22,7 @@ export function ContentGrid({ drafts, onDelete }: ContentGridProps) {
 
     if (drafts.length === 0) {
         return (
-            <div className="text-center py-20 bg-muted/5 rounded-xl border border-dashed text-muted-foreground">
+            <div className="text-center py-20 bg-white/2 rounded-xl border border-dashed text-ink-muted">
                 <p>No content found matching your filters.</p>
             </div>
         )
@@ -38,11 +38,11 @@ export function ContentGrid({ drafts, onDelete }: ContentGridProps) {
                     transition={{ delay: i * 0.05, duration: 0.4 }}
                 >
                     <Card
-                        className="group overflow-hidden cursor-pointer hover:shadow-2xl hover:shadow-foreground/4 hover:-translate-y-1 transition-all duration-500 border-white/6 rounded-2xl bg-white/3 backdrop-blur-xl"
+                        className="group overflow-hidden cursor-pointer hover:shadow-2xl hover:shadow-ink/4 hover:-translate-y-1 transition-all duration-500 border-white/6 rounded-2xl bg-white/2"
                         onClick={() => router.push(`/editor/${item.id}`)}
                     >
                         {/* Cover Image Area */}
-                        <div className="h-40 bg-white/4 group-hover:bg-white/6 transition-colors duration-500 relative overflow-hidden">
+                        <div className="h-40 bg-white/2 group-hover:bg-white/4 transition-colors duration-500 relative overflow-hidden">
                             <div className="absolute inset-0 flex items-center justify-center opacity-10 group-hover:scale-110 group-hover:opacity-20 transition-all duration-700">
                                 <FileText className="w-20 h-20" />
                             </div>
@@ -52,7 +52,7 @@ export function ContentGrid({ drafts, onDelete }: ContentGridProps) {
                                 <Badge className={cn(
                                     "capitalize px-3 py-1 rounded-lg font-bold text-[10px] tracking-widest shadow-lg",
                                     item.status === 'published' ? 'bg-emerald-500 hover:bg-emerald-600' :
-                                        item.status === 'scheduled' ? 'bg-blue-500 hover:bg-blue-600' : 'bg-muted-foreground/20 text-muted-foreground'
+                                        item.status === 'scheduled' ? 'bg-blue-500 hover:bg-blue-600' : 'bg-ink-muted/20 text-ink-muted'
                                 )}>
                                     {item.status}
                                 </Badge>
@@ -60,11 +60,11 @@ export function ContentGrid({ drafts, onDelete }: ContentGridProps) {
                         </div>
 
                         <CardContent className="p-6">
-                            <h3 className="font-bold text-xl leading-tight group-hover:text-primary transition-colors line-clamp-2 mb-4 tracking-tight">
+                            <h3 className="font-bold text-xl leading-tight group-hover:text-violet transition-colors line-clamp-2 mb-4 tracking-tight">
                                 {item.title || "Untitled Draft"}
                             </h3>
 
-                            <div className="flex items-center gap-4 text-[10px] font-bold text-muted-foreground/60 uppercase tracking-widest">
+                            <div className="flex items-center gap-4 text-[10px] font-bold text-ink-muted/60 uppercase tracking-widest">
                                 <span className="flex items-center gap-1.5">
                                     <Calendar className="w-3.5 h-3.5" />
                                     {new Date(item.updated_at).toLocaleDateString()}
@@ -79,7 +79,7 @@ export function ContentGrid({ drafts, onDelete }: ContentGridProps) {
                         </CardContent>
 
                         <CardFooter className="px-6 pb-6 pt-0 flex justify-between items-center">
-                            <span className="text-[10px] font-bold text-muted-foreground tracking-tighter uppercase p-2 bg-white/4 rounded-lg">
+                            <span className="text-[10px] font-bold text-ink-muted tracking-tighter uppercase p-2 bg-white/2 rounded-lg">
                                 {item.words ? `${Math.ceil(item.words / 200)} min read` : 'Draft'}
                             </span>
 
@@ -89,7 +89,7 @@ export function ContentGrid({ drafts, onDelete }: ContentGridProps) {
                                         <Button
                                             variant="ghost"
                                             size="icon"
-                                            className="h-9 w-9 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity hover:bg-muted/50"
+                                            className="h-9 w-9 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity hover:bg-white/6"
                                             onClick={(e) => e.stopPropagation()}
                                         >
                                             <MoreHorizontal className="w-4 h-4" />

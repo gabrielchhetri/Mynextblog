@@ -12,8 +12,8 @@ export function BlogCategories({ activeCategory }: { activeCategory?: string }) 
                 className={cn(
                     "px-4 py-2 rounded-xl text-sm font-bold transition-all",
                     !activeCategory
-                        ? "bg-primary text-white"
-                        : "bg-white/6 hover:bg-white/10"
+                        ? "bg-violet text-white"
+                        : "bg-white/4 hover:bg-white/8"
                 )}
             >
                 All Posts
@@ -25,7 +25,7 @@ export function BlogCategories({ activeCategory }: { activeCategory?: string }) 
                     className={cn(
                         "px-4 py-2 rounded-xl text-sm font-bold transition-all",
                         activeCategory === category
-                            ? "bg-primary text-white"
+                            ? "bg-violet text-white"
                             : "bg-white/6 hover:bg-white/10"
                     )}
                 >

@@ -7,94 +7,104 @@ export function Process() {
     const steps = [
         {
             num: "01",
-            title: "Choose topic, template, and language",
-            desc: "Enter your keyword, select from 17 professional blog templates (How-To, Listicle, Case Study, etc.), choose your language from 6 options, and set image count. That's all MyNextBlog needs to start.",
+            title: "Choose topic, template & language",
+            desc: "Enter your keyword, pick from 17 templates, choose from 6 languages, and set image count.",
             icon: Lightbulb,
+            accent: "text-gold",
+            iconBg: "bg-gold/10 border-gold/15",
         },
         {
             num: "02",
             title: "Claude Haiku researches in real time",
-            desc: "Claude Haiku 4.5 searches the web and structures the latest information, statistics, and verified sources for your keyword. Your draft starts from a foundation of real knowledge, not pattern matching.",
-            model: "Powered by Claude Haiku 4.5",
+            desc: "Claude Haiku 4.5 searches the web and structures the latest information, statistics, and verified sources.",
+            model: "Claude Haiku 4.5",
             icon: Search,
+            accent: "text-teal",
+            iconBg: "bg-teal/10 border-teal/15",
         },
         {
             num: "03",
             title: "Claude Sonnet writes with that context",
-            desc: "Claude Sonnet 4.6 receives the research and writes a 1,000 to 1,500 word post with proper structure, accurate facts, natural flow, and full on-page SEO.",
-            model: "Powered by Claude Sonnet 4.6",
+            desc: "Claude Sonnet 4.6 receives the research and writes a structured, SEO-optimized post with natural flow.",
+            model: "Claude Sonnet 4.6",
             icon: PenTool,
+            accent: "text-violet",
+            iconBg: "bg-violet/10 border-violet/15",
         },
         {
             num: "04",
             title: "FLUX generates contextual images",
-            desc: "Choose 1, 2, or 3 images. FLUX AI generates custom illustrations matched to your post topic. Ideogram v2 auto-detects when text is needed. Embedded directly, ready to publish.",
-            model: "Powered by FLUX AI",
+            desc: "Choose 1–3 images. FLUX AI generates custom illustrations matched to your post. Ideogram v2 auto-detects text needs.",
+            model: "FLUX AI",
             icon: ImageIcon,
+            accent: "text-sky",
+            iconBg: "bg-sky/10 border-sky/15",
         },
         {
             num: "05",
-            title: "Export clean HTML and publish anywhere",
-            desc: "Review your post in the full editor. Not happy? Regenerate just that section for 2 credits. Happy? Export clean HTML or Markdown and paste into WordPress, Ghost, Medium, or any CMS.",
+            title: "Export clean HTML and publish",
+            desc: "Review in the editor, regenerate sections for 2 credits, then export to WordPress, Ghost, Medium, or any CMS.",
             icon: FileDown,
-        }
+            accent: "text-green",
+            iconBg: "bg-green/10 border-green/15",
+        },
     ]
 
     return (
-        <section id="process" className="py-24 md:py-32 bg-white/2 border-y border-white/4 relative overflow-hidden">
-            <div className="container mx-auto px-6 max-w-7xl relative z-10">
-                {/* Section Header */}
-                <div className="text-center mb-20">
-                    <span className="text-xs font-black uppercase tracking-widest text-primary mb-4 block">
-                        How It Works
-                    </span>
-                    <h2 className="text-4xl md:text-6xl font-black tracking-tight mb-6 leading-[1.05]">
+        <section id="process" className="py-20 md:py-28 border-y border-white/6 relative overflow-hidden">
+            <div className="container mx-auto px-6 max-w-5xl relative z-10">
+                <div className="text-center mb-16">
+                    <span className="text-xs font-bold uppercase tracking-widest text-violet/60 mb-3 block">How It Works</span>
+                    <h2 className="text-3xl md:text-5xl font-black tracking-tight mb-5 leading-[1.05] font-display">
                         Claude + FLUX. One pipeline.{" "}
-                        <span className="text-primary italic">One click.</span>
+                        <span className="text-violet">One click.</span>
                     </h2>
-                    <p className="text-xl text-muted-foreground leading-relaxed max-w-2xl mx-auto">
-                        MyNextBlog chains together best-in-class AI models in the correct order. Each model does what it does best.
+                    <p className="text-lg text-ink-soft leading-relaxed max-w-2xl mx-auto">
+                        Three AI models chained in the correct order. Each does what it does best.
                     </p>
                 </div>
 
-                {/* Steps */}
-                <div className="space-y-16">
-                    {steps.map((step, i) => (
-                        <motion.div
-                            key={i}
-                            initial={{ opacity: 0, y: 30 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true, margin: "-100px" }}
-                            transition={{ duration: 0.6 }}
-                            className={`grid lg:grid-cols-[auto_1fr] gap-8 items-start`}
-                        >
-                            {/* Step Number + Icon */}
-                            <div className="flex items-center gap-6">
-                                <div className="text-sm font-black text-primary font-mono opacity-50 w-8">
-                                    {step.num}
-                                </div>
-                                <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-primary/10 border border-primary/20 backdrop-blur-sm shadow-[0_0_15px_-3px] shadow-primary/15">
-                                    {(() => {
-                                        const Icon = step.icon
-                                        return <Icon className="h-7 w-7 text-primary" />
-                                    })()}
-                                </div>
-                            </div>
+                {/* Steps — vertical timeline */}
+                <div className="relative">
+                    {/* Timeline line */}
+                    <div className="absolute left-[31px] top-4 bottom-4 w-px bg-linear-to-b from-violet/30 via-teal/20 to-transparent hidden md:block" />
 
-                            {/* Content */}
-                            <div className="space-y-3">
-                                <h3 className="text-2xl font-black tracking-tight">{step.title}</h3>
-                                <p className="text-lg text-muted-foreground leading-relaxed max-w-2xl">
-                                    {step.desc}
-                                </p>
-                                {step.model && (
-                                    <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 backdrop-blur-sm text-xs font-bold uppercase tracking-widest text-primary">
-                                        {step.model}
+                    <div className="space-y-10">
+                        {steps.map((step, i) => {
+                            const Icon = step.icon
+                            return (
+                                <motion.div
+                                    key={i}
+                                    initial={{ opacity: 0, x: -20 }}
+                                    whileInView={{ opacity: 1, x: 0 }}
+                                    viewport={{ once: true, margin: "-50px" }}
+                                    transition={{ duration: 0.5, delay: i * 0.08 }}
+                                    className="grid grid-cols-[auto_1fr] gap-6 items-start"
+                                >
+                                    {/* Icon circle */}
+                                    <div className={`relative z-10 flex h-16 w-16 items-center justify-center rounded-2xl border ${step.iconBg}`}>
+                                        <Icon className={`h-7 w-7 ${step.accent}`} />
                                     </div>
-                                )}
-                            </div>
-                        </motion.div>
-                    ))}
+
+                                    {/* Content */}
+                                    <div className="pt-1">
+                                        <div className="flex items-center gap-3 mb-2">
+                                            <span className="text-xs font-mono font-bold text-ink-faint">{step.num}</span>
+                                            <h3 className="text-xl font-bold tracking-tight">{step.title}</h3>
+                                        </div>
+                                        <p className="text-base text-ink-soft leading-relaxed max-w-xl mb-2">
+                                            {step.desc}
+                                        </p>
+                                        {step.model && (
+                                            <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/3 border border-white/6 text-xs font-semibold ${step.accent}`}>
+                                                Powered by {step.model}
+                                            </span>
+                                        )}
+                                    </div>
+                                </motion.div>
+                            )
+                        })}
+                    </div>
                 </div>
             </div>
         </section>

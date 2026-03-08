@@ -69,7 +69,7 @@ export const CommandList = React.forwardRef((props: CommandListProps, ref) => {
     return (
         <div className="items-center w-72 max-h-[330px] overflow-y-auto rounded-md border bg-popover p-2 text-popover-foreground shadow-md animate-in fade-in zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2">
             <div className="grid gap-1">
-                <div className="px-2 py-1.5 text-xs font-medium text-muted-foreground">
+                <div className="px-2 py-1.5 text-xs font-medium text-ink-muted">
                     Basic Blocks
                 </div>
                 {props.items.map((item, index) => {
@@ -81,7 +81,7 @@ export const CommandList = React.forwardRef((props: CommandListProps, ref) => {
                                 }`}
                             onClick={() => selectItem(index)}
                         >
-                            <div className="flex items-center justify-center w-5 h-5 border rounded bg-background">
+                            <div className="flex items-center justify-center w-5 h-5 border rounded bg-bg">
                                 <item.icon className="w-3 h-3" />
                             </div>
                             <div className="flex flex-col items-start">

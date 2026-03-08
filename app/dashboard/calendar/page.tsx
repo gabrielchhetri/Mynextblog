@@ -10,8 +10,8 @@ export default function CalendarPage() {
         <div className="h-full flex flex-col space-y-6">
             <div className="flex items-center justify-between">
                 <div>
-                    <h2 className="text-3xl font-bold tracking-tight">Content Calendar</h2>
-                    <p className="text-muted-foreground">
+                    <h2 className="text-3xl font-bold tracking-tight font-display">Content Calendar</h2>
+                    <p className="text-ink-muted">
                         Visualize and manage your posting schedule.
                     </p>
                 </div>

@@ -23,7 +23,7 @@ export function Logo({ withIcon = true, collapsed = false, className = "", link 
                         initial={false}
                         animate={{ scale: 1 }}
                         whileHover={{ scale: 1.1, rotate: 5 }}
-                        className="h-9 w-9 rounded-xl bg-linear-to-br from-primary to-[#C8321A] flex items-center justify-center shadow-[0_4px_12px_rgba(232,50,26,0.25)]"
+                        className="h-9 w-9 rounded-xl bg-linear-to-br from-violet to-teal flex items-center justify-center shadow-[0_4px_12px_rgba(139,92,246,0.3)]"
                     >
                         <Sparkles className="h-5 w-5 text-white" />
                     </motion.div>
@@ -31,12 +31,12 @@ export function Logo({ withIcon = true, collapsed = false, className = "", link 
             ) : (
                 <div className="flex items-center gap-2.5 shrink-0">
                     {withIcon && (
-                        <div className="h-9 w-9 rounded-xl bg-primary/10 flex items-center justify-center">
-                            <Sparkles className="h-5 w-5 text-primary" />
+                        <div className="h-9 w-9 rounded-xl bg-violet/10 border border-violet/20 flex items-center justify-center">
+                            <Sparkles className="h-5 w-5 text-violet" />
                         </div>
                     )}
                     <span className={`text-xl font-display font-black tracking-tighter leading-none whitespace-nowrap ${isWhite ? "text-white" : "text-ink"}`}>
-                        Auto<span className="bg-clip-text text-transparent bg-linear-to-br from-primary to-[#C8321A]">Blogger</span>
+                        My<span className="bg-clip-text text-transparent bg-linear-to-r from-violet to-teal">NextBlog</span>
                     </span>
                 </div>
             )}

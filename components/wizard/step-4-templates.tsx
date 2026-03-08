@@ -58,7 +58,7 @@ export function Step4Templates() {
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
                     <h1 className="text-3xl font-bold tracking-tight">Choose Your Look</h1>
-                    <p className="text-muted-foreground">Select a template to frame your masterpiece.</p>
+                    <p className="text-ink-muted">Select a template to frame your masterpiece.</p>
                 </div>
                 <div className="flex gap-2">
                     <Sheet open={isCustomizing} onOpenChange={setIsCustomizing}>
@@ -83,7 +83,7 @@ export function Step4Templates() {
                                                 key={color}
                                                 className={cn(
                                                     "w-8 h-8 rounded-full cursor-pointer ring-offset-2 transition-all",
-                                                    config.templateCustomization.accentColor === color ? "ring-2 ring-primary scale-110" : "hover:scale-105"
+                                                    config.templateCustomization.accentColor === color ? "ring-2 ring-violet scale-110" : "hover:scale-105"
                                                 )}
                                                 style={{ backgroundColor: color }}
                                                 onClick={() => updateConfig({
@@ -120,7 +120,7 @@ export function Step4Templates() {
                         </SheetContent>
                     </Sheet>
 
-                    <Button onClick={nextStep} size="lg" className="bg-linear-to-r from-primary to-purple-600 gap-2">
+                    <Button onClick={nextStep} size="lg" className="bg-linear-to-r from-violet to-teal gap-2">
                         Start Editing <Sparkles className="w-4 h-4" />
                     </Button>
                 </div>
@@ -149,8 +149,8 @@ export function Step4Templates() {
                             initial={{ opacity: 0, scale: 0.95 }}
                             animate={{ opacity: 1, scale: 1 }}
                             className={cn(
-                                "group relative rounded-xl border-2 transition-all duration-200 overflow-hidden bg-white/3 backdrop-blur-xl hover:shadow-lg",
-                                isSelected ? "border-primary ring-2 ring-primary/20" : "border-transparent hover:border-primary/50"
+                                "group relative rounded-xl border-2 transition-all duration-200 overflow-hidden bg-white/2 hover:shadow-lg",
+                                isSelected ? "border-violet ring-2 ring-violet/20" : "border-transparent hover:border-violet/50"
                             )}
                             onClick={() => handleSelect(template.id)}
                         >
@@ -171,7 +171,7 @@ export function Step4Templates() {
                                 <LayoutTemplate className="w-12 h-12 text-white opacity-80" />
 
                                 {isSelected && (
-                                    <div className="absolute top-3 right-3 bg-primary text-primary-foreground rounded-full p-1">
+                                    <div className="absolute top-3 right-3 bg-violet text-white rounded-full p-1">
                                         <Check className="w-4 h-4" />
                                     </div>
                                 )}
@@ -185,7 +185,7 @@ export function Step4Templates() {
                                         {template.category}
                                     </Badge>
                                 </div>
-                                <p className="text-sm text-muted-foreground line-clamp-2 min-h-10">
+                                <p className="text-sm text-ink-muted line-clamp-2 min-h-10">
                                     {template.description}
                                 </p>
 

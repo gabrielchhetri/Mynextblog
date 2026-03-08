@@ -2,7 +2,7 @@
 /**
  * scripts/generate-image.mjs
  * 
- * Generate images using Gemini (Imagen 3) and save to public/generated/
+ * Generate images using Nano Banana 2 (gemini-3.1-flash-image-preview) and save to public/generated/
  * 
  * Usage:
  *   node scripts/generate-image.mjs "a modern dashboard UI hero illustration, purple gradient"
@@ -58,102 +58,57 @@ if (!existsSync(outputDir)) {
   mkdirSync(outputDir, { recursive: true })
 }
 
-console.log(`\n🎨 Generating image with Gemini Imagen 4.0...`)
+const MODEL = "gemini-3.1-flash-image-preview"
+const GENERATE_URL = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent?key=${API_KEY}`
+
+console.log(`\n🎨 Generating image with Nano Banana 2 (${MODEL})...`)
 console.log(`   Prompt: "${prompt}"`)
 console.log(`   Aspect: ${aspect}`)
 console.log(`   Count:  ${count}\n`)
 
-// Use Imagen 4.0 via REST API
-const IMAGEN_URL = `https://generativelanguage.googleapis.com/v1beta/models/imagen-4.0-generate-001:predict?key=${API_KEY}`
-
 try {
-  const response = await fetch(IMAGEN_URL, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      instances: [{ prompt }],
-      parameters: {
-        sampleCount: count,
-        aspectRatio: aspect,
-      },
-    }),
-  })
+  let saved = 0
 
-  if (!response.ok) {
-    const errorBody = await response.text()
-    throw new Error(`API returned ${response.status}: ${errorBody}`)
+  for (let i = 0; i < count; i++) {
+    const response = await fetch(GENERATE_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: `Generate an image: ${prompt}. Aspect ratio: ${aspect}.` }] }],
+        generationConfig: { responseModalities: ["IMAGE", "TEXT"] },
+      }),
+    })
+
+    if (!response.ok) {
+      const errorBody = await response.text()
+      throw new Error(`API returned ${response.status}: ${errorBody}`)
+    }
+
+    const data = await response.json()
+    const parts = data.candidates?.[0]?.content?.parts || []
+
+    for (const part of parts) {
+      if (part.inlineData) {
+        const suffix = (count > 1 || saved > 0) ? `-${saved + 1}` : ""
+        const ext = part.inlineData.mimeType?.includes("png") ? "png" : "webp"
+        const filename = `${name}${suffix}.${ext}`
+        const filepath = join(outputDir, filename)
+        const buffer = Buffer.from(part.inlineData.data, "base64")
+        writeFileSync(filepath, buffer)
+        console.log(`✅ Saved: public/generated/${filename} (${(buffer.length / 1024).toFixed(1)} KB)`)
+        saved++
+      }
+    }
   }
 
-  const data = await response.json()
-  const predictions = data.predictions || []
-
-  if (predictions.length === 0) {
+  if (saved === 0) {
     console.error("❌ No images returned. The prompt may have been blocked by safety filters.")
     console.error("   Try rephrasing your prompt.")
     process.exit(1)
   }
 
-  for (let i = 0; i < predictions.length; i++) {
-    const suffix = count > 1 ? `-${i + 1}` : ""
-    const filename = `${name}${suffix}.png`
-    const filepath = join(outputDir, filename)
-
-    const buffer = Buffer.from(predictions[i].bytesBase64Encoded, "base64")
-    writeFileSync(filepath, buffer)
-    console.log(`✅ Saved: public/generated/${filename} (${(buffer.length / 1024).toFixed(1)} KB)`)
-  }
-
-  console.log(`\nDone! Images saved to public/generated/`)
+  console.log(`\nDone! ${saved} image(s) saved to public/generated/`)
 } catch (err) {
   console.error(`❌ Error: ${err.message}`)
-  
-  if (err.message?.includes("404") || err.message?.includes("not found") || err.message?.includes("not supported")) {
-    console.log("\n💡 Imagen 4.0 unavailable. Trying Gemini 2.0 Flash image generation...\n")
-    
-    // Fallback: Gemini 2.0 Flash with image generation
-    const FLASH_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp-image-generation:generateContent?key=${API_KEY}`
-
-    try {
-      const flashResponse = await fetch(FLASH_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: `Generate an image: ${prompt}` }] }],
-          generationConfig: { responseModalities: ["IMAGE", "TEXT"] },
-        }),
-      })
-
-      if (!flashResponse.ok) {
-        throw new Error(`Flash API returned ${flashResponse.status}: ${await flashResponse.text()}`)
-      }
-
-      const flashData = await flashResponse.json()
-      const parts = flashData.candidates?.[0]?.content?.parts || []
-
-      let saved = 0
-      for (const part of parts) {
-        if (part.inlineData) {
-          const suffix = saved > 0 ? `-${saved + 1}` : ""
-          const ext = part.inlineData.mimeType?.includes("png") ? "png" : "webp"
-          const filename = `${name}${suffix}.${ext}`
-          const filepath = join(outputDir, filename)
-          const buffer = Buffer.from(part.inlineData.data, "base64")
-          writeFileSync(filepath, buffer)
-          console.log(`✅ Saved: public/generated/${filename} (${(buffer.length / 1024).toFixed(1)} KB)`)
-          saved++
-        }
-      }
-
-      if (saved === 0) {
-        console.error("❌ No image data in response. The model returned text only.")
-      } else {
-        console.log(`\nDone! ${saved} image(s) saved to public/generated/`)
-      }
-    } catch (fallbackErr) {
-      console.error(`❌ Fallback also failed: ${fallbackErr.message}`)
-      process.exit(1)
-    }
-  } else {
-    process.exit(1)
-  }
+  process.exit(1)
 }

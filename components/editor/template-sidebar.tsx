@@ -39,7 +39,7 @@ export function TemplateSidebar({ isOpen, onInsertTemplate }: TemplateSidebarPro
     if (!isOpen) return null
 
     return (
-        <div className="w-75 border-r border-white/6 bg-white/3 backdrop-blur-xl flex flex-col h-full animate-in slide-in-from-left duration-300">
+        <div className="w-75 border-r border-white/6 bg-white/2 flex flex-col h-full animate-in slide-in-from-left duration-300">
             <div className="p-4 border-b border-white/6 space-y-4">
                 <div className="flex items-center justify-between">
                     <h2 className="font-semibold flex items-center gap-2">
@@ -50,7 +50,7 @@ export function TemplateSidebar({ isOpen, onInsertTemplate }: TemplateSidebarPro
                     </Button>
                 </div>
                 <div className="relative">
-                    <Search className="absolute left-2 top-2.5 h-4 w-4 text-muted-foreground" />
+                    <Search className="absolute left-2 top-2.5 h-4 w-4 text-ink-muted" />
                     <Input
                         placeholder="Search templates..."
                         className="pl-8"
@@ -85,7 +85,7 @@ export function TemplateSidebar({ isOpen, onInsertTemplate }: TemplateSidebarPro
                                 <TemplateItem key={template.id} template={template} onInsert={() => onInsertTemplate(template.id)} />
                             ))}
                             {filteredTemplates.filter(t => t.isFavorite).length === 0 && (
-                                <div className="text-center text-muted-foreground py-8 text-sm">
+                                <div className="text-center text-ink-muted py-8 text-sm">
                                     No favorites yet.
                                 </div>
                             )}
@@ -110,7 +110,7 @@ function TemplateItem({ template, onInsert }: { template: LocalTemplate, onInser
         <HoverCard openDelay={200}>
             <HoverCardTrigger asChild>
                 <Card
-                    className="p-3 cursor-pointer hover:border-primary/50 transition-colors group relative"
+                    className="p-3 cursor-pointer hover:border-violet/50 transition-colors group relative"
                     onClick={onInsert}
                 >
                     <div className="flex items-start justify-between">
@@ -118,7 +118,7 @@ function TemplateItem({ template, onInsert }: { template: LocalTemplate, onInser
                             <div className="font-medium text-sm flex items-center gap-2">
                                 {template.title}
                             </div>
-                            <div className="text-xs text-muted-foreground line-clamp-2">
+                            <div className="text-xs text-ink-muted line-clamp-2">
                                 {template.description}
                             </div>
                         </div>
@@ -129,17 +129,17 @@ function TemplateItem({ template, onInsert }: { template: LocalTemplate, onInser
             <HoverCardContent side="right" align="start" className="w-70">
                 <div className="space-y-2">
                     <h4 className="font-semibold text-sm">{template.title}</h4>
-                    <p className="text-xs text-muted-foreground">{template.description}</p>
+                    <p className="text-xs text-ink-muted">{template.description}</p>
                     <div className="flex flex-wrap gap-1 mt-2">
                         <Badge variant="secondary" className="text-[10px]">{template.category}</Badge>
                     </div>
                     <div className="pt-2 border-t mt-2">
-                        <div className="text-[10px] text-muted-foreground uppercase tracking-wider mb-1">Structure</div>
+                        <div className="text-[10px] text-ink-muted uppercase tracking-wider mb-1">Structure</div>
                         <div className="space-y-1">
                             {[1, 2, 3].map(i => (
-                                <div key={i} className="h-1.5 bg-white/8 rounded w-full" />
+                                <div key={i} className="h-1.5 bg-white/6 rounded w-full" />
                             ))}
-                            <div className="h-1.5 bg-white/8 rounded w-3/4" />
+                            <div className="h-1.5 bg-white/6 rounded w-3/4" />
                         </div>
                     </div>
                 </div>

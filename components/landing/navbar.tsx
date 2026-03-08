@@ -4,9 +4,11 @@ import { useState, useEffect } from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { Button } from "@/components/ui/button"
-import { Menu, X } from "lucide-react"
+import { Menu, X, ArrowRight } from "lucide-react"
+import { Logo } from "@/components/brand/logo"
 import { createClient } from "@/lib/supabase-client"
 import { User } from "@supabase/supabase-js"
+import { AnimatePresence, motion } from "framer-motion"
 
 export function Navbar() {
     const [isScrolled, setIsScrolled] = useState(false)
@@ -19,7 +21,7 @@ export function Navbar() {
         const handleScroll = () => {
             setIsScrolled(window.scrollY > 10)
         }
-        window.addEventListener("scroll", handleScroll)
+        window.addEventListener("scroll", handleScroll, { passive: true })
         return () => window.removeEventListener("scroll", handleScroll)
     }, [])
 
@@ -43,116 +45,134 @@ export function Navbar() {
     return (
         <nav
             className={`fixed top-0 w-full z-50 transition-all duration-300 ${isScrolled
-                ? "bg-background/95 backdrop-blur-md border-b border-border shadow-sm"
-                : "bg-background/80 backdrop-blur-sm"
+                ? "bg-[#0A0A12]/90 backdrop-blur-xl border-b border-white/6 shadow-[0_1px_20px_rgba(0,0,0,0.4)]"
+                : "bg-transparent"
                 }`}
         >
             <div className="max-w-7xl mx-auto px-6">
-                <div className="flex items-center justify-between h-20">
-                    {/* Logo */}
-                    <Link href="/" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
-                        <div className="h-9 w-9 rounded-lg bg-linear-to-br from-primary to-red-600 flex items-center justify-center shadow-lg">
-                            <svg className="h-5 w-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-                            </svg>
-                        </div>
-                        <span className="font-black text-xl tracking-tight">
-                            <span className="text-foreground">Auto</span>
-                            <span className="text-primary">Blogger</span>
-                        </span>
-                    </Link>
+                <div className="flex items-center justify-between h-18">
+                    <Logo link />
 
                     {/* Desktop Navigation */}
-                    <div className="hidden lg:flex items-center gap-1">
+                    <div className="hidden lg:flex items-center gap-0.5">
                         {navLinks.map((link) => (
                             <Link
                                 key={link.href}
                                 href={link.href}
-                                className="px-4 py-2 text-sm font-semibold text-muted-foreground hover:text-foreground hover:bg-muted/50 rounded-lg transition-all"
+                                className="relative px-4 py-2 text-[13px] font-semibold text-ink-soft hover:text-ink rounded-lg transition-colors"
                             >
                                 {link.label}
                             </Link>
                         ))}
                     </div>
 
-                    {/* CTA Button */}
-                    <div className="hidden lg:block">
+                    {/* CTA Buttons */}
+                    <div className="hidden lg:flex items-center gap-3">
                         {user ? (
                             <Button
                                 onClick={() => router.push("/dashboard")}
-                                size="lg"
-                                className="rounded-full font-bold shadow-lg shadow-primary/25 hover:shadow-primary/40 transition-all"
+                                className="h-9 px-5 rounded-lg font-bold text-sm bg-violet hover:bg-violet/90 shadow-[0_0_20px_rgba(139,92,246,0.25)] hover:shadow-[0_0_30px_rgba(139,92,246,0.4)] transition-all"
                             >
                                 Dashboard
+                                <ArrowRight className="ml-1.5 h-3.5 w-3.5" />
                             </Button>
                         ) : (
-                            <Button
-                                onClick={() => router.push("/signup")}
-                                size="lg"
-                                className="rounded-full font-bold shadow-lg shadow-primary/25 hover:shadow-primary/40 transition-all bg-primary hover:bg-primary/90"
-                            >
-                                Get Started
-                            </Button>
+                            <>
+                                <Button
+                                    variant="ghost"
+                                    onClick={() => router.push("/login")}
+                                    className="h-9 px-4 rounded-lg font-semibold text-sm text-ink-soft hover:text-ink hover:bg-white/4"
+                                >
+                                    Log in
+                                </Button>
+                                <Button
+                                    onClick={() => router.push("/signup")}
+                                    className="h-9 px-5 rounded-lg font-bold text-sm bg-violet hover:bg-violet/90 shadow-[0_0_20px_rgba(139,92,246,0.25)] hover:shadow-[0_0_30px_rgba(139,92,246,0.4)] transition-all"
+                                >
+                                    Get Started
+                                    <ArrowRight className="ml-1.5 h-3.5 w-3.5" />
+                                </Button>
+                            </>
                         )}
                     </div>
 
                     {/* Mobile Menu Button */}
                     <button
-                        className="lg:hidden p-2 hover:bg-muted/50 rounded-lg transition-colors"
+                        className="lg:hidden p-2 hover:bg-white/5 rounded-lg transition-colors"
                         onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
                         aria-label="Toggle menu"
                     >
                         {isMobileMenuOpen ? (
-                            <X className="h-6 w-6" />
+                            <X className="h-5 w-5" />
                         ) : (
-                            <Menu className="h-6 w-6" />
+                            <Menu className="h-5 w-5" />
                         )}
                     </button>
                 </div>
             </div>
 
             {/* Mobile Menu */}
-            {isMobileMenuOpen && (
-                <div className="lg:hidden border-t border-white/6 bg-background/95 backdrop-blur-md">
-                    <div className="px-6 py-6 space-y-1">
-                        {navLinks.map((link) => (
-                            <Link
-                                key={link.href}
-                                href={link.href}
-                                className="block px-4 py-3 text-base font-semibold text-muted-foreground hover:text-foreground hover:bg-muted/50 rounded-lg transition-all"
-                                onClick={() => setIsMobileMenuOpen(false)}
-                            >
-                                {link.label}
-                            </Link>
-                        ))}
-                        <div className="pt-4">
-                            {user ? (
-                                <Button
-                                    onClick={() => {
-                                        router.push("/dashboard")
-                                        setIsMobileMenuOpen(false)
-                                    }}
-                                    size="lg"
-                                    className="w-full rounded-full font-bold shadow-lg"
+            <AnimatePresence>
+                {isMobileMenuOpen && (
+                    <motion.div
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: "auto" }}
+                        exit={{ opacity: 0, height: 0 }}
+                        transition={{ duration: 0.2 }}
+                        className="lg:hidden overflow-hidden border-t border-white/6 bg-[#0A0A12]/95 backdrop-blur-xl"
+                    >
+                        <div className="px-6 py-5 space-y-1">
+                            {navLinks.map((link) => (
+                                <Link
+                                    key={link.href}
+                                    href={link.href}
+                                    className="block px-4 py-3 text-[15px] font-medium text-ink-soft hover:text-ink hover:bg-white/4 rounded-lg transition-colors"
+                                    onClick={() => setIsMobileMenuOpen(false)}
                                 >
-                                    Dashboard
-                                </Button>
-                            ) : (
-                                <Button
-                                    onClick={() => {
-                                        router.push("/signup")
-                                        setIsMobileMenuOpen(false)
-                                    }}
-                                    size="lg"
-                                    className="w-full rounded-full font-bold shadow-lg bg-primary hover:bg-primary/90"
-                                >
-                                    Get Started
-                                </Button>
-                            )}
+                                    {link.label}
+                                </Link>
+                            ))}
+                            <div className="pt-4 flex flex-col gap-2">
+                                {user ? (
+                                    <Button
+                                        onClick={() => {
+                                            router.push("/dashboard")
+                                            setIsMobileMenuOpen(false)
+                                        }}
+                                        className="w-full h-11 rounded-lg font-bold bg-violet hover:bg-violet/90"
+                                    >
+                                        Dashboard
+                                        <ArrowRight className="ml-1.5 h-4 w-4" />
+                                    </Button>
+                                ) : (
+                                    <>
+                                        <Button
+                                            onClick={() => {
+                                                router.push("/signup")
+                                                setIsMobileMenuOpen(false)
+                                            }}
+                                            className="w-full h-11 rounded-lg font-bold bg-violet hover:bg-violet/90"
+                                        >
+                                            Get Started
+                                            <ArrowRight className="ml-1.5 h-4 w-4" />
+                                        </Button>
+                                        <Button
+                                            variant="ghost"
+                                            onClick={() => {
+                                                router.push("/login")
+                                                setIsMobileMenuOpen(false)
+                                            }}
+                                            className="w-full h-11 rounded-lg font-semibold text-ink-soft hover:text-ink hover:bg-white/4"
+                                        >
+                                            Log in
+                                        </Button>
+                                    </>
+                                )}
+                            </div>
                         </div>
-                    </div>
-                </div>
-            )}
+                    </motion.div>
+                )}
+            </AnimatePresence>
         </nav>
     )
 }

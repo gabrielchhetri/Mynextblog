@@ -74,7 +74,7 @@ export function StatusBadge({
                                 {optionConfig.label}
                             </span>
                             {status === statusOption && (
-                                <Check className="w-4 h-4 text-primary" />
+                                <Check className="w-4 h-4 text-violet" />
                             )}
                         </DropdownMenuItem>
                     )

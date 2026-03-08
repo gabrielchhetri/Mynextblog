@@ -96,12 +96,12 @@ export default function ImagenDevPage() {
         <div className="mx-auto max-w-6xl space-y-6 p-6">
             {/* Header */}
             <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10">
-                    <Sparkles className="h-5 w-5 text-primary" />
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-violet/10">
+                    <Sparkles className="h-5 w-5 text-violet" />
                 </div>
                 <div>
                     <h1 className="text-2xl font-bold tracking-tight">Imagen 4 Studio</h1>
-                    <p className="text-sm text-muted-foreground">
+                    <p className="text-sm text-ink-muted">
                         Developer tool — Generate production assets for the redesign
                     </p>
                 </div>
@@ -127,7 +127,7 @@ export default function ImagenDevPage() {
 
                     {/* Negative Prompt */}
                     <div className="space-y-2">
-                        <label className="text-sm font-medium text-muted-foreground">
+                        <label className="text-sm font-medium text-ink-muted">
                             Negative Prompt (optional)
                         </label>
                         <Textarea
@@ -237,7 +237,7 @@ export default function ImagenDevPage() {
                                             <Badge variant="outline" className="text-xs">
                                                 {gen.aspectRatio}
                                             </Badge>
-                                            <span className="text-xs text-muted-foreground">
+                                            <span className="text-xs text-ink-muted">
                                                 {gen.timestamp.toLocaleTimeString()}
                                             </span>
                                         </div>
@@ -286,9 +286,9 @@ export default function ImagenDevPage() {
             {generations.length === 0 && !isGenerating && (
                 <Card>
                     <CardContent className="flex flex-col items-center justify-center py-16 text-center">
-                        <ImageIcon className="mb-4 h-12 w-12 text-muted-foreground/50" />
+                        <ImageIcon className="mb-4 h-12 w-12 text-ink-muted/50" />
                         <h3 className="text-lg font-medium">No images yet</h3>
-                        <p className="mt-1 text-sm text-muted-foreground">
+                        <p className="mt-1 text-sm text-ink-muted">
                             Enter a prompt above to generate production assets with Imagen 4
                         </p>
                     </CardContent>

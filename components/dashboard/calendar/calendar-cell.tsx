@@ -19,9 +19,9 @@ export function CalendarCell({ date, currentMonth, events = [], onAddEvent }: Ca
     return (
         <div
             className={cn(
-                "min-h-30 p-3 border-r border-b border-muted/30 relative group transition-all duration-300",
-                !isCurrentMonth ? "bg-muted/5 opacity-40" : "bg-background",
-                isTodayDate && "bg-primary/2"
+                "min-h-30 p-3 border-r border-b border-surface/30 relative group transition-all duration-300",
+                !isCurrentMonth ? "bg-surface/5 opacity-40" : "bg-bg",
+                isTodayDate && "bg-violet/2"
             )}
         >
             {/* Header of the cell (Date + Add Button) */}
@@ -29,15 +29,15 @@ export function CalendarCell({ date, currentMonth, events = [], onAddEvent }: Ca
                 <span className={cn(
                     "text-[11px] font-bold tracking-tighter w-6 h-6 flex items-center justify-center rounded-lg transition-all duration-300",
                     isTodayDate
-                        ? "bg-primary text-primary-foreground shadow-lg shadow-primary/30 scale-110"
-                        : "text-muted-foreground group-hover:text-foreground"
+                        ? "bg-violet text-primary-foreground shadow-lg shadow-violet/30 scale-110"
+                        : "text-ink-muted group-hover:text-ink"
                 )}>
                     {format(date, 'd')}
                 </span>
 
                 <button
                     onClick={(e) => { e.stopPropagation(); onAddEvent?.(date); }}
-                    className="opacity-0 group-hover:opacity-100 bg-muted/50 hover:bg-primary/10 hover:text-primary p-1.5 rounded-lg transition-all duration-200"
+                    className="opacity-0 group-hover:opacity-100 bg-surface/50 hover:bg-violet/10 hover:text-violet p-1.5 rounded-lg transition-all duration-200"
                 >
                     <Plus className="w-3 h-3" />
                 </button>

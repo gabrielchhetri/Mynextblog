@@ -221,16 +221,16 @@ function PasswordInput({ value, onChange, placeholder, id }: {
                 <button
                     type="button"
                     onClick={handleCopy}
-                    className="p-1.5 rounded hover:bg-muted transition-colors"
+                    className="p-1.5 rounded hover:bg-surface transition-colors"
                 >
-                    {copied ? <CheckCircle2 className="h-3.5 w-3.5 text-teal" /> : <Copy className="h-3.5 w-3.5 text-muted-foreground" />}
+                    {copied ? <CheckCircle2 className="h-3.5 w-3.5 text-teal" /> : <Copy className="h-3.5 w-3.5 text-ink-muted" />}
                 </button>
                 <button
                     type="button"
                     onClick={() => setShow(!show)}
-                    className="p-1.5 rounded hover:bg-muted transition-colors"
+                    className="p-1.5 rounded hover:bg-surface transition-colors"
                 >
-                    {show ? <EyeOff className="h-3.5 w-3.5 text-muted-foreground" /> : <Eye className="h-3.5 w-3.5 text-muted-foreground" />}
+                    {show ? <EyeOff className="h-3.5 w-3.5 text-ink-muted" /> : <Eye className="h-3.5 w-3.5 text-ink-muted" />}
                 </button>
             </div>
         </div>
@@ -418,7 +418,7 @@ export function ConnectionDialog({ platform, isOpen, onOpenChange, onSuccess }: 
                     {/* Progress bar */}
                     <div className="relative mt-4 h-1 bg-white/20 rounded-full overflow-hidden">
                         <div
-                            className="h-full bg-primary rounded-full transition-all duration-500"
+                            className="h-full bg-violet rounded-full transition-all duration-500"
                             style={{ width: `${((step + 1) / totalSteps) * 100}%` }}
                         />
                     </div>
@@ -428,7 +428,7 @@ export function ConnectionDialog({ platform, isOpen, onOpenChange, onSuccess }: 
                     {/* Step 0: Platform Picker */}
                     {step === 0 && !activePlatform && (
                         <div className="space-y-3">
-                            <p className="text-xs text-muted-foreground font-medium">
+                            <p className="text-xs text-ink-muted font-medium">
                                 Choose a platform to connect:
                             </p>
                             <div className="grid grid-cols-2 gap-2">
@@ -448,12 +448,12 @@ export function ConnectionDialog({ platform, isOpen, onOpenChange, onSuccess }: 
                                             setSelectedPlatformInternal(p.name)
                                             setStep(0)
                                         }}
-                                        className="flex items-center gap-3 p-3 rounded-xl border border-border hover:border-primary/30 hover:bg-muted/50 transition-all text-left group"
+                                        className="flex items-center gap-3 p-3 rounded-xl border border-border hover:border-violet/30 hover:bg-surface/50 transition-all text-left group"
                                     >
                                         <div className={`h-8 w-8 rounded-lg flex items-center justify-center text-white shrink-0 ${p.color}`}>
                                             {PLATFORM_ICONS[p.name] || <span className="text-[11px] font-black">{p.icon}</span>}
                                         </div>
-                                        <span className="text-xs font-bold text-ink group-hover:text-primary transition-colors">
+                                        <span className="text-xs font-bold text-ink group-hover:text-violet transition-colors">
                                             {p.name}
                                         </span>
                                     </button>
@@ -465,23 +465,23 @@ export function ConnectionDialog({ platform, isOpen, onOpenChange, onSuccess }: 
                     {/* Step 0: Instructions */}
                     {step === 0 && info && (
                         <div className="space-y-4">
-                            <p className="text-xs text-muted-foreground font-medium">
+                            <p className="text-xs text-ink-muted font-medium">
                                 Follow these steps to connect your {activePlatform} account to MyNextBlog.
                             </p>
                             {info.steps.map((s, i) => (
                                 <div key={i} className="flex gap-4">
-                                    <div className="h-7 w-7 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center text-xs font-black text-primary shrink-0 mt-0.5">
+                                    <div className="h-7 w-7 rounded-full bg-violet/10 border border-violet/20 flex items-center justify-center text-xs font-black text-violet shrink-0 mt-0.5">
                                         {i + 1}
                                     </div>
                                     <div className="space-y-1 flex-1">
-                                        <p className="text-sm font-bold text-foreground">{s.title}</p>
-                                        <p className="text-xs text-muted-foreground leading-relaxed">{s.description}</p>
+                                        <p className="text-sm font-bold text-ink">{s.title}</p>
+                                        <p className="text-xs text-ink-muted leading-relaxed">{s.description}</p>
                                         {s.link && (
                                             <a
                                                 href={s.link.url}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
-                                                className="inline-flex items-center gap-1 text-xs text-primary font-bold hover:underline mt-1"
+                                                className="inline-flex items-center gap-1 text-xs text-violet font-bold hover:underline mt-1"
                                             >
                                                 <ExternalLink className="h-3 w-3" />
                                                 {s.link.label}
@@ -496,14 +496,14 @@ export function ConnectionDialog({ platform, isOpen, onOpenChange, onSuccess }: 
                     {/* Step 1: Credentials */}
                     {step === 1 && (
                         <div className="space-y-4">
-                            <p className="text-xs text-muted-foreground font-medium">
+                            <p className="text-xs text-ink-muted font-medium">
                                 Enter your {activePlatform} credentials. They are encrypted before being stored.
                             </p>
 
                             {activePlatform === "WordPress" && (
                                 <div className="space-y-4">
                                     <div className="space-y-2">
-                                        <Label htmlFor="url" className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                                        <Label htmlFor="url" className="text-xs font-bold uppercase tracking-wider text-ink-muted">
                                             Site URL
                                         </Label>
                                         <Input
@@ -520,7 +520,7 @@ export function ConnectionDialog({ platform, isOpen, onOpenChange, onSuccess }: 
                                         </TabsList>
                                         <TabsContent value="app_password" className="space-y-4 pt-4">
                                             <div className="space-y-2">
-                                                <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Username</Label>
+                                                <Label className="text-xs font-bold uppercase tracking-wider text-ink-muted">Username</Label>
                                                 <Input
                                                     placeholder="your-wp-username"
                                                     value={formData.username || ""}
@@ -528,24 +528,24 @@ export function ConnectionDialog({ platform, isOpen, onOpenChange, onSuccess }: 
                                                 />
                                             </div>
                                             <div className="space-y-2">
-                                                <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Application Password</Label>
+                                                <Label className="text-xs font-bold uppercase tracking-wider text-ink-muted">Application Password</Label>
                                                 <PasswordInput
                                                     value={formData.password || ""}
                                                     onChange={(v) => setFormData({ ...formData, password: v })}
                                                     placeholder="xxxx xxxx xxxx xxxx xxxx xxxx"
                                                 />
-                                                <p className="text-[10px] text-muted-foreground">
+                                                <p className="text-[10px] text-ink-muted">
                                                     WP Admin → Users → Profile → Application Passwords
                                                 </p>
                                             </div>
                                         </TabsContent>
                                         <TabsContent value="native_plugin" className="space-y-4 pt-4">
-                                            <div className="p-3 rounded-xl bg-primary/5 border border-primary/20 space-y-2">
+                                            <div className="p-3 rounded-xl bg-violet/5 border border-violet/20 space-y-2">
                                                 <p className="text-xs font-bold flex items-center gap-1.5">
-                                                    <CheckCircle2 className="w-3.5 h-3.5 text-primary" />
+                                                    <CheckCircle2 className="w-3.5 h-3.5 text-violet" />
                                                     Recommended method
                                                 </p>
-                                                <ul className="text-[11px] text-muted-foreground space-y-1 list-disc pl-4">
+                                                <ul className="text-[11px] text-ink-muted space-y-1 list-disc pl-4">
                                                     <li>One-click automated setup</li>
                                                     <li>Full content refresh data syncing</li>
                                                     <li>More reliable image uploads</li>
@@ -555,7 +555,7 @@ export function ConnectionDialog({ platform, isOpen, onOpenChange, onSuccess }: 
                                                 </Button>
                                             </div>
                                             <div className="space-y-2">
-                                                <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Plugin API Key</Label>
+                                                <Label className="text-xs font-bold uppercase tracking-wider text-ink-muted">Plugin API Key</Label>
                                                 <PasswordInput
                                                     value={formData.apiKey || ""}
                                                     onChange={(v) => setFormData({ ...formData, apiKey: v })}
@@ -570,7 +570,7 @@ export function ConnectionDialog({ platform, isOpen, onOpenChange, onSuccess }: 
                             {activePlatform === "Ghost" && (
                                 <div className="space-y-4">
                                     <div className="space-y-2">
-                                        <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Ghost Site URL</Label>
+                                        <Label className="text-xs font-bold uppercase tracking-wider text-ink-muted">Ghost Site URL</Label>
                                         <Input
                                             placeholder="https://yourblog.ghost.io"
                                             value={formData.url || ""}
@@ -578,13 +578,13 @@ export function ConnectionDialog({ platform, isOpen, onOpenChange, onSuccess }: 
                                         />
                                     </div>
                                     <div className="space-y-2">
-                                        <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Admin API Key</Label>
+                                        <Label className="text-xs font-bold uppercase tracking-wider text-ink-muted">Admin API Key</Label>
                                         <PasswordInput
                                             value={formData.apiKey || ""}
                                             onChange={(v) => setFormData({ ...formData, apiKey: v })}
                                             placeholder="Paste Admin API Key"
                                         />
-                                        <p className="text-[10px] text-muted-foreground">
+                                        <p className="text-[10px] text-ink-muted">
                                             Ghost Admin → Settings → Integrations → Add custom integration
                                         </p>
                                     </div>
@@ -593,7 +593,7 @@ export function ConnectionDialog({ platform, isOpen, onOpenChange, onSuccess }: 
 
                             {(activePlatform === "LinkedIn" || activePlatform === "Twitter/X") && (
                                 <div className="space-y-2">
-                                    <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                                    <Label className="text-xs font-bold uppercase tracking-wider text-ink-muted">
                                         {activePlatform} Access Token
                                     </Label>
                                     <PasswordInput
@@ -607,7 +607,7 @@ export function ConnectionDialog({ platform, isOpen, onOpenChange, onSuccess }: 
                             {activePlatform === "Webflow" && (
                                 <div className="space-y-4">
                                     <div className="space-y-2">
-                                        <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">API Token</Label>
+                                        <Label className="text-xs font-bold uppercase tracking-wider text-ink-muted">API Token</Label>
                                         <PasswordInput
                                             value={formData.token || ""}
                                             onChange={(v) => setFormData({ ...formData, token: v })}
@@ -615,13 +615,13 @@ export function ConnectionDialog({ platform, isOpen, onOpenChange, onSuccess }: 
                                         />
                                     </div>
                                     <div className="space-y-2">
-                                        <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Site ID</Label>
+                                        <Label className="text-xs font-bold uppercase tracking-wider text-ink-muted">Site ID</Label>
                                         <Input
                                             placeholder="Enter Webflow Site ID"
                                             value={formData.siteId || ""}
                                             onChange={(e) => setFormData({ ...formData, siteId: e.target.value })}
                                         />
-                                        <p className="text-[10px] text-muted-foreground">
+                                        <p className="text-[10px] text-ink-muted">
                                             Webflow Dashboard → Project Settings → General
                                         </p>
                                     </div>
@@ -631,7 +631,7 @@ export function ConnectionDialog({ platform, isOpen, onOpenChange, onSuccess }: 
                             {activePlatform === "Hashnode" && (
                                 <div className="space-y-4">
                                     <div className="space-y-2">
-                                        <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">API Token</Label>
+                                        <Label className="text-xs font-bold uppercase tracking-wider text-ink-muted">API Token</Label>
                                         <PasswordInput
                                             value={formData.token || ""}
                                             onChange={(v) => setFormData({ ...formData, token: v })}
@@ -639,13 +639,13 @@ export function ConnectionDialog({ platform, isOpen, onOpenChange, onSuccess }: 
                                         />
                                     </div>
                                     <div className="space-y-2">
-                                        <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Publication ID</Label>
+                                        <Label className="text-xs font-bold uppercase tracking-wider text-ink-muted">Publication ID</Label>
                                         <Input
                                             placeholder="e.g. yourname.hashnode.dev"
                                             value={formData.publicationId || ""}
                                             onChange={(e) => setFormData({ ...formData, publicationId: e.target.value })}
                                         />
-                                        <p className="text-[10px] text-muted-foreground">
+                                        <p className="text-[10px] text-ink-muted">
                                             Found in your Hashnode dashboard URL
                                         </p>
                                     </div>
@@ -661,13 +661,13 @@ export function ConnectionDialog({ platform, isOpen, onOpenChange, onSuccess }: 
                                         </p>
                                     </div>
                                     <div className="space-y-2">
-                                        <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Publishing Email</Label>
+                                        <Label className="text-xs font-bold uppercase tracking-wider text-ink-muted">Publishing Email</Label>
                                         <Input
                                             placeholder="publish-xxxx@substack.com"
                                             value={formData.email || ""}
                                             onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                                         />
-                                        <p className="text-[10px] text-muted-foreground">
+                                        <p className="text-[10px] text-ink-muted">
                                             Substack Dashboard → Settings → Email → Publish via email
                                         </p>
                                     </div>
@@ -676,13 +676,13 @@ export function ConnectionDialog({ platform, isOpen, onOpenChange, onSuccess }: 
 
                             {activePlatform === "Dev.to" && (
                                 <div className="space-y-2">
-                                    <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">API Key</Label>
+                                    <Label className="text-xs font-bold uppercase tracking-wider text-ink-muted">API Key</Label>
                                     <PasswordInput
                                         value={formData.token || ""}
                                         onChange={(v) => setFormData({ ...formData, token: v })}
                                         placeholder="Paste your Dev.to API key"
                                     />
-                                    <p className="text-[10px] text-muted-foreground">
+                                    <p className="text-[10px] text-ink-muted">
                                         Dev.to Settings → Extensions → DEV API Keys
                                     </p>
                                 </div>
@@ -693,7 +693,7 @@ export function ConnectionDialog({ platform, isOpen, onOpenChange, onSuccess }: 
                     {/* Step 2: Test & Save */}
                     {step === 2 && (
                         <div className="space-y-4">
-                            <p className="text-xs text-muted-foreground font-medium">
+                            <p className="text-xs text-ink-muted font-medium">
                                 Test your connection before saving to make sure everything is working.
                             </p>
 
@@ -707,7 +707,7 @@ export function ConnectionDialog({ platform, isOpen, onOpenChange, onSuccess }: 
                                     </div>
                                     <div className="text-center space-y-1">
                                         <p className="text-sm font-bold">Ready to test</p>
-                                        <p className="text-xs text-muted-foreground">
+                                        <p className="text-xs text-ink-muted">
                                             Click below to verify your {activePlatform} credentials
                                         </p>
                                     </div>
@@ -740,11 +740,11 @@ export function ConnectionDialog({ platform, isOpen, onOpenChange, onSuccess }: 
                                         )}>
                                             {testResult.success ? "Connection Successful!" : "Connection Failed"}
                                         </p>
-                                        <p className="text-xs text-muted-foreground mt-1">{testResult.message}</p>
+                                        <p className="text-xs text-ink-muted mt-1">{testResult.message}</p>
                                         {!testResult.success && (
                                             <button
                                                 onClick={() => setTestResult(null)}
-                                                className="text-xs text-primary font-bold hover:underline mt-2"
+                                                className="text-xs text-violet font-bold hover:underline mt-2"
                                             >
                                                 Try again
                                             </button>

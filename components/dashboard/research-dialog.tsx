@@ -113,7 +113,7 @@ export function ResearchDialog({ open, onOpenChange }: ResearchDialogProps) {
                     <div className="flex items-center justify-between">
                         <div className="space-y-1">
                             <DialogTitle className="flex items-center gap-2 text-xl">
-                                <Sparkles className="w-5 h-5 text-primary" />
+                                <Sparkles className="w-5 h-5 text-violet" />
                                 Synapse Research Assistant
                             </DialogTitle>
                             <DialogDescription>
@@ -134,11 +134,11 @@ export function ResearchDialog({ open, onOpenChange }: ResearchDialogProps) {
                                 <div className="w-full max-w-md mx-auto space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500 py-10">
                                     <div className="text-center space-y-2">
                                         <h3 className="text-2xl font-bold tracking-tight">What shall we discover?</h3>
-                                        <p className="text-muted-foreground">Enter a topic to generate research or start drafting.</p>
+                                        <p className="text-ink-muted">Enter a topic to generate research or start drafting.</p>
                                     </div>
 
                                     <div className="relative">
-                                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-ink-muted" />
                                         <Input
                                             className="pl-10 pr-35 h-12 text-lg shadow-sm focus-visible:ring-primary"
                                             placeholder="Enter topic..."
@@ -157,7 +157,7 @@ export function ResearchDialog({ open, onOpenChange }: ResearchDialogProps) {
                                                 size="sm"
                                                 onClick={handleInitialize}
                                                 disabled={!topic}
-                                                className="h-9 px-3 font-medium border-primary/20 text-foreground hover:bg-primary/5"
+                                                className="h-9 px-3 font-medium border-violet/20 text-ink hover:bg-violet/5"
                                             >
                                                 Initialize
                                             </Button>
@@ -165,7 +165,7 @@ export function ResearchDialog({ open, onOpenChange }: ResearchDialogProps) {
                                                 size="sm"
                                                 onClick={() => handleResearch()}
                                                 disabled={!topic}
-                                                className="h-9 px-3 font-medium bg-primary"
+                                                className="h-9 px-3 font-medium bg-violet"
                                             >
                                                 Research
                                             </Button>
@@ -173,7 +173,7 @@ export function ResearchDialog({ open, onOpenChange }: ResearchDialogProps) {
                                     </div>
 
                                     <div className="space-y-3">
-                                        <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider text-center">Suggested Topics</p>
+                                        <p className="text-xs font-medium text-ink-muted uppercase tracking-wider text-center">Suggested Topics</p>
                                         <div className="flex flex-wrap gap-2 justify-center">
                                             {SUGGESTIONS.map((s) => (
                                                 <button
@@ -181,7 +181,7 @@ export function ResearchDialog({ open, onOpenChange }: ResearchDialogProps) {
                                                     onClick={() => handleResearch(s)}
                                                     className="px-3 py-1.5 rounded-full bg-secondary/50 hover:bg-secondary text-sm transition-colors border flex items-center gap-1.5"
                                                 >
-                                                    <TrendingUp className="w-3 h-3 text-muted-foreground" />
+                                                    <TrendingUp className="w-3 h-3 text-ink-muted" />
                                                     {s}
                                                 </button>
                                             ))}
@@ -198,7 +198,7 @@ export function ResearchDialog({ open, onOpenChange }: ResearchDialogProps) {
                                             variant="ghost"
                                             size="sm"
                                             onClick={handleInitialize}
-                                            className="text-muted-foreground hover:text-primary"
+                                            className="text-ink-muted hover:text-violet"
                                         >
                                             <Sparkles className="w-4 h-4 mr-2" /> Skip Research & Initialize Writer
                                         </Button>
@@ -226,12 +226,12 @@ export function ResearchDialog({ open, onOpenChange }: ResearchDialogProps) {
                                         <Sparkles className="w-8 h-8 text-red-500" />
                                     </div>
                                     <h3 className="text-xl font-semibold text-red-600">Deep Search Encountered an Issue</h3>
-                                    <p className="text-muted-foreground max-w-sm mx-auto">
+                                    <p className="text-ink-muted max-w-sm mx-auto">
                                         {result?.details || "We couldn't complete the research for this topic."}
                                     </p>
                                     {result?.stack && (
-                                        <div className="mt-4 p-3 bg-muted rounded-lg text-left overflow-auto max-h-32">
-                                            <pre className="text-[10px] text-muted-foreground font-mono">
+                                        <div className="mt-4 p-3 bg-surface rounded-lg text-left overflow-auto max-h-32">
+                                            <pre className="text-[10px] text-ink-muted font-mono">
                                                 {result.stack}
                                             </pre>
                                         </div>

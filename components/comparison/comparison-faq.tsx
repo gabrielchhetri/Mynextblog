@@ -1,4 +1,5 @@
 import { Competitor } from '@/lib/comparison-types'
+import { ChevronDown } from 'lucide-react'
 
 export function ComparisonFAQ({ competitor }: { competitor: Competitor }) {
     const faqs = [
@@ -12,27 +13,32 @@ export function ComparisonFAQ({ competitor }: { competitor: Competitor }) {
         },
         {
             question: `Which is cheaper - MyNextBlog or ${competitor.name}?`,
-            answer: `MyNextBlog offers lifetime deals starting at $59, while ${competitor.name} starts at $${competitor.pricing_starts_at || 'N/A'}/month. For long-term use, MyNextBlog's LTD pricing provides better value.`
+            answer: `MyNextBlog offers lifetime deals starting at $49, while ${competitor.name} starts at $${competitor.pricing_starts_at || 'N/A'}/month. For long-term use, MyNextBlog's LTD pricing provides significantly better value.`
         }
     ]
 
     return (
-        <section className="py-24">
-            <div className="max-w-4xl mx-auto px-6">
-                <h2 className="text-4xl font-black text-center mb-16">
-                    Frequently Asked Questions
-                </h2>
+        <section className="py-20 md:py-28">
+            <div className="max-w-3xl mx-auto px-6">
+                <div className="text-center mb-14">
+                    <span className="text-xs font-bold uppercase tracking-widest text-violet/60 mb-3 block">FAQ</span>
+                    <h2 className="text-3xl md:text-5xl font-black tracking-tighter font-display">
+                        Frequently Asked Questions
+                    </h2>
+                </div>
 
-                <div className="space-y-6">
+                <div className="space-y-3">
                     {faqs.map((faq, i) => (
-                        <details key={i} className="group bg-white/3 backdrop-blur-xl border border-white/6 rounded-2xl p-6">
-                            <summary className="font-black text-lg cursor-pointer list-none flex items-center justify-between">
+                        <details key={i} className="group border border-white/6 bg-white/2 rounded-2xl overflow-hidden">
+                            <summary className="font-bold text-sm cursor-pointer p-5 flex items-center justify-between gap-4 hover:bg-white/2 transition-colors">
                                 {faq.question}
-                                <span className="text-primary group-open:rotate-180 transition-transform">▼</span>
+                                <ChevronDown className="h-4 w-4 text-ink-faint shrink-0 group-open:rotate-180 transition-transform duration-200" />
                             </summary>
-                            <p className="mt-4 text-muted-foreground leading-relaxed">
-                                {faq.answer}
-                            </p>
+                            <div className="px-5 pb-5 -mt-1">
+                                <p className="text-sm text-ink-muted leading-relaxed">
+                                    {faq.answer}
+                                </p>
+                            </div>
                         </details>
                     ))}
                 </div>

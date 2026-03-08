@@ -19,7 +19,7 @@ export function TemplatePreviewModal({ template, isOpen, onOpenChange, onSelect 
 
     return (
         <Dialog open={isOpen} onOpenChange={onOpenChange}>
-            <DialogContent className="max-w-[95vw] h-[90vh] flex flex-col p-0 gap-0 overflow-hidden bg-background">
+            <DialogContent className="max-w-[95vw] h-[90vh] flex flex-col p-0 gap-0 overflow-hidden bg-bg">
                 <DialogHeader className="sr-only">
                     <DialogTitle>Template Preview: {template.name}</DialogTitle>
                     <DialogDescription>{template.description}</DialogDescription>
@@ -38,7 +38,7 @@ export function TemplatePreviewModal({ template, isOpen, onOpenChange, onSelect 
                                     {template.category}
                                 </span>
                             </h2>
-                            <p className="text-sm text-muted-foreground">{template.description}</p>
+                            <p className="text-sm text-ink-muted">{template.description}</p>
                         </div>
                     </div>
 
@@ -87,7 +87,7 @@ export function TemplatePreviewModal({ template, isOpen, onOpenChange, onSelect 
                 <div className="flex-1 bg-white/2 relative w-full overflow-hidden flex items-center justify-center p-8">
                     <div
                         className={cn(
-                            "bg-background shadow-2xl transition-all duration-300 overflow-hidden rounded-md border",
+                            "bg-bg shadow-2xl transition-all duration-300 overflow-hidden rounded-md border",
                             viewMode === 'desktop' && "w-full h-full max-w-6xl",
                             viewMode === 'tablet' && "w-3xl h-[90%] aspect-3/4",
                             viewMode === 'mobile' && "w-93.75 h-[90%] aspect-9/19"
@@ -109,14 +109,14 @@ export function TemplatePreviewModal({ template, isOpen, onOpenChange, onSelect 
                                     Hero Image
                                 </div>
                                 <h1 className="text-5xl font-extrabold mb-4">The Future of AI in 2026</h1>
-                                <div className="flex gap-4 text-sm text-muted-foreground not-prose mb-8">
+                                <div className="flex gap-4 text-sm text-ink-muted not-prose mb-8">
                                     <span>By Gabriel A.</span>
                                     <span>•</span>
                                     <span>5 min read</span>
                                     <span>•</span>
                                     <span>{new Date().toLocaleDateString()}</span>
                                 </div>
-                                <p className="lead text-2xl text-muted-foreground">
+                                <p className="lead text-2xl text-ink-muted">
                                     This is a preview of the <strong>{template.name}</strong> template. It features {template.features[0].toLowerCase()} and {template.features[1].toLowerCase()}.
                                 </p>
                                 <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>

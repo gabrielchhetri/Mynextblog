@@ -25,9 +25,9 @@ export function CreditMeter({ used, total, onUpgradeClick }: CreditMeterProps) {
         <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="p-4 rounded-2xl bg-white/[0.03] backdrop-blur-xl border border-white/[0.06] relative overflow-hidden group"
+            className="p-4 rounded-2xl bg-white/3 border border-white/6 relative overflow-hidden group"
         >
-            <div className="absolute inset-0 bg-gradient-to-br from-violet/5 via-transparent to-teal/3 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+            <div className="absolute inset-0 bg-linear-to-br from-violet/5 via-transparent to-teal/3 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
             <div className="flex items-center justify-between mb-3 relative z-10">
                 <div className="flex items-center gap-2">
@@ -44,12 +44,12 @@ export function CreditMeter({ used, total, onUpgradeClick }: CreditMeterProps) {
                 </div>
             </div>
 
-            <div className="relative h-1 bg-white/[0.06] rounded-full overflow-hidden mb-3">
+            <div className="relative h-1 bg-white/6 rounded-full overflow-hidden mb-3">
                 <motion.div
                     initial={{ width: 0 }}
                     animate={{ width: `${percentage}%` }}
                     transition={{ duration: 1, ease: [0.23, 1, 0.32, 1] }}
-                    className={`absolute inset-y-0 left-0 bg-gradient-to-r ${color.gradient} rounded-full`}
+                    className={`absolute inset-y-0 left-0 bg-linear-to-r ${color.gradient} rounded-full`}
                 />
             </div>
 
@@ -70,7 +70,7 @@ export function CreditMeter({ used, total, onUpgradeClick }: CreditMeterProps) {
                 )}
             </div>
 
-            <div className="mt-3 pt-3 border-t border-dashed border-white/[0.04]">
+            <div className="mt-3 pt-3 border-t border-dashed border-white/4">
                 <div className="flex justify-between items-center text-[9px] font-medium text-white/20 uppercase tracking-wider">
                     <span>Research: 2</span>
                     <span>Post: 14</span>

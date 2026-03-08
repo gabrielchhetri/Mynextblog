@@ -30,28 +30,28 @@ export function AIConfidencePanel({
             name: "SEO Score",
             score: seoScore,
             icon: Target,
-            color: seoScore >= 80 ? "text-green-500" : seoScore >= 60 ? "text-amber-500" : "text-red-500",
+            color: seoScore >= 80 ? "text-green" : seoScore >= 60 ? "text-gold" : "text-rose",
             description: "Keyword optimization",
         },
         {
             name: "Readability",
             score: readabilityScore,
             icon: BookOpen,
-            color: readabilityScore >= 80 ? "text-green-500" : readabilityScore >= 60 ? "text-amber-500" : "text-red-500",
+            color: readabilityScore >= 80 ? "text-green" : readabilityScore >= 60 ? "text-gold" : "text-rose",
             description: "Grade 8 reading level",
         },
         {
             name: "Originality",
             score: originalityScore,
             icon: Fingerprint,
-            color: originalityScore >= 80 ? "text-green-500" : originalityScore >= 60 ? "text-amber-500" : "text-red-500",
+            color: originalityScore >= 80 ? "text-green" : originalityScore >= 60 ? "text-gold" : "text-rose",
             description: "Unique content",
         },
         {
             name: "Fact Check",
             score: factCheckScore,
             icon: Shield,
-            color: factCheckScore >= 80 ? "text-green-500" : factCheckScore >= 60 ? "text-amber-500" : "text-red-500",
+            color: factCheckScore >= 80 ? "text-green" : factCheckScore >= 60 ? "text-gold" : "text-rose",
             description: "Verified claims",
         },
     ]
@@ -73,7 +73,7 @@ export function AIConfidencePanel({
                         fill="none"
                         stroke="currentColor"
                         strokeWidth={strokeWidth}
-                        className="text-muted/20"
+                        className="text-ink-faint"
                     />
                     <motion.circle
                         cx={size / 2}
@@ -104,10 +104,10 @@ export function AIConfidencePanel({
             <CardHeader className="pb-2">
                 <div className="flex items-center justify-between">
                     <CardTitle className="text-base flex items-center gap-2">
-                        <TrendingUp className="w-5 h-5 text-primary" />
+                        <TrendingUp className="w-5 h-5 text-violet" />
                         AI Confidence
                     </CardTitle>
-                    <div className={`text-sm font-semibold ${averageScore >= 80 ? 'text-green-500' : averageScore >= 60 ? 'text-amber-500' : 'text-red-500'
+                    <div className={`text-sm font-semibold ${averageScore >= 80 ? 'text-green' : averageScore >= 60 ? 'text-gold' : 'text-rose'
                         }`}>
                         {averageScore}% Overall
                     </div>
@@ -130,7 +130,7 @@ export function AIConfidencePanel({
                                         <Icon className={`w-3 h-3 ${item.color}`} />
                                         {item.name}
                                     </div>
-                                    <div className="text-[10px] text-muted-foreground mt-0.5">
+                                    <div className="text-[10px] text-ink-muted mt-0.5">
                                         {item.description}
                                     </div>
                                 </div>

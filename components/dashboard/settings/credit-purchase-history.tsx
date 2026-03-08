@@ -43,7 +43,7 @@ export function CreditPurchaseHistory() {
 
     if (isLoading) {
         return (
-            <div className="p-8 text-center text-sm text-muted-foreground">
+            <div className="p-8 text-center text-sm text-ink-muted">
                 Loading purchase history...
             </div>
         )
@@ -52,11 +52,11 @@ export function CreditPurchaseHistory() {
     if (purchases.length === 0) {
         return (
             <div className="p-12 text-center">
-                <div className="inline-flex h-16 w-16 rounded-full bg-muted/30 items-center justify-center mb-4">
-                    <Zap className="h-8 w-8 text-muted-foreground/40" />
+                <div className="inline-flex h-16 w-16 rounded-full bg-surface/30 items-center justify-center mb-4">
+                    <Zap className="h-8 w-8 text-ink-muted/40" />
                 </div>
                 <h4 className="text-sm font-bold text-ink mb-2">No purchases yet</h4>
-                <p className="text-xs text-muted-foreground">
+                <p className="text-xs text-ink-muted">
                     Credit top-up transactions will appear here
                 </p>
             </div>
@@ -67,7 +67,7 @@ export function CreditPurchaseHistory() {
         <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
                 <thead>
-                    <tr className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/50 text-left border-b border-muted/10">
+                    <tr className="text-[10px] font-black uppercase tracking-widest text-ink-muted/50 text-left border-b border-surface/10">
                         <th className="px-6 py-4">Product</th>
                         <th className="px-6 py-4">Credits</th>
                         <th className="px-6 py-4">Amount</th>
@@ -75,13 +75,13 @@ export function CreditPurchaseHistory() {
                         <th className="px-6 py-4">Date</th>
                     </tr>
                 </thead>
-                <tbody className="divide-y divide-muted/10">
+                <tbody className="divide-y divide-surface/10">
                     {purchases.map((purchase) => (
-                        <tr key={purchase.id} className="group hover:bg-muted/10 transition-colors">
+                        <tr key={purchase.id} className="group hover:bg-surface/10 transition-colors">
                             <td className="px-6 py-5">
                                 <div className="flex items-center gap-3">
-                                    <div className="h-8 w-8 rounded-lg bg-primary/10 flex items-center justify-center">
-                                        <Zap className="h-4 w-4 text-primary" />
+                                    <div className="h-8 w-8 rounded-lg bg-violet/10 flex items-center justify-center">
+                                        <Zap className="h-4 w-4 text-violet" />
                                     </div>
                                     <span className="text-sm font-bold text-ink">
                                         {purchase.product_name}
@@ -89,7 +89,7 @@ export function CreditPurchaseHistory() {
                                 </div>
                             </td>
                             <td className="px-6 py-5">
-                                <span className="text-sm font-mono font-bold text-primary">
+                                <span className="text-sm font-mono font-bold text-violet">
                                     +{purchase.credits_added}
                                 </span>
                             </td>
@@ -107,7 +107,7 @@ export function CreditPurchaseHistory() {
                                     {purchase.payment_status.toUpperCase()}
                                 </Badge>
                             </td>
-                            <td className="px-6 py-5 text-xs text-muted-foreground font-medium">
+                            <td className="px-6 py-5 text-xs text-ink-muted font-medium">
                                 {new Date(purchase.created_at).toLocaleDateString('en-US', {
                                     month: 'short',
                                     day: 'numeric',

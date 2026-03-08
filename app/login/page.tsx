@@ -6,7 +6,6 @@ import { Label } from "@/components/ui/label"
 import { createClient } from "@/lib/supabase-client"
 import { ArrowRight, Loader2, Sparkles, Check } from "lucide-react"
 import Link from "next/link"
-import Image from "next/image"
 import { useRouter, useSearchParams } from "next/navigation"
 import { useState, useEffect, Suspense } from "react"
 import { motion, AnimatePresence } from "framer-motion"
@@ -18,21 +17,18 @@ const TESTIMONIALS = [
         name: "Alex Chen",
         role: "Global SEO @ GrowthLabs",
         initials: "AC",
-        avatar: "/images/testimonials/alex.png",
     },
     {
         quote: "We went from 2 blog posts a month to 40, across English, Spanish, and Portuguese. Same team, zero extra headcount.",
         name: "Sara Melo",
         role: "Content Lead @ Nomad Studio",
         initials: "SM",
-        avatar: "/images/testimonials/sara.png",
     },
     {
         quote: "The SEO scores speak for themselves. Every post comes out at 85+ and ranks within weeks.",
         name: "Ravi Nair",
         role: "Founder @ ContentStack",
         initials: "RN",
-        avatar: "/images/testimonials/ravi.png",
     },
 ]
 
@@ -96,7 +92,7 @@ function LoginContent() {
 
             {/* ── LEFT PANEL ─────────────────────────────────────────── */}
             <div
-                className="hidden lg:flex w-1/2 relative items-center justify-center overflow-hidden p-12 bg-surface"
+                className="hidden lg:flex w-1/2 relative items-center justify-center overflow-hidden p-12 bg-[#10111A]"
             >
                 {/* Subtle grid */}
                 <div
@@ -110,12 +106,12 @@ function LoginContent() {
 
                 {/* Brand red glow: top right */}
                 <div
-                    className="absolute top-0 right-0 w-96 h-96 rounded-full pointer-events-none bg-primary opacity-15 blur-[100px] translate-x-[30%] -translate-y-[30%]"
+                    className="absolute top-0 right-0 w-96 h-96 rounded-full pointer-events-none bg-violet opacity-15 blur-[100px] translate-x-[30%] -translate-y-[30%]"
                 />
 
                 {/* Soft second glow: bottom left */}
                 <div
-                    className="absolute bottom-0 left-0 w-64 h-64 rounded-full pointer-events-none bg-primary opacity-7 blur-[80px] -translate-x-[30%] translate-y-[30%]"
+                    className="absolute bottom-0 left-0 w-64 h-64 rounded-full pointer-events-none bg-teal opacity-7 blur-[80px] -translate-x-[30%] translate-y-[30%]"
                 />
 
                 <motion.div
@@ -126,7 +122,7 @@ function LoginContent() {
                 >
                     {/* Badge */}
                     <div
-                        className="inline-flex items-center rounded-full px-3 py-1 text-sm border border-primary/30 bg-primary/10 text-primary"
+                        className="inline-flex items-center rounded-full px-3 py-1 text-sm border border-violet/30 bg-violet/10 text-violet"
                     >
                         <Sparkles className="mr-2 h-3.5 w-3.5" />
                         AI Multi-Language Engine
@@ -152,16 +148,12 @@ function LoginContent() {
                             <div className="flex items-center gap-4">
                                 {/* Avatar */}
                                 <div className="relative shrink-0">
-                                    <Image
-                                        src={testimonial.avatar}
-                                        alt={testimonial.name}
-                                        width={44}
-                                        height={44}
-                                        className="rounded-full object-cover object-top ring-2 ring-primary/25 ring-offset-2 ring-offset-primary/10"
-                                    />
+                                    <div className="h-11 w-11 rounded-full flex items-center justify-center bg-violet/15 text-violet text-sm font-bold ring-2 ring-violet/25">
+                                        {testimonial.initials}
+                                    </div>
                                     {/* Verified dot */}
                                     <div
-                                        className="absolute -bottom-0.5 -right-0.5 h-3.5 w-3.5 rounded-full border-2 flex items-center justify-center bg-teal border-surface"
+                                        className="absolute -bottom-0.5 -right-0.5 h-3.5 w-3.5 rounded-full border-2 flex items-center justify-center bg-teal border-[#10111A]"
                                     >
                                         <Check className="h-2 w-2 text-white" strokeWidth={3} />
                                     </div>
@@ -186,7 +178,7 @@ function LoginContent() {
                                 onClick={() => setActiveTestimonial(i)}
                                 className={`h-1 rounded-full transition-all duration-300 cursor-pointer ${
                                     i === activeTestimonial
-                                        ? "w-6 bg-primary"
+                                        ? "w-6 bg-violet"
                                         : "w-2 bg-ink/15"
                                 }`}
                             />
@@ -196,18 +188,18 @@ function LoginContent() {
             </div>
 
             {/* ── RIGHT PANEL ────────────────────────────────────────── */}
-            <div className="flex w-full lg:w-1/2 items-center justify-center bg-background p-8">
+            <div className="flex w-full lg:w-1/2 items-center justify-center bg-bg p-8">
                 <motion.div
                     initial={{ opacity: 0, x: 20 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.5 }}
-                    className="mx-auto w-full max-w-105 space-y-8 p-8 rounded-3xl bg-white/3 backdrop-blur-xl border border-white/6"
+                    className="mx-auto w-full max-w-105 space-y-8 p-8 rounded-3xl bg-white/2 border border-white/6"
                 >
                     {/* Header */}
                     <div className="space-y-2 text-center">
                         <Logo className="justify-center mb-6" />
-                        <h1 className="text-3xl font-bold tracking-tight">Welcome back</h1>
-                        <p className="text-muted-foreground">
+                        <h1 className="text-3xl font-bold tracking-tight font-display">Welcome back</h1>
+                        <p className="text-ink-muted">
                             Enter your credentials to access your workspace
                         </p>
                     </div>
@@ -238,7 +230,7 @@ function LoginContent() {
                             Continue with Google
                         </Button>
 
-                        <div className="text-center text-xs text-muted-foreground uppercase tracking-widest">
+                        <div className="text-center text-xs text-ink-muted uppercase tracking-widest">
                             Or with email
                         </div>
 
@@ -262,7 +254,7 @@ function LoginContent() {
                                     <Label htmlFor="password">Password</Label>
                                     <Link
                                         href="/forgot-password"
-                                        className="text-xs text-primary hover:underline"
+                                        className="text-xs text-violet hover:underline"
                                     >
                                         Forgot password?
                                     </Link>
@@ -278,7 +270,7 @@ function LoginContent() {
                             </div>
 
                             {error && (
-                                <div className="text-sm text-destructive bg-destructive/10 border border-destructive/20 rounded-md px-3 py-2">
+                                <div className="text-sm text-rose bg-rose/10 border border-rose/20 rounded-md px-3 py-2">
                                     {error}
                                 </div>
                             )}
@@ -290,11 +282,11 @@ function LoginContent() {
                         </form>
                     </div>
 
-                    <div className="text-center text-sm text-muted-foreground">
+                    <div className="text-center text-sm text-ink-muted">
                         Don&apos;t have an account?{" "}
                         <Link
                             href="/signup"
-                            className="font-semibold text-primary hover:underline"
+                            className="font-semibold text-violet hover:underline"
                         >
                             Sign up
                         </Link>

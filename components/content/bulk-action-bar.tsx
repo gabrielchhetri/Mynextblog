@@ -103,9 +103,9 @@ export function BulkActionBar({
                 >
                     <div className="bg-card border border-white/5 rounded-3xl p-1.5 shadow-2xl flex items-center gap-1">
                         {/* Selection count */}
-                        <div className="bg-primary px-6 h-16 rounded-2xl flex items-center justify-between shadow-2xl">
-                            <span className="font-semibold text-primary">{selectedCount}</span>
-                            <span className="text-sm text-muted-foreground">selected</span>
+                        <div className="bg-violet px-6 h-16 rounded-2xl flex items-center justify-between shadow-2xl">
+                            <span className="font-semibold text-white">{selectedCount}</span>
+                            <span className="text-sm text-white/70">selected</span>
                         </div>
 
                         {/* Actions */}
@@ -118,7 +118,7 @@ export function BulkActionBar({
                                         Update Status
                                     </Button>
                                 </DropdownMenuTrigger>
-                                <DropdownMenuContent className="rounded-xl border-white/10 bg-background">
+                                <DropdownMenuContent className="rounded-xl border-white/10 bg-bg">
                                     {(Object.keys(STATUS_CONFIG) as ContentStatus[]).map(status => (
                                         <DropdownMenuItem
                                             key={status}

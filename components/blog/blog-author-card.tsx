@@ -4,7 +4,7 @@ import { Linkedin, Twitter, Globe } from 'lucide-react'
 
 export function BlogAuthorCard({ author }: { author: BlogAuthor }) {
     return (
-        <div className="mt-16 p-8 bg-white/3 backdrop-blur-xl rounded-2xl border border-white/6">
+        <div className="mt-16 p-8 bg-white/2 rounded-2xl border border-white/6">
             <div className="flex gap-6 items-start">
                 {author.avatar_url && (
                     <div className="relative h-20 w-20 rounded-full overflow-hidden shrink-0">
@@ -20,7 +20,7 @@ export function BlogAuthorCard({ author }: { author: BlogAuthor }) {
                 <div className="flex-1">
                     <h3 className="text-xl font-black mb-2">About {author.name}</h3>
                     {author.bio && (
-                        <p className="text-muted-foreground mb-4">{author.bio}</p>
+                        <p className="text-ink-soft mb-4">{author.bio}</p>
                     )}
 
                     {author.expertise && author.expertise.length > 0 && (
@@ -28,7 +28,7 @@ export function BlogAuthorCard({ author }: { author: BlogAuthor }) {
                             {author.expertise.map((skill) => (
                                 <span
                                     key={skill}
-                                    className="text-xs font-bold bg-primary/10 text-primary px-3 py-1 rounded-full"
+                                    className="text-xs font-bold bg-violet/10 text-violet px-3 py-1 rounded-full"
                                 >
                                     {skill}
                                 </span>
@@ -42,7 +42,7 @@ export function BlogAuthorCard({ author }: { author: BlogAuthor }) {
                                 href={author.linkedin_url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="text-muted-foreground hover:text-primary transition-colors"
+                                className="text-ink-muted hover:text-violet transition-colors"
                             >
                                 <Linkedin className="h-5 w-5" />
                             </a>
@@ -52,7 +52,7 @@ export function BlogAuthorCard({ author }: { author: BlogAuthor }) {
                                 href={author.twitter_url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="text-muted-foreground hover:text-primary transition-colors"
+                                className="text-ink-muted hover:text-violet transition-colors"
                             >
                                 <Twitter className="h-5 w-5" />
                             </a>
@@ -62,7 +62,7 @@ export function BlogAuthorCard({ author }: { author: BlogAuthor }) {
                                 href={author.website_url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="text-muted-foreground hover:text-primary transition-colors"
+                                className="text-ink-muted hover:text-violet transition-colors"
                             >
                                 <Globe className="h-5 w-5" />
                             </a>

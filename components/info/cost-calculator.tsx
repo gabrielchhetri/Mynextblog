@@ -37,12 +37,12 @@ export function CostCalculator() {
                                     }
                                 }}
                                 className={`p-3 rounded-xl border-2 transition-all ${tier === t.value
-                                    ? 'border-primary bg-primary/5'
-                                    : 'border-border hover:border-primary/50'
+                                    ? 'border-violet bg-violet/5'
+                                    : 'border-border hover:border-violet/50'
                                     }`}
                             >
                                 <div className="font-bold text-sm">{t.name}</div>
-                                <div className="text-xs text-muted-foreground">${t.price}/LTD</div>
+                                <div className="text-xs text-ink-muted">${t.price}/LTD</div>
                             </button>
                         ))}
                     </div>
@@ -63,17 +63,17 @@ export function CostCalculator() {
                 </div>
 
                 {/* Cost Breakdown */}
-                <div className="bg-white/4 rounded-xl p-4 space-y-3">
+                    <div className="bg-white/2 rounded-xl p-4 space-y-3">
                     <div className="flex justify-between text-sm">
-                        <span className="text-muted-foreground">AI Content (Claude Sonnet 4.6)</span>
+                        <span className="text-ink-muted">AI Content (Claude Sonnet 4.6)</span>
                         <span className="font-bold">${(cost.generation * postsPerMonth).toFixed(2)}</span>
                     </div>
                     <div className="flex justify-between text-sm">
-                        <span className="text-muted-foreground">AI Images (FLUX)</span>
+                        <span className="text-ink-muted">AI Images (FLUX)</span>
                         <span className="font-bold">${(cost.imageGeneration * postsPerMonth).toFixed(2)}</span>
                     </div>
                     <div className="flex justify-between text-sm">
-                        <span className="text-muted-foreground">Research & SEO (Haiku)</span>
+                        <span className="text-ink-muted">Research & SEO (Haiku)</span>
                         <span className="font-bold">${((cost.research + cost.seo) * postsPerMonth).toFixed(2)}</span>
                     </div>
                     <div className="border-t pt-3 flex justify-between">
@@ -82,7 +82,7 @@ export function CostCalculator() {
                     </div>
                 </div>
 
-                <div className="text-xs text-muted-foreground">
+                <div className="text-xs text-ink-muted">
                     * Estimated costs based on typical 1500-word blog posts with AI-generated images
                 </div>
             </div>

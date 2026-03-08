@@ -19,7 +19,7 @@ function PaymentFailureContent() {
                 transition={{ duration: 0.5, type: "spring" }}
                 className="max-w-md w-full"
             >
-                <div className="bg-white/3 backdrop-blur-xl rounded-3xl border border-white/6 shadow-2xl overflow-hidden">
+                <div className="bg-white/2 rounded-3xl border border-white/6 shadow-2xl overflow-hidden">
                     <div className="p-8 text-center">
                         {/* Error Icon */}
                         <motion.div
@@ -31,19 +31,19 @@ function PaymentFailureContent() {
                             <XCircle className="h-10 w-10 text-red-500" />
                         </motion.div>
 
-                        <h1 className="text-3xl font-black tracking-tight mb-2">
+                        <h1 className="text-3xl font-black tracking-tight mb-2 font-display">
                             Payment Failed
                         </h1>
-                        <p className="text-muted-foreground font-medium mb-6">
+                        <p className="text-ink-muted font-medium mb-6">
                             {errorMessage}
                         </p>
 
                         {/* Common Issues */}
-                        <div className="bg-white/4 rounded-2xl p-6 mb-6 text-left">
+                        <div className="bg-white/3 rounded-2xl p-6 mb-6 text-left">
                             <h3 className="text-sm font-bold mb-3 text-ink">
                                 Common issues:
                             </h3>
-                            <ul className="space-y-2 text-xs text-muted-foreground">
+                            <ul className="space-y-2 text-xs text-ink-muted">
                                 <li className="flex items-start gap-2">
                                     <span className="text-red-500 mt-0.5">•</span>
                                     <span>Insufficient funds in your account</span>
@@ -67,7 +67,7 @@ function PaymentFailureContent() {
                         <div className="space-y-3">
                             <Button
                                 onClick={() => router.push('/dashboard')}
-                                className="w-full h-12 font-bold bg-primary"
+                                className="w-full h-12 font-bold bg-violet"
                             >
                                 <RefreshCw className="mr-2 h-4 w-4" />
                                 Try Again
@@ -83,8 +83,8 @@ function PaymentFailureContent() {
                         </div>
 
                         {/* Support */}
-                        <div className="mt-6 pt-6 border-t border-border">
-                            <p className="text-xs text-muted-foreground mb-3">
+                        <div className="mt-6 pt-6 border-t border-white/6">
+                            <p className="text-xs text-ink-muted mb-3">
                                 Still having issues?
                             </p>
                             <Button
