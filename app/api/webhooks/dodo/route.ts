@@ -70,8 +70,49 @@ export async function POST(request: NextRequest) {
 
             const product = DODO_PAYMENTS_CONFIG.products[productKey as keyof typeof DODO_PAYMENTS_CONFIG.products] as Record<string, unknown>
 
-            // Handle credit top-ups
-            if (metadata.type === 'credit_topup' || product.type === 'topup') {
+            // Handle $1 Trial — SET credits (not add) since it's a fresh start
+            if (productKey === 'trial') {
+                const trialCredits = product.credits as number
+                const trialEnd = new Date()
+                trialEnd.setDate(trialEnd.getDate() + 7)
+
+                const { error: trialError } = await supabase
+                    .from('profiles')
+                    .update({
+                        subscription_tier: 'trial',
+                        credits_remaining: trialCredits,
+                        credits_monthly_limit: trialCredits,
+                        subscription_status: 'active',
+                        subscription_start: new Date().toISOString(),
+                        subscription_end: trialEnd.toISOString(),
+                        updated_at: new Date().toISOString()
+                    })
+                    .eq('id', userId)
+
+                if (trialError) {
+                    console.error('[Dodo Webhook] Failed to activate trial:', trialError)
+                    return NextResponse.json({ error: 'Failed to activate trial' }, { status: 500 })
+                }
+
+                console.log(`[Dodo Webhook] ✅ Activated $1 trial for user ${userId} (${trialCredits} credits, 7 days)`)
+
+                await supabase.from('purchases').insert({
+                    user_id: userId,
+                    product_id: productId,
+                    product_name: product.name as string,
+                    amount: product.price as number,
+                    credits_added: trialCredits,
+                    payment_status: 'completed',
+                    created_at: new Date().toISOString()
+                }).then(({ error }) => {
+                    if (error) console.error('[Dodo Webhook] Purchase log failed:', error)
+                })
+
+                return NextResponse.json({ success: true, tier: 'trial', credits: trialCredits })
+            }
+
+            // Handle credit top-ups — gate on product.type only (not client metadata)
+            if (product.type === 'topup') {
                 const creditsToAdd = product.credits as number
 
                 // C-3: Atomic credit addition via RPC — eliminates read-modify-write race condition
@@ -121,25 +162,87 @@ export async function POST(request: NextRequest) {
             }
 
             // Handle LTD subscription plans
-            if (product.refresh === 'monthly') {
-                const { error } = await supabase
-                    .from('profiles')
-                    .update({
-                        subscription_tier: productKey.replace('_ltd', ''),
-                        credits_monthly_limit: product.credits as number,
-                        credits_remaining: product.credits as number,
-                        subscription_status: 'active',
-                        updated_at: new Date().toISOString()
-                    })
-                    .eq('id', userId)
+            if (product.type === 'ltd') {
+                const newCredits = product.credits as number
+                const newTier = productKey // Store exact tier key (e.g. 'starter_ltd', 'pro_ltd')
 
-                if (error) {
-                    console.error('[Dodo Webhook] Failed to set LTD tier:', error)
-                    return NextResponse.json({ error: 'Failed to set tier' }, { status: 500 })
+                // Step 1: Look up the user's current tier to decide credit strategy
+                const { data: currentProfile } = await supabase
+                    .from('profiles')
+                    .select('subscription_tier')
+                    .eq('id', userId)
+                    .single()
+
+                const previousTier = currentProfile?.subscription_tier ?? null
+                // Only stack credits when upgrading between paid LTD tiers
+                // Trial and no-plan users get a clean start (their credits don't carry over)
+                const PAID_TIERS = ['starter', 'starter_ltd', 'pro', 'pro_ltd', 'agency', 'agency_ltd']
+                const isUpgradeFromPaidTier = previousTier !== null && PAID_TIERS.includes(previousTier)
+
+                if (isUpgradeFromPaidTier) {
+                    // Upgrading between paid LTD tiers (e.g. Starter → Pro): stack credits
+                    const { error: tierError } = await supabase
+                        .from('profiles')
+                        .update({
+                            subscription_tier: newTier,
+                            credits_monthly_limit: newCredits,
+                            subscription_status: 'active',
+                            updated_at: new Date().toISOString()
+                        })
+                        .eq('id', userId)
+
+                    if (tierError) {
+                        console.error('[Dodo Webhook] Failed to set LTD tier:', tierError)
+                        return NextResponse.json({ error: 'Failed to set tier' }, { status: 500 })
+                    }
+
+                    const { error: creditError } = await supabase.rpc('add_credits', {
+                        p_user_id: userId,
+                        p_amount: newCredits
+                    })
+
+                    if (creditError) {
+                        console.error('[Dodo Webhook] Failed to add upgrade credits:', creditError)
+                        return NextResponse.json({ error: 'Failed to add credits' }, { status: 500 })
+                    }
+
+                    console.log(`[Dodo Webhook] ✅ Upgraded ${previousTier} → ${newTier} for user ${userId} (+${newCredits} credits stacked)`)
+                } else {
+                    // First purchase from free/trial — SET credits (don't carry over trial credits)
+                    const { error: tierError } = await supabase
+                        .from('profiles')
+                        .update({
+                            subscription_tier: newTier,
+                            credits_remaining: newCredits,
+                            credits_monthly_limit: newCredits,
+                            subscription_status: 'active',
+                            subscription_end: null, // Clear trial expiry
+                            updated_at: new Date().toISOString()
+                        })
+                        .eq('id', userId)
+
+                    if (tierError) {
+                        console.error('[Dodo Webhook] Failed to set LTD tier:', tierError)
+                        return NextResponse.json({ error: 'Failed to set tier' }, { status: 500 })
+                    }
+
+                    console.log(`[Dodo Webhook] ✅ Activated ${newTier} for user ${userId} (${newCredits} credits, from ${previousTier})`)
                 }
 
-                console.log(`[Dodo Webhook] ✅ Set LTD tier ${productKey} for user ${userId}`)
-                return NextResponse.json({ success: true })
+                // Best-effort: log the purchase
+                await supabase.from('purchases').insert({
+                    user_id: userId,
+                    product_id: productId,
+                    product_name: product.name as string,
+                    amount: product.price as number,
+                    credits_added: newCredits,
+                    payment_status: 'completed',
+                    created_at: new Date().toISOString()
+                }).then(({ error }) => {
+                    if (error) console.error('[Dodo Webhook] Purchase log failed:', error)
+                })
+
+                return NextResponse.json({ success: true, tier: newTier, credits_added: newCredits })
             }
         }
 

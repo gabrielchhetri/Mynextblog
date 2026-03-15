@@ -140,7 +140,7 @@ function SettingsPage() {
             </div>
 
             {/* Navigation Toggle */}
-            <div className="flex items-center p-1 bg-white/3 rounded-xl border border-white/6 overflow-x-auto no-scrollbar max-w-full">
+            <div className="flex items-center p-1 bg-surface rounded-xl border border-border overflow-x-auto no-scrollbar max-w-full">
                 {settingsTabs.map((tab) => (
                     <Button
                         key={tab.id}
@@ -165,12 +165,12 @@ function SettingsPage() {
                     <div className="grid gap-6 lg:grid-cols-[300px_1fr] animate-in slide-in-from-bottom-2 duration-500">
                         {/* Avatar Column */}
                         <div className="space-y-6">
-                            <div className="p-8 rounded-2xl border border-white/6 bg-white/2 relative overflow-hidden group">
+                            <div className="p-8 rounded-2xl border border-border bg-white relative overflow-hidden group">
                                 <div className="relative z-10 flex flex-col items-center">
                                     <h3 className="text-[10px] font-bold uppercase tracking-[0.2em] text-ink-muted mb-6 self-start">Profile Image</h3>
 
                                     <div className="relative group/avatar">
-                                        <Avatar className="h-40 w-40 border-8 border-white/6 shadow-2xl transition-all duration-500 group-hover/avatar:border-violet/20 group-hover/avatar:scale-[1.02]">
+                                        <Avatar className="h-40 w-40 border-8 border-border shadow-2xl transition-all duration-500 group-hover/avatar:border-violet/20 group-hover/avatar:scale-[1.02]">
                                             <AvatarImage src={profile?.avatar_url} />
                                             <AvatarFallback className="text-5xl font-bold text-ink-faint/20 italic">
                                                 {profile?.full_name?.[0]?.toUpperCase() || "U"}
@@ -182,7 +182,7 @@ function SettingsPage() {
                                     </div>
 
                                     <div className="mt-8 w-full space-y-3">
-                                        <Button variant="outline" size="sm" className="w-full rounded-xl h-10 font-bold border-white/6 hover:bg-white/4">
+                                        <Button variant="outline" size="sm" className="w-full rounded-xl h-10 font-bold border-border hover:bg-surface-2">
                                             Upload New
                                         </Button>
                                         <p className="text-[10px] text-center text-ink-muted font-medium">
@@ -194,14 +194,14 @@ function SettingsPage() {
                                 <div className="absolute -bottom-10 -left-10 w-32 h-32 rounded-full bg-violet/10 blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
                             </div>
 
-                            <div className="p-6 rounded-2xl border border-white/6 bg-white/2">
+                            <div className="p-6 rounded-2xl border border-border bg-white">
                                 <h3 className="text-[10px] font-bold uppercase tracking-[0.2em] text-ink-muted mb-4">Account Health</h3>
                                 <div className="space-y-4">
                                     <div className="flex items-center justify-between">
                                         <span className="text-xs font-semibold">Security Level</span>
                                         <Badge variant="secondary" className="bg-emerald-500/10 text-emerald-500 border-none text-[9px] font-black tracking-tighter">SECURE</Badge>
                                     </div>
-                                    <div className="h-1.5 w-full bg-white/6 rounded-full overflow-hidden">
+                                    <div className="h-1.5 w-full bg-surface-3 rounded-full overflow-hidden">
                                         <div className="h-full bg-emerald-500 w-[85%] rounded-full shadow-[0_0_8px_rgba(16,185,129,0.5)]" />
                                     </div>
                                 </div>
@@ -210,7 +210,7 @@ function SettingsPage() {
 
                         {/* Details Column */}
                         <div className="space-y-6">
-                            <div className="rounded-2xl border border-white/6 bg-white/2 overflow-hidden">
+                            <div className="rounded-2xl border border-border bg-white overflow-hidden">
                                 <div className="p-8 pb-4">
                                     <h3 className="text-xl font-bold tracking-tight">Personal Information</h3>
                                     <p className="text-xs text-ink-muted font-medium mt-1">Configure how you appear across the platform.</p>
@@ -222,7 +222,7 @@ function SettingsPage() {
                                             <User className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-ink-muted/60 transition-colors group-hover:text-violet" />
                                             <Input
                                                 id="name"
-                                                className="pl-12 h-12 bg-white/3 border-white/6 focus:bg-surface transition-all rounded-xl font-medium"
+                                                className="pl-12 h-12 bg-surface border-border focus:bg-surface transition-all rounded-xl font-medium"
                                                 placeholder="Enter your name"
                                                 value={profile?.full_name || ""}
                                                 onChange={(e) => setProfile({ ...profile, full_name: e.target.value })}
@@ -235,7 +235,7 @@ function SettingsPage() {
                                             <Mail className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-ink-faint" />
                                             <Input
                                                 id="email"
-                                                className="pl-12 h-12 bg-white/2 border-white/6 text-ink-muted/60 rounded-xl cursor-not-allowed italic"
+                                                className="pl-12 h-12 bg-white border-border text-ink-muted/60 rounded-xl cursor-not-allowed italic"
                                                 value={profile?.email || ""}
                                                 disabled
                                             />
@@ -248,7 +248,7 @@ function SettingsPage() {
                                         </p>
                                     </div>
                                 </div>
-                                <div className="p-8 py-6 bg-white/2 border-t border-white/6 flex flex-col sm:flex-row justify-between items-center gap-4">
+                                <div className="p-8 py-6 bg-white border-t border-border flex flex-col sm:flex-row justify-between items-center gap-4">
                                     <p className="text-[10px] font-bold uppercase tracking-widest text-ink-faint">
                                         Updated: {new Date(profile?.updated_at || Date.now()).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
                                     </p>
@@ -264,7 +264,7 @@ function SettingsPage() {
                                 </div>
                             </div>
 
-                            <div className="rounded-2xl border border-white/6 bg-white/2 overflow-hidden group">
+                            <div className="rounded-2xl border border-border bg-white overflow-hidden group">
                                 <div className="p-8 flex items-center justify-between">
                                     <div className="flex items-center gap-4">
                                         <div className="h-14 w-14 rounded-2xl bg-violet/10 flex items-center justify-center text-violet shadow-inner-sm transition-transform duration-500 group-hover:scale-110">
@@ -275,7 +275,7 @@ function SettingsPage() {
                                             <p className="text-[10px] font-bold uppercase tracking-widest text-ink-muted">Last active: 2 hours ago</p>
                                         </div>
                                     </div>
-                                    <Button variant="secondary" className="rounded-xl h-10 px-6 font-bold text-xs hover:bg-white/4">
+                                    <Button variant="secondary" className="rounded-xl h-10 px-6 font-bold text-xs hover:bg-surface-2">
                                         Upgrade Security
                                     </Button>
                                 </div>
@@ -291,7 +291,7 @@ function SettingsPage() {
                             "relative overflow-hidden rounded-3xl border transition-all duration-500",
                             profile?.subscription_tier === 'enterprise'
                                 ? 'border-amber-500/30 bg-linear-to-br from-amber-500/7 to-orange-500/3 shadow-[0_0_40px_rgba(245,158,11,0.05)]'
-                                : 'border-white/6 bg-white/2'
+                                : 'border-border bg-white'
                         )}>
                             {profile?.subscription_tier === 'enterprise' && (
                                 <div className="absolute top-0 right-0 p-8 opacity-20 pointer-events-none">
@@ -314,7 +314,16 @@ function SettingsPage() {
                                                     "text-3xl font-black capitalize tracking-tight",
                                                     profile?.subscription_tier === 'enterprise' ? 'text-amber-500' : 'text-ink'
                                                 )}>
-                                                    {profile?.subscription_tier === 'enterprise' ? 'Agency Elite' : (profile?.subscription_tier || 'Starter')}
+                                                    {(() => {
+                                                        const t = profile?.subscription_tier as string | undefined
+                                                        if (t === 'enterprise') return 'Agency Elite'
+                                                        if (!t || t === 'free') return 'No Plan'
+                                                        if (t === 'starter' || t === 'starter_ltd') return 'Starter'
+                                                        if (t === 'pro' || t === 'pro_ltd') return 'Pro'
+                                                        if (t === 'agency' || t === 'agency_ltd') return 'Agency'
+                                                        if (t === 'trial') return 'Trial'
+                                                        return t
+                                                    })()}
                                                 </h3>
                                                 <p className="text-xs font-bold uppercase tracking-widest text-ink-muted/60 mt-1">Current Membership Plan</p>
                                             </div>
@@ -361,7 +370,7 @@ function SettingsPage() {
 
                                 {/* Deep Metrics */}
                                 <div className="grid gap-4 md:grid-cols-3 mt-10">
-                                    <div className="p-6 rounded-2xl border border-white/6 bg-bg hover:bg-surface transition-colors group/metric">
+                                    <div className="p-6 rounded-2xl border border-border bg-bg hover:bg-surface transition-colors group/metric">
                                         <div className="flex items-center justify-between mb-4">
                                             <span className="text-[10px] font-black uppercase tracking-widest text-ink-muted">Fuel Your Growth</span>
                                             <Zap className="h-4 w-4 text-violet group-hover/metric:scale-110 transition-transform" />
@@ -370,7 +379,7 @@ function SettingsPage() {
                                             <span className="text-3xl font-black">{usage?.posts_generated || 0}</span>
                                             <span className="text-sm font-bold text-ink-faint">/ {usage?.posts_limit || 0}</span>
                                         </div>
-                                        <div className="h-1.5 w-full bg-white/6 rounded-full mt-4 overflow-hidden">
+                                        <div className="h-1.5 w-full bg-surface-3 rounded-full mt-4 overflow-hidden">
                                             <div
                                                 className="h-full bg-violet transition-all duration-1000 shadow-[0_0_8px_rgba(139,92,246,0.5)]"
                                                 style={{ width: `${Math.min(((usage?.posts_generated || 0) / (usage?.posts_limit || 1)) * 100, 100)}%` }}
@@ -378,7 +387,7 @@ function SettingsPage() {
                                         </div>
                                     </div>
 
-                                    <div className="p-6 rounded-2xl border border-white/6 bg-bg hover:bg-surface transition-colors group/metric">
+                                    <div className="p-6 rounded-2xl border border-border bg-bg hover:bg-surface transition-colors group/metric">
                                         <div className="flex items-center justify-between mb-4">
                                             <span className="text-[10px] font-black uppercase tracking-widest text-ink-muted">Monthly Output</span>
                                             <div className="flex items-center text-emerald-500 text-[10px] font-bold">
@@ -390,7 +399,7 @@ function SettingsPage() {
                                         <p className="text-[10px] font-bold text-ink-faint mt-1 uppercase tracking-tight">Total Posts Published</p>
                                     </div>
 
-                                    <div className="p-6 rounded-2xl border border-white/6 bg-bg hover:bg-surface transition-colors group/metric">
+                                    <div className="p-6 rounded-2xl border border-border bg-bg hover:bg-surface transition-colors group/metric">
                                         <div className="flex items-center justify-between mb-4">
                                             <span className="text-[10px] font-black uppercase tracking-widest text-ink-muted">Visual Assets</span>
                                             <Camera className="h-4 w-4 text-ink-faint group-hover/metric:rotate-12 transition-transform" />
@@ -402,15 +411,15 @@ function SettingsPage() {
                             </div>
 
                             {showPlans && (
-                                <div className="p-8 border-t border-white/6 bg-surface animate-in slide-in-from-top-4 duration-500">
+                                <div className="p-8 border-t border-border bg-surface animate-in slide-in-from-top-4 duration-500">
                                     <SubscriptionPlans activeTier={profile?.subscription_tier} />
                                 </div>
                             )}
                         </div>
 
                         {/* History */}
-                        <div className="rounded-3xl border border-white/6 bg-white/2 overflow-hidden">
-                            <div className="p-8 border-b border-white/6 flex items-center justify-between">
+                        <div className="rounded-3xl border border-border bg-white overflow-hidden">
+                            <div className="p-8 border-b border-border flex items-center justify-between">
                                 <div>
                                     <h3 className="text-xl font-bold tracking-tight">Billing History</h3>
                                     <p className="text-xs text-ink-muted font-medium mt-1">Download and manage your past transaction receipts.</p>
@@ -423,16 +432,16 @@ function SettingsPage() {
                                 <div className="overflow-x-auto">
                                     <table className="w-full">
                                         <thead>
-                                            <tr className="text-[10px] font-black uppercase tracking-widest text-ink-faint text-left border-b border-white/6">
+                                            <tr className="text-[10px] font-black uppercase tracking-widest text-ink-faint text-left border-b border-border">
                                                 <th className="px-6 py-4">Invoice Reference</th>
                                                 <th className="px-6 py-4">Status</th>
                                                 <th className="px-6 py-4">Transaction</th>
                                                 <th className="px-6 py-4 text-right">Receipt</th>
                                             </tr>
                                         </thead>
-                                        <tbody className="divide-y divide-white/6">
+                                        <tbody className="divide-y divide-border">
                                             {[1, 2, 3].map((i) => (
-                                                <tr key={i} className="group hover:bg-white/2 transition-colors border-none">
+                                                <tr key={i} className="group hover:bg-surface transition-colors border-none">
                                                     <td className="px-6 py-5">
                                                         <div className="flex flex-col">
                                                             <span className="text-sm font-black tracking-tight text-ink">INV-00{2390 + i}</span>
@@ -442,7 +451,7 @@ function SettingsPage() {
                                                     <td className="px-6 py-5">
                                                         <Badge variant="secondary" className="bg-emerald-500/10 text-emerald-500 border-none text-[9px] font-black tracking-widest px-2 py-0.5">PAID</Badge>
                                                     </td>
-                                                    <td className="px-6 py-5 text-sm font-bold text-ink/80">$49.00</td>
+                                                    <td className="px-6 py-5 text-sm font-bold text-ink/80">$39.00</td>
                                                     <td className="px-6 py-5 text-right">
                                                         <Button variant="ghost" size="sm" className="h-10 w-10 p-0 rounded-xl hover:bg-violet/10 hover:text-violet">
                                                             <Globe className="h-4 w-4" />
@@ -457,8 +466,8 @@ function SettingsPage() {
                         </div>
 
                         {/* Purchase History - Credit Top-Ups */}
-                        <div className="rounded-3xl border border-white/6 bg-white/2 overflow-hidden mt-6">
-                            <div className="p-8 border-b border-white/6 flex items-center justify-between">
+                        <div className="rounded-3xl border border-border bg-white overflow-hidden mt-6">
+                            <div className="p-8 border-b border-border flex items-center justify-between">
                                 <div>
                                     <h3 className="text-xl font-bold tracking-tight">Credit Purchases</h3>
                                     <p className="text-xs text-ink-muted font-medium mt-1">
@@ -524,25 +533,25 @@ function SettingsPage() {
                             </div>
 
                             {/* Secondary Voice */}
-                            <div className="rounded-3xl border border-white/6 bg-white/2 p-8 cursor-pointer hover:border-orange-500/30 transition-all group">
+                            <div className="rounded-3xl border border-border bg-white p-8 cursor-pointer hover:border-orange-500/30 transition-all group">
                                 <div className="h-14 w-14 rounded-2xl bg-orange-500/10 flex items-center justify-center text-orange-500 mb-6 shadow-inner-sm group-hover:scale-110 transition-transform duration-500">
                                     <SparklesIcon className="h-6 w-6" />
                                 </div>
                                 <h3 className="text-lg font-bold tracking-tight">Viral & Witty</h3>
                                 <p className="text-xs text-ink-muted font-medium mt-1">Engaging, lighthearted, and optimized for social traction.</p>
 
-                                <div className="mt-6 p-4 rounded-xl bg-white/3 border border-white/6 italic text-[11px] text-ink-muted/60 leading-relaxed">
+                                <div className="mt-6 p-4 rounded-xl bg-surface border border-border italic text-[11px] text-ink-muted/60 leading-relaxed">
                                     &quot;Who knew charts could be this sexy? Q4 is looking absolutely fire! &#x1F525; &#x1F680;&quot;
                                 </div>
 
                                 <div className="mt-8">
-                                    <Button variant="outline" size="sm" className="w-full h-10 rounded-xl font-bold text-[10px] border-white/6 hover:bg-white/4">ACTIVATE PERSONA</Button>
+                                    <Button variant="outline" size="sm" className="w-full h-10 rounded-xl font-bold text-[10px] border-border hover:bg-surface-2">ACTIVATE PERSONA</Button>
                                 </div>
                             </div>
 
                             {/* Add New Placeholder */}
-                            <div className="rounded-3xl border-2 border-dashed border-white/6 flex flex-col items-center justify-center text-center p-8 cursor-pointer hover:bg-white/2 transition-all group">
-                                <div className="h-16 w-16 rounded-full bg-white/4 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-500 group-hover:bg-violet/10 group-hover:text-violet">
+                            <div className="rounded-3xl border-2 border-dashed border-border flex flex-col items-center justify-center text-center p-8 cursor-pointer hover:bg-surface transition-all group">
+                                <div className="h-16 w-16 rounded-full bg-surface-2 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-500 group-hover:bg-violet/10 group-hover:text-violet">
                                     <Plus className="h-8 w-8" />
                                 </div>
                                 <h3 className="font-bold tracking-tight">Train Custom AI</h3>
@@ -554,20 +563,20 @@ function SettingsPage() {
 
                 {activeTab === "notifications" && (
                     <div className="space-y-6 animate-in slide-in-from-bottom-2 duration-500">
-                        <div className="rounded-3xl border border-white/6 bg-white/2 overflow-hidden">
-                            <div className="p-8 border-b border-white/6">
+                        <div className="rounded-3xl border border-border bg-white overflow-hidden">
+                            <div className="p-8 border-b border-border">
                                 <h3 className="text-xl font-bold tracking-tight">Email Notifications</h3>
                                 <p className="text-xs text-ink-muted font-medium mt-1">Choose which updates you want delivered to your inbox.</p>
                             </div>
-                            <div className="divide-y divide-white/6">
+                            <div className="divide-y divide-border">
                                 {[
                                     { title: "Product Innovations", desc: "Latest news, feature drops, and platform improvements.", checked: true, icon: SparklesIcon },
                                     { title: "Growth Insights", desc: "Tips, tricks, and strategic offers to scale your reach.", checked: false, icon: ArrowUpRight },
                                     { title: "Security Protocols", desc: "Critical alerts regarding your account security status.", checked: true, disabled: true, icon: Shield }
                                 ].map((item, i) => (
-                                    <div key={i} className="flex items-center justify-between p-8 hover:bg-white/2 transition-colors group">
+                                    <div key={i} className="flex items-center justify-between p-8 hover:bg-surface transition-colors group">
                                         <div className="flex items-start gap-4">
-                                            <div className="h-10 w-10 rounded-xl bg-white/4 flex items-center justify-center text-ink-muted group-hover:bg-violet/10 group-hover:text-violet transition-all">
+                                            <div className="h-10 w-10 rounded-xl bg-surface-2 flex items-center justify-center text-ink-muted group-hover:bg-violet/10 group-hover:text-violet transition-all">
                                                 <item.icon className="w-5 h-5" />
                                             </div>
                                             <div className="space-y-1">
@@ -583,19 +592,19 @@ function SettingsPage() {
                             </div>
                         </div>
 
-                        <div className="rounded-3xl border border-white/6 bg-white/2 overflow-hidden">
-                            <div className="p-8 border-b border-white/6">
+                        <div className="rounded-3xl border border-border bg-white overflow-hidden">
+                            <div className="p-8 border-b border-border">
                                 <h3 className="text-xl font-bold tracking-tight">Performance Alerts</h3>
                                 <p className="text-xs text-ink-muted font-medium mt-1">Automated system triggers based on account activity.</p>
                             </div>
-                            <div className="divide-y divide-white/6">
+                            <div className="divide-y divide-border">
                                 {[
                                     { title: "Credit Depletion", desc: "Auto-notify when account falls below 10% credit threshold.", checked: true, icon: Zap },
                                     { title: "Publishing Success", desc: "Receive confirmation for every successful automated post.", checked: true, icon: Check }
                                 ].map((item, i) => (
-                                    <div key={i} className="flex items-center justify-between p-8 hover:bg-white/2 transition-colors group">
+                                    <div key={i} className="flex items-center justify-between p-8 hover:bg-surface transition-colors group">
                                         <div className="flex items-start gap-4">
-                                            <div className="h-10 w-10 rounded-xl bg-white/4 flex items-center justify-center text-ink-muted group-hover:bg-violet/10 group-hover:text-violet transition-all">
+                                            <div className="h-10 w-10 rounded-xl bg-surface-2 flex items-center justify-center text-ink-muted group-hover:bg-violet/10 group-hover:text-violet transition-all">
                                                 <item.icon className="w-5 h-5" />
                                             </div>
                                             <div className="space-y-1">
@@ -624,7 +633,7 @@ function SettingsPage() {
 
                         <Card className="p-6">
                             <div className="space-y-4">
-                                <div className="flex items-center justify-between pb-4 border-b border-white/6">
+                                <div className="flex items-center justify-between pb-4 border-b border-border">
                                     <div>
                                         <h3 className="font-bold">Content Generation</h3>
                                         <p className="text-sm text-ink-muted">AI model for blog post writing</p>
@@ -635,23 +644,24 @@ function SettingsPage() {
                                     </div>
                                 </div>
 
-                                <div className="flex items-center justify-between pb-4 border-b border-white/6">
+                                <div className="flex items-center justify-between pb-4 border-b border-border">
                                     <div>
                                         <h3 className="font-bold">Image Generation</h3>
                                         <p className="text-sm text-ink-muted">AI model for featured images</p>
                                     </div>
                                     <div className="text-right">
                                         <div className="font-bold">
-                                            {profile?.subscription_tier === 'starter' && 'FLUX Schnell'}
-                                            {profile?.subscription_tier === 'pro' && 'FLUX Dev'}
-                                            {profile?.subscription_tier === 'enterprise' && 'FLUX Pro'}
-                                            {(!profile?.subscription_tier || profile?.subscription_tier === 'free') && 'Unsplash (Stock)'}
+                                            {profile?.subscription_tier === 'trial' && 'FLUX Schnell'}
+                                            {(profile?.subscription_tier === 'starter' || profile?.subscription_tier === 'starter_ltd') && 'FLUX Schnell'}
+                                            {(profile?.subscription_tier === 'pro' || profile?.subscription_tier === 'pro_ltd') && 'FLUX Dev'}
+                                            {(profile?.subscription_tier === 'agency' || profile?.subscription_tier === 'agency_ltd') && 'FLUX Pro'}
+                                            {(!profile?.subscription_tier || (profile?.subscription_tier as string) === 'free') && 'No plan — purchase a plan to generate AI images'}
                                         </div>
                                         <div className="text-xs text-ink-muted">Black Forest Labs</div>
                                     </div>
                                 </div>
 
-                                <div className="flex items-center justify-between pb-4 border-b border-white/6">
+                                <div className="flex items-center justify-between pb-4 border-b border-border">
                                     <div>
                                         <h3 className="font-bold">Research & SEO</h3>
                                         <p className="text-sm text-ink-muted">Topic research and optimization</p>
@@ -675,7 +685,7 @@ function SettingsPage() {
                             </div>
                         </Card>
 
-                        <div className="p-4 bg-white/3 rounded-xl border border-white/6">
+                        <div className="p-4 bg-surface rounded-xl border border-border">
                             <p className="text-sm text-ink-muted">
                                 <strong className="text-ink">Automatic Optimization:</strong> MyNextBlog intelligently selects the best AI model for each task. You get premium AI-generated content and images without thinking about model selection.
                             </p>

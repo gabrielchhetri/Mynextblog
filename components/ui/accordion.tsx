@@ -26,7 +26,7 @@ export const Accordion = ({ children, type, collapsible, className, ...props }: 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const AccordionItem = ({ children, value, className, ...props }: any) => {
     return (
-        <div className={cn("border border-muted/40 rounded-xl overflow-hidden bg-muted/5", className)} {...props}>
+        <div className={cn("border border-border rounded-xl overflow-hidden bg-surface/50 transition-colors duration-200", className)} {...props}>
             {React.Children.map(children, child => {
                 if (React.isValidElement(child)) {
                     // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -47,8 +47,8 @@ export const AccordionTrigger = ({ children, itemValue, className, ...props }: a
         <button
             onClick={() => setValue(isOpen ? undefined : itemValue)}
             className={cn(
-                "flex w-full items-center justify-between p-4 font-medium transition-all hover:bg-muted/10 text-left",
-                isOpen && "bg-muted/10",
+                "flex w-full items-center justify-between p-4 font-medium transition-colors duration-200 hover:bg-surface-2 text-left",
+                isOpen && "bg-surface-2",
                 className
             )}
             {...props}

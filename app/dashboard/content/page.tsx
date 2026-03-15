@@ -243,7 +243,7 @@ export default function ContentPage() {
                     <Button
                         variant="outline"
                         onClick={handleContentRefresh}
-                        className="h-10 border-white/6 hover:bg-white/4 rounded-xl px-4 font-semibold text-xs"
+                        className="h-10 border-border hover:bg-surface-2 rounded-xl px-4 font-semibold text-xs"
                     >
                         <RefreshCw className="mr-2 h-3.5 w-3.5 text-violet group-hover:animate-spin" />
                         Sync & Refresh
@@ -274,7 +274,7 @@ export default function ContentPage() {
                     <div className="flex flex-col lg:flex-row gap-4 items-center justify-between">
                         <SavedViewsTabs />
 
-                        <div className="flex items-center p-1 bg-white/3 rounded-xl border border-white/6">
+                        <div className="flex items-center p-1 bg-surface rounded-xl border border-border">
                             {[
                                 { id: 'table', label: 'Table', icon: ListIcon },
                                 { id: 'grid', label: 'Grid', icon: LayoutGrid },

@@ -286,7 +286,7 @@ export function Scrollytelling() {
     })
 
     return (
-        <section id="process" className="bg-bg relative">
+        <section id="how-it-works" className="bg-bg relative">
             <div ref={containerRef} className="container mx-auto px-6">
                 <div className="flex flex-col lg:flex-row gap-10">
 

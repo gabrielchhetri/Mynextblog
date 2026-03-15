@@ -19,6 +19,7 @@ const creditPacks = [
         id: 'credits_30',
         credits: 30,
         price: 9,
+        comparePrice: 15,
         label: 'Starter',
         desc: 'Best for 2-3 posts',
     },
@@ -26,6 +27,7 @@ const creditPacks = [
         id: 'credits_80',
         credits: 80,
         price: 19,
+        comparePrice: 35,
         label: 'Popular',
         desc: 'Best for 6-8 posts',
         popular: true,
@@ -34,6 +36,7 @@ const creditPacks = [
         id: 'credits_200',
         credits: 200,
         price: 39,
+        comparePrice: 69,
         label: 'Pro',
         desc: 'Best for 15-20 posts',
     },
@@ -41,6 +44,7 @@ const creditPacks = [
         id: 'credits_500',
         credits: 500,
         price: 79,
+        comparePrice: 149,
         label: 'Agency',
         desc: 'Best for 40-50 posts',
         bestValue: true,
@@ -108,7 +112,7 @@ export function CreditsTopUpModal({
                         transition={{ type: "spring", duration: 0.5 }}
                         className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-full max-w-2xl"
                     >
-                        <div className="relative bg-white/2 rounded-3xl border border-white/6 shadow-2xl overflow-hidden">
+                        <div className="relative bg-white rounded-3xl border border-border shadow-2xl overflow-hidden">
                             {/* Header */}
                             <div className="p-8 pb-6 border-b border-border">
                                 <button
@@ -181,8 +185,20 @@ export function CreditsTopUpModal({
                                                 </div>
 
                                                 <div className="space-y-1">
-                                                    <div className="text-2xl font-black text-violet">
-                                                        ${pack.price}
+                                                    <div className="flex items-center gap-2">
+                                                        {pack.comparePrice && (
+                                                            <span className="text-sm text-ink-muted/40 line-through font-bold">
+                                                                ${pack.comparePrice}
+                                                            </span>
+                                                        )}
+                                                        <span className="text-2xl font-black text-violet">
+                                                            ${pack.price}
+                                                        </span>
+                                                        {pack.comparePrice && (
+                                                            <span className="text-[9px] font-black uppercase bg-teal/10 text-teal border border-teal/20 px-1.5 py-0.5 rounded-full">
+                                                                -{Math.round(((pack.comparePrice - pack.price) / pack.comparePrice) * 100)}%
+                                                            </span>
+                                                        )}
                                                     </div>
                                                     <p className="text-xs text-ink-muted font-medium">
                                                         {pack.desc}

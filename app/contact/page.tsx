@@ -33,7 +33,7 @@ export default function ContactPage() {
         <div className="min-h-screen bg-bg text-ink font-sans selection:bg-violet/20">
             <Navbar />
 
-            <section className="pt-32 pb-10 container mx-auto px-6 max-w-7xl">
+            <section className="pt-32 pb-10 container mx-auto px-6 max-w-7xl overflow-hidden">
                 <div className="grid lg:grid-cols-2 gap-12 lg:gap-24 items-start pt-10">
 
                     {/* Left Column: Info & Content */}

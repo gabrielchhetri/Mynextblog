@@ -134,9 +134,9 @@ export default function TermsPage() {
 
                                 <h3>Pricing Tiers</h3>
                                 <ul>
-                                    <li><strong>Starter ($49):</strong> 100 lifetime credits (~7 full posts with images)</li>
-                                    <li><strong>Pro ($99):</strong> 300 lifetime credits (~21 full posts with images)</li>
-                                    <li><strong>Agency ($199):</strong> 1,000 lifetime credits (~71 full posts with images)</li>
+                                    <li><strong>Starter ($39):</strong> 150 lifetime credits (~10 full posts with images)</li>
+                                    <li><strong>Pro ($79):</strong> 500 lifetime credits (~35 full posts with images)</li>
+                                    <li><strong>Agency ($149):</strong> 1,500 lifetime credits (~107 full posts with images)</li>
                                 </ul>
 
                                 <h3>$1 Trial</h3>
@@ -159,9 +159,10 @@ export default function TermsPage() {
                                     When you exhaust your lifetime credits, you can purchase credit top-up packs:
                                 </p>
                                 <ul>
-                                    <li>100 credits for $29 (~7 posts)</li>
-                                    <li>250 credits for $49 (~17 posts)</li>
-                                    <li>800 credits for $129 (around 57 posts)</li>
+                                    <li>30 credits for $9 (~2 posts)</li>
+                                    <li>80 credits for $19 (~5 posts)</li>
+                                    <li>200 credits for $39 (~14 posts)</li>
+                                    <li>500 credits for $79 (~35 posts)</li>
                                 </ul>
 
                                 <div className="bg-white/4 border border-white/6 rounded-xl p-6 not-prose my-6">

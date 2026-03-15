@@ -68,14 +68,14 @@ export default function TrialPage() {
 
                     <div className="text-center text-sm text-ink-muted">
                         <p className="mb-4">
-                            After your trial, upgrade to lifetime access:
+                            After your trial, upgrade to lifetime access at launch prices:
                         </p>
-                        <div className="flex gap-4 justify-center">
-                            <span>Starter: $49</span>
-                            <span>•</span>
-                            <span>Pro: $99</span>
-                            <span>•</span>
-                            <span>Agency: $199</span>
+                        <div className="flex gap-4 justify-center flex-wrap">
+                            <span><span className="line-through text-ink-muted/40">$97</span> Starter: <span className="font-bold text-ink">$39</span></span>
+                            <span className="hidden sm:inline">•</span>
+                            <span><span className="line-through text-ink-muted/40">$197</span> Pro: <span className="font-bold text-ink">$79</span></span>
+                            <span className="hidden sm:inline">•</span>
+                            <span><span className="line-through text-ink-muted/40">$397</span> Agency: <span className="font-bold text-ink">$149</span></span>
                         </div>
                     </div>
                 </div>

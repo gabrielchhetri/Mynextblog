@@ -28,18 +28,18 @@ BEGIN
   SET 
     subscription_tier = p_tier,
     credits_monthly_limit = CASE p_tier
-      WHEN 'starter_ltd' THEN 100
-      WHEN 'pro_ltd' THEN 300
-      WHEN 'agency_ltd' THEN 1000
-      WHEN 'trial' THEN 15
+      WHEN 'starter_ltd' THEN 150
+      WHEN 'pro_ltd' THEN 500
+      WHEN 'agency_ltd' THEN 1500
+      WHEN 'trial' THEN 17
       ELSE 10
     END,
     -- Also refresh remaining credits if it's an upgrade
     credits_remaining = CASE p_tier
-      WHEN 'starter_ltd' THEN 100
-      WHEN 'pro_ltd' THEN 300
-      WHEN 'agency_ltd' THEN 1000
-      WHEN 'trial' THEN 15
+      WHEN 'starter_ltd' THEN 150
+      WHEN 'pro_ltd' THEN 500
+      WHEN 'agency_ltd' THEN 1500
+      WHEN 'trial' THEN 17
       ELSE 10
     END
   WHERE id = p_user_id;

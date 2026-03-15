@@ -187,7 +187,7 @@ export function OnboardingModal({
                                     className={`flex items-center justify-between p-3 rounded-xl cursor-pointer transition-all text-sm font-medium border-[1.5px] ${
                                         isSelected
                                             ? "border-violet bg-violet/6 text-violet"
-                                            : "border-white/6 bg-transparent text-ink"
+                                            : "border-border bg-transparent text-ink"
                                     }`}
                                 >
                                     {type.label}
@@ -248,7 +248,7 @@ export function OnboardingModal({
                                     className={`text-center py-2.5 px-1 rounded-xl text-xs font-bold transition-all border-[1.5px] ${
                                         isSelected
                                             ? "border-violet bg-violet/6 text-violet"
-                                            : "border-white/6 bg-transparent text-ink-muted"
+                                            : "border-border bg-transparent text-ink-muted"
                                     }`}
                                 >
                                     {freq.label}
@@ -281,14 +281,14 @@ export function OnboardingModal({
                                     className={`w-full flex items-center gap-3 p-3 rounded-xl text-left transition-all border-[1.5px] ${
                                         isSelected
                                             ? "border-violet bg-violet/6"
-                                            : "border-white/6 bg-transparent"
+                                            : "border-border bg-transparent"
                                     }`}
                                 >
                                     <div
                                         className={`h-4 w-4 rounded-full border flex items-center justify-center shrink-0 transition-all ${
                                             isSelected
                                                 ? "border-violet bg-violet"
-                                                : "border-white/6 bg-transparent"
+                                                : "border-border bg-transparent"
                                         }`}
                                     >
                                         {isSelected && (
@@ -325,7 +325,7 @@ export function OnboardingModal({
                 </DialogHeader>
 
                 {/* Progress bar */}
-                <div className="h-1 w-full bg-white/6">
+                <div className="h-1 w-full bg-surface-3">
                     <motion.div
                         className="h-full rounded-full bg-violet"
                         initial={{ width: "0%" }}
@@ -346,7 +346,7 @@ export function OnboardingModal({
                                 <div
                                     key={i}
                                     className={`h-1.5 rounded-full transition-all duration-300 ${
-                                        i + 1 <= step ? "bg-violet" : "bg-white/6"
+                                        i + 1 <= step ? "bg-violet" : "bg-surface-3"
                                     } ${i + 1 === step ? "w-5" : "w-1.5"}`}
                                 />
                             ))}

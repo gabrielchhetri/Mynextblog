@@ -4,7 +4,8 @@ import { generateDraftFallback } from "@/lib/ai/gemini"
 import { createClient } from "@/lib/supabase-server"
 import { generateSchema } from "@/lib/validation"
 import { checkRateLimit } from "@/lib/rate-limit"
-import { calculatePostCost } from "@/lib/pricing"
+import { CREDIT_COSTS } from "@/lib/pricing"
+import { getMaxWordCount } from "@/lib/tier-limits"
 
 // Allow long-running requests (up to 60s on Vercel Pro)
 export const maxDuration = 60
@@ -34,14 +35,19 @@ export async function POST(req: Request) {
         // H-1: Pre-check credits WITHOUT deducting — deduct only after AI succeeds
         const { data: profile } = await supabase
             .from('profiles')
-            .select('credits_remaining')
+            .select('credits_remaining, subscription_tier')
             .eq('id', user.id)
             .single()
 
-        const creditCost = calculatePostCost(1)
+        // Only charge for writing here — research, image, and SEO are charged by their own routes
+        const creditCost = CREDIT_COSTS.writing
         if (!profile || profile.credits_remaining < creditCost) {
-            return NextResponse.json({ error: `Insufficient credits (${creditCost} required per post)` }, { status: 402 })
+            return NextResponse.json({ error: `Insufficient credits (${creditCost} required for content generation)` }, { status: 402 })
         }
+
+        // Determine word limit based on subscription tier
+        const maxWords = getMaxWordCount(profile.subscription_tier)
+        console.log(`📏 [Generate API] Word limit for tier "${profile.subscription_tier}": ${maxWords} words`)
 
         // ── Primary: Claude Sonnet 4.6 ────────────────────────────────────────
         let draft: string
@@ -49,7 +55,7 @@ export async function POST(req: Request) {
 
         try {
             console.log(`✍️ [Generate API] Primary — Claude Sonnet — title: "${research.title}"`)
-            draft = await generateDraft(research, context, language)
+            draft = await generateDraft(research, context, language, maxWords)
             console.log("✅ [Generate API] Claude Sonnet generation succeeded")
         } catch (primaryError: unknown) {
             const primaryMsg = primaryError instanceof Error ? primaryError.message : String(primaryError)
@@ -57,7 +63,7 @@ export async function POST(req: Request) {
 
             // ── Fallback: Gemini 2.5 Flash ─────────────────────────────────────
             try {
-                draft = await generateDraftFallback(research, context, language)
+                draft = await generateDraftFallback(research, context, language, maxWords)
                 usedFallback = true
                 console.log("✅ [Generate API] Gemini fallback generation succeeded")
             } catch (fallbackError: unknown) {
@@ -79,7 +85,10 @@ export async function POST(req: Request) {
             console.warn("[Generate API] Credit deduction returned false (race condition) for user:", user.id)
         }
 
-        const response = NextResponse.json({ content: draft! })
+        // Extract title from research data for the client
+        const title = research.title || 'Untitled Post'
+
+        const response = NextResponse.json({ content: draft!, title })
         if (usedFallback) response.headers.set('X-AI-Provider', 'gemini-fallback')
         return response
 

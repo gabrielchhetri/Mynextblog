@@ -66,7 +66,7 @@ export default function ResearchPage() {
                         transition={{ delay: 0.1 }}
                         className="lg:col-span-2 space-y-8"
                     >
-                        <Card className="border border-white/6 shadow-2xl bg-surface rounded-[2.5rem] overflow-hidden group">
+                        <Card className="border border-border shadow-2xl bg-surface rounded-[2.5rem] overflow-hidden group">
                             <div className="absolute inset-0 bg-linear-to-br from-white/5 to-transparent pointer-events-none" />
                             <CardHeader className="p-10 pb-4">
                                 <div className="flex items-center gap-2 text-violet mb-2">
@@ -83,7 +83,7 @@ export default function ResearchPage() {
                                             id="research-topic"
                                             name="topic"
                                             placeholder="e.g. Sustainable Fashion, AI in Healthcare..."
-                                            className="h-16 rounded-2xl text-lg font-bold border-white/6 bg-bg focus:bg-bg transition-all shadow-inner-sm"
+                                            className="h-16 rounded-2xl text-lg font-bold border-border bg-bg focus:bg-bg transition-all shadow-inner-sm"
                                         />
                                     </div>
 
@@ -94,7 +94,7 @@ export default function ResearchPage() {
                                                 Output Language
                                             </Label>
                                             <Select defaultValue="en">
-                                                <SelectTrigger className="h-14 rounded-2xl border-white/6 bg-bg font-bold transition-all hover:bg-bg">
+                                                <SelectTrigger className="h-14 rounded-2xl border-border bg-bg font-bold transition-all hover:bg-bg">
                                                     <SelectValue placeholder="Select Language" />
                                                 </SelectTrigger>
                                                 <SelectContent className="rounded-2xl border-white/10">
@@ -112,7 +112,7 @@ export default function ResearchPage() {
                                             </Label>
                                             <Input
                                                 placeholder="Keyword 1, Keyword 2..."
-                                                className="h-14 rounded-2xl border-white/6 bg-bg font-bold focus:bg-bg transition-all shadow-inner-sm"
+                                                className="h-14 rounded-2xl border-border bg-bg font-bold focus:bg-bg transition-all shadow-inner-sm"
                                             />
                                         </div>
                                     </div>
@@ -127,7 +127,7 @@ export default function ResearchPage() {
 
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                             <motion.div whileHover={{ y: -5 }} transition={{ type: "spring", stiffness: 300 }}>
-                                <Card className="border border-white/4 bg-surface rounded-4xl h-full group">
+                                <Card className="border border-border bg-surface rounded-4xl h-full group">
                                     <CardHeader className="p-8">
                                         <div className="p-4 rounded-2xl bg-blue-500/10 w-fit mb-5 text-blue-500 shadow-inner-sm transition-transform group-hover:scale-110 group-hover:rotate-6">
                                             <TrendingUp className="w-6 h-6" />
@@ -138,7 +138,7 @@ export default function ResearchPage() {
                                 </Card>
                             </motion.div>
                             <motion.div whileHover={{ y: -5 }} transition={{ type: "spring", stiffness: 300 }}>
-                                <Card className="border border-white/4 bg-surface rounded-4xl h-full group">
+                                <Card className="border border-border bg-surface rounded-4xl h-full group">
                                     <CardHeader className="p-8">
                                         <div className="p-4 rounded-2xl bg-purple-500/10 w-fit mb-5 text-purple-500 shadow-inner-sm transition-transform group-hover:scale-110 group-hover:-rotate-6">
                                             <Brain className="w-6 h-6" />

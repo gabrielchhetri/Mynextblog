@@ -25,7 +25,7 @@ export function CreditMeter({ used, total, onUpgradeClick }: CreditMeterProps) {
         <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="p-4 rounded-2xl bg-white/3 border border-white/6 relative overflow-hidden group"
+            className="p-4 rounded-2xl bg-white border border-border relative overflow-hidden group"
         >
             <div className="absolute inset-0 bg-linear-to-br from-violet/5 via-transparent to-teal/3 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
@@ -34,17 +34,17 @@ export function CreditMeter({ used, total, onUpgradeClick }: CreditMeterProps) {
                     <div className="p-1.5 rounded-lg bg-violet/10">
                         <Zap className={`h-4 w-4 ${color.text}`} />
                     </div>
-                    <span className="text-xs font-medium tracking-wider uppercase text-white/40">Credits</span>
+                    <span className="text-xs font-medium tracking-wider uppercase text-ink-muted">Credits</span>
                 </div>
                 <div className="text-right">
                     <span className={`text-sm font-bold ${color.text} tabular-nums`}>
                         {remaining.toLocaleString()}
                     </span>
-                    <span className="text-[10px] text-white/30 ml-1 uppercase font-medium">left</span>
+                    <span className="text-[10px] text-ink-faint ml-1 uppercase font-medium">left</span>
                 </div>
             </div>
 
-            <div className="relative h-1 bg-white/6 rounded-full overflow-hidden mb-3">
+            <div className="relative h-1 bg-surface-3 rounded-full overflow-hidden mb-3">
                 <motion.div
                     initial={{ width: 0 }}
                     animate={{ width: `${percentage}%` }}
@@ -54,7 +54,7 @@ export function CreditMeter({ used, total, onUpgradeClick }: CreditMeterProps) {
             </div>
 
             <div className="flex items-center justify-between relative z-10">
-                <span className="text-[10px] text-white/30 font-medium">
+                <span className="text-[10px] text-ink-faint font-medium">
                     {used.toLocaleString()} used this period
                 </span>
                 {onUpgradeClick && (
@@ -70,8 +70,8 @@ export function CreditMeter({ used, total, onUpgradeClick }: CreditMeterProps) {
                 )}
             </div>
 
-            <div className="mt-3 pt-3 border-t border-dashed border-white/4">
-                <div className="flex justify-between items-center text-[9px] font-medium text-white/20 uppercase tracking-wider">
+            <div className="mt-3 pt-3 border-t border-dashed border-border/50">
+                <div className="flex justify-between items-center text-[9px] font-medium text-ink-faint uppercase tracking-wider">
                     <span>Research: 2</span>
                     <span>Post: 14</span>
                 </div>

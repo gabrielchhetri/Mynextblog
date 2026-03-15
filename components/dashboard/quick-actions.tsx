@@ -77,8 +77,8 @@ export function QuickActions() {
     }
 
     return (
-        <Card className="border-white/6 bg-white/3 overflow-hidden">
-            <div className="p-4 border-b border-white/6 flex items-center justify-between">
+        <Card className="overflow-hidden border-border/80 bg-surface shadow">
+            <div className="flex items-center justify-between border-b border-border p-4">
                 <h3 className="text-sm font-display font-bold text-ink">Quick Generate</h3>
                 <Sparkles className="h-4 w-4 text-violet" />
             </div>
@@ -86,14 +86,15 @@ export function QuickActions() {
                 <div className="relative group">
                     <Input
                         placeholder="What's your post about?"
-                        className="h-12 pr-12 text-sm bg-white/3 border-white/6 focus-visible:ring-violet/20 rounded-xl"
+                        className="h-12 rounded-2xl border-border bg-surface-2 pr-12 text-sm focus-visible:ring-violet/20"
                         value={topic}
                         onChange={(e) => setTopic(e.target.value)}
                         onKeyDown={handleKeyDown}
                     />
                     <Button
                         size="icon"
-                        className="absolute right-1.5 top-1.5 h-9 w-9 bg-violet hover:bg-violet/90 rounded-lg shadow-lg shadow-violet/20 transition-all active:scale-95"
+                        aria-label="Generate post"
+                        className="absolute right-1.5 top-1.5 h-9 w-9 rounded-xl bg-ink text-white shadow transition-all active:scale-95 hover:bg-ink/90"
                         onClick={handleGenerate}
                     >
                         <Sparkles className="h-4 w-4 text-white" />
@@ -102,14 +103,14 @@ export function QuickActions() {
 
                 <div className="space-y-3">
                     <div className="flex items-center justify-between">
-                        <p className="text-[10px] font-mono font-medium uppercase tracking-wider text-white/35">
+                        <p className="text-[10px] font-mono font-medium uppercase tracking-wider text-ink-faint">
                             Hot topics this week
                         </p>
                         <button
                             onClick={() => fetchHotTopics(true)}
                             disabled={isLoadingTopics}
                             className="text-ink-faint hover:text-violet transition-colors disabled:opacity-50"
-                            title="Refresh topics"
+                            aria-label="Refresh topics"
                         >
                             <RefreshCw className={`h-3 w-3 ${isLoadingTopics ? 'animate-spin' : ''}`} />
                         </button>
@@ -120,7 +121,7 @@ export function QuickActions() {
                             [80, 60, 90, 70].map((w, i) => (
                                 <div
                                     key={`skeleton-${i}`}
-                                    className="h-6 rounded-md bg-white/6 animate-pulse"
+                                    className="h-6 animate-pulse rounded-md bg-surface-3"
                                     style={{ width: `${w}px` }}
                                 />
                             ))
@@ -131,7 +132,7 @@ export function QuickActions() {
                                     onClick={() => handleTopicClick(t)}
                                     whileHover={{ scale: 1.05 }}
                                     whileTap={{ scale: 0.95 }}
-                                    className="px-2.5 py-1 rounded-md bg-white/3 border border-white/6 text-[10px] font-bold text-white/50 hover:border-violet/20 hover:text-violet transition-colors"
+                                    className="rounded-full border border-border bg-surface-2 px-2.5 py-1 text-[10px] font-bold text-ink-soft transition-colors hover:border-violet/30 hover:text-violet"
                                 >
                                     {t}
                                 </motion.button>

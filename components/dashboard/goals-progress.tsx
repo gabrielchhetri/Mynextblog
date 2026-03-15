@@ -49,7 +49,7 @@ export function GoalsProgress({
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
         >
-            <Card className="overflow-hidden border-white/6 bg-white/2">
+            <Card className="overflow-hidden border-border bg-white">
                 <CardHeader className="p-4 pb-2">
                     <div className="flex items-center justify-between">
                         <CardTitle className="text-[10px] flex items-center gap-2 font-black uppercase tracking-widest text-ink-muted/60">

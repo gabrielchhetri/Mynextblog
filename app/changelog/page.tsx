@@ -20,7 +20,7 @@ export default function ChangelogPage() {
                 "Claude Sonnet 4.6 Writing Engine for premium long-form content",
                 "FLUX AI Image Generation (Schnell/Dev/Pro tiers)",
                 "Native 6-Language Support (EN, ES, FR, DE, PT-BR, HI)",
-                "Lifetime Deal Pricing ($49, $99, $199)",
+                "Lifetime Deal Pricing ($39, $79, $149)",
                 "$1 Trial with 17 credits",
                 "17 Professional Blog Templates",
                 "Hot Topics API for content ideas",

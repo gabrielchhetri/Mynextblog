@@ -1,80 +1,23 @@
 "use client"
 
 import { createClient } from "@/lib/supabase-client"
-import { useEffect, useState, useRef, type MouseEvent } from "react"
+import { useEffect, useState, useCallback, useRef } from "react"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { ArrowRight } from "lucide-react"
-import { motion, useMotionValue, useSpring, type HTMLMotionProps } from "framer-motion"
-
+import { motion, useMotionValue, useSpring } from "framer-motion"
 import { User } from "@supabase/supabase-js"
-
-function MagneticButton({ children, className, ...props }: HTMLMotionProps<"button">) {
-    const ref = useRef<HTMLButtonElement>(null)
-    const x = useMotionValue(0)
-    const y = useMotionValue(0)
-
-    const mouseX = useSpring(x, { stiffness: 150, damping: 15, mass: 0.1 })
-    const mouseY = useSpring(y, { stiffness: 150, damping: 15, mass: 0.1 })
-
-    function handleMouseMove(e: MouseEvent) {
-        const { clientX, clientY } = e
-        const { left, top, width, height } = ref.current!.getBoundingClientRect()
-        const centerX = left + width / 2
-        const centerY = top + height / 2
-
-        x.set(clientX - centerX)
-        y.set(clientY - centerY)
-    }
-
-    function handleMouseLeave() {
-        x.set(0)
-        y.set(0)
-    }
-
-    return (
-        <motion.button
-            ref={ref}
-            onMouseMove={handleMouseMove}
-            onMouseLeave={handleMouseLeave}
-            style={{ x: mouseX, y: mouseY }}
-            className={className}
-            suppressHydrationWarning
-            {...props}
-        >
-            {children}
-        </motion.button>
-    )
-}
-
-function WarpBackground() {
-    return (
-        <div className="absolute inset-0 overflow-hidden -z-10">
-            <motion.div
-                animate={{
-                    scale: [1, 1.2, 1],
-                    rotate: [0, 90, 0],
-                }}
-                transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-                className="absolute top-[-50%] left-[-20%] w-250 h-250 rounded-full bg-violet/10 blur-[120px]"
-            />
-            <motion.div
-                animate={{
-                    scale: [1, 1.5, 1],
-                    rotate: [0, -90, 0],
-                }}
-                transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
-                className="absolute bottom-[-50%] right-[-20%] w-250 h-250 rounded-full bg-teal/10 blur-[120px]"
-            />
-
-            <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-size-[4rem_4rem] mask-[radial-gradient(ellipse_60%_60%_at_50%_50%,black_40%,transparent_100%)]" />
-        </div>
-    )
-}
 
 export function CTA() {
     const [user, setUser] = useState<User | null>(null)
     const [supabase] = useState(() => createClient())
+    const containerRef = useRef<HTMLDivElement>(null)
+
+    const rawX = useMotionValue(0.5)
+    const rawY = useMotionValue(0.5)
+    const glowX = useSpring(rawX, { stiffness: 150, damping: 20 })
+    const glowY = useSpring(rawY, { stiffness: 150, damping: 20 })
+    const [glowPos, setGlowPos] = useState({ x: 50, y: 50 })
 
     useEffect(() => {
         const checkUser = async () => {
@@ -84,56 +27,88 @@ export function CTA() {
         checkUser()
     }, [supabase])
 
+    // Update glow position from spring values
+    useEffect(() => {
+        const unsubX = glowX.on("change", (v) => setGlowPos((p) => ({ ...p, x: v * 100 })))
+        const unsubY = glowY.on("change", (v) => setGlowPos((p) => ({ ...p, y: v * 100 })))
+        return () => { unsubX(); unsubY() }
+    }, [glowX, glowY])
+
+    const handleMouseMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
+        if (!containerRef.current) return
+        const r = containerRef.current.getBoundingClientRect()
+        rawX.set((e.clientX - r.left) / r.width)
+        rawY.set((e.clientY - r.top) / r.height)
+    }, [rawX, rawY])
+
     return (
-        <section className="relative border-t border-white/6 overflow-hidden">
-            <WarpBackground />
+        <section className="px-6 py-6">
+            <div
+                ref={containerRef}
+                onMouseMove={handleMouseMove}
+                className="max-w-5xl mx-auto rounded-3xl bg-[#1B1B21] relative overflow-hidden"
+            >
+                {/* Animated dot grid background */}
+                <div
+                    className="absolute inset-0 opacity-[0.07] animate-dot-shimmer pointer-events-none"
+                    style={{
+                        backgroundImage: "radial-gradient(circle, rgba(255,255,255,0.8) 1px, transparent 1px)",
+                        backgroundSize: "24px 24px",
+                    }}
+                />
 
-            <div className="py-28 md:py-40 container mx-auto px-6 text-center relative z-10">
-                <motion.h2
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    className="text-4xl md:text-7xl font-black mb-8 leading-[1.08] tracking-tighter font-display"
-                >
-                    Stop paying $100/month <br />
-                    <span className="text-ink-faint italic">for content that sounds AI-written.</span>
-                </motion.h2>
-                <motion.p
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.1 }}
-                    className="text-lg md:text-xl text-ink-soft max-w-3xl mx-auto mb-14 leading-relaxed"
-                >
-                    MyNextBlog combines Claude Haiku research, Claude Sonnet writing, and FLUX AI images into one pipeline. Research, writing, images, and SEO in a single click, in six languages, for a one-time price.
-                </motion.p>
+                {/* Mouse-reactive radial glow */}
+                <div
+                    className="absolute inset-0 pointer-events-none transition-opacity duration-500"
+                    style={{
+                        background: `radial-gradient(400px circle at ${glowPos.x}% ${glowPos.y}%, rgba(139, 92, 246, 0.12), transparent 60%)`,
+                    }}
+                />
 
-                <div className="flex flex-col items-center gap-6">
-                    {user ? (
-                        <Link href="/dashboard">
-                            <MagneticButton className="group relative inline-flex items-center justify-center px-12 py-6 text-2xl font-bold text-white transition-all duration-200 bg-violet rounded-full focus:outline-none ring-offset-2 focus:ring-2 ring-violet shadow-[0_0_40px_-10px_rgba(139,92,246,0.4)] hover:shadow-[0_0_80px_-20px_rgba(139,92,246,0.6)]">
-                                <span className="mr-2">Go to Dashboard</span>
-                                <ArrowRight className="w-6 h-6 group-hover:translate-x-1 transition-transform" />
-                            </MagneticButton>
-                        </Link>
-                    ) : (
-                        <div className="flex flex-col sm:flex-row items-center gap-4">
-                            <Link href="/signup">
-                                <MagneticButton className="group relative inline-flex items-center justify-center px-10 py-5 text-xl font-bold text-white transition-all duration-200 bg-violet rounded-full focus:outline-none ring-offset-2 focus:ring-2 ring-violet shadow-lg shadow-violet/25">
-                                    Lock In Founder Pricing From $49
-                                    <span className="ml-2 text-sm opacity-80">(Increases After AppSumo)</span>
-                                </MagneticButton>
-                            </Link>
-                            <Link href="/signup?trial=true">
-                                <Button variant="outline" size="lg" className="rounded-full font-bold text-lg border border-white/10 text-violet hover:bg-violet hover:text-white bg-white/2">
-                                    Start $1 trial first
+                {/* Static gradient orb */}
+                <div className="absolute top-0 right-0 w-80 h-80 bg-violet/10 blur-[120px] rounded-full pointer-events-none" />
+
+                <div className="py-20 md:py-24 px-8 text-center relative z-10">
+                    <motion.h2
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        className="text-3xl md:text-5xl font-display font-bold mb-5 leading-[1.1] tracking-tight text-white"
+                    >
+                        Grow your content with
+                        <br />smart AI automation
+                    </motion.h2>
+
+                    <motion.p
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ delay: 0.1 }}
+                        className="text-sm md:text-base text-white/50 max-w-lg mx-auto mb-10 leading-relaxed"
+                    >
+                        Research, write, and publish blog posts with Claude Sonnet, FLUX AI, and native multilingual support.
+                    </motion.p>
+
+                    <motion.div
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ delay: 0.2 }}
+                    >
+                        {user ? (
+                            <Link href="/dashboard">
+                                <Button className="h-12 px-8 rounded-full text-sm font-semibold bg-white text-ink hover:bg-white/90 shadow-lg transition-all">
+                                    Go to Dashboard <ArrowRight className="ml-2 h-4 w-4" />
                                 </Button>
                             </Link>
-                        </div>
-                    )}
-                    <p className="text-sm text-ink-muted mt-4 max-w-2xl">
-                        ✓ One-time payment, lifetime access   •   ✓ All 6 languages + 17 templates   •   ✓ $1 trial (17 credits)   •   ✓ 7-day refund guarantee   •   ✓ No subscriptions ever
-                    </p>
+                        ) : (
+                            <Link href="/signup">
+                                <Button className="h-12 px-8 rounded-full text-sm font-semibold bg-white text-ink hover:bg-white/90 shadow-lg transition-all">
+                                    Start $1 Trial <ArrowRight className="ml-2 h-4 w-4" />
+                                </Button>
+                            </Link>
+                        )}
+                    </motion.div>
                 </div>
             </div>
         </section>

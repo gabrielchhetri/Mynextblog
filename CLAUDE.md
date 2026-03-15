@@ -53,6 +53,7 @@ When adding AI features, use `claude-sonnet-4-6` (or newer) for Claude model IDs
 | `templates/registry.ts` | 24 blog template definitions with customization (accent color, font pairing) |
 | `resend.ts` | Transactional email |
 | `dodo-payments.ts` | Dodo Payments (LTD purchases & subscriptions) |
+| `tier-limits.ts` | Centralized feature gating per tier (workspaces, brand voices, bulk gen, image model) |
 
 ### API Routes (`app/api/`)
 All routes run on Vercel Pro with `maxDuration: 60`.
@@ -79,12 +80,12 @@ Costs defined in `lib/pricing.ts` (`CREDIT_COSTS`):
 - **Section regeneration**: 2 credits
 - **Full post** (`calculatePostCost(1)`): 14 credits (research + writing + 1 image + SEO)
 
-Monthly limits by tier: free=10, trial=17, starter=100, pro=300, agency=1000. LTD users tracked separately from subscribers.
+Lifetime credits by tier: trial=17, starter=150, pro=500, agency=1500. There is no free tier — users must purchase a plan. Credits never expire and don't refresh monthly. Users buy credit packs when they run out.
 
-Credit deduction uses the atomic `deduct_credits` RPC (`WHERE credits_remaining >= p_amount`) to prevent race conditions. Credit addition uses the `add_credits` RPC.
+Credit deduction uses the atomic `deduct_credits` RPC (`WHERE credits_remaining >= p_amount`) to prevent race conditions. Credit addition uses the `add_credits` RPC. On paid-tier upgrades (e.g. Starter → Pro), new credits are ADDED on top of existing balance. From trial/no-plan → paid tier, credits are SET (trial credits don't carry over).
 
 ### Database
-Migrations live in `supabase/migrations/`. Core tables: `profiles`, `drafts`, `connections`. All tables use RLS — always use the server-side Supabase client (`supabase-server.ts`) in API routes and server components. Atomic operations (`deduct_credits`, `add_credits`) use `SECURITY DEFINER` functions.
+Migrations live in `supabase/migrations/`. Core tables: `profiles`, `drafts`, `connections`. All tables use RLS — always use the server-side Supabase client (`supabase-server.ts`) in API routes and server components. Atomic operations (`deduct_credits`, `add_credits`, `set_ltd_tier`) use `SECURITY DEFINER` functions.
 
 ### Multilingual Support
 6 languages: EN, ES, FR, DE, PT-BR, HI. AI prompts are written per-locale for natural output — do not use translation layers on top of AI-generated text.
@@ -144,11 +145,24 @@ Generates meta descriptions, analyzes keyword density, calculates readability sc
 ### Content Length System
 Three content lengths configured in wizard: Quick (~800 words), Standard (~1500 words), Comprehensive (~2500 words).
 
+### Feature Gating (`lib/tier-limits.ts`)
+Centralized tier-based feature limits — single source of truth. Key limits:
+- **Starter**: 2 workspaces, 1 user, 0 brand voices, FLUX Schnell images
+- **Pro**: 5 workspaces, 5 users, 3 brand voices, 5 bulk posts, FLUX Dev images
+- **Agency**: 25 workspaces, 25 users, 10 brand voices, 25 bulk posts, FLUX Pro images
+Helper functions: `getTierLimits()`, `canCreateWorkspace()`, `hasBrandVoice()`, `hasBulkGeneration()`.
+
 ### Multi-Workspace (`lib/workspace-context.tsx`)
-Users can create isolated content workspaces. Each workspace has its own drafts and settings.
+Users can create isolated content workspaces. Each workspace has its own drafts and settings. Creation is gated by `canCreateWorkspace()` from `lib/tier-limits.ts`.
 
 ### Payments (`lib/dodo-payments.ts`)
-Dodo Payments handles LTD (lifetime deal) purchases and subscriptions. Webhook-driven credit provisioning via `api/webhooks/dodo`. Tiers: free, trial ($1), starter ($49), pro ($99), agency ($199).
+Dodo Payments handles LTD (lifetime deal) purchases and credit top-ups. Webhook-driven credit provisioning via `api/webhooks/dodo`. Tiers: trial ($1), starter ($39), pro ($79), agency ($149). No free tier. Credit packs: 30 ($9), 80 ($19), 200 ($39), 500 ($79).
+
+### Webhook Payment Flows (`api/webhooks/dodo`)
+Three distinct flows:
+1. **Trial**: SET credits to 17 (fresh start), set 7-day expiry. Trial is a separate limited plan — NOT a subscription tier. Trial credits do NOT carry over to paid plans.
+2. **Credit top-up**: ADD credits via `add_credits` RPC
+3. **LTD purchase**: If coming from trial/no-plan → SET credits (clean start). If upgrading between paid tiers (e.g. Starter → Pro) → ADD credits on top (stack).
 
 ### Publishing (`lib/publish/*-bridge.ts`)
 6 platforms: WordPress (REST API), Ghost (Admin API), Medium (API), Webflow (CMS API), LinkedIn (Share API), Twitter (v2 API). Each bridge supports connection testing and content publishing with encrypted credentials and 10s fetch timeouts.
@@ -184,6 +198,8 @@ Strip markdown fences from AI output: `replace(/```html\n?/g, '').replace(/```\n
 - Use `|| ""` fallback for required env vars — throw if missing
 - Store platform credentials unencrypted — use `lib/crypto.ts`
 - Deduct credits with SELECT-then-UPDATE — use atomic `deduct_credits` RPC
+- Replace credits on tier upgrades — always ADD on top with `add_credits` RPC
+- Use `Infinity` for tier limits — all tiers have concrete numeric limits (see `lib/tier-limits.ts`)
 - Return stack traces or raw error objects to the client
 - Add translation layers on top of AI-generated multilingual text
 - Skip `maxDuration = 60` on routes that call external APIs

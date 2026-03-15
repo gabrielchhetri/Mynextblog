@@ -22,11 +22,11 @@ export interface Competitor {
 
 export const MYNEXTBLOG_DATA = {
     name: 'MyNextBlog',
-    pricing: 49,
+    pricing: 39,
     pricingTiers: {
-        starter: 49,
-        pro: 99,
-        agency: 199
+        starter: 39,
+        pro: 79,
+        agency: 149
     },
     aiModels: {
         content: 'Claude Sonnet 4.6',
@@ -41,13 +41,19 @@ export const MYNEXTBLOG_DATA = {
     },
     features: [
         'Claude Sonnet 4.6 content generation',
+        'Claude Haiku 4.5 AI research step',
         'FLUX AI image generation (tier-based quality)',
         'Ideogram v2 for text in images (auto-selected)',
         'Multi-platform publishing (8 platforms)',
         'Content scheduling and calendar',
         'Claude Haiku 4.5 SEO optimization',
+        'Brand Voice profiles (Pro/Agency)',
+        'Bulk generation up to 25 posts (Pro/Agency)',
+        'Content repurposing (blog to social)',
+        'Section-level regeneration',
         'Team collaboration workspace',
-        'Unlimited workspaces',
+        '24 blog templates + custom templates',
+        'Up to 25 workspaces',
     ],
     pros: [
         'Latest AI models (Claude 4.6, FLUX AI)',

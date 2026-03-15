@@ -1,6 +1,7 @@
 "use client"
 
 import Link from "next/link"
+import Image from "next/image"
 import { Sparkles } from "lucide-react"
 import { motion } from "framer-motion"
 
@@ -16,23 +17,35 @@ export function Logo({ withIcon = true, collapsed = false, className = "", link 
     const isWhite = color === "white"
 
     const content = (
-        <div className={`flex items-center gap-3 transition-all duration-300 group/logo overflow-hidden ${className}`}>
+        <div className={`flex items-center gap-3 transition-all duration-300 group/logo ${className}`}>
             {collapsed ? (
                 <div className="relative h-9 w-9 flex items-center justify-center shrink-0">
                     <motion.div
                         initial={false}
                         animate={{ scale: 1 }}
                         whileHover={{ scale: 1.1, rotate: 5 }}
-                        className="h-9 w-9 rounded-xl bg-linear-to-br from-violet to-teal flex items-center justify-center shadow-[0_4px_12px_rgba(139,92,246,0.3)]"
+                        className="h-9 w-9 rounded-xl overflow-hidden"
                     >
-                        <Sparkles className="h-5 w-5 text-white" />
+                        <Image
+                            src="/logo-mark.webp"
+                            alt="MyNextBlog"
+                            width={72}
+                            height={72}
+                            className="w-full h-full object-cover"
+                        />
                     </motion.div>
                 </div>
             ) : (
                 <div className="flex items-center gap-2.5 shrink-0">
                     {withIcon && (
-                        <div className="h-9 w-9 rounded-xl bg-violet/10 border border-violet/20 flex items-center justify-center">
-                            <Sparkles className="h-5 w-5 text-violet" />
+                        <div className="h-9 w-9 rounded-xl overflow-hidden flex items-center justify-center">
+                            <Image
+                                src="/logo-mark.webp"
+                                alt="MyNextBlog"
+                                width={72}
+                                height={72}
+                                className="w-full h-full object-cover"
+                            />
                         </div>
                     )}
                     <span className={`text-xl font-display font-black tracking-tighter leading-none whitespace-nowrap ${isWhite ? "text-white" : "text-ink"}`}>

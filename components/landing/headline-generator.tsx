@@ -39,7 +39,7 @@ export function HeadlineGenerator() {
     }
 
     return (
-        <section className="py-24 bg-surface/50">
+        <section className="py-24 bg-surface/30">
             <div className="container mx-auto px-6 max-w-4xl">
                 <div className="text-center mb-12">
                     <span className="text-xs font-black uppercase tracking-widest text-violet mb-4 block">

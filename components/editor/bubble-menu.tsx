@@ -1,7 +1,7 @@
 "use client"
 
 import { BubbleMenu, BubbleMenuProps, isNodeSelection } from "@tiptap/react"
-import { Bold, Italic, Link, Code, Heading1, Heading2 } from "lucide-react"
+import { Bold, Italic, Code, Heading1, Heading2 } from "lucide-react"
 import { Toggle } from "@/components/ui/toggle"
 import { Separator } from "@/components/ui/separator"
 
@@ -40,6 +40,7 @@ export const EditorBubbleMenu = (props: EditorBubbleMenuProps) => {
         size="sm"
         pressed={editor.isActive("bold")}
         onPressedChange={() => editor.chain().focus().toggleBold().run()}
+        aria-label="Bold"
       >
         <Bold className="h-4 w-4" />
       </Toggle>
@@ -47,6 +48,7 @@ export const EditorBubbleMenu = (props: EditorBubbleMenuProps) => {
         size="sm"
         pressed={editor.isActive("italic")}
         onPressedChange={() => editor.chain().focus().toggleItalic().run()}
+        aria-label="Italic"
       >
         <Italic className="h-4 w-4" />
       </Toggle>
@@ -54,6 +56,7 @@ export const EditorBubbleMenu = (props: EditorBubbleMenuProps) => {
         size="sm"
         pressed={editor.isActive("code")}
         onPressedChange={() => editor.chain().focus().toggleCode().run()}
+        aria-label="Code"
       >
         <Code className="h-4 w-4" />
       </Toggle>
@@ -64,6 +67,7 @@ export const EditorBubbleMenu = (props: EditorBubbleMenuProps) => {
         size="sm"
         pressed={editor.isActive("heading", { level: 1 })}
         onPressedChange={() => editor.chain().focus().toggleHeading({ level: 1 }).run()}
+        aria-label="Heading 1"
       >
         <Heading1 className="h-4 w-4" />
       </Toggle>
@@ -71,6 +75,7 @@ export const EditorBubbleMenu = (props: EditorBubbleMenuProps) => {
         size="sm"
         pressed={editor.isActive("heading", { level: 2 })}
         onPressedChange={() => editor.chain().focus().toggleHeading({ level: 2 }).run()}
+        aria-label="Heading 2"
       >
         <Heading2 className="h-4 w-4" />
       </Toggle>

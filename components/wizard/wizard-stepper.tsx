@@ -39,14 +39,16 @@ export function WizardStepper({ currentStep, setStep }: WizardStepperProps) {
                         <div key={step.id} className="relative flex flex-col items-center">
                             <button
                                 disabled={isFuture}
+                                aria-current={isActive ? "step" : undefined}
+                                aria-label={`Step ${step.id}: ${step.label}${isCompleted ? ', completed' : isActive ? ', current' : ''}`}
                                 onClick={() => isCompleted && setStep(step.id)}
                                 className={`
                                     w-8 h-8 rounded-full flex items-center justify-center border transition-all duration-300 z-10
                                     ${isActive
                                         ? "bg-violet border-violet text-white scale-110 shadow-lg shadow-violet/25"
                                         : isCompleted
-                                            ? "bg-violet border-violet text-white"
-                                            : "bg-bg border-white/6 text-ink-muted"
+                                            ? "bg-violet border-violet text-white cursor-pointer"
+                                            : "bg-bg border-white/6 text-ink-muted cursor-not-allowed"
                                     }
                                 `}
                             >

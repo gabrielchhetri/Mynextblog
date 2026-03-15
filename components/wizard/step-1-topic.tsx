@@ -14,6 +14,7 @@ import { motion, AnimatePresence } from "framer-motion"
 import { ContentTypeSelector } from "./content-type-selector"
 import { CreditEstimator } from "./credit-estimator"
 import { LanguageSelector, Language } from "@/components/dashboard/language-selector"
+import { calculatePostCost } from "@/lib/pricing"
 
 import { useSearchParams } from "next/navigation"
 import { useDebouncedCallback } from "use-debounce"
@@ -156,7 +157,7 @@ export function Step1Topic() {
                         </div>
                     </div>
 
-                    {/* Length */}
+                    {/* Length — word limits are enforced per plan (Starter: 800, Pro: 1,200, Agency: 1,500) */}
                     <div className="space-y-2">
                         <Label>Blog Length</Label>
                         <Select
@@ -167,11 +168,12 @@ export function Step1Topic() {
                                 <SelectValue />
                             </SelectTrigger>
                             <SelectContent className="rounded-xl">
-                                <SelectItem value="quick">Informational (800-1,200 words)</SelectItem>
-                                <SelectItem value="standard">Authority (1,500-2,000 words)</SelectItem>
-                                <SelectItem value="comprehensive">Comprehensive (2,200-2,500+ words)</SelectItem>
+                                <SelectItem value="quick">Concise (~800 words)</SelectItem>
+                                <SelectItem value="standard">Standard (~1,200 words)</SelectItem>
+                                <SelectItem value="comprehensive">In-Depth (~1,500 words)</SelectItem>
                             </SelectContent>
                         </Select>
+                        <p className="text-[10px] text-ink-muted">Max words per post: Trial/Starter 800 · Pro 1,200 · Agency 1,500</p>
                     </div>
 
                     {/* Style */}
@@ -349,17 +351,17 @@ export function Step1Topic() {
                             <span className="text-[10px] font-black uppercase tracking-widest text-ink-muted mb-1">Estimated Cost</span>
                             <div className="flex items-center gap-1.5 text-violet font-black text-xl">
                                 <Zap className="w-5 h-5 fill-current" />
-                                <span>{config.includeElements.actionableTips ? '13' : '10'} Credits</span>
+                                <span>{calculatePostCost(1)} Credits</span>
                             </div>
                         </div>
                         <div className="flex flex-col">
                             <span className="text-[10px] font-black uppercase tracking-widest text-ink-muted mb-1">Pipeline</span>
-                            <div className="flex items-center gap-1 font-bold text-sm">
-                                <span className="text-sky">G</span>
+                            <div className="flex items-center gap-1 font-bold text-sm" aria-label="Pipeline: Gemini Research, Claude Writing, FLUX Images">
+                                <span className="text-sky" title="Gemini Research">G</span>
                                 <ChevronRight className="w-3 h-3 text-ink-faint" />
-                                <span className="text-violet">C</span>
+                                <span className="text-violet" title="Claude Writing">C</span>
                                 <ChevronRight className="w-3 h-3 text-ink-faint" />
-                                <span className="text-gold">F</span>
+                                <span className="text-gold" title="FLUX Images">F</span>
                             </div>
                         </div>
                     </div>

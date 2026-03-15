@@ -1,9 +1,11 @@
 "use client"
 
-import { useState, useEffect, Suspense, type ElementType } from "react"
+import { useState, useEffect, useMemo, Suspense, type ElementType } from "react"
 import { useRouter, useSearchParams } from "next/navigation"
 import { type User } from "@supabase/supabase-js"
 import { createClient } from "@/lib/supabase-client"
+import { calculatePostCost } from "@/lib/pricing"
+import { getMaxWordCount } from "@/lib/tier-limits"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Card } from "@/components/ui/card"
@@ -54,11 +56,22 @@ const STEPS: StepInfo[] = [
     },
 ]
 
+function extractErrorMessage(errorData: Record<string, unknown>, fallback: string): string {
+    if (typeof errorData.error === 'string') return errorData.error
+    if (Array.isArray(errorData.error)) {
+        // Zod validation errors come as an array of issue objects
+        return errorData.error.map((e: { message?: string }) => e.message || 'Validation error').join(', ')
+    }
+    return fallback
+}
+
 function NewCampaignPageContent() {
     const router = useRouter()
     const searchParams = useSearchParams()
-    const supabase = createClient()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    const supabase = useMemo(() => createClient(), [])
     const { activeWorkspace } = useWorkspace()
+    const postCost = calculatePostCost(1)
 
     const [topic, setTopic] = useState(searchParams.get('topic') || '')
     const [currentStep, setCurrentStep] = useState<GenerationStep>('idle')
@@ -74,7 +87,7 @@ function NewCampaignPageContent() {
     const [seo, setSeo] = useState<Record<string, unknown> | null>(null)
 
     const [user, setUser] = useState<User | null>(null)
-    const [profile, setProfile] = useState<{ credits_remaining: number } | null>(null)
+    const [profile, setProfile] = useState<{ credits_remaining: number; tier?: string } | null>(null)
 
     useEffect(() => {
         const getUser = async () => {
@@ -91,7 +104,7 @@ function NewCampaignPageContent() {
                 .eq('id', user.id)
                 .single()
 
-            setProfile(profileData)
+            setProfile(profileData ? { credits_remaining: profileData.credits_remaining, tier: profileData.tier } : null)
         }
         getUser()
     }, [supabase, router])
@@ -107,8 +120,8 @@ function NewCampaignPageContent() {
             return
         }
 
-        if ((profile?.credits_remaining ?? 1) <= 0) {
-            setError('No credits remaining. Please purchase more credits.')
+        if ((profile?.credits_remaining ?? 0) < postCost) {
+            setError(`Not enough credits. Generating a post requires ${postCost} credits. You have ${profile?.credits_remaining ?? 0}.`)
             return
         }
 
@@ -126,7 +139,7 @@ function NewCampaignPageContent() {
 
             if (!researchRes.ok) {
                 const errorData = await researchRes.json()
-                throw new Error(errorData.error || 'Research failed')
+                throw new Error(extractErrorMessage(errorData, 'Research failed'))
             }
 
             const researchData = await researchRes.json()
@@ -148,7 +161,7 @@ function NewCampaignPageContent() {
 
             if (!contentRes.ok) {
                 const errorData = await contentRes.json()
-                throw new Error(errorData.error || 'Content generation failed')
+                throw new Error(extractErrorMessage(errorData, 'Content generation failed'))
             }
 
             const contentData = await contentRes.json()
@@ -204,6 +217,27 @@ function NewCampaignPageContent() {
             setCurrentStep('saving')
             console.log('💾 Step 5: Saving to database')
 
+            // Prepend featured image at the top of the content if available
+            const researchObj = researchData.research || researchData
+            let finalContent = contentData.content || ''
+
+            if (generatedImageUrl) {
+                const imageMarkdown = `![Featured image for ${contentData.title}](${generatedImageUrl})\n\n`
+                finalContent = imageMarkdown + finalContent
+            }
+            if (researchObj.sources?.length) {
+                const sourcesSection = '\n\n---\n\n## Sources\n\n' +
+                    researchObj.sources
+                        .map((s: { title: string; url: string; snippet?: string }, i: number) =>
+                            `${i + 1}. [${s.title}](${s.url})${s.snippet ? ' — ' + s.snippet : ''}`
+                        )
+                        .join('\n')
+                // Only append if content doesn't already have a Sources/References section
+                if (!finalContent.match(/##\s*(Sources|References|Further Reading)/i)) {
+                    finalContent += sourcesSection
+                }
+            }
+
             const { data: draft, error: saveError } = await supabase
                 .from('drafts')
                 .insert({
@@ -211,10 +245,10 @@ function NewCampaignPageContent() {
                     workspace_id: activeWorkspace?.id || null,
                     title: contentData.title,
                     topic: topic,
-                    content: contentData.content,
+                    content: finalContent,
                     featured_image: generatedImageUrl,
                     metadata: {
-                        word_count: contentData.content?.split(' ').length || 0,
+                        word_count: finalContent?.split(' ').length || 0,
                         seo: seoMeta,
                         research: researchData.research || researchData,
                         template_used: selectedTemplate?.id,
@@ -224,8 +258,8 @@ function NewCampaignPageContent() {
                 .select()
                 .single()
 
-            if (saveError) {
-                throw new Error('Failed to save draft: ' + saveError.message)
+            if (saveError || !draft) {
+                throw new Error('Failed to save draft: ' + (saveError?.message || 'No data returned'))
             }
 
             // Credits are deducted atomically by each ai/* route via RPC
@@ -236,7 +270,7 @@ function NewCampaignPageContent() {
 
             // Redirect to editor after 2 seconds
             setTimeout(() => {
-                router.push(`/dashboard/editor/${draft.id}`)
+                router.push(`/editor/${draft.id}`)
             }, 2000)
 
         } catch (err: unknown) {
@@ -249,18 +283,19 @@ function NewCampaignPageContent() {
     const isGenerating = currentStep !== 'idle' && currentStep !== 'complete' && currentStep !== 'error'
 
     return (
-        <div className="max-w-4xl mx-auto py-8 px-6" data-page="new-campaign">
+        <div className="mx-auto max-w-5xl px-2 py-4 md:px-4" data-page="new-campaign">
             {/* Header */}
-            <div className="flex items-center gap-4 mb-8">
+            <div className="page-shell mb-8 flex items-center gap-4 px-5 py-5 md:px-7" data-section="new-campaign-header">
                 <Button
                     variant="ghost"
                     size="icon"
                     onClick={() => router.push('/dashboard')}
-                    className="rounded-xl"
+                    className="rounded-full"
                 >
                     <ArrowLeft className="h-5 w-5" />
                 </Button>
                 <div>
+                    <p className="mb-1 text-[11px] font-mono font-bold uppercase tracking-[0.22em] text-violet">Creation Flow</p>
                     <h1 className="text-3xl font-black">Generate New Blog Post</h1>
                     <p className="text-ink-muted">
                         AI-powered content creation with Claude Sonnet 4.6 and FLUX AI
@@ -270,11 +305,15 @@ function NewCampaignPageContent() {
 
             {/* Credits Display */}
             {profile && (
-                <Card className="p-4 mb-6 border-l-4 border-l-violet">
+                <Card className="mb-6 border-border bg-surface shadow">
                     <div className="flex items-center justify-between">
                         <div>
                             <p className="text-sm font-bold">Credits Remaining</p>
                             <p className="text-2xl font-black text-violet">{profile.credits_remaining}</p>
+                        </div>
+                        <div className="text-right">
+                            <p className="text-xs text-ink-muted mb-1">Word limit per post</p>
+                            <p className="text-lg font-bold">{getMaxWordCount(profile.tier).toLocaleString()} words</p>
                         </div>
                         <Button
                             variant="outline"
@@ -289,7 +328,7 @@ function NewCampaignPageContent() {
 
             {/* Topic Input */}
             {currentStep === 'idle' && (
-                <Card className="p-8">
+                <Card className="border-border bg-surface p-8 shadow-lg">
                     <div className="space-y-6">
                         <div>
                             <label className="text-sm font-bold mb-2 block">
@@ -300,7 +339,7 @@ function NewCampaignPageContent() {
                                 value={topic}
                                 onChange={(e) => setTopic(e.target.value)}
                                 onKeyDown={(e) => e.key === 'Enter' && !showTemplateSelector && handleGenerate()}
-                                className="h-14 text-lg"
+                                className="h-14 rounded-2xl bg-surface-2 text-lg"
                                 autoFocus
                             />
                             <p className="text-xs text-ink-muted mt-2">
@@ -314,7 +353,7 @@ function NewCampaignPageContent() {
                                 type="button"
                                 variant="outline"
                                 onClick={() => setShowTemplateSelector(!showTemplateSelector)}
-                                className="w-full justify-between"
+                                className="w-full justify-between rounded-2xl bg-surface-2"
                             >
                                 <span>
                                     {selectedTemplate
@@ -327,7 +366,7 @@ function NewCampaignPageContent() {
 
                         {/* Template Selector */}
                         {showTemplateSelector && (
-                            <div className="border-t pt-6">
+                            <div className="border-t border-border pt-6">
                                 <TemplateSelector
                                     onSelect={(template) => {
                                         setSelectedTemplate(template)
@@ -347,14 +386,14 @@ function NewCampaignPageContent() {
                         <Button
                             onClick={handleGenerate}
                             disabled={!topic.trim() || isGenerating}
-                            className="w-full h-14 text-lg font-bold"
+                            className="h-14 w-full rounded-full bg-ink text-lg font-bold text-white hover:bg-ink/90"
                         >
                             <Sparkles className="h-5 w-5 mr-2" />
                             Generate Blog Post with AI
                         </Button>
 
                         <div className="text-center text-xs text-ink-muted">
-                            This will use 1 credit • Takes about 60-90 seconds
+                            This will use {postCost} credits • Takes about 60-90 seconds
                         </div>
                     </div>
                 </Card>
@@ -362,7 +401,7 @@ function NewCampaignPageContent() {
 
             {/* Generation Progress */}
             {isGenerating && (
-                <Card className="p-8">
+                <Card className="border-border bg-surface p-8 shadow-lg">
                     <div className="space-y-8">
                         <div className="text-center">
                             <h2 className="text-2xl font-black mb-2">
@@ -385,11 +424,11 @@ function NewCampaignPageContent() {
                                         initial={{ opacity: 0, x: -20 }}
                                         animate={{ opacity: 1, x: 0 }}
                                         transition={{ delay: index * 0.1 }}
-                                        className={`flex items-start gap-4 p-4 rounded-xl border-2 transition-all ${isActive
+                                        className={`flex items-start gap-4 rounded-2xl border-2 p-4 transition-all ${isActive
                                             ? 'border-violet bg-violet/5'
                                             : isComplete
                                                 ? 'border-teal bg-teal/5'
-                                                : 'border-border bg-surface'
+                                                : 'border-border bg-surface-2/60'
                                             }`}
                                     >
                                         <div className={`h-10 w-10 rounded-xl flex items-center justify-center shrink-0 ${isActive
@@ -407,7 +446,7 @@ function NewCampaignPageContent() {
                                             <div className="flex items-center justify-between mb-1">
                                                 <h3 className="font-bold">{stepInfo.title}</h3>
                                                 {stepInfo.model && (
-                                                    <span className="text-xs font-bold text-violet px-2 py-1 bg-violet/10 rounded-full">
+                                                    <span className="rounded-full bg-violet/10 px-2 py-1 text-xs font-bold text-violet">
                                                         {stepInfo.model}
                                                     </span>
                                                 )}
@@ -426,7 +465,7 @@ function NewCampaignPageContent() {
 
             {/* Complete State */}
             {currentStep === 'complete' && (
-                <Card className="p-8">
+                <Card className="border-border bg-surface p-8 shadow-lg">
                     <div className="text-center space-y-6">
                         <motion.div
                             initial={{ scale: 0 }}
@@ -447,7 +486,7 @@ function NewCampaignPageContent() {
                         </div>
 
                         {title && (
-                            <div className="p-4 bg-surface rounded-xl">
+                            <div className="rounded-2xl bg-surface-2 p-4">
                                 <p className="text-sm text-ink-muted mb-1">Title</p>
                                 <p className="font-bold">{title}</p>
                             </div>
@@ -458,7 +497,7 @@ function NewCampaignPageContent() {
 
             {/* Error State */}
             {currentStep === 'error' && (
-                <Card className="p-8">
+                <Card className="border-border bg-surface p-8 shadow-lg">
                     <div className="text-center space-y-6">
                         <div className="h-20 w-20 rounded-full bg-destructive/10 flex items-center justify-center mx-auto">
                             <AlertCircle className="h-10 w-10 text-destructive" />

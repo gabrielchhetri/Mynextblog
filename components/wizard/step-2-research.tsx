@@ -15,15 +15,15 @@ export function Step2Research() {
     const [logs, setLogs] = React.useState<string[]>([])
     const [stage, setStage] = React.useState<number>(0)
 
-    const [isProcessing, setIsProcessing] = React.useState(false)
+    const isProcessingRef = React.useRef(false)
 
     const addLog = (msg: string, _type?: string) => {
         setLogs(prev => [...prev, msg])
     }
 
     const startResearchProcess = React.useCallback(async () => {
-        if (isProcessing) return
-        setIsProcessing(true)
+        if (isProcessingRef.current) return
+        isProcessingRef.current = true
         setLogs([])
         setProgress(0)
 
@@ -143,9 +143,9 @@ export function Step2Research() {
             console.error(error)
             addLog("Error during generation process.", "research")
             toast.error("Generation failed. See console.")
-            setIsProcessing(false) // Allow retry
+            isProcessingRef.current = false // Allow retry
         }
-    }, [isProcessing, topic, config, setGeneratedContent, setMetrics, nextStep])
+    }, [topic, config, setGeneratedContent, setMetrics, nextStep])
 
     React.useEffect(() => {
         startResearchProcess()

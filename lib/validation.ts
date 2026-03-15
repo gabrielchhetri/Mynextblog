@@ -12,13 +12,15 @@ export const researchSchema = z.object({
 })
 
 export const generateSchema = z.object({
+  topic: z.string().min(3).max(200).optional(),
   research: z.object({
     title: z.string().max(300),
     summary: z.string().max(5000),
-    outline: z.string().max(3000),
+    outline: z.string().max(3000).optional(),
     keyPoints: z.array(z.string()).max(20),
-    keywords: z.array(z.string()).max(20),
+    keywords: z.array(z.string()).max(20).optional(),
   }).passthrough(),
+  templateId: z.string().max(100).optional(),
   context: z.string().max(2000).optional(),
   language: LANGUAGE_ENUM,
 })
@@ -57,6 +59,7 @@ export const draftSchema = z.object({
     tone: z.string().max(50).optional(),
     style: z.string().max(50).optional(),
     length: z.string().max(50).optional(),
+    seoOnly: z.boolean().optional(),
   }).optional(),
   language: LANGUAGE_ENUM,
 })

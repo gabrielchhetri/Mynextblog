@@ -1,14 +1,21 @@
 import Replicate from "replicate"
 
-if (!process.env.REPLICATE_API_TOKEN) {
-    throw new Error("Missing REPLICATE_API_TOKEN environment variable")
+let _replicate: Replicate | null = null
+
+function getReplicateClient(): Replicate {
+    if (!_replicate) {
+        const token = process.env.REPLICATE_API_TOKEN
+        if (!token) {
+            throw new Error("Missing REPLICATE_API_TOKEN environment variable")
+        }
+        _replicate = new Replicate({ auth: token })
+    }
+    return _replicate
 }
 
-export const replicate = new Replicate({
-    auth: process.env.REPLICATE_API_TOKEN,
-})
-
 export async function generateImage(prompt: string) {
+    const replicate = getReplicateClient()
+
     // Uses Flux Schnell for fast generation
     const output = await replicate.run("black-forest-labs/flux-schnell", {
         input: {
@@ -26,3 +33,6 @@ export async function generateImage(prompt: string) {
     // Cast to unknown first to avoid TS errors if types are strict
     return (output as string[])[0]
 }
+
+// Export for use by image-generator.ts
+export { getReplicateClient }

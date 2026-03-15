@@ -33,6 +33,7 @@ export default function Editor({ draftId, userId }: EditorProps) {
     const supabase = createClient()
     const [title, setTitle] = React.useState("Untitled Post")
     const [status, setStatus] = React.useState<string>("draft")
+    const [featuredImage, setFeaturedImage] = React.useState<string | null>(null)
     const [isSaving, setIsSaving] = React.useState(false)
     const [isPublishDialogOpen, setIsPublishDialogOpen] = React.useState(false)
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -90,13 +91,14 @@ export default function Editor({ draftId, userId }: EditorProps) {
         const fetchDraft = async () => {
             const { data, error } = await supabase
                 .from("drafts")
-                .select("content, title, status")
+                .select("content, title, status, featured_image")
                 .eq("id", draftId)
                 .single()
 
             if (data && !error) {
                 if (data.title) setTitle(data.title)
                 if (data.status) setStatus(data.status)
+                if (data.featured_image) setFeaturedImage(data.featured_image)
                 if (data.content && Object.keys(data.content).length > 0) {
                     setInitialContent(data.content)
                 }
@@ -167,7 +169,7 @@ export default function Editor({ draftId, userId }: EditorProps) {
             return true
         })
 
-        return { title, content }
+        return { title, content, featuredImage }
     }
 
 
@@ -215,6 +217,17 @@ export default function Editor({ draftId, userId }: EditorProps) {
                 onInsertTemplate={handleInsertTemplate}
                 deviceWidth={deviceWidth}
             >
+                {/* Featured Image Banner */}
+                {featuredImage && (
+                    <div className="mb-6 rounded-xl overflow-hidden border border-white/6">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                            src={featuredImage}
+                            alt={title}
+                            className="w-full h-auto max-h-80 object-cover"
+                        />
+                    </div>
+                )}
                 <EditorBubbleMenu editor={editor} />
                 <EditorFloatingMenu editor={editor} />
                 <EditorContent editor={editor} />

@@ -1,76 +1,64 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { Ban, Search, Image as ImageIcon, CreditCard } from "lucide-react"
+import Image from "next/image"
+import { Search, PenTool, Image as ImageIcon, Rocket } from "lucide-react"
+import type { ElementType } from "react"
 
-const problems = [
-    {
-        icon: Ban,
-        title: "It sounds AI-written",
-        desc: "Jasper and Writesonic start with a blank prompt and generate generic filler. The output is recognisable from the first sentence. It ranks poorly and converts worse.",
-        accent: "text-rose",
-        bg: "bg-rose/8",
-    },
-    {
-        icon: Search,
-        title: "No real research",
-        desc: "Most tools skip research entirely. You still open 10 tabs, take notes, and paste context manually — defeating the purpose of AI automation.",
-        accent: "text-gold",
-        bg: "bg-gold/8",
-    },
-    {
-        icon: ImageIcon,
-        title: "No images, or bad ones",
-        desc: "Stock photos are generic. Generating images separately means context-free results and extra steps. Most AI writing tools don't even try.",
-        accent: "text-sky",
-        bg: "bg-sky/8",
-    },
-    {
-        icon: CreditCard,
-        title: "$50–$100 every month",
-        desc: "Jasper costs $125/month. Writesonic $99. Surfer $89. You pay whether you publish 30 posts or 0. The subscriptions pile up.",
-        accent: "text-violet",
-        bg: "bg-violet/8",
-    },
+const badges: { label: string; sub: string; position: string; delay: number; icon: ElementType; iconColor: string }[] = [
+    { label: "AI Research", sub: "Claude Haiku", position: "top-0 left-0 md:-left-4", delay: 0, icon: Search, iconColor: "text-teal" },
+    { label: "Content Writing", sub: "Claude Sonnet", position: "top-4 right-0 md:-right-4", delay: 0.3, icon: PenTool, iconColor: "text-violet" },
+    { label: "Image Gen", sub: "FLUX AI", position: "bottom-24 -left-2 md:-left-8", delay: 0.6, icon: ImageIcon, iconColor: "text-gold" },
+    { label: "Publishing", sub: "8 Platforms", position: "bottom-16 -right-2 md:-right-4", delay: 0.9, icon: Rocket, iconColor: "text-sky" },
 ]
 
 export function Problem() {
     return (
-        <section className="py-20 md:py-28 relative overflow-hidden">
-            <div className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/2 w-125 h-125 bg-violet/5 blur-[120px] rounded-full pointer-events-none" />
+        <section className="py-20 md:py-28 bg-surface-2/40">
+            <div className="max-w-6xl mx-auto px-6">
+                <div className="flex justify-center">
+                    <motion.div
+                        initial={{ opacity: 0, scale: 0.95 }}
+                        whileInView={{ opacity: 1, scale: 1 }}
+                        viewport={{ once: true }}
+                        className="relative w-full max-w-lg"
+                    >
+                        {/* Floating badges */}
+                        {badges.map((badge) => {
+                            const Icon = badge.icon
+                            return (
+                                <motion.div
+                                    key={badge.label}
+                                    animate={{ y: [-4, 4, -4] }}
+                                    transition={{ duration: 3 + badge.delay, repeat: Infinity, ease: "easeInOut" }}
+                                    className={`absolute z-10 bg-white rounded-xl border border-black/[0.06] shadow-md px-3.5 py-2 flex items-center gap-2 motion-safe:animate-float ${badge.position}`}
+                                >
+                                    <div className="w-8 h-8 rounded-lg bg-surface-2 flex items-center justify-center">
+                                        <Icon className={`w-4 h-4 ${badge.iconColor}`} />
+                                    </div>
+                                    <div>
+                                        <p className="text-[11px] font-bold text-ink leading-tight">{badge.label}</p>
+                                        <p className="text-[10px] text-ink-muted">{badge.sub}</p>
+                                    </div>
+                                </motion.div>
+                            )
+                        })}
 
-            <div className="container mx-auto px-6 max-w-6xl relative z-10">
-                <div className="max-w-3xl mx-auto text-center mb-14">
-                    <span className="text-xs font-bold uppercase tracking-widest text-rose/60 mb-3 block">The Problem</span>
-                    <h2 className="text-3xl md:text-5xl font-black tracking-tighter mb-5 leading-[1.08] font-display">
-                        AI content tools promise a lot.{" "}
-                        <span className="text-ink-muted">Most deliver generic output.</span>
-                    </h2>
-                    <p className="text-lg text-ink-soft leading-relaxed max-w-2xl mx-auto">
-                        You&apos;ve tried the alternatives. The output sounds like it was written by a model with no research, no context, and no pipeline.
-                    </p>
-                </div>
-
-                <div className="grid md:grid-cols-2 gap-4">
-                    {problems.map((problem, i) => {
-                        const Icon = problem.icon
-                        return (
-                            <motion.div
-                                key={i}
-                                initial={{ opacity: 0, y: 15 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true }}
-                                transition={{ delay: i * 0.08 }}
-                                className="bg-white/2 border border-white/6 rounded-2xl p-7 hover:border-white/10 transition-colors"
-                            >
-                                <div className={`mb-4 h-10 w-10 rounded-lg ${problem.bg} flex items-center justify-center`}>
-                                    <Icon className={`h-5 w-5 ${problem.accent}`} />
-                                </div>
-                                <h4 className="text-lg font-bold mb-2">{problem.title}</h4>
-                                <p className="text-sm text-ink-muted leading-relaxed">{problem.desc}</p>
-                            </motion.div>
-                        )
-                    })}
+                        {/* Center mascot */}
+                        <div className="flex justify-center py-12">
+                            <div className="relative">
+                                <Image
+                                    src="/landing/mascot-hero.webp"
+                                    alt="MyNextBlog AI pipeline visualization"
+                                    width={320}
+                                    height={420}
+                                    className="relative z-[1]"
+                                />
+                                {/* Contact shadow */}
+                                <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 w-[55%] h-5 rounded-[50%] bg-black/8 blur-lg z-0" />
+                            </div>
+                        </div>
+                    </motion.div>
                 </div>
             </div>
         </section>

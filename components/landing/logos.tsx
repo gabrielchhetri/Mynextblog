@@ -23,7 +23,7 @@ export function Logos() {
     ]
 
     return (
-        <section className="py-10 border-y border-white/4 bg-white/2 overflow-hidden">
+        <section className="py-10 border-y border-border bg-surface/30 overflow-hidden">
             {/* Stats Bar */}
             <motion.div
                 initial={{ opacity: 0, y: 20 }}

@@ -80,7 +80,8 @@ Return ONLY valid JSON (no preamble, no markdown). Start with '{'.
 export async function generateDraftFallback(
     research: ResearchResult,
     context?: string,
-    language: string = 'en'
+    language: string = 'en',
+    maxWords: number = 1200
 ): Promise<string> {
     const LANGUAGE_MAP: Record<string, string> = {
         'en': 'English', 'es': 'Spanish', 'fr': 'French',
@@ -92,6 +93,9 @@ export async function generateDraftFallback(
 
     const genAI = getGeminiClient()
     const model = genAI.getGenerativeModel({ model: GEMINI_MODEL })
+
+    const wordFloor = Math.round(maxWords * 0.85)
+    const wordTarget = `${wordFloor}-${maxWords} words`
 
     const prompt = `You are an expert blog writer. Write a comprehensive, SEO-optimized blog post in ${targetLanguage}.
 
@@ -105,7 +109,7 @@ ${context ? `Additional Context: ${context}` : ""}
 Guidelines:
 - Use H2 and H3 headings
 - Write in valid Markdown
-- Target 1200-1800 words
+- Target ${wordTarget}. Do NOT exceed ${maxWords} words.
 - Do NOT include the title at the top
 - Write entirely in ${targetLanguage}
 

@@ -34,15 +34,15 @@ const faqs = [
     },
     {
         question: "How much does MyNextBlog cost compared to competitors?",
-        answer: "MyNextBlog offers lifetime deals: Starter at $49 (100 credits), Pro at $99 (300 credits), and Agency at $199 (1,000 credits). One-time payment, lifetime access. In comparison, Jasper starts at $49/month and Copy.ai at $49/month. Our lifetime pricing saves users $588+ per year with no recurring fees. When you run out of credits, simply purchase affordable credit packs instead of paying monthly subscriptions."
+        answer: "MyNextBlog offers lifetime deals: Starter at $39 (150 credits), Pro at $79 (500 credits), and Agency at $149 (1,500 credits). One-time payment, lifetime access. In comparison, Jasper starts at $39/month and Copy.ai at $29/month. Our lifetime pricing saves users $468+ per year with no recurring fees. When you run out of credits, simply purchase affordable credit packs instead of paying monthly subscriptions."
     },
     {
         question: "What is a credit in MyNextBlog?",
-        answer: "One credit equals one AI-generated blog post (1000-1500 words) with an AI-generated featured image and SEO optimization. When you purchase a plan, you get a lifetime allocation of credits. For example, Starter gets 100 credits, Pro gets 300 credits, and Agency gets 1,000 credits. These credits never expire, but they don't refresh monthly. Once you use them up, you can purchase additional credit packs."
+        answer: "Credits are consumed per AI action in the blog generation pipeline: research costs 2 credits, writing costs 8 credits, each image costs 3 credits, and SEO optimization costs 1 credit. A full blog post with 1 image = 14 credits. When you purchase a plan, you get a lifetime allocation: Starter gets 150 credits (~10 posts), Pro gets 500 credits (~35 posts), and Agency gets 1,500 credits (~107 posts). Credits never expire but don't refresh monthly. Purchase credit packs when you need more."
     },
     {
         question: "Do credits refresh monthly or expire?",
-        answer: "No, all credits are lifetime and never expire. However, they also don't refresh monthly. This means if you purchase the Starter plan with 100 credits, you have 100 credits to use anytime, but once they're gone, you'll need to purchase additional credit packs to continue generating content. This is a one-time payment model, not a subscription."
+        answer: "No, all credits are lifetime and never expire. However, they also don't refresh monthly. This means if you purchase the Starter plan with 150 credits, you have 150 credits to use anytime, but once they're gone, you'll need to purchase additional credit packs to continue generating content. This is a one-time payment model, not a subscription."
     },
     {
         question: "How does the AI image generation work?",
@@ -50,7 +50,7 @@ const faqs = [
     },
     {
         question: "Can I use MyNextBlog with a team?",
-        answer: "Yes, MyNextBlog includes team collaboration features. You can create unlimited workspaces, invite team members with different permission levels, set up approval workflows, and manage content across multiple blogs from one dashboard. All AI-generated content and images are available to your team."
+        answer: "Yes, MyNextBlog includes team collaboration features. Workspaces scale by tier: Starter gets 2 workspaces (1 user), Pro gets 5 workspaces (5 users), and Agency gets 25 workspaces (25 users). Pro and Agency plans include team collaboration, approval workflows, and the ability to manage content across multiple blogs from one dashboard."
     },
     {
         question: "Which platforms does MyNextBlog support for publishing?",
@@ -58,11 +58,11 @@ const faqs = [
     },
     {
         question: "Does MyNextBlog generate images for blog posts?",
-        answer: "Yes, MyNextBlog includes built-in AI image generation using FLUX models (quality varies by tier) and Ideogram v2 for text-based images. The system automatically creates featured images that match your content. Free tier users can use stock photos from Unsplash. You can also upload your own images if preferred."
+        answer: "Yes, MyNextBlog includes built-in AI image generation using FLUX models (quality varies by tier) and Ideogram v2 for text-based images. The system automatically creates featured images that match your content. You can also upload your own images if preferred."
     },
     {
         question: "Is there a free trial?",
-        answer: "Yes, MyNextBlog offers a 7-day free trial with 15 credits to test all features including Claude Sonnet 4.6 content generation, FLUX AI images, and multi-platform publishing. No credit card required to start."
+        answer: "Yes, MyNextBlog offers a 7-day $1 Trial with 17 credits to test the core workflow: AI research, content generation with Claude Sonnet 4.6, FLUX AI image generation, and multi-platform publishing. It's enough to create ~1 full blog post and see the quality firsthand."
     },
     {
         question: "How long does it take to generate a blog post?",
@@ -90,7 +90,7 @@ const faqs = [
     },
     {
         question: "What happens if I run out of credits?",
-        answer: "You can purchase additional credit packs at any time. We offer small (50 credits for $29), medium (100 credits for $49), and large (300 credits for $129) top-up packs. Your lifetime access to the platform never expires, and you only pay for credits when you need them. No subscriptions, no monthly fees."
+        answer: "You can purchase additional credit packs at any time: 30 credits ($9), 80 credits ($19), 200 credits ($39), or 500 credits ($79). Your lifetime access to the platform never expires, and you only pay for credits when you need them. No subscriptions, no monthly fees."
     },
     {
         question: "Is the lifetime deal really lifetime?",
@@ -139,7 +139,7 @@ export default function FAQPage() {
                 <Navbar />
                 <main className="flex-1">
                     {/* Hero Section */}
-                    <section className="bg-linear-to-br from-sidebar to-sidebar/90 text-white py-24">
+                    <section className="bg-linear-to-br from-ink to-ink/90 text-white py-24">
                         <div className="max-w-7xl mx-auto px-6">
                             <h1 className="text-5xl md:text-6xl font-black mb-6">
                                 Frequently Asked Questions

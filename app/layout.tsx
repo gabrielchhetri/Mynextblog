@@ -3,6 +3,8 @@ import { Syne, DM_Sans, DM_Mono } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
 import { JsonLd } from "@/components/seo/json-ld"
+import { Analytics } from "@vercel/analytics/react"
+import { SpeedInsights } from "@vercel/speed-insights/next"
 
 const fontDisplay = Syne({
   variable: "--font-display",
@@ -111,7 +113,7 @@ export default function RootLayout({
           "name": "MyNextBlog",
           "alternateName": "My Next Blog",
           "url": "https://mynextblog.com",
-          "logo": "https://mynextblog.com/logo.png",
+          "logo": "https://mynextblog.com/logo-mark.webp",
           "description": "AI-powered blog writing and publishing platform with multi-platform integration",
           "foundingDate": "2026",
           "sameAs": [
@@ -128,6 +130,8 @@ export default function RootLayout({
         }} />
         {children}
         <Toaster />
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );

@@ -206,7 +206,7 @@ export default function FeaturesPage() {
 
                 <main className="flex-1">
                     {/* Hero Section */}
-                    <section className="relative bg-linear-to-br from-sidebar via-sidebar/95 to-sidebar/90 text-white py-32 overflow-hidden">
+                    <section className="relative bg-linear-to-br from-ink via-ink/95 to-ink/90 text-white py-32 overflow-hidden">
                         {/* Decorative background */}
                         <div className="absolute inset-0 opacity-10">
                             <div className="absolute top-20 left-10 w-72 h-72 bg-violet rounded-full blur-3xl"></div>
@@ -378,7 +378,7 @@ export default function FeaturesPage() {
                                     href="/dashboard"
                                     className="inline-flex items-center justify-center h-14 px-8 font-bold rounded-xl bg-violet text-white hover:bg-violet/90 transition-colors"
                                 >
-                                    Start Free Trial →
+                                    Start $1 Trial →
                                 </Link>
                                 <Link
                                     href="/pricing"

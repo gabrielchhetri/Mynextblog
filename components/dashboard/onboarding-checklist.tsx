@@ -26,11 +26,15 @@ interface ChecklistItem {
     icon: React.ElementType
     completed: boolean
     href?: string
+    /** Minimum tier required to show this item (e.g. 'pro', 'agency') */
+    requiresTier?: string
 }
 
 interface OnboardingChecklistProps {
     items?: ChecklistItem[]
     onDismiss?: () => void
+    /** User's current subscription tier — used to filter tier-gated items */
+    userTier?: string
 }
 
 const defaultItems: ChecklistItem[] = [
@@ -61,10 +65,11 @@ const defaultItems: ChecklistItem[] = [
     {
         id: "voice",
         title: "Set up your brand voice",
-        description: "Train AI to match your writing style",
+        description: "Train AI to match your writing style (Pro & Agency)",
         icon: Mic,
         completed: false,
         href: "/dashboard/settings?tab=voice",
+        requiresTier: "pro",
     },
     {
         id: "schedule",
@@ -76,16 +81,30 @@ const defaultItems: ChecklistItem[] = [
     },
 ]
 
+const TIER_RANK: Record<string, number> = {
+    trial: 0, starter: 1, starter_ltd: 1,
+    pro: 2, pro_ltd: 2, agency: 3, agency_ltd: 3,
+}
+
 export function OnboardingChecklist({
     items = defaultItems,
-    onDismiss
+    onDismiss,
+    userTier,
 }: OnboardingChecklistProps) {
     const [isExpanded, setIsExpanded] = useState(true)
     const [isVisible, setIsVisible] = useState(true)
 
-    const completedCount = items.filter(item => item.completed).length
-    const progress = (completedCount / items.length) * 100
-    const allComplete = completedCount === items.length
+    // Filter out items that require a higher tier than the user has
+    const tierRank = TIER_RANK[userTier ?? ''] ?? 0
+    const visibleItems = items.filter(item => {
+        if (!item.requiresTier) return true
+        const requiredRank = TIER_RANK[item.requiresTier] ?? 0
+        return tierRank >= requiredRank
+    })
+
+    const completedCount = visibleItems.filter(item => item.completed).length
+    const progress = (completedCount / visibleItems.length) * 100
+    const allComplete = completedCount === visibleItems.length
 
     if (!isVisible || allComplete) return null
 
@@ -97,7 +116,7 @@ export function OnboardingChecklist({
                 exit={{ opacity: 0, y: -20 }}
                 transition={{ delay: 0.3 }}
             >
-                <Card className="border-2 border-dashed border-violet/30 bg-linear-to-br from-violet/5 to-transparent backdrop-blur-xl">
+                <Card className="border-2 border-dashed border-violet/30 bg-linear-to-br from-violet/5 to-transparent">
                     <CardHeader className="pb-2">
                         <div className="flex items-center justify-between">
                             <div className="flex items-center gap-3">
@@ -107,7 +126,7 @@ export function OnboardingChecklist({
                                 <div>
                                     <CardTitle className="text-sm font-black uppercase tracking-widest text-violet">Getting Started</CardTitle>
                                     <p className="text-[10px] font-bold text-ink-muted uppercase tracking-widest mt-1">
-                                        {completedCount} of {items.length} steps completed
+                                        {completedCount} of {visibleItems.length} steps completed
                                     </p>
                                 </div>
                             </div>
@@ -150,7 +169,7 @@ export function OnboardingChecklist({
                             >
                                 <CardContent className="pt-4">
                                     <div className="space-y-2">
-                                        {items.map((item, index) => {
+                                        {visibleItems.map((item, index) => {
                                             const Icon = item.icon
                                             return (
                                                 <motion.a

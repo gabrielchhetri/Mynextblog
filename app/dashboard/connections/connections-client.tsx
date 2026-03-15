@@ -209,7 +209,7 @@ export default function ConnectionsClient() {
                     { label: "Available", value: platforms.length, color: "text-amber-500", bg: "bg-amber-500/10", glow: "shadow-amber-500/20" },
                 ].map((stat, i) => (
                     <div key={i} className="group relative">
-                        <div className="p-6 rounded-2xl border border-white/6 bg-white/2 hover:shadow-2xl hover:shadow-foreground/3 transition-all duration-500 relative overflow-hidden">
+                        <div className="p-6 rounded-2xl border border-border bg-white hover:shadow-2xl hover:shadow-foreground/3 transition-all duration-500 relative overflow-hidden">
                             <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-ink-muted relative z-10">{stat.label}</p>
                             <p className={cn("text-3xl font-bold tracking-tight mt-1 relative z-10", stat.color)}>{stat.value}</p>
 
@@ -224,7 +224,7 @@ export default function ConnectionsClient() {
 
             {/* Filters */}
             <div className="flex flex-col sm:flex-row gap-6 items-start sm:items-center justify-between">
-                <div className="flex items-center p-1 bg-white/3 rounded-xl border border-white/6">
+                <div className="flex items-center p-1 bg-surface rounded-xl border border-border">
                     {[
                         { id: 'all', label: 'All', icon: Globe },
                         { id: 'cms', label: 'CMS', icon: Globe },
@@ -255,7 +255,7 @@ export default function ConnectionsClient() {
                         placeholder="Search connections..."
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
-                        className="pl-11 h-11 bg-white/3 border-white/6 focus:bg-surface transition-all rounded-xl shadow-inner-sm"
+                        className="pl-11 h-11 bg-surface border-border focus:bg-surface transition-all rounded-xl shadow-inner-sm"
                         autoComplete="off"
                         autoCorrect="off"
                         spellCheck={false}

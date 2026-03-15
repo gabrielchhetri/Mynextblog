@@ -20,7 +20,7 @@ export function AlternativeReasons({ competitor }: { competitor: Competitor }) {
         {
             icon: DollarSign,
             title: 'Better Pricing Model',
-            description: `Lifetime deals starting at $49 vs ${competitor.name}'s monthly subscriptions at $${competitor.pricing_starts_at || 'N/A'}/mo.`,
+            description: `Lifetime deals starting at $39 vs ${competitor.name}'s monthly subscriptions at $${competitor.pricing_starts_at || 'N/A'}/mo.`,
             accent: 'text-green',
             iconBg: 'bg-green/10 border-green/15',
         },

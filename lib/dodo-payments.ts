@@ -8,7 +8,7 @@
 import { PRICING_TIERS } from '@/lib/pricing'
 
 export const DODO_PAYMENTS_CONFIG = {
-    testMode: process.env.DODO_TEST_MODE === 'true',
+    get testMode() { return process.env.DODO_TEST_MODE === 'true' },
     currency: 'USD',
     products: {
         trial: {
@@ -19,25 +19,25 @@ export const DODO_PAYMENTS_CONFIG = {
             duration: '7_days'
         },
         starter_ltd: {
-            id: 'prod_starter_49',
+            id: 'prod_starter_39',
             price: PRICING_TIERS.starter.price,
             name: 'Starter Lifetime Deal',
             credits: PRICING_TIERS.starter.credits,
-            refresh: 'monthly'
+            type: 'ltd'
         },
         pro_ltd: {
-            id: 'prod_pro_99',
+            id: 'prod_pro_79',
             price: PRICING_TIERS.pro.price,
             name: 'Pro Lifetime Deal',
             credits: PRICING_TIERS.pro.credits,
-            refresh: 'monthly'
+            type: 'ltd'
         },
         agency_ltd: {
-            id: 'prod_agency_199',
+            id: 'prod_agency_149',
             price: PRICING_TIERS.agency.price,
             name: 'Agency Lifetime Deal',
             credits: PRICING_TIERS.agency.credits,
-            refresh: 'monthly'
+            type: 'ltd'
         },
         // ✨ NEW — Credit Top-Up Packs
         credits_30: {

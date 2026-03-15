@@ -257,7 +257,7 @@ export function BlogTable({ data, onDelete, onStatusChange }: BlogTableProps) {
                         onChange={(event) =>
                             table.getColumn("title")?.setFilterValue(event.target.value)
                         }
-                        className="pl-10 h-10 border-white/6 rounded-xl bg-white/2 shadow-sm focus:ring-violet/20"
+                        className="pl-10 h-10 border-border rounded-xl bg-white shadow-sm focus:ring-violet/20"
                     />
                 </div>
 
@@ -336,9 +336,9 @@ export function BlogTable({ data, onDelete, onStatusChange }: BlogTableProps) {
                 </div>
             </div>
 
-            <div className="rounded-2xl border border-white/6 bg-white/2 overflow-hidden shadow-sm">
+            <div className="rounded-2xl border border-border bg-white overflow-hidden shadow-sm">
                 <Table>
-                    <TableHeader className="bg-white/2">
+                    <TableHeader className="bg-surface">
                         {table.getHeaderGroups().map((headerGroup) => (
                             <TableRow key={headerGroup.id} className="hover:bg-transparent">
                                 {headerGroup.headers.map((header) => {
@@ -362,7 +362,7 @@ export function BlogTable({ data, onDelete, onStatusChange }: BlogTableProps) {
                                 <TableRow
                                     key={row.id}
                                     data-state={row.getIsSelected() && "selected"}
-                                    className="hover:bg-surface border-white/6"
+                                    className="hover:bg-surface border-border"
                                 >
                                     {row.getVisibleCells().map((cell) => (
                                         <TableCell key={cell.id} className="py-4">
@@ -380,7 +380,7 @@ export function BlogTable({ data, onDelete, onStatusChange }: BlogTableProps) {
                                     colSpan={columns.length}
                                     className="h-32 text-center"
                                 >
-                                    <div className="p-4 border-b border-white/6 flex items-center justify-between bg-surface">
+                                    <div className="p-4 border-b border-border flex items-center justify-between bg-surface">
                                         <div className="p-4 rounded-full bg-surface/20 mb-2">
                                             <FileText className="h-8 w-8 text-ink-muted/30" />
                                         </div>

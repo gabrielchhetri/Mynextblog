@@ -21,7 +21,7 @@ export function AlternativeCTA({ competitor }: { competitor: Competitor }) {
                         href="/signup"
                         className="inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-violet text-white font-bold rounded-full hover:shadow-lg hover:shadow-violet/25 transition-all"
                     >
-                        Lock In Founder Pricing From $49
+                        Get Lifetime Access From $39
                         <ArrowRight className="h-4 w-4" />
                     </Link>
                     <Link

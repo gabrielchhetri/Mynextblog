@@ -1,72 +1,102 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { Globe } from "lucide-react"
+import { useRouter } from "next/navigation"
+import { Button } from "@/components/ui/button"
+import { ArrowRight } from "lucide-react"
 
 const languages = [
-    { flag: "🇬🇧", name: "English", market: "2B+ Speakers" },
-    { flag: "🇪🇸", name: "Spanish", market: "485M+ Speakers" },
-    { flag: "🇫🇷", name: "French", market: "280M+ Speakers" },
-    { flag: "🇩🇪", name: "German", market: "135M+ Speakers" },
-    { flag: "🇧🇷", name: "Portuguese", market: "215M+ Speakers" },
-    { flag: "🇮🇳", name: "Hindi", market: "600M+ Speakers" }
+    { flag: "🇬🇧", name: "English" },
+    { flag: "🇪🇸", name: "Spanish" },
+    { flag: "🇫🇷", name: "French" },
+    { flag: "🇩🇪", name: "German" },
+    { flag: "🇧🇷", name: "Portuguese" },
+    { flag: "🇮🇳", name: "Hindi" },
 ]
 
 export function Multilingual() {
+    const router = useRouter()
+
     return (
         <section className="py-20 md:py-28 relative overflow-hidden">
-            <div className="container mx-auto px-6 max-w-6xl">
-                <div className="grid lg:grid-cols-2 gap-12 items-center">
-                    <div>
-                        <span className="text-xs font-bold uppercase tracking-widest text-teal/60 mb-3 block">Multilingual</span>
-                        <h2 className="text-3xl md:text-5xl font-black tracking-tighter mb-6 leading-[1.08] font-display">
-                            Your competitors only{" "}
-                            <span className="text-ink-muted">write in English.</span>
+            <div className="max-w-6xl mx-auto px-6">
+                <div className="grid md:grid-cols-2 gap-12 md:gap-16 items-center">
+                    {/* Left — Text */}
+                    <motion.div
+                        initial={{ opacity: 0, x: -20 }}
+                        whileInView={{ opacity: 1, x: 0 }}
+                        viewport={{ once: true }}
+                    >
+                        <h2 className="font-display font-bold text-3xl md:text-[2.75rem] leading-[1.15] tracking-tight text-ink mb-5">
+                            Stay connected
+                            <br />across every place
+                            <br />your audience
+                            <br />reads.
                         </h2>
-                        <div className="space-y-4 text-base text-ink-soft leading-relaxed mb-8">
-                            <p>
-                                No other AI blog tool produces native-quality content in 6 languages simultaneously, in one pipeline, at no extra cost.
-                            </p>
-                            <p>
-                                Claude researches in your target language. Claude writes in your target language. The SEO audit runs in your target language. The output is native because it was never English to begin with.
-                            </p>
-                        </div>
+                        <p className="text-ink-soft text-[15px] leading-relaxed mb-8 max-w-md">
+                            Publish to WordPress, Ghost, Medium, and more. Write natively in 6 languages — no translation layer needed.
+                        </p>
 
-                        <div className="p-6 rounded-2xl bg-white/2 border border-white/6 relative overflow-hidden">
-                            <div className="absolute top-0 right-0 p-3 opacity-5">
-                                <Globe className="h-16 w-16" />
+                        <Button
+                            onClick={() => router.push("/signup")}
+                            className="h-11 px-7 rounded-full font-semibold text-sm bg-ink hover:bg-ink/90 text-white shadow-sm transition-all duration-200"
+                        >
+                            Start $1 Trial
+                            <ArrowRight className="ml-2 h-4 w-4" />
+                        </Button>
+                    </motion.div>
+
+                    {/* Right — Platform cards */}
+                    <div className="grid grid-cols-2 gap-5">
+                        {/* Large platform cards */}
+                        <motion.div
+                            initial={{ opacity: 0, y: 20 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            className="bg-white rounded-2xl border border-black/[0.06] p-6 flex flex-col items-center justify-center text-center"
+                        >
+                            <div className="w-16 h-16 rounded-2xl bg-surface-2 flex items-center justify-center mb-4">
+                                <span className="text-2xl font-bold text-ink">W</span>
                             </div>
-                            <p className="text-xs font-bold uppercase tracking-widest text-teal mb-3">Market Opportunity</p>
-                            <p className="text-sm text-ink-soft leading-relaxed">
-                                485M+ Spanish, 280M+ French, 215M+ Portuguese, 600M+ Hindi speakers — all underserved by AI tools that produce obviously-translated content.
-                            </p>
-                        </div>
-                    </div>
+                            <h3 className="font-bold text-sm mb-1">WordPress</h3>
+                            <p className="text-xs text-ink-muted">Native REST API Publishing</p>
+                        </motion.div>
 
-                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                        {languages.map((lang, i) => (
-                            <motion.div
-                                key={i}
-                                initial={{ opacity: 0, scale: 0.95 }}
-                                whileInView={{ opacity: 1, scale: 1 }}
-                                viewport={{ once: true }}
-                                transition={{ delay: i * 0.06 }}
-                                className="p-5 rounded-xl bg-white/2 border border-white/6 text-center hover:border-teal/20 transition-colors flex flex-col justify-center"
-                            >
-                                <span className="text-3xl mb-2 block">{lang.flag}</span>
-                                <span className="font-bold text-sm block">{lang.name}</span>
-                                <span className="text-[10px] text-ink-muted font-semibold uppercase tracking-wider mt-0.5">{lang.market}</span>
-                            </motion.div>
-                        ))}
-                    </div>
+                        <motion.div
+                            initial={{ opacity: 0, y: 20 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ delay: 0.1 }}
+                            className="bg-white rounded-2xl border border-black/[0.06] p-6 flex flex-col items-center justify-center text-center"
+                        >
+                            <div className="w-16 h-16 rounded-2xl bg-surface-2 flex items-center justify-center mb-4">
+                                <span className="text-2xl font-bold text-ink">M</span>
+                            </div>
+                            <h3 className="font-bold text-sm mb-1">Medium</h3>
+                            <p className="text-xs text-ink-muted">Direct Cross-Posting</p>
+                        </motion.div>
 
-                    <div className="lg:col-span-2 text-center text-sm text-ink-muted bg-white/2 border border-dashed border-white/6 py-3.5 rounded-xl">
-                        Same credit cost for all 6 languages. A full post with 1 image = 14 credits.
+                        {/* Language flags row */}
+                        <motion.div
+                            initial={{ opacity: 0, y: 20 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ delay: 0.2 }}
+                            className="col-span-2 bg-surface-2/60 rounded-2xl p-5"
+                        >
+                            <p className="text-xs font-semibold text-ink-muted uppercase tracking-wider mb-3">6 Native Languages</p>
+                            <div className="flex items-center gap-3 flex-wrap">
+                                {languages.map((lang) => (
+                                    <div key={lang.name} className="flex items-center gap-1.5 bg-white rounded-full px-3 py-1.5 border border-black/[0.04]">
+                                        <span className="text-sm">{lang.flag}</span>
+                                        <span className="text-xs font-medium text-ink-soft">{lang.name}</span>
+                                    </div>
+                                ))}
+                            </div>
+                        </motion.div>
                     </div>
                 </div>
             </div>
-
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 -z-10 h-150 w-150 bg-teal/5 blur-[120px] rounded-full" />
         </section>
     )
 }

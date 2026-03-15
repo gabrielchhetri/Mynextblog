@@ -1,13 +1,9 @@
 // lib/ai/image-generator.ts
 
-import Replicate from 'replicate'
-import { AI_MODELS, UserTier, ImageGenerationRequest } from './config'
+import { AI_MODELS, UserTier, ImageGenerationRequest, getImageTier } from './config'
 import { analyzeImageRequirements } from './image-analyzer'
 import { generateImagePrompt } from './image-prompt-generator'
-
-const replicate = new Replicate({
-    auth: process.env.REPLICATE_API_TOKEN!,
-})
+import { getReplicateClient } from './replicate'
 
 interface GenerationResult {
     imageUrl: string
@@ -76,14 +72,9 @@ function selectModel(userTier: UserTier, needsText: boolean) {
         return AI_MODELS.image.special.textInImage
     }
 
-    // Free tier doesn't get AI images (handled separately with Unsplash)
-    if (userTier === 'free') {
-        console.log('🆓 Free tier - using fallback')
-        return AI_MODELS.image.fallback
-    }
-
-    // Use tier-appropriate FLUX model
-    const tierModel = AI_MODELS.image.tiers[userTier]
+    // Use tier-appropriate FLUX model (trial maps to starter/FLUX Schnell)
+    const imageTier = getImageTier(userTier)
+    const tierModel = AI_MODELS.image.tiers[imageTier]
     console.log(`⭐ ${userTier} tier - using ${tierModel.model}`)
     return tierModel
 }
@@ -100,7 +91,7 @@ async function generateWithModel(
 
     // FLUX Schnell
     if (model.includes('flux-schnell')) {
-        output = await replicate.run(
+        output = await getReplicateClient().run(
             // eslint-disable-next-line @typescript-eslint/no-explicit-any
             "black-forest-labs/flux-schnell" as any,
             {
@@ -118,7 +109,7 @@ async function generateWithModel(
 
     // FLUX Dev
     else if (model.includes('flux-dev')) {
-        output = await replicate.run(
+        output = await getReplicateClient().run(
             // eslint-disable-next-line @typescript-eslint/no-explicit-any
             "black-forest-labs/flux-dev" as any,
             {
@@ -136,7 +127,7 @@ async function generateWithModel(
 
     // FLUX Pro
     else if (model.includes('flux-pro')) {
-        output = await replicate.run(
+        output = await getReplicateClient().run(
             // eslint-disable-next-line @typescript-eslint/no-explicit-any
             "black-forest-labs/flux-pro" as any,
             {
@@ -152,7 +143,7 @@ async function generateWithModel(
 
     // Ideogram v2 (for text in images)
     else if (model.includes('ideogram')) {
-        output = await replicate.run(
+        output = await getReplicateClient().run(
             // eslint-disable-next-line @typescript-eslint/no-explicit-any
             "ideogram-ai/ideogram-v2" as any,
             {
@@ -168,7 +159,7 @@ async function generateWithModel(
 
     // SDXL fallback
     else if (model.includes('sdxl')) {
-        output = await replicate.run(
+        output = await getReplicateClient().run(
             // eslint-disable-next-line @typescript-eslint/no-explicit-any
             "stability-ai/sdxl" as any,
             {

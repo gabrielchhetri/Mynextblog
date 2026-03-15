@@ -18,7 +18,7 @@ export default function AnalyticsPage() {
                     </div>
                     <h1 className="text-4xl font-black tracking-tightest font-display">Analytics</h1>
                 </div>
-                <div className="flex items-center p-1 bg-white/3 rounded-xl border border-white/6">
+                <div className="flex items-center p-1 bg-surface rounded-xl border border-border">
                     {[
                         { id: 'overview', label: 'Overview' },
                         { id: 'content', label: 'Reports' },

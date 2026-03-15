@@ -18,7 +18,7 @@ export function ComparisonCTA() {
                     href="/signup"
                     className="inline-flex items-center gap-2 px-8 py-3.5 bg-violet text-white font-bold rounded-full hover:shadow-lg hover:shadow-violet/25 transition-all"
                 >
-                    Lock In Founder Pricing From $49
+                    Get Lifetime Access From $39
                     <ArrowRight className="h-4 w-4" />
                 </Link>
                 <p className="text-sm text-ink-muted mt-6">

@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { Plus, Loader2, Trash2, X, Check, Pencil, Zap, BarChart3, FileText, Copy, TrendingUp } from "lucide-react"
+import { Plus, Loader2, Trash2, X, Check, Pencil, Zap, Copy, TrendingUp } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -9,13 +9,33 @@ import { useWorkspace, Workspace, WorkspaceAnalytics } from "@/lib/workspace-con
 import { useRouter } from "next/navigation"
 
 const WORKSPACE_COLORS = [
-    'linear-gradient(135deg,#14B8A6,#0D9488)',
-    'linear-gradient(135deg,#EF4444,#DC2626)',
-    'linear-gradient(135deg,#F59E0B,#D97706)',
+    'linear-gradient(135deg,#8B5CF6,#6D28D9)',
+    'linear-gradient(135deg,#6366F1,#4338CA)',
     'linear-gradient(135deg,#3B82F6,#2563EB)',
-    'linear-gradient(135deg,#7C3AED,#5B21B6)',
-    'linear-gradient(135deg,#DB2777,#9D174D)',
+    'linear-gradient(135deg,#0EA5E9,#0284C7)',
+    'linear-gradient(135deg,#EC4899,#DB2777)',
+    'linear-gradient(135deg,#F97316,#EA580C)',
 ]
+
+// Hex values from old palette that should be migrated
+const OLD_COLOR_HEX_MAP: [RegExp, string][] = [
+    [/#14B8A6|#0D9488|#10B981|#059669|#0E6E6A|#0A4F4D/i, WORKSPACE_COLORS[0]],       // teal/green → violet
+    [/#EF4444|#DC2626|#B91C1C/i, 'linear-gradient(135deg,#EC4899,#DB2777)'],  // red → pink
+    [/#F59E0B|#D97706|#B45309/i, 'linear-gradient(135deg,#F97316,#EA580C)'],  // amber → orange
+    [/#7C3AED|#5B21B6|#4C1D95/i, 'linear-gradient(135deg,#6366F1,#4338CA)'],  // old purple → indigo
+    [/#DB2777|#9D174D|#831843/i, 'linear-gradient(135deg,#EC4899,#DB2777)'],  // old pink → new pink
+]
+
+function normalizeColor(color: string | undefined): string {
+    if (!color) return WORKSPACE_COLORS[0]
+    // Check if the color already uses new palette hex values
+    if (WORKSPACE_COLORS.includes(color.replace(/\s/g, ''))) return color
+    // Check against old hex patterns
+    for (const [pattern, replacement] of OLD_COLOR_HEX_MAP) {
+        if (pattern.test(color)) return replacement
+    }
+    return color
+}
 
 const LANGUAGES = ['EN', 'ES', 'FR', 'DE', 'PT-BR', 'HI']
 
@@ -47,7 +67,6 @@ function WorkspaceCard({ workspace, onSwitch, onDelete, onUpdate, onGenerate, on
     const [isLoadingAnalytics, setIsLoadingAnalytics] = useState(false)
     const { getWorkspaceAnalytics } = useWorkspace()
 
-    // Fetch analytics when workspace is active
     useEffect(() => {
         if (!workspace.is_active) return
         // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -56,7 +75,8 @@ function WorkspaceCard({ workspace, onSwitch, onDelete, onUpdate, onGenerate, on
             .then(data => setAnalytics(data))
             .catch(err => console.error('Analytics fetch failed:', err))
             .finally(() => setIsLoadingAnalytics(false))
-    }, [workspace.is_active, workspace.id, workspace.post_count])
+    }, [workspace.is_active, workspace.id, workspace.post_count, getWorkspaceAnalytics])
+
     const [isEditing, setIsEditing] = useState(false)
     const [editName, setEditName] = useState(workspace.name)
     const [editEmoji, setEditEmoji] = useState(workspace.emoji || '✦')
@@ -92,22 +112,21 @@ function WorkspaceCard({ workspace, onSwitch, onDelete, onUpdate, onGenerate, on
             <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                className="p-3 rounded-xl border border-violet/20 bg-violet/5 space-y-3"
+                className="p-4 rounded-xl border border-violet/20 bg-violet/[0.03] space-y-3"
                 onClick={(e) => e.stopPropagation()}
             >
-                <p className="text-xs font-bold text-ink">Edit Workspace</p>
+                <p className="text-xs font-semibold text-ink">Edit Workspace</p>
 
-                {/* Emoji picker */}
                 <div className="space-y-1.5">
-                    <p className="text-[10px] font-bold text-ink-muted uppercase tracking-wider">Icon</p>
+                    <p className="text-[10px] font-semibold text-ink-muted uppercase tracking-wider">Icon</p>
                     <div className="flex flex-wrap gap-1.5">
                         {EMOJIS.map(emoji => (
                             <button
                                 key={emoji}
                                 onClick={() => setEditEmoji(emoji)}
-                                className={`h-8 w-8 rounded-lg text-base flex items-center justify-center transition-all ${editEmoji === emoji
+                                className={`h-7 w-7 rounded-lg text-sm flex items-center justify-center transition-all ${editEmoji === emoji
                                     ? 'bg-violet/10 ring-2 ring-violet/30 scale-110'
-                                    : 'bg-bg border border-border hover:bg-surface'
+                                    : 'bg-surface-2 hover:bg-surface-3'
                                     }`}
                             >
                                 {emoji}
@@ -116,7 +135,6 @@ function WorkspaceCard({ workspace, onSwitch, onDelete, onUpdate, onGenerate, on
                     </div>
                 </div>
 
-                {/* Name */}
                 <Input
                     value={editName}
                     onChange={(e) => setEditName(e.target.value)}
@@ -124,7 +142,6 @@ function WorkspaceCard({ workspace, onSwitch, onDelete, onUpdate, onGenerate, on
                     placeholder="Workspace name..."
                 />
 
-                {/* Language */}
                 <div className="flex gap-1 flex-wrap">
                     {LANGUAGES.map(lang => (
                         <button
@@ -132,7 +149,7 @@ function WorkspaceCard({ workspace, onSwitch, onDelete, onUpdate, onGenerate, on
                             onClick={() => setEditLanguage(lang)}
                             className={`px-2 py-0.5 rounded text-[10px] font-bold transition-all border ${editLanguage === lang
                                 ? 'bg-teal/10 border-teal/30 text-teal'
-                                : 'bg-bg border-border text-ink-muted hover:border-border/60'
+                                : 'bg-surface-2 border-border text-ink-muted hover:bg-surface-3'
                                 }`}
                         >
                             {lang}
@@ -140,24 +157,22 @@ function WorkspaceCard({ workspace, onSwitch, onDelete, onUpdate, onGenerate, on
                     ))}
                 </div>
 
-                {/* Color */}
                 <div className="flex gap-2">
                     {WORKSPACE_COLORS.map(color => (
                         <button
                             key={color}
                             onClick={() => setEditColor(color)}
-                            className={`h-6 w-6 rounded-md shadow-sm transition-transform ${editColor === color ? 'scale-125 ring-2 ring-violet/50' : 'hover:scale-110'
+                            className={`h-6 w-6 rounded-md shadow-sm transition-transform ${editColor === color ? 'scale-125 ring-2 ring-violet/40' : 'hover:scale-110'
                                 }`}
                             style={{ background: color }}
                         />
                     ))}
                 </div>
 
-                {/* Actions */}
                 <div className="flex gap-2">
                     <Button
                         size="sm"
-                        className="flex-1 h-8 text-xs font-bold bg-violet hover:bg-violet/90"
+                        className="flex-1 h-8 text-xs font-semibold bg-violet hover:bg-violet/90"
                         onClick={handleSave}
                         disabled={!editName.trim() || isSaving}
                     >
@@ -169,6 +184,7 @@ function WorkspaceCard({ workspace, onSwitch, onDelete, onUpdate, onGenerate, on
                     <Button
                         size="sm"
                         variant="outline"
+                        aria-label="Cancel editing"
                         className="h-8 w-8 p-0"
                         onClick={(e) => { e.stopPropagation(); setIsEditing(false) }}
                     >
@@ -180,56 +196,59 @@ function WorkspaceCard({ workspace, onSwitch, onDelete, onUpdate, onGenerate, on
     }
 
     return (
-        <motion.div
+        <div
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => e.key === 'Enter' && onSwitch()}
             onClick={onSwitch}
-            className={`rounded-xl cursor-pointer transition-all group border ${workspace.is_active
-                ? 'bg-teal/5 border-teal/20'
-                : 'border-transparent hover:bg-bg hover:border-border'
+            className={`rounded-xl cursor-pointer transition-all group ${workspace.is_active
+                ? 'bg-violet/[0.03] border border-violet/15'
+                : 'border border-transparent hover:bg-surface-2/50 hover:border-border/40'
                 }`}
         >
             {/* Main Row */}
             <div className="flex items-center gap-3 p-3">
                 <div
-                    className="h-10 w-10 rounded-lg flex items-center justify-center text-lg shrink-0 shadow-md relative"
-                    style={{ background: workspace.color }}
+                    className="h-9 w-9 rounded-lg flex items-center justify-center text-base shrink-0 shadow-sm"
+                    style={{ background: normalizeColor(workspace.color) }}
                 >
                     <span>{workspace.emoji || workspace.name.charAt(0)}</span>
                 </div>
 
                 <div className="flex-1 min-w-0">
-                    <p className="text-sm font-bold text-ink truncate">{workspace.name}</p>
+                    <p className="text-[13px] font-semibold text-ink truncate">{workspace.name}</p>
                     <p className="text-[11px] text-ink-muted">
                         {workspace.post_count} posts · {workspace.language} · {getLastActivity(workspace.last_activity_at)}
                     </p>
                 </div>
 
-                <div className="flex items-center gap-1.5 shrink-0">
+                <div className="flex items-center gap-1 shrink-0">
                     {workspace.is_active ? (
                         <>
-                            <span className="text-[9px] font-mono font-black uppercase tracking-widest text-teal">
+                            <span className="text-[10px] font-bold text-teal">
                                 Active
                             </span>
                             <button
                                 onClick={handleEditClick}
-                                className="p-1.5 rounded-lg hover:bg-surface text-ink-muted hover:text-ink transition-all opacity-0 group-hover:opacity-100"
+                                aria-label={`Edit ${workspace.name}`}
+                                className="p-1.5 rounded-lg hover:bg-surface-2 text-ink-faint hover:text-ink transition-all opacity-0 group-hover:opacity-100"
                             >
                                 <Pencil className="h-3 w-3" />
                             </button>
                         </>
                     ) : (
                         <>
-                            <span className="text-[10px] font-bold text-ink-muted opacity-0 group-hover:opacity-100 transition-opacity">
-                                Switch
-                            </span>
                             <button
                                 onClick={handleEditClick}
-                                className="p-1.5 rounded-lg hover:bg-surface text-ink-muted hover:text-ink transition-all opacity-0 group-hover:opacity-100"
+                                aria-label={`Edit ${workspace.name}`}
+                                className="p-1.5 rounded-lg hover:bg-surface-2 text-ink-faint hover:text-ink transition-all opacity-0 group-hover:opacity-100"
                             >
                                 <Pencil className="h-3 w-3" />
                             </button>
                             <button
                                 onClick={onDelete}
-                                className="p-1.5 rounded-lg hover:bg-red-50 text-ink-muted hover:text-red-500 transition-all opacity-0 group-hover:opacity-100"
+                                aria-label={`Delete ${workspace.name}`}
+                                className="p-1.5 rounded-lg hover:bg-red-50 text-ink-faint hover:text-red-500 transition-all opacity-0 group-hover:opacity-100"
                             >
                                 <Trash2 className="h-3 w-3" />
                             </button>
@@ -251,47 +270,44 @@ function WorkspaceCard({ workspace, onSwitch, onDelete, onUpdate, onGenerate, on
                         </div>
                     ) : analytics ? (
                         <>
-                            {/* Stats grid */}
                             <div className="grid grid-cols-3 gap-2">
-                                <div className="bg-bg rounded-lg p-2 text-center border border-border/50">
-                                    <p className="text-sm font-black text-ink">{analytics.totalPosts}</p>
-                                    <p className="text-[9px] text-ink-muted font-bold uppercase tracking-wide">Posts</p>
+                                <div className="bg-surface-2/50 rounded-lg p-2 text-center">
+                                    <p className="text-sm font-bold text-ink">{analytics.totalPosts}</p>
+                                    <p className="text-[9px] text-ink-muted font-medium uppercase tracking-wide">Posts</p>
                                 </div>
-                                <div className="bg-bg rounded-lg p-2 text-center border border-border/50">
-                                    <p className="text-sm font-black text-ink">{analytics.publishedPosts}</p>
-                                    <p className="text-[9px] text-ink-muted font-bold uppercase tracking-wide">Live</p>
+                                <div className="bg-surface-2/50 rounded-lg p-2 text-center">
+                                    <p className="text-sm font-bold text-ink">{analytics.publishedPosts}</p>
+                                    <p className="text-[9px] text-ink-muted font-medium uppercase tracking-wide">Live</p>
                                 </div>
-                                <div className="bg-bg rounded-lg p-2 text-center border border-border/50">
-                                    <p className="text-sm font-black text-ink">{analytics.avgSeoScore || '-'}</p>
-                                    <p className="text-[9px] text-ink-muted font-bold uppercase tracking-wide">SEO</p>
+                                <div className="bg-surface-2/50 rounded-lg p-2 text-center">
+                                    <p className="text-sm font-bold text-ink">{analytics.avgSeoScore || '-'}</p>
+                                    <p className="text-[9px] text-ink-muted font-medium uppercase tracking-wide">SEO</p>
                                 </div>
                             </div>
 
-                            {/* Words stat */}
-                            <div className="bg-bg rounded-lg px-3 py-2 border border-border/50 flex items-center justify-between">
+                            <div className="bg-surface-2/50 rounded-lg px-3 py-2 flex items-center justify-between">
                                 <div className="flex items-center gap-2">
                                     <TrendingUp className="h-3.5 w-3.5 text-teal" />
-                                    <span className="text-xs font-bold text-ink-muted">Total Words Written</span>
+                                    <span className="text-[11px] font-medium text-ink-muted">Total Words</span>
                                 </div>
-                                <span className="text-xs font-black text-ink">
+                                <span className="text-[12px] font-bold text-ink">
                                     {analytics.totalWords.toLocaleString()}
                                 </span>
                             </div>
                         </>
                     ) : null}
 
-                    {/* Action buttons */}
                     <div className="grid grid-cols-2 gap-2 mt-1">
                         <button
                             onClick={(e) => { e.stopPropagation(); onGenerate() }}
-                            className="flex items-center justify-center gap-1.5 py-2 rounded-lg bg-violet/5 border border-violet/20 text-violet text-xs font-bold hover:bg-violet/10 transition-colors"
+                            className="flex items-center justify-center gap-1.5 py-2 rounded-lg bg-violet/5 border border-violet/15 text-violet text-[11px] font-semibold hover:bg-violet/10 transition-colors"
                         >
                             <Zap className="h-3.5 w-3.5" />
-                            Generate Post
+                            Generate
                         </button>
                         <button
                             onClick={(e) => { e.stopPropagation(); onDuplicate() }}
-                            className="flex items-center justify-center gap-1.5 py-2 rounded-lg bg-bg border border-border text-ink-muted text-xs font-bold hover:border-border/60 hover:text-ink transition-colors"
+                            className="flex items-center justify-center gap-1.5 py-2 rounded-lg bg-surface-2/50 border border-border/40 text-ink-muted text-[11px] font-semibold hover:bg-surface-2 transition-colors"
                         >
                             <Copy className="h-3.5 w-3.5" />
                             Duplicate
@@ -299,7 +315,7 @@ function WorkspaceCard({ workspace, onSwitch, onDelete, onUpdate, onGenerate, on
                     </div>
                 </motion.div>
             )}
-        </motion.div>
+        </div>
     )
 }
 
@@ -336,16 +352,16 @@ export function WorkspacesWidget() {
     if (workspaces.length === 0) {
         return (
             <div className="py-8 text-center space-y-3">
-                <div className="h-12 w-12 rounded-xl bg-bg border border-border flex items-center justify-center mx-auto text-2xl">
+                <div className="h-12 w-12 rounded-xl bg-surface-2 flex items-center justify-center mx-auto text-2xl">
                     ✦
                 </div>
                 <div>
-                    <p className="text-xs font-bold text-ink">No workspaces yet</p>
+                    <p className="text-xs font-semibold text-ink">No workspaces yet</p>
                     <p className="text-[11px] text-ink-muted mt-0.5">Create your first workspace to get started</p>
                 </div>
                 <Button
                     size="sm"
-                    className="h-8 text-xs font-bold bg-violet hover:bg-violet/90"
+                    className="h-8 text-xs font-semibold bg-violet hover:bg-violet/90"
                     onClick={() => setShowCreateForm(true)}
                 >
                     <Plus className="h-3.5 w-3.5 mr-1.5" />
@@ -356,26 +372,19 @@ export function WorkspacesWidget() {
     }
 
     return (
-        <div className="space-y-2">
+        <div className="space-y-1">
             {workspaces.map((workspace, i) => (
-                <motion.div
+                <WorkspaceCard
                     key={workspace.id}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: i * 0.05 }}
-                >
-                    <WorkspaceCard
-                        workspace={workspace}
-                        onSwitch={() => switchWorkspace(workspace)}
-                        onDelete={(e) => { e.stopPropagation(); deleteWorkspace(workspace) }}
-                        onUpdate={updateWorkspace}
-                        onGenerate={() => router.push(`/dashboard/new?workspace=${workspace.id}`)}
-                        onDuplicate={() => duplicateWorkspace(workspace)}
-                    />
-                </motion.div>
+                    workspace={workspace}
+                    onSwitch={() => switchWorkspace(workspace)}
+                    onDelete={(e) => { e.stopPropagation(); deleteWorkspace(workspace) }}
+                    onUpdate={updateWorkspace}
+                    onGenerate={() => router.push(`/dashboard/new?workspace=${workspace.id}`)}
+                    onDuplicate={() => duplicateWorkspace(workspace)}
+                />
             ))}
 
-            {/* Create Form */}
             <AnimatePresence>
                 {showCreateForm && (
                     <motion.div
@@ -384,20 +393,19 @@ export function WorkspacesWidget() {
                         exit={{ opacity: 0, height: 0 }}
                         className="overflow-hidden"
                     >
-                        <div className="p-3 rounded-xl border border-violet/20 bg-violet/5 space-y-3 mt-2">
-                            <p className="text-xs font-bold text-ink">New Workspace</p>
+                        <div className="p-4 rounded-xl border border-violet/15 bg-violet/[0.03] space-y-3 mt-1">
+                            <p className="text-xs font-semibold text-ink">New Workspace</p>
 
-                            {/* Emoji picker */}
                             <div className="space-y-1.5">
-                                <p className="text-[10px] font-bold text-ink-muted uppercase tracking-wider">Icon</p>
+                                <p className="text-[10px] font-semibold text-ink-muted uppercase tracking-wider">Icon</p>
                                 <div className="flex flex-wrap gap-1.5">
                                     {EMOJIS.map(emoji => (
                                         <button
                                             key={emoji}
                                             onClick={() => setNewEmoji(emoji)}
-                                            className={`h-8 w-8 rounded-lg text-base flex items-center justify-center transition-all ${newEmoji === emoji
+                                            className={`h-7 w-7 rounded-lg text-sm flex items-center justify-center transition-all ${newEmoji === emoji
                                                 ? 'bg-violet/10 ring-2 ring-violet/30 scale-110'
-                                                : 'bg-bg border border-border hover:bg-surface'
+                                                : 'bg-surface-2 hover:bg-surface-3'
                                                 }`}
                                         >
                                             {emoji}
@@ -422,7 +430,7 @@ export function WorkspacesWidget() {
                                         onClick={() => setNewLanguage(lang)}
                                         className={`px-2 py-0.5 rounded text-[10px] font-bold transition-all border ${newLanguage === lang
                                             ? 'bg-teal/10 border-teal/30 text-teal'
-                                            : 'bg-bg border-border text-ink-muted hover:border-border/60'
+                                            : 'bg-surface-2 border-border text-ink-muted hover:bg-surface-3'
                                             }`}
                                     >
                                         {lang}
@@ -435,7 +443,7 @@ export function WorkspacesWidget() {
                                     <button
                                         key={color}
                                         onClick={() => setNewColor(color)}
-                                        className={`h-6 w-6 rounded-md shadow-sm transition-transform ${newColor === color ? 'scale-125 ring-2 ring-violet/50' : 'hover:scale-110'
+                                        className={`h-6 w-6 rounded-md shadow-sm transition-transform ${newColor === color ? 'scale-125 ring-2 ring-violet/40' : 'hover:scale-110'
                                             }`}
                                         style={{ background: color }}
                                     />
@@ -445,7 +453,7 @@ export function WorkspacesWidget() {
                             <div className="flex gap-2">
                                 <Button
                                     size="sm"
-                                    className="flex-1 h-8 text-xs font-bold bg-violet hover:bg-violet/90"
+                                    className="flex-1 h-8 text-xs font-semibold bg-violet hover:bg-violet/90"
                                     onClick={handleCreate}
                                     disabled={!newName.trim() || isSaving}
                                 >
@@ -457,6 +465,7 @@ export function WorkspacesWidget() {
                                 <Button
                                     size="sm"
                                     variant="outline"
+                                    aria-label="Cancel"
                                     className="h-8 w-8 p-0"
                                     onClick={() => { setShowCreateForm(false); setNewName('') }}
                                 >
@@ -471,7 +480,7 @@ export function WorkspacesWidget() {
             {!showCreateForm && (
                 <button
                     onClick={() => setShowCreateForm(true)}
-                    className="w-full flex items-center gap-2 p-3 rounded-xl border border-dashed border-border text-ink-muted hover:border-violet/30 hover:text-violet transition-all text-sm font-bold mt-2"
+                    className="w-full flex items-center gap-2 p-3 rounded-xl border border-dashed border-border/60 text-ink-muted hover:border-violet/30 hover:text-violet transition-all text-[12px] font-semibold mt-1"
                 >
                     <Plus className="h-4 w-4" />
                     New Workspace

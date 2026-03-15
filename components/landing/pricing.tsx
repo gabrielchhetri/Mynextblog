@@ -19,15 +19,17 @@ export function Pricing() {
                     <PricingCard
                         badge="LTD Launch"
                         name="Starter"
-                        price={49}
-                        description="For the solo niche site builder."
+                        price={39}
+                        comparePrice={97}
+                        description="For solo creators & niche site builders."
                         features={[
-                            '100 lifetime credits included',
-                            '~7 full posts with images',
-                            'AI images (FLUX Schnell)',
-                            'All 6 languages included',
-                            '1 workspace, 1 user',
+                            '150 lifetime credits',
+                            '~10 full posts with images',
+                            'AI images (FLUX Schnell + Ideogram v2)',
+                            'All 6 native languages',
+                            '2 workspaces, 1 user',
                             'Full SEO audit on every post',
+                            'Content repurposing (blog to social)',
                             'Content scheduling',
                             'Email support',
                         ]}
@@ -37,19 +39,23 @@ export function Pricing() {
                     <PricingCard
                         badge="Most Popular"
                         name="Pro"
-                        price={99}
-                        description="For professional content sites."
+                        price={79}
+                        comparePrice={197}
+                        description="For professional content sites & teams."
                         features={[
-                            '300 lifetime credits included',
-                            '~21 full posts with images',
-                            'Premium AI images (FLUX Dev)',
-                            'All 6 languages included',
-                            '3 workspaces, 3 users',
+                            '500 lifetime credits',
+                            '~35 full posts with images',
+                            'Premium AI images (FLUX Dev + Ideogram v2)',
+                            'All 6 native languages',
+                            '5 workspaces, 5 users',
                             'Full SEO audit on every post',
-                            'Priority support',
+                            'Brand Voice profiles (3 voices)',
+                            'Bulk generation (up to 5 posts)',
+                            'Content repurposing (blog to social)',
+                            'Content calendar & scheduling',
                             'Advanced analytics',
                             'Team collaboration',
-                            'Custom templates',
+                            'Priority support',
                         ]}
                         href="/dashboard"
                         popular
@@ -58,19 +64,23 @@ export function Pricing() {
                     <PricingCard
                         badge="Limited Spots"
                         name="Agency"
-                        price={199}
-                        description="For agencies managing client sites."
+                        price={149}
+                        comparePrice={397}
+                        description="For agencies & large content operations."
                         features={[
-                            '1,000 lifetime credits included',
-                            '~71 full posts with images',
-                            'Premium AI images (FLUX Pro)',
-                            'All 6 languages included',
-                            '10 workspaces, 10 users',
+                            '1,500 lifetime credits',
+                            '~107 full posts with images',
+                            'Premium AI images (FLUX Pro + Ideogram v2)',
+                            'All 6 native languages',
+                            '25 workspaces, 25 users',
                             'Full SEO audit on every post',
-                            'Priority support',
+                            '10 Brand Voice profiles',
+                            'Bulk generation (up to 25 posts)',
+                            'Content repurposing (blog to social)',
                             'White-label options',
-                            'Custom integrations',
-                            'Priority processing',
+                            'API access (beta)',
+                            'Dedicated onboarding call',
+                            'Priority processing & support',
                         ]}
                         href="/dashboard"
                     />

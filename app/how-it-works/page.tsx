@@ -78,7 +78,7 @@ export default function HowItWorksPage() {
 
                 <main className="flex-1">
                     {/* Hero Section */}
-                    <section className="relative bg-linear-to-br from-sidebar via-sidebar/95 to-sidebar/90 text-white py-32 overflow-hidden">
+                    <section className="relative bg-linear-to-br from-ink via-ink/95 to-ink/90 text-white py-32 overflow-hidden">
                         {/* Decorative background elements */}
                         <div className="absolute inset-0 opacity-10">
                             <div className="absolute top-20 left-10 w-72 h-72 bg-violet rounded-full blur-3xl"></div>
@@ -336,7 +336,7 @@ export default function HowItWorksPage() {
                                 </Link>
                             </div>
                             <p className="text-sm text-ink-soft mt-4">
-                                $1 for 7 days • 17 credits included • Lifetime access from $49 • 7-day refund guarantee
+                                $1 for 7 days • 17 credits included • Lifetime access from $39 • 7-day refund guarantee
                             </p>
                         </div>
                     </section>

@@ -1,7 +1,7 @@
 "use client"
 
 import { Card, CardContent } from "@/components/ui/card"
-import { motion, useSpring, useTransform } from "framer-motion"
+import { motion, useSpring, useTransform, useReducedMotion } from "framer-motion"
 import { FileText, Zap, CheckCircle, Search } from "lucide-react"
 import { useEffect } from "react"
 import { type ContentItem } from "@/lib/content-types"
@@ -11,12 +11,17 @@ interface AnimatedNumberProps {
 }
 
 function AnimatedNumber({ value }: AnimatedNumberProps) {
+    const shouldReduceMotion = useReducedMotion()
     const spring = useSpring(0, { stiffness: 100, damping: 30 })
     const display = useTransform(spring, (current) => Math.floor(current))
 
     useEffect(() => {
-        spring.set(value)
-    }, [value, spring])
+        if (shouldReduceMotion) {
+            spring.jump(value)
+        } else {
+            spring.set(value)
+        }
+    }, [value, spring, shouldReduceMotion])
 
     return <motion.span>{display}</motion.span>
 }
@@ -28,52 +33,55 @@ interface StatsOverviewProps {
 }
 
 export function StatsOverview({ drafts = [], profile }: StatsOverviewProps) {
-    // Credits from profile
+    const shouldReduceMotion = useReducedMotion()
     const creditsRemaining = profile?.credits_remaining ?? 0
-    const creditsTotal = profile?.credits_monthly_limit ?? 10
-    const creditsPercent = Math.round((creditsRemaining / creditsTotal) * 100)
+    const creditsTotal = profile?.credits_monthly_limit ?? 0
+    const creditsPercent = creditsTotal > 0 ? Math.round((creditsRemaining / creditsTotal) * 100) : 0
 
-    // Draft counts
     const totalDrafts = drafts.filter(d => d.status !== 'published').length
     const seoHighScores = drafts.filter(d => (d.seoScore ?? 0) >= 90).length
     const publishedCount = drafts.filter(d => d.status === 'published').length
 
     const stats = [
         {
-            title: "Credits Remaining",
+            title: "Credits Left",
             value: creditsRemaining,
             icon: Zap,
             color: "text-violet",
-            bg: "bg-violet/10",
-            desc: `of ${creditsTotal} this month`,
-            progress: creditsPercent,
+            iconBg: "bg-violet/10",
+            period: `of ${creditsTotal} total`,
+            change: creditsPercent > 50 ? `${creditsPercent}%` : `${creditsPercent}%`,
+            changePositive: creditsPercent > 40,
         },
         {
-            title: "Total Drafts",
+            title: "Active Drafts",
             value: totalDrafts,
             icon: FileText,
-            color: "text-amber-400",
-            bg: "bg-amber-400/10",
-            desc: "awaiting review",
-            progress: null,
+            color: "text-amber-500",
+            iconBg: "bg-amber-500/10",
+            period: "Awaiting review",
+            change: totalDrafts > 0 ? `${totalDrafts} pending` : "None",
+            changePositive: true,
         },
         {
-            title: "SEO High Scores",
+            title: "SEO Score 90+",
             value: seoHighScores,
             icon: Search,
-            color: "text-sky-400",
-            bg: "bg-sky-400/10",
-            desc: "posts scored 90+",
-            progress: null,
+            color: "text-sky-500",
+            iconBg: "bg-sky-500/10",
+            period: "High quality posts",
+            change: seoHighScores > 0 ? "Excellent" : "—",
+            changePositive: seoHighScores > 0,
         },
         {
-            title: "Published Posts",
+            title: "Published",
             value: publishedCount,
             icon: CheckCircle,
             color: "text-teal",
-            bg: "bg-teal/10",
-            desc: "all time",
-            progress: null,
+            iconBg: "bg-teal/10",
+            period: "All time",
+            change: publishedCount > 0 ? `${publishedCount} total` : "Start now",
+            changePositive: publishedCount > 0,
         },
     ]
 
@@ -82,39 +90,31 @@ export function StatsOverview({ drafts = [], profile }: StatsOverviewProps) {
             {stats.map((stat, index) => (
                 <motion.div
                     key={stat.title}
-                    initial={{ opacity: 0, y: 10 }}
+                    initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: index * 0.05 }}
+                    transition={shouldReduceMotion ? { duration: 0 } : { delay: index * 0.05 }}
                 >
-                    <Card className="border-white/6 bg-white/3 backdrop-blur-xl hover:border-white/10 transition-all group overflow-hidden">
-                        <CardContent className="p-4 flex items-center gap-4">
-                            <div className={`h-10 w-10 rounded-xl flex items-center justify-center shrink-0 ${stat.bg} ${stat.color}`}>
-                                <stat.icon className="h-5 w-5" />
-                            </div>
-                            <div className="flex-1 min-w-0">
-                                <p className="text-[10px] font-mono font-medium uppercase tracking-wider text-white/40 mb-0.5">
-                                    {stat.title}
-                                </p>
-                                <div className="flex items-baseline gap-1.5">
-                                    <span className="text-xl font-display font-bold text-ink">
-                                        <AnimatedNumber value={stat.value} />
-                                    </span>
-                                    <span className="text-[10px] font-medium text-white/25">
-                                        {stat.desc}
-                                    </span>
+                    <Card className="border border-border/60 bg-white rounded-2xl shadow-none hover:shadow-md transition-all">
+                        <CardContent className="p-6">
+                            <div className="flex items-start justify-between mb-5">
+                                <div className={`h-11 w-11 rounded-full flex items-center justify-center ${stat.iconBg}`}>
+                                    <stat.icon className={`h-5 w-5 ${stat.color}`} />
                                 </div>
-                                {/* Progress bar: only on credits card */}
-                                {stat.progress !== null && (
-                                    <div className="mt-2 h-1 w-full bg-white/6 rounded-full overflow-hidden">
-                                        <motion.div
-                                            className="h-full rounded-full bg-linear-to-r from-violet to-teal"
-                                            initial={{ width: 0 }}
-                                            animate={{ width: `${stat.progress}%` }}
-                                            transition={{ delay: 0.3, duration: 0.6, ease: "easeOut" }}
-                                        />
-                                    </div>
-                                )}
+                                <span className={`inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-bold ${
+                                    stat.changePositive
+                                        ? "bg-emerald-50 text-emerald-600"
+                                        : "bg-amber-50 text-amber-600"
+                                }`}>
+                                    {stat.change}
+                                </span>
                             </div>
+                            <p className="text-[12px] font-medium text-ink-muted mb-1">
+                                {stat.title}
+                            </p>
+                            <span className="text-3xl font-display font-bold text-ink">
+                                <AnimatedNumber value={stat.value} />
+                            </span>
+                            <p className="text-[11px] text-ink-faint mt-1">{stat.period}</p>
                         </CardContent>
                     </Card>
                 </motion.div>

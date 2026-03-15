@@ -6,6 +6,7 @@ import { draftSchema } from "@/lib/validation"
 import { checkRateLimit } from "@/lib/rate-limit"
 import { CREDIT_COSTS } from "@/lib/pricing"
 import { parseClaudeJSON } from "@/lib/utils/parse-json"
+import { getMaxWordCount } from "@/lib/tier-limits"
 
 export const maxDuration = 60
 
@@ -31,17 +32,20 @@ export async function POST(req: NextRequest) {
             return NextResponse.json({ error: "Too many requests. Please wait a moment." }, { status: 429 })
         }
 
+        // Determine credit cost based on seoOnly flag
+        const isSeoOnly = config?.seoOnly === true
+        const creditCost = isSeoOnly ? CREDIT_COSTS.seo : (CREDIT_COSTS.research + CREDIT_COSTS.writing)
+
         // Pre-check credits
-        const creditCost = CREDIT_COSTS.research + CREDIT_COSTS.writing
         const { data: profile } = await supabase
             .from('profiles')
-            .select('credits_remaining')
+            .select('credits_remaining, subscription_tier')
             .eq('id', user.id)
             .single()
 
         if (!profile || profile.credits_remaining < creditCost) {
             return NextResponse.json(
-                { error: `Insufficient credits. Drafting requires ${creditCost} credits.` },
+                { error: `Insufficient credits. ${isSeoOnly ? 'SEO optimization' : 'Drafting'} requires ${creditCost} credit${creditCost === 1 ? '' : 's'}.` },
                 { status: 402 }
             )
         }
@@ -52,17 +56,35 @@ export async function POST(req: NextRequest) {
         const anthropic = new Anthropic({ apiKey })
 
         const langInstruction = language && language !== 'en'
-            ? `\n5. **Language**: Write the ENTIRE post in ${language.toUpperCase()} (native quality, not translated).`
+            ? `\n**Language**: Write in ${language.toUpperCase()} (native quality, not translated).`
             : ''
 
-        const prompt = `You are a world-class ghostwriter for a professional blog.
+        // Determine word limit based on subscription tier
+        const maxWords = getMaxWordCount(profile.subscription_tier)
+        const wordFloor = Math.round(maxWords * 0.85)
+
+        const prompt = isSeoOnly
+            ? `You are an expert SEO specialist. Generate optimized metadata for a blog post about "${topic}".
+
+### Research Data
+Summary: ${researchData.summary}
+Key Points: ${researchData.keyPoints.join(', ')}
+${langInstruction}
+
+CRITICAL: Return a valid JSON object with ONLY these fields:
+{
+    "title": "A catchy, SEO-optimized title (60 chars max)",
+    "metaDescription": "A compelling meta description (155-160 chars)",
+    "tags": ["tag1", "tag2", "tag3", "tag4", "tag5"]
+}`
+            : `You are a world-class ghostwriter for a professional blog.
 Your task is to write a high-quality, engaging blog post about "${topic}" based on the provided research.
 
 ### Configuration
 - Audience: ${config?.audience || 'General'}
 - Tone: ${config?.tone || 'Neutral'}
 - Style: ${config?.style || 'Professional'}
-- Length: ${config?.length || 'Standard'} (Aim for 1200-1500 words)
+- Length: Target ${wordFloor}-${maxWords} words. Do NOT exceed ${maxWords} words.
 
 ### Research Data
 Summary: ${researchData.summary}
@@ -73,7 +95,8 @@ Sources: ${JSON.stringify(researchData.sources || [])}
 1. **Structure**: Create a logical flow with an introduction, 3-5 main sections with H2s, a conclusion, and a FAQ section.
 2. **Humanize**: Write in a conversational yet authoritative tone. Avoid "AI-isms".
 3. **Formatting**: Use Markdown for headings, bolding key terms, and lists.
-4. **Citations**: naturally weave in the sources provided.${langInstruction}
+4. **Citations**: naturally weave in the sources provided.
+${langInstruction}
 
 CRITICAL: Return the result as a valid JSON object with this schema:
 {
@@ -85,8 +108,8 @@ CRITICAL: Return the result as a valid JSON object with this schema:
 
         const msg = await anthropic.messages.create({
             model: CONTENT_MODEL,
-            max_tokens: 4096,
-            temperature: 0.7,
+            max_tokens: isSeoOnly ? 512 : 4096,
+            temperature: isSeoOnly ? 0.5 : 0.7,
             messages: [{ role: "user", content: prompt }]
         })
 

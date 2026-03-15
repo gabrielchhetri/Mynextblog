@@ -1,13 +1,12 @@
 import { Navbar } from "@/components/landing/navbar"
 import { Hero } from "@/components/landing/hero"
+import { Logos } from "@/components/landing/logos"
 import { SocialProof } from "@/components/landing/social-proof"
-import { Problem } from "@/components/landing/problem"
 import { Features } from "@/components/landing/features"
 import { Process } from "@/components/landing/process"
 import { Multilingual } from "@/components/landing/multilingual"
 import { ComparisonTable } from "@/components/landing/comparison-table"
 import { Testimonials } from "@/components/landing/testimonials"
-import { Pricing } from "@/components/landing/pricing"
 import { FAQ } from "@/components/landing/faq"
 import { CTA } from "@/components/landing/cta"
 import { Footer } from "@/components/landing/footer"
@@ -25,7 +24,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'MyNextBlog - AI Blog Writer with Multi-Platform Publishing',
-    description: 'Generate and publish blog posts with Claude Sonnet 4.6 AI. Lifetime access from $49.',
+    description: 'Generate and publish blog posts with Claude Sonnet 4.6 AI. Lifetime access from $39.',
     url: 'https://mynextblog.com',
     siteName: 'MyNextBlog',
     images: [
@@ -41,7 +40,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'MyNextBlog - AI Blog Writer with Claude & FLUX',
-    description: 'AI blog automation from $49 lifetime. Claude Sonnet 4.6 + FLUX AI.',
+    description: 'AI blog automation from $39 lifetime. Claude Sonnet 4.6 + FLUX AI.',
     images: ['https://mynextblog.com/twitter-image.png'],
   },
 }
@@ -90,7 +89,7 @@ export default function Home() {
           "Team collaboration with approval workflows",
           "SEO optimization and keyword research",
           "Block editor interface with rich formatting",
-          "Unlimited workspaces for organization",
+          "Up to 25 workspaces for organization",
           "Direct CMS integration without API complexity",
           "Automated content research and outline generation",
           "Real-time content publishing",
@@ -108,39 +107,39 @@ export default function Home() {
           {
             "@type": "Offer",
             "name": "Starter Lifetime Deal",
-            "price": "49.00",
+            "price": "39.00",
             "priceCurrency": "USD",
             "availability": "https://schema.org/InStock",
             "url": "https://mynextblog.com/pricing",
-            "description": "100 lifetime credits, multi-platform publishing, lifetime access",
+            "description": "150 lifetime credits, multi-platform publishing, lifetime access",
             "eligibleQuantity": {
               "@type": "QuantitativeValue",
-              "value": 100,
+              "value": 150,
               "unitText": "lifetime credits"
             }
           },
           {
             "@type": "Offer",
             "name": "Pro Lifetime Deal",
-            "price": "99.00",
+            "price": "79.00",
             "priceCurrency": "USD",
             "availability": "https://schema.org/InStock",
             "url": "https://mynextblog.com/pricing",
-            "description": "300 lifetime credits, priority support, advanced features",
+            "description": "500 lifetime credits, priority support, advanced features",
             "eligibleQuantity": {
               "@type": "QuantitativeValue",
-              "value": 300,
+              "value": 500,
               "unitText": "lifetime credits"
             }
           },
           {
             "@type": "Offer",
             "name": "Agency Lifetime Deal",
-            "price": "199.00",
+            "price": "149.00",
             "priceCurrency": "USD",
             "availability": "https://schema.org/InStock",
             "url": "https://mynextblog.com/pricing",
-            "description": "1000 lifetime credits, white-label options, dedicated support",
+            "description": "1500 lifetime credits, white-label options, dedicated support",
             "eligibleQuantity": {
               "@type": "QuantitativeValue",
               "value": 1000,
@@ -191,14 +190,13 @@ export default function Home() {
         <Navbar />
         <main className="flex-1">
           <Hero />
+          <Logos />
+          <Features />
           <AIModelsShowcase />
-          <SocialProof />
-          <Problem />
           <Process />
           <Multilingual />
-          <Features />
           <ComparisonTable />
-          <Pricing />
+          <SocialProof />
           <Testimonials />
           <FAQ />
         </main>

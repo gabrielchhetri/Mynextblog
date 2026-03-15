@@ -20,9 +20,9 @@ export const FAST_MODEL = "claude-haiku-4-5-20251001"      // Research, SEO, ima
 export interface ResearchResult {
     title: string
     summary: string
-    outline: string
+    outline?: string
     keyPoints: string[]
-    keywords: string[]
+    keywords?: string[]
     sources?: { title: string; url: string; snippet?: string }[]
     trendingAngles?: string[]
 }
@@ -150,12 +150,17 @@ IMPORTANT: Output MUST be strictly valid JSON. No markdown. No preamble. Start w
 export async function generateDraft(
     research: ResearchResult,
     context?: string,
-    language: string = 'en'
+    language: string = 'en',
+    maxWords: number = 1200
 ): Promise<string> {
     const anthropic = getAnthropicClient()
 
     const targetLanguage = getLanguageName(language)
     const langInstructions = getLanguageInstructions(language)
+
+    // Build word target range: e.g. 800 → "700-800 words", 1200 → "1000-1200 words"
+    const wordFloor = Math.round(maxWords * 0.85)
+    const wordTarget = `${wordFloor}-${maxWords} words`
 
     const systemPrompt = `You are an expert blog writer with a professional yet engaging tone.
 Your task is to write a comprehensive, SEO-optimized blog post based on the provided research.
@@ -166,18 +171,25 @@ ${langInstructions ? `IMPORTANT: ${langInstructions}` : ''}
 Guidelines:
 - Use meaningful H2 and H3 headings.
 - Write in valid Markdown.
-- Be detailed yet readable — target 1200-1800 words.
+- Be detailed yet readable — target ${wordTarget}. Do NOT exceed ${maxWords} words.
 - Weave SEO keywords naturally throughout the content.
-- Do NOT include a title at the top (handled separately by metadata).`
+- Do NOT include a title at the top (handled separately by metadata).
+- Naturally cite sources inline where relevant (e.g., "According to [Source Title](url)...").
+- Include a "Sources" or "References" section at the end with linked citations.`
+
+    const sourcesBlock = research.sources?.length
+        ? `Sources:\n${research.sources.map((s, i) => `${i + 1}. [${s.title}](${s.url})${s.snippet ? ` — ${s.snippet}` : ''}`).join('\n')}`
+        : ''
 
     const userPrompt = `Title: ${research.title}
 Summary: ${research.summary}
 Outline: ${research.outline}
 Key Points: ${research.keyPoints?.join(", ") || ''}
 Keywords: ${research.keywords?.join(", ") || ''}
+${sourcesBlock}
 ${context ? `Additional Context: ${context}` : ""}
 
-Write the full blog post in ${targetLanguage} now.`
+Write the full blog post in ${targetLanguage} now. Make sure to cite the provided sources inline and include a References section at the end.`
 
     // M-6: 50s timeout + M-7: retry on 5xx/429
     const controller = new AbortController()

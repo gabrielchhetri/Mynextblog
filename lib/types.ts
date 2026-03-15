@@ -1,7 +1,7 @@
 // Core database types matching Supabase schema
 
 export type SubscriptionTier =
-  | 'free' | 'trial' | 'starter' | 'pro' | 'agency'
+  | 'trial' | 'starter' | 'pro' | 'agency'
   | 'starter_ltd' | 'pro_ltd' | 'agency_ltd'
 
 export type SubscriptionStatus = 'active' | 'cancelled' | 'expired'

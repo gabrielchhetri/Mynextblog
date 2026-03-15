@@ -74,7 +74,7 @@ export function QADashboard() {
                 <Card className="bg-violet/5 border-violet/20">
                     <CardContent className="pt-6">
                         <div className="flex items-center gap-4">
-                            <div className="bg-white/2 border border-white/6 rounded-3xl p-8 shadow-xl">
+                            <div className="bg-surface border border-border rounded-3xl p-8 shadow-xl">
                                 <Clock className="w-6 h-6" />
                             </div>
                             <div>
@@ -118,7 +118,7 @@ export function QADashboard() {
                     <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-muted" />
                     <Input
                         placeholder="Filter by title or topic..."
-                        className="pl-10 h-11 rounded-xl border-white/6 bg-white/2"
+                        className="pl-10 h-11 rounded-xl border-border bg-white"
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                     />
@@ -143,7 +143,7 @@ export function QADashboard() {
                             exit={{ opacity: 0, scale: 0.95 }}
                             layout
                         >
-                            <Card className="hover:border-violet/40 transition-all group border-white/6 bg-white/2 shadow-sm overflow-hidden">
+                            <Card className="hover:border-violet/40 transition-all group border-border bg-white shadow-sm overflow-hidden">
                                 <CardContent className="p-0">
                                     <div className="flex flex-col md:flex-row items-stretch md:items-center">
                                         <div className="p-6 flex-1 space-y-3">
@@ -165,7 +165,7 @@ export function QADashboard() {
                                             <p className="text-sm text-ink-muted font-medium">Topic: {post.topic}</p>
                                         </div>
 
-                                        <div className="flex items-center gap-2 p-6 md:p-8 bg-white/2 border-t md:border-t-0 md:border-l border-white/6">
+                                        <div className="flex items-center gap-2 p-6 md:p-8 bg-surface border-t md:border-t-0 md:border-l border-border">
                                             <Button variant="ghost" size="icon" className="h-11 w-11 rounded-xl hover:bg-violet/10 hover:text-violet">
                                                 <Eye className="w-5 h-5" />
                                             </Button>
@@ -185,7 +185,7 @@ export function QADashboard() {
                 </AnimatePresence>
 
                 {filteredPosts.length === 0 && (
-                    <div className="flex flex-col items-center justify-center py-20 bg-white/2 rounded-3xl border border-dashed border-white/6">
+                    <div className="flex flex-col items-center justify-center py-20 bg-surface rounded-3xl border border-dashed border-border">
                         <CheckCircle2 className="w-12 h-12 text-ink-faint mb-4" />
                         <p className="text-ink-muted font-medium">Your QA queue is clear. Good work!</p>
                     </div>

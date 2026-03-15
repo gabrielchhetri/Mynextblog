@@ -1,5 +1,5 @@
 import { Navbar } from "@/components/landing/navbar"
-import { HeroV2 } from "@/components/landing/hero-v2"
+import { Hero } from "@/components/landing/hero"
 import { HeadlineGenerator } from "@/components/landing/headline-generator"
 import { AIModelsShowcase } from "@/components/landing/ai-models-showcase"
 import { SocialProof } from "@/components/landing/social-proof"
@@ -18,7 +18,7 @@ import { Metadata } from "next"
 
 export const metadata: Metadata = {
     title: 'AI Blog Writer: Research, Write, Publish in One Click | MyNextBlog',
-    description: 'The antidote to generic AI content. Claude Sonnet 4.6 research and writing + FLUX AI images. Publish-ready blog posts in one click. Lifetime access from $49.',
+    description: 'The antidote to generic AI content. Claude Sonnet 4.6 research and writing + FLUX AI images. Publish-ready blog posts in one click. Lifetime access from $39.',
     alternates: {
         canonical: 'https://mynextblog.com/landing-v2',
     },
@@ -38,7 +38,7 @@ export default function LandingV2Page() {
             <div className="flex flex-col min-h-screen bg-bg text-ink font-sans">
                 <Navbar />
                 <main className="flex-1">
-                    <HeroV2 />
+                    <Hero />
                     <AIModelsShowcase />
                     <SocialProof />
                     <Problem />

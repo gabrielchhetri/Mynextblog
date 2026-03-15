@@ -65,11 +65,11 @@ export function SubscriptionPlans({ activeTier }: SubscriptionPlansProps) {
     const [isLoading, setIsLoading] = useState<string | null>(null)
 
     const normalizeTier = (t?: string) => {
-        if (!t) return "No Lifetime Deal"
-        if (t === "starter_ltd") return "Starter LTD"
-        if (t === "pro_ltd") return "Pro LTD"
-        if (t === "agency_ltd") return "Agency LTD"
-        if (t === "trial") return "$1 Pro Trial"
+        if (!t) return "No Plan"
+        if (t === "starter" || t === "starter_ltd") return "Starter"
+        if (t === "pro" || t === "pro_ltd") return "Pro"
+        if (t === "agency" || t === "agency_ltd") return "Agency"
+        if (t === "trial") return "Trial"
         return t
     }
 
@@ -86,44 +86,50 @@ export function SubscriptionPlans({ activeTier }: SubscriptionPlansProps) {
 
     const plans = [
         {
-            name: "Creator",
-            price: "$59",
+            name: "Starter",
+            price: "$39",
+            comparePrice: "$97",
             badge: "Lifetime Deal",
-            desc: "For solo bloggers & creators",
+            desc: "For solo creators & niche site builders",
             features: [
-                "100 Credits / mo",
-                "Standard Research",
-                "Advanced Writing Engine",
-                "WordPress Integration",
+                "150 Lifetime Credits",
+                "AI Images (FLUX Schnell + Ideogram v2)",
+                "All 6 Native Languages",
+                "2 Workspaces, 1 User",
+                "Content Repurposing (Blog to Social)",
             ],
         },
         {
-            name: "Scale-up",
-            price: "$99",
-            badge: "Best Value",
-            desc: "For content powerhouses & scaling teams",
+            name: "Pro",
+            price: "$79",
+            comparePrice: "$197",
+            badge: "Most Popular",
+            desc: "For professional content sites & teams",
             features: [
-                "300 Credits / mo",
-                "Deep-Dive Research",
-                "Multilingual Support",
-                "Full SEO Analysis",
-                "Flux.1 Image Generation",
-                "Priority Rendering"
+                "500 Lifetime Credits",
+                "Premium AI Images (FLUX Dev + Ideogram v2)",
+                "5 Workspaces, 5 Users",
+                "Brand Voice Profiles (3 Voices)",
+                "Bulk Generation (Up to 5 Posts)",
+                "Content Repurposing + Calendar",
+                "Priority Support"
             ],
             popular: true
         },
         {
-            name: "Enterprise",
-            price: "$199",
+            name: "Agency",
+            price: "$149",
+            comparePrice: "$397",
             badge: "Limited Spots",
-            desc: "For agencies & large organizations",
+            desc: "For agencies & large content operations",
             features: [
-                "1,000 Credits / mo",
-                "Multi-Workspace Manager",
-                "Team Access (5 Members)",
-                "White labeling",
-                "API Access (Early Access)",
-                "Dedicated 1:1 Onboarding"
+                "1,500 Lifetime Credits",
+                "Premium AI Images (FLUX Pro + Ideogram v2)",
+                "25 Workspaces, 25 Users",
+                "10 Brand Voices",
+                "Bulk Generation (Up to 25 Posts)",
+                "White-Label + API Access (Beta)",
+                "Dedicated Onboarding Call"
             ],
         }
     ]
@@ -146,10 +152,10 @@ export function SubscriptionPlans({ activeTier }: SubscriptionPlansProps) {
                 {/* Trial CTA */}
                 <div className="pt-6">
                     <div className="p-1 rounded-2xl bg-linear-to-r from-violet/20 via-purple-500/20 to-violet/20 inline-block">
-                        <div className="px-6 py-3 rounded-xl bg-bg flex items-center gap-6 border border-white/10 shadow-lg">
+                        <div className="px-6 py-3 rounded-xl bg-bg flex items-center gap-6 border border-border shadow-lg">
                             <div className="text-left">
-                                <p className="text-sm font-bold">$1 PRO TRIAL</p>
-                                <p className="text-xs text-ink-muted italic">7 Days • 15 Credits • Full Pro Features</p>
+                                <p className="text-sm font-bold">$1 TRIAL</p>
+                                <p className="text-xs text-ink-muted italic">7 Days • 17 Credits • Try the Full Workflow</p>
                             </div>
                             <Button
                                 size="sm"
@@ -171,9 +177,9 @@ export function SubscriptionPlans({ activeTier }: SubscriptionPlansProps) {
                             key={i}
                             className={`group rounded-3xl p-0 h-full ${plan.popular ? '' : ''}`}
                         >
-                            <div className={`relative h-full p-8 rounded-3xl border transition-all duration-500 flex flex-col bg-white/2 ${plan.popular
+                            <div className={`relative h-full p-8 rounded-3xl border transition-all duration-500 flex flex-col bg-white ${plan.popular
                                 ? 'border-violet shadow-[0_0_50px_rgba(139,92,246,0.1)] ring-1 ring-violet/20'
-                                : 'hover:border-violet/30 border-white/6'
+                                : 'hover:border-violet/30 border-border'
                                 }`}>
                                 {plan.popular && (
                                     <div className="absolute -top-3 left-1/2 -translate-x-1/2">
@@ -185,6 +191,14 @@ export function SubscriptionPlans({ activeTier }: SubscriptionPlansProps) {
 
                                 <div className="mb-8">
                                     <h3 className="text-[10px] font-black uppercase tracking-widest text-ink-muted/60 mb-2">{plan.name}</h3>
+                                    {plan.comparePrice && (
+                                        <div className="flex items-center gap-2 mb-1">
+                                            <span className="text-base text-ink-muted/40 line-through font-bold">{plan.comparePrice}</span>
+                                            <span className="text-[9px] font-black uppercase tracking-wider bg-teal/10 text-teal border border-teal/20 px-1.5 py-0.5 rounded-full">
+                                                Save {Math.round(((parseInt(plan.comparePrice.replace('$', '')) - parseInt(plan.price.replace('$', ''))) / parseInt(plan.comparePrice.replace('$', ''))) * 100)}%
+                                            </span>
+                                        </div>
+                                    )}
                                     <div className="flex items-baseline gap-1">
                                         <motion.span
                                             key={plan.price}
@@ -215,7 +229,7 @@ export function SubscriptionPlans({ activeTier }: SubscriptionPlansProps) {
                                     variant={plan.popular ? "default" : "outline"}
                                     className={cn(
                                         "w-full rounded-2xl h-14 font-black uppercase tracking-widest text-[10px] transition-all duration-300",
-                                        plan.popular ? 'shadow-2xl shadow-violet/20 hover:-translate-y-1' : 'border-white/6 hover:bg-white/6'
+                                        plan.popular ? 'shadow-2xl shadow-violet/20 hover:-translate-y-1' : 'border-border hover:bg-surface-2'
                                     )}
                                     disabled={isCurrent || isLoading !== null}
                                     onClick={() => handleUpgrade(plan.name)}

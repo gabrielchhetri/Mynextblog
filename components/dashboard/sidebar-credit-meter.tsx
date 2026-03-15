@@ -43,7 +43,7 @@ export function SidebarCreditMeter({ used, total, onUpgradeClick, isCollapsed, p
     if (isCollapsed) {
         return (
             <TooltipProvider>
-                <div className="flex flex-col items-center py-4 border-t border-white/4 mx-2 mt-auto">
+                <div className="flex flex-col items-center py-4 border-t border-border mx-2 mt-auto">
                     <Tooltip>
                         <TooltipTrigger asChild>
                             <div className="relative cursor-help">
@@ -56,9 +56,9 @@ export function SidebarCreditMeter({ used, total, onUpgradeClick, isCollapsed, p
                                 )}
                             </div>
                         </TooltipTrigger>
-                        <TooltipContent side="right" className="bg-surface-2 border-white/6 text-white/80">
+                        <TooltipContent side="right" className="bg-surface-2 border-border text-ink-soft">
                             <p className="font-semibold">{remaining} Credits Remaining</p>
-                            <p className="text-[10px] text-white/40">{getStatusMessage()}</p>
+                            <p className="text-[10px] text-ink-faint">{getStatusMessage()}</p>
                         </TooltipContent>
                     </Tooltip>
                 </div>
@@ -68,22 +68,22 @@ export function SidebarCreditMeter({ used, total, onUpgradeClick, isCollapsed, p
 
     return (
         <TooltipProvider>
-            <div className="px-4 py-5 mt-auto border-t border-white/4">
+            <div className="px-4 py-5 mt-auto border-t border-border">
                 <div className="flex items-center justify-between mb-1.5">
-                    <span className="text-[10px] font-mono font-medium uppercase tracking-wider text-white/30">Credits</span>
+                    <span className="text-[10px] font-mono font-medium uppercase tracking-wider text-ink-faint">Credits</span>
                     <span className={`text-[10px] font-bold tabular-nums ${getTextColor()}`}>
                         {remaining}
                     </span>
                 </div>
 
                 <div className="mb-1">
-                    <span className="text-[10px] text-white/25">
+                    <span className="text-[10px] text-ink-faint">
                         {used.toLocaleString()} of {total.toLocaleString()} {planType}
                         {resetDate && ` · resets ${resetDate}`}
                     </span>
                 </div>
 
-                <div className="h-1 w-full bg-white/6 rounded-full overflow-hidden mb-2">
+                <div className="h-1 w-full bg-surface-3 rounded-full overflow-hidden mb-2">
                     <motion.div
                         initial={{ width: 0 }}
                         animate={{ width: `${(remaining / total) * 100}%` }}
@@ -91,7 +91,7 @@ export function SidebarCreditMeter({ used, total, onUpgradeClick, isCollapsed, p
                     />
                 </div>
 
-                <p className={`text-[9px] mb-3 ${isHealthy ? "text-white/25" : getTextColor()}`}>
+                <p className={`text-[9px] mb-3 ${isHealthy ? "text-ink-faint" : getTextColor()}`}>
                     {getStatusMessage()}
                 </p>
 
@@ -105,7 +105,7 @@ export function SidebarCreditMeter({ used, total, onUpgradeClick, isCollapsed, p
                             Buy Top-Up Pack
                         </button>
                     </TooltipTrigger>
-                    <TooltipContent side="top" className="bg-surface-2 border-white/6 text-white/80">
+                    <TooltipContent side="top" className="bg-surface-2 border-border text-ink-soft">
                         <p className="text-[10px] font-medium">Add credits any time, same cost per post in all 6 languages.</p>
                     </TooltipContent>
                 </Tooltip>

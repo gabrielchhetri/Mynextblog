@@ -13,7 +13,7 @@ export function ComparisonFAQ({ competitor }: { competitor: Competitor }) {
         },
         {
             question: `Which is cheaper - MyNextBlog or ${competitor.name}?`,
-            answer: `MyNextBlog offers lifetime deals starting at $49, while ${competitor.name} starts at $${competitor.pricing_starts_at || 'N/A'}/month. For long-term use, MyNextBlog's LTD pricing provides significantly better value.`
+            answer: `MyNextBlog offers lifetime deals starting at $39, while ${competitor.name} starts at $${competitor.pricing_starts_at || 'N/A'}/month. For long-term use, MyNextBlog's LTD pricing provides significantly better value.`
         }
     ]
 

@@ -51,13 +51,13 @@ export const AI_MODELS = {
             },
             pro: {
                 model: "black-forest-labs/flux-dev",
-                cost: 0.005,
+                cost: 0.025,
                 speed: "3-10s",
                 description: "Professional-grade AI images",
             },
             agency: {
                 model: "black-forest-labs/flux-pro",
-                cost: 0.05,
+                cost: 0.055,
                 speed: "10-20s",
                 description: "Premium quality AI images",
             },
@@ -78,6 +78,23 @@ export const AI_MODELS = {
         },
     },
 
+    // Nano Banana 2 — Google Gemini 3.1 Flash Image (via Gemini API)
+    nanoBanana: {
+        standard: {
+            model: "gemini-3.1-flash-image-preview",
+            cost: 0.067,
+            speed: "10-25s",
+            description: "Nano Banana 2 — high-fidelity 3D renders, character consistency",
+        },
+        highRes: {
+            model: "gemini-3.1-flash-image-preview",
+            resolution: "2K",
+            cost: 0.101,
+            speed: "15-30s",
+            description: "Nano Banana 2 at 2K resolution",
+        },
+    },
+
     // Imagen 4 — Developer tool for generating production assets
     imagen: {
         standard: {
@@ -95,7 +112,16 @@ export const AI_MODELS = {
     },
 }
 
-export type UserTier = 'free' | 'starter' | 'pro' | 'agency'
+export type UserTier = 'trial' | 'starter' | 'starter_ltd' | 'pro' | 'pro_ltd' | 'agency' | 'agency_ltd'
+
+// Map subscription tier to image model tier
+// Trial and LTD variants map to their base tier's FLUX model
+export function getImageTier(userTier: UserTier): 'starter' | 'pro' | 'agency' {
+    if (userTier === 'trial' || userTier === 'starter_ltd') return 'starter'
+    if (userTier === 'pro_ltd') return 'pro'
+    if (userTier === 'agency_ltd') return 'agency'
+    return userTier
+}
 
 export interface ImageGenerationRequest {
     blogTitle: string
@@ -123,11 +149,15 @@ export interface ContentGenerationCost {
 }
 
 // Calculate estimated cost per blog post
-// Agency Plan ($199, 1000 posts) - Updated from $149
+// Agency Plan ($149, 1500 credits)
 export function estimateBlogPostCost(userTier: UserTier, needsText: boolean = false): ContentGenerationCost {
     // Token estimates for typical 1500-word blog post
+    // Research input: system prompt (~150) + user prompt (~350)
+    // Research output: JSON with title, summary, outline, keyPoints, keywords, sources (~800-2000)
+    // Generation input: system prompt (~100) + full research data (~900-1500)
+    // Generation output: 1200-1800 words (~1600-3000 tokens)
     const researchTokens = { input: 500, output: 1500 }
-    const generationTokens = { input: 1000, output: 2500 }
+    const generationTokens = { input: 1500, output: 3000 }
     const seoTokens = { input: 300, output: 200 }
     const imagePromptTokens = { input: 300, output: 150 }
     const imageAnalysisTokens = { input: 400, output: 200 }
@@ -158,11 +188,11 @@ export function estimateBlogPostCost(userTier: UserTier, needsText: boolean = fa
     )
 
     let imageGeneration = 0
-    if (userTier !== 'free') {
+    if (userTier) {
         if (needsText) {
             imageGeneration = AI_MODELS.image.special.textInImage.cost
         } else {
-            imageGeneration = AI_MODELS.image.tiers[userTier].cost
+            imageGeneration = AI_MODELS.image.tiers[getImageTier(userTier)].cost
         }
     }
 

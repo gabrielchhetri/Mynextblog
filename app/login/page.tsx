@@ -88,11 +88,11 @@ function LoginContent() {
     }
 
     return (
-        <div className="flex min-h-screen w-full">
+        <div className="flex min-h-screen w-full bg-transparent px-4 py-4 md:px-6 md:py-6">
 
             {/* ── LEFT PANEL ─────────────────────────────────────────── */}
             <div
-                className="hidden lg:flex w-1/2 relative items-center justify-center overflow-hidden p-12 bg-[#10111A]"
+                className="page-shell relative hidden w-1/2 items-center justify-center overflow-hidden border-r-0 p-12 lg:flex"
             >
                 {/* Subtle grid */}
                 <div
@@ -148,12 +148,12 @@ function LoginContent() {
                             <div className="flex items-center gap-4">
                                 {/* Avatar */}
                                 <div className="relative shrink-0">
-                                    <div className="h-11 w-11 rounded-full flex items-center justify-center bg-violet/15 text-violet text-sm font-bold ring-2 ring-violet/25">
+                                    <div className="flex h-11 w-11 items-center justify-center rounded-full bg-violet/15 text-sm font-bold text-violet ring-2 ring-violet/25">
                                         {testimonial.initials}
                                     </div>
                                     {/* Verified dot */}
                                     <div
-                                        className="absolute -bottom-0.5 -right-0.5 h-3.5 w-3.5 rounded-full border-2 flex items-center justify-center bg-teal border-[#10111A]"
+                                        className="absolute -bottom-0.5 -right-0.5 flex h-3.5 w-3.5 items-center justify-center rounded-full border-2 border-surface bg-teal"
                                     >
                                         <Check className="h-2 w-2 text-white" strokeWidth={3} />
                                     </div>
@@ -161,8 +161,8 @@ function LoginContent() {
 
                                 {/* Name + role */}
                                 <div>
-                                    <div className="font-semibold text-white">{testimonial.name}</div>
-                                    <div className="text-sm text-ink-soft/60">
+                                    <div className="font-semibold text-ink">{testimonial.name}</div>
+                                    <div className="text-sm text-ink-muted">
                                         {testimonial.role}
                                     </div>
                                 </div>
@@ -179,7 +179,7 @@ function LoginContent() {
                                 className={`h-1 rounded-full transition-all duration-300 cursor-pointer ${
                                     i === activeTestimonial
                                         ? "w-6 bg-violet"
-                                        : "w-2 bg-ink/15"
+                                        : "w-2 bg-ink/10"
                                 }`}
                             />
                         ))}
@@ -188,12 +188,12 @@ function LoginContent() {
             </div>
 
             {/* ── RIGHT PANEL ────────────────────────────────────────── */}
-            <div className="flex w-full lg:w-1/2 items-center justify-center bg-bg p-8">
+            <div className="flex w-full items-center justify-center p-4 lg:w-1/2 lg:p-8">
                 <motion.div
                     initial={{ opacity: 0, x: 20 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.5 }}
-                    className="mx-auto w-full max-w-105 space-y-8 p-8 rounded-3xl bg-white/2 border border-white/6"
+                    className="page-shell mx-auto w-full max-w-105 space-y-8 px-8 py-10"
                 >
                     {/* Header */}
                     <div className="space-y-2 text-center">

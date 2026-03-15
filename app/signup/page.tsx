@@ -3,6 +3,7 @@
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { createClient } from "@/lib/supabase-client"
 import { PRICING_TIERS } from "@/lib/pricing"
 import { ArrowRight, Loader2, Sparkles, Check, Globe, Mail } from "lucide-react"
@@ -77,9 +78,9 @@ function SignupForm() {
     }
 
     return (
-        <div className="flex min-h-screen w-full">
+        <div className="flex min-h-screen w-full bg-transparent px-4 py-4 md:px-6 md:py-6">
             {/* Left Panel: Visual/Benefits */}
-            <div className="hidden lg:flex w-1/2 relative items-center justify-center overflow-hidden p-12 bg-[#10111A]">
+            <div className="page-shell relative hidden w-1/2 items-center justify-center overflow-hidden border-r-0 p-12 lg:flex">
 
                 {/* Subtle grid */}
                 <div className="absolute inset-0 opacity-10"
@@ -141,19 +142,19 @@ function SignupForm() {
                     </ul>
 
                     {/* Bottom credit note */}
-                    <p className="text-xs pt-4 text-ink-soft/50">
+                    <p className="text-xs pt-4 text-ink-muted">
                         Join 500+ bloggers already publishing with MyNextBlog
                     </p>
                 </motion.div>
             </div>
 
             {/* Right Panel: Form */}
-            <div className="flex w-full lg:w-1/2 items-center justify-center bg-bg p-8">
+            <div className="flex w-full items-center justify-center p-4 lg:w-1/2 lg:p-8">
                 <motion.div
                     initial={{ opacity: 0, x: 20 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.5 }}
-                    className="mx-auto w-full max-w-105 space-y-8 p-8 rounded-3xl bg-white/2 border border-white/6"
+                    className="page-shell mx-auto w-full max-w-105 space-y-8 px-8 py-10"
                 >
                     <div className="space-y-2 text-center">
                         <Logo className="justify-center mb-6" />
@@ -215,29 +216,27 @@ function SignupForm() {
                                 </div>
                                 <div className="space-y-2">
                                     <Label htmlFor="source">How did you hear about us?</Label>
-                                    <select
-                                        id="source"
-                                        name="source"
-                                        value={source}
-                                        onChange={(e) => setSource(e.target.value)}
-                                        className="w-full h-11 px-3 py-2 rounded-md border border-input bg-transparent text-sm focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-                                    >
-                                        <option value="">Select a source</option>
-                                        <option value="chatgpt">ChatGPT</option>
-                                        <option value="gemini">Google Gemini</option>
-                                        <option value="perplexity">Perplexity AI</option>
-                                        <option value="claude">Claude AI</option>
-                                        <option value="google">Google Search</option>
-                                        <option value="bing">Bing Search</option>
-                                        <option value="reddit">Reddit</option>
-                                        <option value="g2">G2 / Review site</option>
-                                        <option value="linkedin">LinkedIn</option>
-                                        <option value="twitter">Twitter / X</option>
-                                        <option value="friend">Friend / Colleague</option>
-                                        <option value="youtube">YouTube</option>
-                                        <option value="blog">Blog / Article</option>
-                                        <option value="other">Other</option>
-                                    </select>
+                                    <Select value={source} onValueChange={setSource}>
+                                        <SelectTrigger id="source" className="w-full h-11">
+                                            <SelectValue placeholder="Select a source" />
+                                        </SelectTrigger>
+                                        <SelectContent>
+                                            <SelectItem value="chatgpt">ChatGPT</SelectItem>
+                                            <SelectItem value="gemini">Google Gemini</SelectItem>
+                                            <SelectItem value="perplexity">Perplexity AI</SelectItem>
+                                            <SelectItem value="claude">Claude AI</SelectItem>
+                                            <SelectItem value="google">Google Search</SelectItem>
+                                            <SelectItem value="bing">Bing Search</SelectItem>
+                                            <SelectItem value="reddit">Reddit</SelectItem>
+                                            <SelectItem value="g2">G2 / Review site</SelectItem>
+                                            <SelectItem value="linkedin">LinkedIn</SelectItem>
+                                            <SelectItem value="twitter">Twitter / X</SelectItem>
+                                            <SelectItem value="friend">Friend / Colleague</SelectItem>
+                                            <SelectItem value="youtube">YouTube</SelectItem>
+                                            <SelectItem value="blog">Blog / Article</SelectItem>
+                                            <SelectItem value="other">Other</SelectItem>
+                                        </SelectContent>
+                                    </Select>
                                 </div>
                                 {error && <div className="text-sm text-rose bg-rose/10 border border-rose/20 rounded-md px-3 py-2">{error}</div>}
                                 <Button type="submit" className="w-full h-11" disabled={isLoading}>

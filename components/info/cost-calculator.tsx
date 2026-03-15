@@ -13,9 +13,9 @@ export function CostCalculator() {
     const monthlyCost = cost.total * postsPerMonth
 
     const tiers = [
-        { name: 'Starter', value: 'starter' as const, price: 59, limit: 100 },
-        { name: 'Pro', value: 'pro' as const, price: 99, limit: 300 },
-        { name: 'Agency', value: 'agency' as const, price: 199, limit: 1000 },
+        { name: 'Starter', value: 'starter' as const, price: 39, limit: 150 },
+        { name: 'Pro', value: 'pro' as const, price: 79, limit: 500 },
+        { name: 'Agency', value: 'agency' as const, price: 149, limit: 1500 },
     ]
 
     return (

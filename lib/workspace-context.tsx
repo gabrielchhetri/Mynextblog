@@ -4,6 +4,7 @@ import { createContext, useContext, useEffect, useState, useCallback } from "rea
 import type { RealtimeChannel } from "@supabase/supabase-js"
 import { createClient } from "@/lib/supabase-client"
 import { toast } from "sonner"
+import { canCreateWorkspace } from "@/lib/tier-limits"
 
 export interface Workspace {
     id: string
@@ -156,6 +157,19 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
         const { data: { user } } = await supabase.auth.getUser()
         if (!user) return
 
+        // Enforce tier-based workspace limits
+        const { data: profile } = await supabase
+            .from('profiles')
+            .select('subscription_tier')
+            .eq('id', user.id)
+            .single()
+
+        const tier = profile?.subscription_tier ?? null
+        if (!canCreateWorkspace(tier, workspaces.length)) {
+            toast.error(tier ? 'Workspace limit reached. Upgrade your plan to create more workspaces.' : 'Purchase a plan to create workspaces.')
+            return
+        }
+
         const { data, error } = await supabase
             .from('workspaces')
             .insert({
@@ -223,6 +237,19 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
     const duplicateWorkspace = async (workspace: Workspace) => {
         const { data: { user } } = await supabase.auth.getUser()
         if (!user) return
+
+        // Enforce tier-based workspace limit (same as createWorkspace)
+        const { data: profile } = await supabase
+            .from('profiles')
+            .select('subscription_tier')
+            .eq('id', user.id)
+            .single()
+
+        const tier = profile?.subscription_tier ?? null
+        if (!canCreateWorkspace(tier, workspaces.length)) {
+            toast.error(tier ? 'Workspace limit reached. Upgrade your plan to create more workspaces.' : 'Purchase a plan to create workspaces.')
+            return
+        }
 
         const { data, error } = await supabase
             .from('workspaces')

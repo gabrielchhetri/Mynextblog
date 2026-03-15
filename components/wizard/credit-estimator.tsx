@@ -24,13 +24,13 @@ export function CreditEstimator({
     researchDepth = "standard",
     includeImages = false
 }: CreditEstimatorProps) {
-    // V3.5 Founder Edition Metrics:
-    // Research (Gemini) = 3 credits
-    // Writing (Claude) = 7 credits
-    // Images (Flux) = 3 credits each
+    // Credit Cost Metrics (from lib/pricing.ts CREDIT_COSTS):
+    // Research (Claude Haiku) = 2 credits
+    // Writing (Claude Sonnet) = 8 credits
+    // Images (FLUX) = 3 credits each
 
-    const researchCredits = 3
-    const writingCredits = 7
+    const researchCredits = 2
+    const writingCredits = 8
     const imageCredits = includeImages ? 3 : 0
     const totalCredits = researchCredits + writingCredits + imageCredits
 
@@ -46,13 +46,13 @@ export function CreditEstimator({
             name: "AI Research",
             icon: Search,
             credits: researchCredits,
-            description: `Gemini 2.5 deep-dive`,
+            description: `Claude Haiku 4.5 deep-dive`,
         },
         {
             name: "Content Generation",
             icon: FileText,
             credits: writingCredits,
-            description: `Claude 3.7 writing engine`,
+            description: `Claude Sonnet 4.6 writing engine`,
         },
         ...(includeImages ? [{
             name: "Image Generation",
