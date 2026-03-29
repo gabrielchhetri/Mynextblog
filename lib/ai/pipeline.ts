@@ -1,5 +1,6 @@
 import { researchTopic, generateDraft, generateSEO } from "./anthropic"
-import { researchTopicFallback, generateDraftFallback, generateSEOFallback } from "./gemini"
+import { researchTopicGemini, generateSEOGemini, generateDraftFallback } from "./gemini"
+import { generateDraftGPT } from "./openai"
 import { generateImage } from "./replicate"
 
 export type ResearchDepth = "quick" | "standard" | "deep"
@@ -24,46 +25,52 @@ export interface PipelineResult {
 
 /**
  * MyNextBlog Multi-Model Pipeline
- * 1. Research   — Claude Haiku 4.5 (primary) → Gemini 2.5 Flash (fallback)
- * 2. Drafting   — Claude Sonnet 4.6 (primary) → Gemini 2.5 Flash (fallback)
+ * 1. Research   — Gemini 3.1 Flash (primary) → Claude Haiku (fallback)
+ * 2. Drafting   — Claude Sonnet 4.6 (primary) → GPT-5.4 (fallback) → Gemini 3.1 Flash (backup)
  * 3. Image      — FLUX via Replicate
- * 4. SEO        — Claude Haiku 4.5 (primary) → Gemini 2.5 Flash (fallback)
+ * 4. SEO        — Gemini 3.1 Flash (primary) → Claude Haiku (fallback)
  */
 export async function runContentPipeline(config: PipelineConfig): Promise<PipelineResult> {
     console.log(`[Pipeline] Starting for topic: ${config.topic} (Depth: ${config.researchDepth})`)
 
     let fallbackUsed = false
 
-    // ── Stage 1: Research — Claude Haiku 4.5, fallback to Gemini ──────────────
+    // ── Stage 1: Research — Gemini 3.1 Flash, fallback to Claude Haiku ───────
     let researchData
     try {
+        researchData = await researchTopicGemini(
+            config.topic,
+            { length: config.researchDepth },
+            config.language
+        )
+        console.log("[Pipeline] Research completed (Gemini 3.1 Flash)")
+    } catch (err) {
+        console.warn("[Pipeline] Gemini research failed, falling back to Claude Haiku:", err)
+        fallbackUsed = true
         researchData = await researchTopic(
             config.topic,
             { length: config.researchDepth },
             config.language
         )
-        console.log("[Pipeline] Research completed (Claude Haiku)")
-    } catch (err) {
-        console.warn("[Pipeline] Claude research failed, falling back to Gemini:", err)
-        fallbackUsed = true
-        researchData = await researchTopicFallback(
-            config.topic,
-            { length: config.researchDepth },
-            config.language
-        )
-        console.log("[Pipeline] Research completed (Gemini fallback)")
+        console.log("[Pipeline] Research completed (Claude Haiku fallback)")
     }
 
-    // ── Stage 2: Drafting — Claude Sonnet 4.6, fallback to Gemini ─────────────
+    // ── Stage 2: Drafting — Sonnet 4.6 → GPT-5.4 → Gemini 3.1 Flash ────────
     let draftContent: string
     try {
         draftContent = await generateDraft(researchData, "", config.language)
         console.log("[Pipeline] Draft completed (Claude Sonnet)")
     } catch (err) {
-        console.warn("[Pipeline] Claude draft failed, falling back to Gemini:", err)
+        console.warn("[Pipeline] Claude Sonnet draft failed, falling back to GPT-5.4:", err)
         fallbackUsed = true
-        draftContent = await generateDraftFallback(researchData, "", config.language)
-        console.log("[Pipeline] Draft completed (Gemini fallback)")
+        try {
+            draftContent = await generateDraftGPT(researchData, "", config.language)
+            console.log("[Pipeline] Draft completed (GPT-5.4 fallback)")
+        } catch (gptErr) {
+            console.warn("[Pipeline] GPT-5.4 draft failed, falling back to Gemini 3.1:", gptErr)
+            draftContent = await generateDraftFallback(researchData, "", config.language)
+            console.log("[Pipeline] Draft completed (Gemini 3.1 backup)")
+        }
     }
 
     // ── Stage 3: Image Generation — FLUX via Replicate ────────────────────────
@@ -86,24 +93,24 @@ export async function runContentPipeline(config: PipelineConfig): Promise<Pipeli
         }
     }
 
-    // ── Stage 4: SEO Optimization — Claude Haiku 4.5, fallback to Gemini ──────
+    // ── Stage 4: SEO — Gemini 3.1 Flash, fallback to Claude Haiku ────────────
     let seoData: { metaTitle: string; metaDescription: string; slug: string; tags: string[] }
     try {
+        seoData = await generateSEOGemini(
+            researchData.title || config.topic,
+            draftContent,
+            config.language
+        )
+        console.log("[Pipeline] SEO completed (Gemini 3.1 Flash)")
+    } catch (err) {
+        console.warn("[Pipeline] Gemini SEO failed, falling back to Claude Haiku:", err)
+        fallbackUsed = true
         seoData = await generateSEO(
             researchData.title || config.topic,
             draftContent,
             config.language
         )
-        console.log("[Pipeline] SEO completed (Claude Haiku)")
-    } catch (err) {
-        console.warn("[Pipeline] Claude SEO failed, falling back to Gemini:", err)
-        fallbackUsed = true
-        seoData = await generateSEOFallback(
-            researchData.title || config.topic,
-            draftContent,
-            config.language
-        )
-        console.log("[Pipeline] SEO completed (Gemini fallback)")
+        console.log("[Pipeline] SEO completed (Claude Haiku fallback)")
     }
 
     return {

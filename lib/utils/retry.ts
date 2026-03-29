@@ -1,6 +1,6 @@
 /**
  * Shared retry helper with exponential back-off.
- * Used by both Anthropic and Gemini AI providers.
+ * Used by Anthropic, Gemini, and OpenAI AI providers.
  */
 export async function withRetry<T>(
     fn: () => Promise<T>,

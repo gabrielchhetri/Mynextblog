@@ -62,7 +62,32 @@
       "Bash(grep -r \"pro_ltd\\\\|agency_ltd\\\\|starter_ltd\" 'C:\\\\Users\\\\Gabriel\\\\Desktop\\\\Web Apps\\\\MyNextBlog' --include=*.tsx --include=*.ts)",
       "Bash(grep -rn \"24 blog templates\\\\|custom template\" 'C:\\\\Users\\\\Gabriel\\\\Desktop\\\\Web Apps\\\\MyNextBlog' --include=*.tsx --include=*.ts)",
       "Bash(grep -r \"$39\\\\|$79\\\\|$149\\\\|$1\" \"C:\\\\Users\\\\Gabriel\\\\Desktop\\\\Web Apps\\\\MyNextBlog\" --include=\"*.tsx\" --include=\"*.ts\" -l)",
-      "Bash(grep -rn SubscriptionPlans 'C:\\\\Users\\\\Gabriel\\\\Desktop\\\\Web Apps\\\\MyNextBlog\\\\app' --include=*.tsx)"
+      "Bash(grep -rn SubscriptionPlans 'C:\\\\Users\\\\Gabriel\\\\Desktop\\\\Web Apps\\\\MyNextBlog\\\\app' --include=*.tsx)",
+      "Bash(node -e \"try { require\\(''typescript''\\).createSourceFile\\(''test.tsx'', require\\(''fs''\\).readFileSync\\(''components/dashboard/seo-reports-table.tsx'',''utf8''\\), 99, true, 4\\); console.log\\(''OK''\\) } catch\\(e\\) { console.log\\(e.messageText || e.message\\) }\")",
+      "Skill(update-config)",
+      "Skill(update-config:*)",
+      "Bash(claude mcp:*)",
+      "Bash(gh api:*)",
+      "Bash(grep -v \"^$\")",
+      "Bash(node capture-dashboard.mjs)",
+      "Bash(npx -y playwright screenshot --viewport-size=\"1440,900\" --device-scale-factor=2 --wait-for-timeout=3000 \"http://localhost:3000/dashboard\" public/dashboard-hero.png)",
+      "Bash(npx playwright:*)",
+      "Bash(tar xzf:*)",
+      "Bash(cp package/dist/html2canvas.min.js public/html2canvas.min.js)",
+      "Bash(rm -rf package html2canvas-1.4.1.tgz)",
+      "Bash(npm pack:*)",
+      "Bash(cp package/dist/dom-to-image-more.min.js public/dom-to-image.min.js)",
+      "Bash(rm -rf package dom-to-image-more-*.tgz)",
+      "Bash(rm -f capture-dashboard.mjs public/html2canvas.min.js public/dom-to-image.min.js)",
+      "Bash(rm -rf app/api/save-screenshot)",
+      "Bash(npm uninstall:*)",
+      "Bash(node -e \"const sharp = require\\(''sharp''\\); sharp\\(''public/dashboard-hero-v2.png''\\).resize\\(16, 10\\).blur\\(\\).toBuffer\\(\\).then\\(buf => process.stdout.write\\(''data:image/png;base64,'' + buf.toString\\(''base64''\\)\\)\\)\")",
+      "Bash(npm ls:*)",
+      "WebFetch(domain:support.claude.com)",
+      "Bash(CLAUDECODE= claude mcp add stitch -- npx -y stitch-mcp)",
+      "Bash(wc -l C:UsersGabrielDesktopWeb AppsMyNextBlogcomponentsdashboard/*.tsx)",
+      "Bash(find 'C:\\\\Users\\\\Gabriel\\\\Desktop\\\\Web Apps\\\\MyNextBlog' -name tailwind.config.* -o -name next.config.*)",
+      "Bash(find 'C:\\\\Users\\\\Gabriel\\\\Desktop\\\\Web Apps\\\\MyNextBlog\\\\.claude\\\\worktrees\\\\vibrant-grothendieck' -path */components/editor* -name *.ts -o -path */components/editor* -name *.tsx)"
     ]
   }
 }

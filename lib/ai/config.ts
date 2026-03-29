@@ -4,11 +4,12 @@ export const AI_MODELS = {
     // Content Generation Models
     content: {
         research: {
-            provider: "anthropic",
-            model: "claude-haiku-4-5-20251001",
+            provider: "google",
+            model: "gemini-3.1-flash",
             maxTokens: 3000,
             temperature: 0.7,
-            cost: { input: 1, output: 5 }, // per MTok
+            cost: { input: 0.15, output: 0.6 }, // per MTok — Gemini 3.1 Flash
+            fallback: { provider: "anthropic", model: "claude-haiku-4-5-20251001" },
         },
         generation: {
             provider: "anthropic",
@@ -16,13 +17,16 @@ export const AI_MODELS = {
             maxTokens: 4096,
             temperature: 0.7,
             cost: { input: 3, output: 15 },
+            fallback: { provider: "openai", model: "gpt-5.4" },
+            backup: { provider: "google", model: "gemini-3.1-flash" },
         },
         seo: {
-            provider: "anthropic",
-            model: "claude-haiku-4-5-20251001",
+            provider: "google",
+            model: "gemini-3.1-flash",
             maxTokens: 500,
             temperature: 0.5,
-            cost: { input: 1, output: 5 },
+            cost: { input: 0.15, output: 0.6 },
+            fallback: { provider: "anthropic", model: "claude-haiku-4-5-20251001" },
         },
         imagePrompt: {
             provider: "anthropic",
@@ -37,6 +41,12 @@ export const AI_MODELS = {
             maxTokens: 500,
             temperature: 0.3,
             cost: { input: 1, output: 5 },
+        },
+        // Editor regeneration — dynamic routing by edit scope
+        editorRegen: {
+            smallEdit: { provider: "google", model: "gemini-3.1-flash" },
+            sectionRewrite: { provider: "openai", model: "gpt-5.4" },
+            fullRewrite: { provider: "anthropic", model: "claude-sonnet-4-6" },
         },
     },
 

@@ -1,11 +1,11 @@
 import { NextRequest, NextResponse } from "next/server"
+import { GoogleGenerativeAI } from "@google/generative-ai"
 import Anthropic from "@anthropic-ai/sdk"
 import { FAST_MODEL } from "@/lib/ai/anthropic"
 import { createClient } from "@/lib/supabase-server"
 import { ideasSchema } from "@/lib/validation"
 import { checkRateLimit } from "@/lib/rate-limit"
 import { CREDIT_COSTS } from "@/lib/pricing"
-import { GoogleGenerativeAI } from "@google/generative-ai"
 
 export const maxDuration = 60
 
@@ -43,7 +43,7 @@ export async function POST(req: NextRequest) {
         }
         const { niche, language } = parsed.data
 
-        // Add missing auth check
+        // Auth check
         const supabase = await createClient()
         const { data: { user } } = await supabase.auth.getUser()
         if (!user) {
@@ -71,23 +71,18 @@ export async function POST(req: NextRequest) {
             )
         }
 
-        // ── Primary: Claude Haiku 4.5 ─────────────────────────────────────────
+        // ── Primary: Gemini 3.1 Flash ─────────────────────────────────────────
         try {
-            // Lazy-init Anthropic client (env vars checked at request time, not import time)
-            const apiKey = process.env.ANTHROPIC_API_KEY
-            if (!apiKey) throw new Error("ANTHROPIC_API_KEY is not set")
-            const anthropic = new Anthropic({ apiKey })
+            const apiKey = process.env.GEMINI_API_KEY
+            if (!apiKey) throw new Error("GEMINI_API_KEY not set")
+            const genAI = new GoogleGenerativeAI(apiKey)
+            const model = genAI.getGenerativeModel({ model: "gemini-3.1-flash" })
 
-            console.log(`💡 [Ideas API] Primary — Claude Haiku — niche: "${niche}"`)
-            const msg = await anthropic.messages.create({
-                model: FAST_MODEL,
-                max_tokens: 1000,
-                system: "You are a viral content strategist. Return only valid JSON arrays, no preamble.",
-                messages: [{ role: "user", content: IDEAS_PROMPT(niche, language) }]
-            })
-            const text = msg.content[0].type === 'text' ? msg.content[0].text : '[]'
-            const ideas = parseIdeas(text)
-            console.log("✅ [Ideas API] Claude Haiku succeeded")
+            console.log(`[Ideas API] Primary — Gemini 3.1 Flash — niche: "${niche}"`)
+            const result = await model.generateContent(IDEAS_PROMPT(niche, language))
+            const text = result.response.text()
+            const ideas = parseIdeas(text.replace(/```json/g, '').replace(/```/g, '').trim())
+            console.log("[Ideas API] Gemini 3.1 Flash succeeded")
 
             // Deduct credits after successful generation
             const { data: success, error: creditError } = await supabase.rpc('deduct_credits', {
@@ -100,18 +95,24 @@ export async function POST(req: NextRequest) {
             return NextResponse.json({ ideas })
         } catch (primaryError: unknown) {
             const primaryMsg = primaryError instanceof Error ? primaryError.message : String(primaryError)
-            console.warn(`⚠️ [Ideas API] Claude Haiku failed: ${primaryMsg}. Trying Gemini fallback...`)
+            console.warn(`[Ideas API] Gemini failed: ${primaryMsg}. Trying Claude Haiku fallback...`)
 
-            // ── Fallback: Gemini (direct client, no deprecated exports) ────────
+            // ── Fallback: Claude Haiku ─────────────────────────────────────────
             try {
-                const apiKey = process.env.GEMINI_API_KEY
-                if (!apiKey) throw new Error("GEMINI_API_KEY not set")
-                const genAI = new GoogleGenerativeAI(apiKey)
-                const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" })
-                const result = await model.generateContent(IDEAS_PROMPT(niche, language))
-                const text = result.response.text()
-                const ideas = parseIdeas(text.replace(/```json/g, '').replace(/```/g, '').trim())
-                console.log("✅ [Ideas API] Gemini fallback succeeded")
+                const apiKey = process.env.ANTHROPIC_API_KEY
+                if (!apiKey) throw new Error("ANTHROPIC_API_KEY is not set")
+                const anthropic = new Anthropic({ apiKey })
+
+                console.log(`[Ideas API] Fallback — Claude Haiku — niche: "${niche}"`)
+                const msg = await anthropic.messages.create({
+                    model: FAST_MODEL,
+                    max_tokens: 1000,
+                    system: "You are a viral content strategist. Return only valid JSON arrays, no preamble.",
+                    messages: [{ role: "user", content: IDEAS_PROMPT(niche, language) }]
+                })
+                const text = msg.content[0].type === 'text' ? msg.content[0].text : '[]'
+                const ideas = parseIdeas(text)
+                console.log("[Ideas API] Claude Haiku fallback succeeded")
 
                 // Deduct credits after successful fallback
                 const { data: fbSuccess, error: fbCreditError } = await supabase.rpc('deduct_credits', {
@@ -122,12 +123,12 @@ export async function POST(req: NextRequest) {
                 else if (!fbSuccess) console.warn("[Ideas API] Credit deduction returned false for user:", user.id)
 
                 return NextResponse.json({ ideas }, {
-                    headers: { 'X-AI-Provider': 'gemini-fallback' }
+                    headers: { 'X-AI-Provider': 'claude-haiku-fallback' }
                 })
             } catch (fallbackError: unknown) {
                 const fallbackMsg = fallbackError instanceof Error ? fallbackError.message : String(fallbackError)
-                console.error(`❌ [Ideas API] Both providers failed. Primary: ${primaryMsg}. Fallback: ${fallbackMsg}`)
-                throw new Error(`Both primary (Claude) and fallback (Gemini) failed.`)
+                console.error(`[Ideas API] Both providers failed. Primary: ${primaryMsg}. Fallback: ${fallbackMsg}`)
+                throw new Error(`Both primary (Gemini) and fallback (Claude Haiku) failed.`)
             }
         }
     } catch (error: unknown) {

@@ -49,7 +49,7 @@ const getLanguageInstructions = (code: string): string => {
     }
 }
 
-// ── Research (Claude Haiku — Primary) ─────────────────────────────────────────
+// ── Research (Claude Haiku — Fallback when Gemini fails) ─────────────────────
 export async function researchTopic(
     topic: string,
     config: { audience?: string; length?: string } = {},
@@ -215,7 +215,7 @@ Write the full blog post in ${targetLanguage} now. Make sure to cite the provide
     }
 }
 
-// ── SEO Generation (Claude Haiku — Primary) ───────────────────────────────────
+// ── SEO Generation (Claude Haiku — Fallback when Gemini fails) ───────────────
 export async function generateSEO(
     title: string,
     content: string,

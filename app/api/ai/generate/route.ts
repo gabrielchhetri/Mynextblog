@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server"
 import { generateDraft } from "@/lib/ai/anthropic"
+import { generateDraftGPT } from "@/lib/ai/openai"
 import { generateDraftFallback } from "@/lib/ai/gemini"
 import { createClient } from "@/lib/supabase-server"
 import { generateSchema } from "@/lib/validation"
@@ -47,29 +48,42 @@ export async function POST(req: Request) {
 
         // Determine word limit based on subscription tier
         const maxWords = getMaxWordCount(profile.subscription_tier)
-        console.log(`📏 [Generate API] Word limit for tier "${profile.subscription_tier}": ${maxWords} words`)
+        console.log(`[Generate API] Word limit for tier "${profile.subscription_tier}": ${maxWords} words`)
 
         // ── Primary: Claude Sonnet 4.6 ────────────────────────────────────────
         let draft: string
         let usedFallback = false
+        let provider = 'claude-sonnet'
 
         try {
-            console.log(`✍️ [Generate API] Primary — Claude Sonnet — title: "${research.title}"`)
+            console.log(`[Generate API] Primary — Claude Sonnet — title: "${research.title}"`)
             draft = await generateDraft(research, context, language, maxWords)
-            console.log("✅ [Generate API] Claude Sonnet generation succeeded")
+            console.log("[Generate API] Claude Sonnet generation succeeded")
         } catch (primaryError: unknown) {
             const primaryMsg = primaryError instanceof Error ? primaryError.message : String(primaryError)
-            console.warn(`⚠️ [Generate API] Claude Sonnet failed: ${primaryMsg}. Attempting Gemini fallback...`)
+            console.warn(`[Generate API] Claude Sonnet failed: ${primaryMsg}. Attempting GPT-5.4 fallback...`)
 
-            // ── Fallback: Gemini 2.5 Flash ─────────────────────────────────────
+            // ── Fallback: GPT-5.4 ─────────────────────────────────────────────
             try {
-                draft = await generateDraftFallback(research, context, language, maxWords)
+                draft = await generateDraftGPT(research, context, language, maxWords)
                 usedFallback = true
-                console.log("✅ [Generate API] Gemini fallback generation succeeded")
-            } catch (fallbackError: unknown) {
-                const fallbackMsg = fallbackError instanceof Error ? fallbackError.message : String(fallbackError)
-                console.error(`❌ [Generate API] Gemini fallback also failed: ${fallbackMsg}`)
-                throw new Error(`Both primary (Claude) and fallback (Gemini) failed. Primary: ${primaryMsg}. Fallback: ${fallbackMsg}`)
+                provider = 'gpt-5.4-fallback'
+                console.log("[Generate API] GPT-5.4 fallback generation succeeded")
+            } catch (gptError: unknown) {
+                const gptMsg = gptError instanceof Error ? gptError.message : String(gptError)
+                console.warn(`[Generate API] GPT-5.4 also failed: ${gptMsg}. Attempting Gemini 3.1 backup...`)
+
+                // ── Backup: Gemini 3.1 Flash ──────────────────────────────────
+                try {
+                    draft = await generateDraftFallback(research, context, language, maxWords)
+                    usedFallback = true
+                    provider = 'gemini-backup'
+                    console.log("[Generate API] Gemini 3.1 Flash backup generation succeeded")
+                } catch (geminiError: unknown) {
+                    const geminiMsg = geminiError instanceof Error ? geminiError.message : String(geminiError)
+                    console.error(`[Generate API] All three providers failed. Sonnet: ${primaryMsg}. GPT: ${gptMsg}. Gemini: ${geminiMsg}`)
+                    throw new Error(`All providers failed. Primary: ${primaryMsg}. Fallback: ${gptMsg}. Backup: ${geminiMsg}`)
+                }
             }
         }
 
@@ -89,7 +103,7 @@ export async function POST(req: Request) {
         const title = research.title || 'Untitled Post'
 
         const response = NextResponse.json({ content: draft!, title })
-        if (usedFallback) response.headers.set('X-AI-Provider', 'gemini-fallback')
+        if (usedFallback) response.headers.set('X-AI-Provider', provider)
         return response
 
     } catch (error: unknown) {

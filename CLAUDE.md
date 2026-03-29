@@ -29,11 +29,12 @@ Tests use Vitest: `npm run test`
 - **Auth**: Supabase Auth
 
 ### AI Integrations
-- **Research**: Claude Haiku 4.5 — `lib/ai/anthropic.ts`
-- **Content generation**: Claude Sonnet 4.6 — `lib/ai/anthropic.ts`
+- **Research**: Gemini 3.1 Flash (primary) → Claude Haiku 4.5 (fallback) — `lib/ai/gemini.ts`, `lib/ai/anthropic.ts`
+- **Content generation**: Claude Sonnet 4.6 (primary) → GPT-5.4 (fallback) → Gemini 3.1 Flash (backup) — `lib/ai/anthropic.ts`, `lib/ai/openai.ts`, `lib/ai/gemini.ts`
+- **SEO optimization**: Gemini 3.1 Flash (primary) → Claude Haiku 4.5 (fallback) — `lib/ai/gemini.ts`, `lib/ai/anthropic.ts`
+- **Editor regeneration**: Dynamic routing by edit scope — small edits → Gemini 3.1 Flash, section rewrite → GPT-5.4, full rewrite → Claude Sonnet 4.6
 - **Image generation (no text)**: FLUX (Replicate) — `lib/ai/replicate.ts`
 - **Image generation (with text)**: Ideogram v2 (Replicate) — `lib/ai/replicate.ts`
-- **Fallback provider**: Google Gemini 2.5 Flash — `lib/ai/gemini.ts` (used when Claude fails or API usage is exhausted)
 - **Orchestration**: `lib/ai/pipeline.ts`
 - **Model config**: `lib/ai/config.ts` — centralized model IDs, temperatures, max tokens
 
@@ -47,7 +48,8 @@ When adding AI features, use `claude-sonnet-4-6` (or newer) for Claude model IDs
 | `pricing.ts` | Credit costs (`CREDIT_COSTS`), tier limits, `calculatePostCost()` |
 | `validation.ts` | Zod schemas for all API inputs |
 | `crypto.ts` | AES-256-GCM credential encryption (encrypt before DB, decrypt on read) |
-| `ai/pipeline.ts` | Multi-provider content orchestration (Claude Haiku research -> Claude Sonnet draft -> Replicate images, Gemini fallback) |
+| `ai/pipeline.ts` | Multi-provider content orchestration (Gemini research -> Sonnet draft -> GPT fallback -> Replicate images) |
+| `ai/openai.ts` | GPT-5.4 provider (writing fallback, section rewrites) |
 | `ai/config.ts` | AI model parameters — model IDs, temperatures, max tokens, cost estimates |
 | `publish/*-bridge.ts` | Platform publishing (WordPress, Ghost, Medium, Webflow, LinkedIn, Twitter) |
 | `templates/registry.ts` | 24 blog template definitions with customization (accent color, font pairing) |
@@ -126,12 +128,22 @@ Every API route should follow this order:
 All publish bridges use `AbortSignal.timeout(10_000)` on external API calls. Never use bare `fetch()` without a timeout when calling external services.
 
 ### Env Var Safety
-AI clients (`lib/ai/anthropic.ts`) are lazy-initialized — env vars checked at request time, not import time. This prevents build-time crashes when env vars aren't available.
+AI clients (`lib/ai/anthropic.ts`, `lib/ai/openai.ts`, `lib/ai/gemini.ts`) are lazy-initialized — env vars checked at request time, not import time. This prevents build-time crashes when env vars aren't available.
 
 ## Advanced Features
 
 ### AI Pipeline (`lib/ai/pipeline.ts`)
-Multi-provider orchestration: Claude Haiku research -> Claude Sonnet content drafting -> Replicate image generation. Includes fallback chains (Gemini 2.5 Flash) for provider failures.
+Multi-provider orchestration with cost-optimized routing:
+- Research: Gemini 3.1 Flash (primary) → Claude Haiku (fallback)
+- Writing: Claude Sonnet 4.6 (primary) → GPT-5.4 (fallback) → Gemini 3.1 Flash (backup)
+- Images: FLUX via Replicate
+- SEO: Gemini 3.1 Flash (primary) → Claude Haiku (fallback)
+
+### Editor Regeneration (`api/ai/optimize`)
+Dynamic model routing based on content size:
+- Small edits (< 500 chars) → Gemini 3.1 Flash (cheap + fast)
+- Section rewrite (500-3000 chars) → GPT-5.4 (good quality)
+- Full rewrite (> 3000 chars) → Claude Sonnet 4.6 (highest quality)
 
 ### Content Refresh/Audit (`api/refresh/audit`)
 AI-powered staleness detection: analyzes existing content for outdated information, SEO issues, and readability. Returns actionable recommendations. No credit cost.
@@ -213,7 +225,7 @@ See `env_template` for the full list.
 - `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`
 
 **AI Providers**:
-- `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`, `REPLICATE_API_TOKEN`
+- `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `GEMINI_API_KEY`, `REPLICATE_API_TOKEN`
 
 **Payments**:
 - `DODO_PAYMENTS_API_KEY`, `DODO_WEBHOOK_SECRET`

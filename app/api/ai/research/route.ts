@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server"
+import { researchTopicGemini } from "@/lib/ai/gemini"
 import { researchTopic } from "@/lib/ai/anthropic"
-import { researchTopicFallback } from "@/lib/ai/gemini"
 import { createClient } from "@/lib/supabase-server"
 import { researchSchema } from "@/lib/validation"
 import { checkRateLimit } from "@/lib/rate-limit"
@@ -9,7 +9,7 @@ import { CREDIT_COSTS } from "@/lib/pricing"
 export const maxDuration = 60
 
 export async function POST(req: NextRequest) {
-    console.log("🚀 [Research API] POST request received")
+    console.log("[Research API] POST request received")
 
     try {
         // H-2: Validate and sanitise input first
@@ -46,15 +46,15 @@ export async function POST(req: NextRequest) {
             )
         }
 
-        // ── Primary: Claude Haiku 4.5 ─────────────────────────────────────────
+        // ── Primary: Gemini 3.1 Flash ─────────────────────────────────────────
         let usedFallback = false
 
         try {
-            console.log(`🔍 [Research API] Primary — Claude Haiku — topic: "${topic}"`)
-            const data = await researchTopic(topic, config, language)
-            console.log("✅ [Research API] Claude Haiku research succeeded")
+            console.log(`[Research API] Primary — Gemini 3.1 Flash — topic: "${topic}"`)
+            const data = await researchTopicGemini(topic, config, language)
+            console.log("[Research API] Gemini 3.1 Flash research succeeded")
 
-            // Deduct credits (CREDIT_COSTS.research = 2) ONLY AFTER successful research
+            // Deduct credits ONLY AFTER successful research
             const { data: success, error: creditError } = await supabase.rpc('deduct_credits', {
                 p_user_id: user.id,
                 p_amount: CREDIT_COSTS.research
@@ -70,13 +70,13 @@ export async function POST(req: NextRequest) {
 
         } catch (primaryError: unknown) {
             const primaryMsg = primaryError instanceof Error ? primaryError.message : String(primaryError)
-            console.warn(`⚠️ [Research API] Claude Haiku failed: ${primaryMsg}. Attempting Gemini fallback...`)
+            console.warn(`[Research API] Gemini failed: ${primaryMsg}. Attempting Claude Haiku fallback...`)
 
-            // ── Fallback: Gemini 2.5 Flash ─────────────────────────────────────
+            // ── Fallback: Claude Haiku ─────────────────────────────────────────
             try {
-                const data = await researchTopicFallback(topic, config, language)
+                const data = await researchTopic(topic, config, language)
                 usedFallback = true
-                console.log("✅ [Research API] Gemini fallback research succeeded")
+                console.log("[Research API] Claude Haiku fallback research succeeded")
 
                 // H-1: Deduct credits only after fallback also succeeds
                 const { data: success, error: creditError } = await supabase.rpc('deduct_credits', {
@@ -91,13 +91,13 @@ export async function POST(req: NextRequest) {
                 }
 
                 const response = NextResponse.json(data)
-                if (usedFallback) response.headers.set('X-AI-Provider', 'gemini-fallback')
+                if (usedFallback) response.headers.set('X-AI-Provider', 'claude-haiku-fallback')
                 return response
 
             } catch (fallbackError: unknown) {
                 const fallbackMsg = fallbackError instanceof Error ? fallbackError.message : String(fallbackError)
-                console.error(`❌ [Research API] Gemini fallback also failed: ${fallbackMsg}`)
-                throw new Error(`Both primary (Claude) and fallback (Gemini) failed. Primary: ${primaryMsg}. Fallback: ${fallbackMsg}`)
+                console.error(`[Research API] Claude Haiku fallback also failed: ${fallbackMsg}`)
+                throw new Error(`Both primary (Gemini) and fallback (Claude Haiku) failed. Primary: ${primaryMsg}. Fallback: ${fallbackMsg}`)
             }
         }
     } catch (error: unknown) {
