@@ -94,16 +94,16 @@ export function StatsOverview({ drafts = [], profile }: StatsOverviewProps) {
                     animate={{ opacity: 1, y: 0 }}
                     transition={shouldReduceMotion ? { duration: 0 } : { delay: index * 0.05 }}
                 >
-                    <Card className="border border-border/60 bg-white rounded-2xl shadow-none hover:shadow-md transition-all">
+                    <Card className="group border border-border/60 bg-white dark:bg-surface rounded-2xl shadow-none hover:shadow-md hover:border-border transition-all duration-300">
                         <CardContent className="p-6">
                             <div className="flex items-start justify-between mb-5">
-                                <div className={`h-11 w-11 rounded-full flex items-center justify-center ${stat.iconBg}`}>
+                                <div className={`h-11 w-11 rounded-xl flex items-center justify-center ${stat.iconBg} transition-transform duration-300 group-hover:scale-105`}>
                                     <stat.icon className={`h-5 w-5 ${stat.color}`} />
                                 </div>
                                 <span className={`inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-bold ${
                                     stat.changePositive
-                                        ? "bg-emerald-50 text-emerald-600"
-                                        : "bg-amber-50 text-amber-600"
+                                        ? "bg-emerald-50 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400"
+                                        : "bg-amber-50 text-amber-600 dark:bg-amber-500/15 dark:text-amber-400"
                                 }`}>
                                     {stat.change}
                                 </span>

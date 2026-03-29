@@ -54,7 +54,7 @@ export class WordPressBridge {
     /**
      * Publish content to WordPress
      */
-    async publishPost(post: WPPost): Promise<{ success: boolean; postId?: number; error?: string }> {
+    async publishPost(post: WPPost): Promise<{ success: boolean; postId?: number; url?: string; error?: string }> {
         try {
             const response = await fetch(`${this.config.url}/wp-json/wp/v2/posts`, {
                 method: "POST",
@@ -68,7 +68,7 @@ export class WordPressBridge {
 
             const data = await response.json()
             if (response.ok) {
-                return { success: true, postId: data.id }
+                return { success: true, postId: data.id, url: data.link }
             } else {
                 return { success: false, error: data.message || "Failed to publish post" }
             }

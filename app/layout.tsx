@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Syne, DM_Sans, DM_Mono } from "next/font/google";
+import { Syne, DM_Sans, DM_Mono, Outfit } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
 import { JsonLd } from "@/components/seo/json-ld"
@@ -26,6 +26,14 @@ const fontMono = DM_Mono({
   variable: "--font-mono",
   subsets: ["latin"],
   weight: ["400", "500"],
+  display: 'swap',
+  preload: true,
+});
+
+const fontLogo = Outfit({
+  variable: "--font-logo",
+  subsets: ["latin"],
+  weight: ["700", "800", "900"],
   display: 'swap',
   preload: true,
 });
@@ -64,21 +72,12 @@ export const metadata: Metadata = {
     siteName: 'MyNextBlog',
     title: 'MyNextBlog - AI Blog Writer with Publishing Integration',
     description: 'AI tool to write and publish blog posts automatically. Multi-platform publishing with WordPress, Ghost, Medium integration.',
-    images: [
-      {
-        url: '/og-image.png',
-        width: 1200,
-        height: 630,
-        alt: 'MyNextBlog - AI Blog Writer',
-      }
-    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'MyNextBlog - AI Blog Writer with Publishing Integration',
     description: 'AI tool to write and publish blog posts automatically. Multi-platform publishing with WordPress, Ghost, Medium integration.',
     creator: '@mynextblog',
-    images: ['/og-image.png'],
   },
   robots: {
     index: true,
@@ -102,9 +101,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: `try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.classList.add("dark")}catch(e){}` }} />
+      </head>
       <body
-        className={`${fontDisplay.variable} ${fontBody.variable} ${fontMono.variable} antialiased font-body`}
+        className={`${fontDisplay.variable} ${fontBody.variable} ${fontMono.variable} ${fontLogo.variable} antialiased font-body`}
         suppressHydrationWarning
       >
         <JsonLd data={{

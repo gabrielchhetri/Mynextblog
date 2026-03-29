@@ -6,13 +6,41 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Separator } from "@/components/ui/separator"
-import { ShieldCheck, BarChart3, FileText, ArrowRight, RefreshCw, ExternalLink, Edit, Sparkles } from "lucide-react"
+import { ShieldCheck, BarChart3, FileText, ArrowRight, RefreshCw, ExternalLink, Edit, Sparkles, Settings2, Zap } from "lucide-react"
 import { useRouter } from "next/navigation"
 import { AIConfidencePanel } from "./ai-confidence-panel"
+import {
+    Sheet,
+    SheetContent,
+    SheetDescription,
+    SheetHeader,
+    SheetTitle,
+    SheetTrigger,
+} from "@/components/ui/sheet"
+import { Label } from "@/components/ui/label"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { Slider } from "@/components/ui/slider"
+import {
+    Tooltip,
+    TooltipContent,
+    TooltipProvider,
+    TooltipTrigger,
+} from "@/components/ui/tooltip"
 
 export function Step3Preview() {
-    const { topic, generatedContent, setGeneratedContent, metrics, setMetrics } = useWizardStore()
+    const { topic, config, updateConfig, generatedContent, setGeneratedContent, metrics, setMetrics, setStep } = useWizardStore()
     const router = useRouter()
+    const [isRefineOpen, setIsRefineOpen] = React.useState(false)
+    const [isRegenerating, setIsRegenerating] = React.useState(false)
+
+    const handleRegenerate = () => {
+        // Go back to Step 2 which will re-run the pipeline with current config
+        // Research is already cached; only re-drafting costs writing credits
+        setIsRegenerating(true)
+        setGeneratedContent(null)
+        setMetrics(null)
+        setStep(2)
+    }
 
     // Mock Content Population (since backend isn't real yet)
     React.useEffect(() => {
@@ -63,15 +91,92 @@ export function Step3Preview() {
                     <p className="text-ink-muted">Review your generated masterpiece before editing.</p>
                 </div>
                 <div className="flex items-center gap-3">
-                    <Button variant="outline" className="gap-2 hidden md:flex">
-                        <RefreshCw className="w-4 h-4" /> Regenerate
-                    </Button>
-                    <div className="relative group">
-                        <Button variant="outline" className="gap-2 border-purple-500/20 hover:bg-purple-500/10 text-purple-400">
-                            <Sparkles className="w-4 h-4" /> Alternatives
-                            <Badge className="ml-1 bg-purple-500/10 text-purple-400 hover:bg-purple-500/20 border-0 text-[10px] h-5 px-1.5">PRO</Badge>
-                        </Button>
-                    </div>
+                    {/* Refine & Regenerate */}
+                    <Sheet open={isRefineOpen} onOpenChange={setIsRefineOpen}>
+                        <SheetTrigger asChild>
+                            <Button variant="outline" className="gap-2 hidden md:flex">
+                                <Settings2 className="w-4 h-4" /> Refine & Regenerate
+                            </Button>
+                        </SheetTrigger>
+                        <SheetContent>
+                            <SheetHeader>
+                                <SheetTitle>Refine Your Post</SheetTitle>
+                                <SheetDescription>
+                                    Adjust settings and regenerate. Research is preserved — only the writing stage re-runs (8 credits).
+                                </SheetDescription>
+                            </SheetHeader>
+                            <div className="space-y-6 pt-6">
+                                <div className="space-y-2">
+                                    <Label>Writing Style</Label>
+                                    <Select value={config.style} onValueChange={(v) => updateConfig({ style: v as typeof config.style })}>
+                                        <SelectTrigger><SelectValue /></SelectTrigger>
+                                        <SelectContent>
+                                            <SelectItem value="professional">Professional</SelectItem>
+                                            <SelectItem value="conversational">Conversational</SelectItem>
+                                            <SelectItem value="technical">Technical</SelectItem>
+                                            <SelectItem value="casual">Casual</SelectItem>
+                                            <SelectItem value="academic">Academic</SelectItem>
+                                        </SelectContent>
+                                    </Select>
+                                </div>
+                                <div className="space-y-2">
+                                    <Label>Content Length</Label>
+                                    <Select value={config.length} onValueChange={(v) => updateConfig({ length: v as typeof config.length })}>
+                                        <SelectTrigger><SelectValue /></SelectTrigger>
+                                        <SelectContent>
+                                            <SelectItem value="quick">Quick (~800 words)</SelectItem>
+                                            <SelectItem value="standard">Standard (~1500 words)</SelectItem>
+                                            <SelectItem value="comprehensive">Comprehensive (~2500 words)</SelectItem>
+                                        </SelectContent>
+                                    </Select>
+                                </div>
+                                <div className="space-y-3">
+                                    <Label>Tone: {config.toneSlider <= 30 ? "Formal" : config.toneSlider >= 70 ? "Casual" : "Balanced"}</Label>
+                                    <Slider
+                                        value={[config.toneSlider]}
+                                        onValueChange={([v]) => updateConfig({ toneSlider: v })}
+                                        min={0} max={100} step={1}
+                                    />
+                                    <div className="flex justify-between text-[10px] text-ink-muted">
+                                        <span>Formal</span>
+                                        <span>Casual</span>
+                                    </div>
+                                </div>
+                                <div className="pt-4 border-t border-border space-y-3">
+                                    <div className="flex items-center gap-2 text-xs text-ink-muted">
+                                        <Zap className="w-3.5 h-3.5 text-violet" />
+                                        <span>This will use 8 credits (writing only — research is cached)</span>
+                                    </div>
+                                    <Button
+                                        onClick={() => { setIsRefineOpen(false); handleRegenerate() }}
+                                        className="w-full gap-2"
+                                        disabled={isRegenerating}
+                                    >
+                                        <RefreshCw className={`w-4 h-4 ${isRegenerating ? 'animate-spin' : ''}`} />
+                                        {isRegenerating ? "Regenerating..." : "Regenerate with New Settings"}
+                                    </Button>
+                                </div>
+                            </div>
+                        </SheetContent>
+                    </Sheet>
+
+                    {/* Alternatives (PRO) */}
+                    <TooltipProvider>
+                        <Tooltip>
+                            <TooltipTrigger asChild>
+                                <div className="relative group">
+                                    <Button variant="outline" className="gap-2 border-purple-500/20 hover:bg-purple-500/10 text-purple-400">
+                                        <Sparkles className="w-4 h-4" /> Alternatives
+                                        <Badge className="ml-1 bg-purple-500/10 text-purple-400 hover:bg-purple-500/20 border-0 text-[10px] h-5 px-1.5">PRO</Badge>
+                                    </Button>
+                                </div>
+                            </TooltipTrigger>
+                            <TooltipContent side="bottom" className="max-w-60 text-center">
+                                <p className="text-xs">Generate 3 alternative versions with different angles and tones. Available on Pro and Agency plans.</p>
+                            </TooltipContent>
+                        </Tooltip>
+                    </TooltipProvider>
+
                     <Button onClick={() => router.push("/dashboard/content")} className="gap-2 bg-teal hover:bg-teal/90">
                         Continue to Editor <ArrowRight className="w-4 h-4" />
                     </Button>

@@ -56,7 +56,7 @@ export function HeroVisual() {
                     rotateY,
                     transformStyle: "preserve-3d",
                 }}
-                className="relative w-full max-w-4xl aspect-16/10 rounded-2xl bg-neutral-900 border border-white/10 shadow-2xl overflow-hidden"
+                className="dark-container relative w-full max-w-4xl aspect-16/10 rounded-2xl bg-neutral-900 border border-white/10 shadow-2xl overflow-hidden"
             >
                 {/* Dashboard Header */}
                 <div className="h-12 border-b border-white/10 flex items-center justify-between px-4 bg-white/5">

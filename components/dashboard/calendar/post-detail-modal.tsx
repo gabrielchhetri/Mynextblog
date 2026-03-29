@@ -19,9 +19,7 @@ import {
     PopoverTrigger,
 } from "@/components/ui/popover"
 import { cn } from "@/lib/utils"
-// import { createClient } from "@/lib/supabase-client" // Will pass function from parent to avoid prop drilling client or just use it here?
-// Better to pass interactions or handle logic here? 
-// Let's keep it simple: pass handlers.
+import { ConfirmDeleteDialog } from "@/components/ui/confirm-delete-dialog"
 
 interface PostDetailModalProps {
     isOpen: boolean
@@ -38,6 +36,7 @@ export function PostDetailModal({ isOpen, onClose, post, onDelete, onReschedule 
     )
     const [isRescheduling, setIsRescheduling] = useState(false)
     const [isDeleting, setIsDeleting] = useState(false)
+    const [showDeleteConfirm, setShowDeleteConfirm] = useState(false)
 
     if (!post) return null
 
@@ -50,10 +49,10 @@ export function PostDetailModal({ isOpen, onClose, post, onDelete, onReschedule 
     }
 
     const handleDelete = async () => {
-        if (!confirm("Are you sure you want to delete this post?")) return
         setIsDeleting(true)
         await onDelete(post.id)
         setIsDeleting(false)
+        setShowDeleteConfirm(false)
         onClose()
     }
 
@@ -111,7 +110,7 @@ export function PostDetailModal({ isOpen, onClose, post, onDelete, onReschedule 
 
                 <DialogFooter className="flex flex-col sm:flex-row gap-2 sm:gap-0">
                     <div className="flex gap-2 w-full">
-                        <Button variant="destructive" size="icon" onClick={handleDelete} disabled={isDeleting}>
+                        <Button variant="destructive" size="icon" onClick={() => setShowDeleteConfirm(true)} disabled={isDeleting}>
                             {isDeleting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Trash2 className="w-4 h-4" />}
                         </Button>
 
@@ -131,6 +130,15 @@ export function PostDetailModal({ isOpen, onClose, post, onDelete, onReschedule 
                     </div>
                 </DialogFooter>
             </DialogContent>
+
+            <ConfirmDeleteDialog
+                open={showDeleteConfirm}
+                onOpenChange={setShowDeleteConfirm}
+                onConfirm={handleDelete}
+                isLoading={isDeleting}
+                title="Delete this post?"
+                description="This post will be permanently removed from your content calendar. This action cannot be undone."
+            />
         </Dialog>
     )
 }

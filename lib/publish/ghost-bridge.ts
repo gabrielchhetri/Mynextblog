@@ -60,7 +60,7 @@ export class GhostBridge {
         return `${header}.${payload}.${signature}`
     }
 
-    async publishPost(post: { title: string; html: string; tags?: string[] }) {
+    async publishPost(post: { title: string; html: string; tags?: string[]; status?: "draft" | "published" }) {
         const url = this.config.url.replace(/\/$/, "")
         const response = await fetch(`${url}/ghost/api/admin/posts/`, {
             method: "POST",
@@ -73,7 +73,7 @@ export class GhostBridge {
                     title: post.title,
                     html: post.html,
                     tags: post.tags?.map(t => ({ name: t })) || [],
-                    status: "draft"
+                    status: post.status || "draft"
                 }]
             }),
             signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),

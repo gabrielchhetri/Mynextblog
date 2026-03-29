@@ -71,7 +71,7 @@ export default function HeadlineGeneratorPage() {
     return (
         <div className="min-h-screen bg-bg">
             {/* Header */}
-            <header className="border-b border-white/6 bg-bg sticky top-0 z-50">
+            <header className="border-b border-border bg-bg sticky top-0 z-50">
                 <div className="container mx-auto px-6 h-16 flex items-center justify-between">
                     <Link href="/" className="flex items-center gap-2 font-bold text-xl">
                         <div className="h-8 w-8 rounded-lg bg-violet/10 flex items-center justify-center text-violet">
@@ -236,7 +236,7 @@ export default function HeadlineGeneratorPage() {
             </main>
 
             {/* Footer */}
-            <footer className="border-t border-white/6 py-8 mt-16">
+            <footer className="border-t border-border py-8 mt-16">
                 <div className="container mx-auto px-6 text-center text-sm text-ink-muted">
                     <p>Part of the MyNextBlog suite of free content tools.</p>
                     <Link href="/" className="text-violet hover:underline">

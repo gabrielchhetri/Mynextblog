@@ -77,8 +77,8 @@ export function QuickActions() {
     }
 
     return (
-        <Card className="overflow-hidden border-border/80 bg-surface shadow">
-            <div className="flex items-center justify-between border-b border-border p-4">
+        <Card className="overflow-hidden border border-border/60 bg-white dark:bg-surface rounded-2xl shadow-none">
+            <div className="flex items-center justify-between border-b border-border/40 px-6 py-4">
                 <h3 className="text-sm font-display font-bold text-ink">Quick Generate</h3>
                 <Sparkles className="h-4 w-4 text-violet" />
             </div>
@@ -94,7 +94,7 @@ export function QuickActions() {
                     <Button
                         size="icon"
                         aria-label="Generate post"
-                        className="absolute right-1.5 top-1.5 h-9 w-9 rounded-xl bg-ink text-white shadow transition-all active:scale-95 hover:bg-ink/90"
+                        className="absolute right-1.5 top-1.5 h-9 w-9 rounded-xl bg-ink text-white shadow transition-all active:scale-95 hover:bg-ink/90 dark-btn"
                         onClick={handleGenerate}
                     >
                         <Sparkles className="h-4 w-4 text-white" />

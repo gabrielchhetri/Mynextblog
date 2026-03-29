@@ -1,16 +1,13 @@
 import { Navbar } from "@/components/landing/navbar"
 import { Hero } from "@/components/landing/hero"
 import { Logos } from "@/components/landing/logos"
-import { SocialProof } from "@/components/landing/social-proof"
-import { Features } from "@/components/landing/features"
+import { BentoFeatures } from "@/components/landing/bento-features"
 import { Process } from "@/components/landing/process"
-import { Multilingual } from "@/components/landing/multilingual"
 import { ComparisonTable } from "@/components/landing/comparison-table"
 import { Testimonials } from "@/components/landing/testimonials"
 import { FAQ } from "@/components/landing/faq"
 import { CTA } from "@/components/landing/cta"
 import { Footer } from "@/components/landing/footer"
-import { AIModelsShowcase } from "@/components/landing/ai-models-showcase"
 import { StickyCTA } from "@/components/landing/sticky-cta"
 import { JsonLd } from "@/components/seo/json-ld"
 import { Metadata } from "next"
@@ -191,12 +188,9 @@ export default function Home() {
         <main className="flex-1">
           <Hero />
           <Logos />
-          <Features />
-          <AIModelsShowcase />
+          <BentoFeatures />
           <Process />
-          <Multilingual />
           <ComparisonTable />
-          <SocialProof />
           <Testimonials />
           <FAQ />
         </main>

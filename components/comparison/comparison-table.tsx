@@ -34,7 +34,7 @@ export function ComparisonTable({
                         <thead>
                             <tr className="border-b border-white/6 bg-white/2">
                                 <th className="text-left p-5 font-bold text-sm text-ink-soft">Feature</th>
-                                <th className="text-center p-5 font-bold text-sm text-violet">MyNextBlog</th>
+                                <th className="text-center p-5 font-bold text-sm text-amber-500">MyNextBlog</th>
                                 <th className="text-center p-5 font-bold text-sm text-ink-soft">{competitor.name}</th>
                             </tr>
                         </thead>

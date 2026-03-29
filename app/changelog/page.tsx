@@ -138,7 +138,7 @@ export default function ChangelogPage() {
                                     <div className="absolute left-[16px] md:-left-[29px] top-2.5 h-2.5 w-2.5 rounded-full bg-bg ring-4 ring-violet shadow-[0_0_10px_2px_rgba(139,92,246,0.5)] z-10" />
 
                                     {/* Card */}
-                                    <div className="group relative bg-bg rounded-2xl border border-white/6 p-6 md:p-8 hover:border-violet/30 transition-all duration-300 hover:shadow-2xl hover:shadow-violet/5">
+                                    <div className="group relative bg-bg rounded-2xl border border-border p-6 md:p-8 hover:border-violet/30 transition-all duration-300 hover:shadow-2xl hover:shadow-violet/5">
                                         <div className="flex flex-wrap items-center gap-3 mb-4 md:hidden">
                                             <Badge variant="outline" className="font-mono border-violet/30 text-violet">{update.version}</Badge>
                                             <span className="text-sm text-ink-soft flex items-center gap-1.5">

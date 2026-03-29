@@ -21,6 +21,7 @@ export function Step4Templates() {
     const [filter, setFilter] = React.useState<TemplateCategory | 'all'>('all')
     const [previewTemplateId, setPreviewTemplateId] = React.useState<string | null>(null)
     const [isCustomizing, setIsCustomizing] = React.useState(false)
+    const [showAllTemplates, setShowAllTemplates] = React.useState(false)
 
     // Memoize recommendations
     const recommendedIds = React.useMemo(() => {
@@ -126,106 +127,159 @@ export function Step4Templates() {
                 </div>
             </div>
 
-            {/* Filters */}
-            <Tabs defaultValue="all" className="w-full" onValueChange={(v: string) => setFilter(v as TemplateCategory | 'all')}>
-                <TabsList className="grid w-full md:w-auto grid-cols-4">
-                    <TabsTrigger value="all">All</TabsTrigger>
-                    <TabsTrigger value="modern">Modern</TabsTrigger>
-                    <TabsTrigger value="minimalist">Minimalist</TabsTrigger>
-                    <TabsTrigger value="developer">Developer</TabsTrigger>
-                    <TabsTrigger value="classic">Classic</TabsTrigger>
-                </TabsList>
-            </Tabs>
+            {/* Recommended Templates - always visible */}
+            {recommendedIds.length > 0 && !showAllTemplates && filter === 'all' && (
+                <div className="space-y-4">
+                    <div className="flex items-center gap-2">
+                        <Sparkles className="w-4 h-4 text-violet" />
+                        <h2 className="text-sm font-bold text-ink">Recommended for your topic</h2>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        {BLOG_TEMPLATES
+                            .filter(t => recommendedIds.slice(0, 3).includes(t.id))
+                            .sort((a, b) => recommendedIds.indexOf(a.id) - recommendedIds.indexOf(b.id))
+                            .map((template, idx) => {
+                                const isSelected = config.selectedTemplateId === template.id
+                                return (
+                                    <motion.div
+                                        key={template.id}
+                                        initial={{ opacity: 0, scale: 0.95 }}
+                                        animate={{ opacity: 1, scale: 1 }}
+                                        transition={{ delay: idx * 0.05 }}
+                                        className={cn(
+                                            "group relative rounded-xl border-2 transition-all duration-200 overflow-hidden bg-white/2 hover:shadow-lg",
+                                            isSelected ? "border-violet ring-2 ring-violet/20" : "border-transparent hover:border-violet/50"
+                                        )}
+                                        onClick={() => handleSelect(template.id)}
+                                    >
+                                        {idx === 0 && (
+                                            <div className="absolute top-0 left-0 right-0 z-10 bg-linear-to-r from-violet to-teal text-white text-[10px] font-bold text-center py-1 uppercase tracking-wider shadow-sm">
+                                                Best Match
+                                            </div>
+                                        )}
 
-            {/* Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {filteredTemplates.map((template) => {
-                    const isSelected = config.selectedTemplateId === template.id
-                    const isRecommended = recommendedIds[0] === template.id
-
-                    return (
-                        <motion.div
-                            key={template.id}
-                            initial={{ opacity: 0, scale: 0.95 }}
-                            animate={{ opacity: 1, scale: 1 }}
-                            className={cn(
-                                "group relative rounded-xl border-2 transition-all duration-200 overflow-hidden bg-white/2 hover:shadow-lg",
-                                isSelected ? "border-violet ring-2 ring-violet/20" : "border-transparent hover:border-violet/50"
-                            )}
-                            onClick={() => handleSelect(template.id)}
-                        >
-                            {/* Recommendation Badge */}
-                            {isRecommended && (
-                                <div className="absolute top-0 left-0 right-0 z-10 bg-linear-to-r from-yellow-400 to-orange-500 text-white text-[10px] font-bold text-center py-1 uppercase tracking-wider shadow-sm">
-                                    Contains Best Match
-                                </div>
-                            )}
-
-                            {/* Preview Area (Mock) */}
-                            <div className={cn(
-                                "h-40 w-full bg-linear-to-br p-6 flex items-center justify-center relative",
-                                template.color,
-                                isRecommended ? "mt-4" : "" // Offset for badge
-                            )}>
-                                <div className="absolute inset-0 bg-black/10 group-hover:bg-black/20 transition-colors" />
-                                <LayoutTemplate className="w-12 h-12 text-white opacity-80" />
-
-                                {isSelected && (
-                                    <div className="absolute top-3 right-3 bg-violet text-white rounded-full p-1">
-                                        <Check className="w-4 h-4" />
-                                    </div>
-                                )}
-                            </div>
-
-                            {/* Content */}
-                            <div className="p-5 space-y-3">
-                                <div className="flex justify-between items-start">
-                                    <h3 className="font-bold text-lg">{template.name}</h3>
-                                    <Badge variant="secondary" className="capitalize text-xs">
-                                        {template.category}
-                                    </Badge>
-                                </div>
-                                <p className="text-sm text-ink-muted line-clamp-2 min-h-10">
-                                    {template.description}
-                                </p>
-
-                                <div className="flex flex-wrap gap-1.5 pt-2">
-                                    {template.tags.slice(0, 3).map(tag => (
-                                        <div key={tag} className="text-[10px] px-2 py-0.5 bg-white/6 rounded-full">
-                                            {tag}
+                                        <div className={cn(
+                                            "h-40 w-full bg-linear-to-br p-6 flex items-center justify-center relative",
+                                            template.color,
+                                            idx === 0 ? "mt-5" : ""
+                                        )}>
+                                            <div className="absolute inset-0 bg-black/10 group-hover:bg-black/20 transition-colors" />
+                                            <LayoutTemplate className="w-12 h-12 text-white opacity-80" />
+                                            {isSelected && (
+                                                <div className="absolute top-3 right-3 bg-violet text-white rounded-full p-1">
+                                                    <Check className="w-4 h-4" />
+                                                </div>
+                                            )}
                                         </div>
-                                    ))}
-                                </div>
 
-                                <div className="pt-4 flex gap-2">
-                                    <Button
-                                        variant={isSelected ? "default" : "outline"}
-                                        className="w-full"
-                                        onClick={(e) => {
-                                            e.stopPropagation()
-                                            handleSelect(template.id)
-                                        }}
-                                    >
-                                        {isSelected ? "Selected" : "Select"}
-                                    </Button>
-                                    <Button
-                                        variant="ghost"
-                                        size="icon"
-                                        className="shrink-0"
-                                        title="Preview"
-                                        onClick={(e) => {
-                                            e.stopPropagation()
-                                            setPreviewTemplateId(template.id)
-                                        }}
-                                    >
-                                        <Eye className="w-4 h-4" />
-                                    </Button>
-                                </div>
-                            </div>
-                        </motion.div>
-                    )
-                })}
-            </div>
+                                        <div className="p-5 space-y-3">
+                                            <div className="flex justify-between items-start">
+                                                <h3 className="font-bold text-lg">{template.name}</h3>
+                                                <Badge variant="secondary" className="capitalize text-xs">{template.category}</Badge>
+                                            </div>
+                                            <p className="text-sm text-ink-muted line-clamp-2 min-h-10">{template.description}</p>
+                                            <div className="pt-4 flex gap-2">
+                                                <Button variant={isSelected ? "default" : "outline"} className="w-full" onClick={(e) => { e.stopPropagation(); handleSelect(template.id) }}>
+                                                    {isSelected ? "Selected" : "Select"}
+                                                </Button>
+                                                <Button variant="ghost" size="icon" className="shrink-0" title="Preview" onClick={(e) => { e.stopPropagation(); setPreviewTemplateId(template.id) }}>
+                                                    <Eye className="w-4 h-4" />
+                                                </Button>
+                                            </div>
+                                        </div>
+                                    </motion.div>
+                                )
+                            })}
+                    </div>
+
+                    <Button
+                        variant="outline"
+                        className="w-full gap-2 mt-2"
+                        onClick={() => setShowAllTemplates(true)}
+                    >
+                        <LayoutTemplate className="w-4 h-4" />
+                        Browse all {BLOG_TEMPLATES.length} templates
+                    </Button>
+                </div>
+            )}
+
+            {/* Full Template Grid (expanded or non-default filter) */}
+            {(showAllTemplates || filter !== 'all' || recommendedIds.length === 0) && (
+                <>
+                    {/* Filters */}
+                    <Tabs defaultValue="all" className="w-full" onValueChange={(v: string) => setFilter(v as TemplateCategory | 'all')}>
+                        <TabsList className="grid w-full md:w-auto grid-cols-5">
+                            <TabsTrigger value="all">All</TabsTrigger>
+                            <TabsTrigger value="modern">Modern</TabsTrigger>
+                            <TabsTrigger value="minimalist">Minimalist</TabsTrigger>
+                            <TabsTrigger value="developer">Developer</TabsTrigger>
+                            <TabsTrigger value="classic">Classic</TabsTrigger>
+                        </TabsList>
+                    </Tabs>
+
+                    {/* Grid */}
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        {filteredTemplates.map((template) => {
+                            const isSelected = config.selectedTemplateId === template.id
+                            const isTopRecommended = recommendedIds[0] === template.id
+
+                            return (
+                                <motion.div
+                                    key={template.id}
+                                    initial={{ opacity: 0, scale: 0.95 }}
+                                    animate={{ opacity: 1, scale: 1 }}
+                                    className={cn(
+                                        "group relative rounded-xl border-2 transition-all duration-200 overflow-hidden bg-white/2 hover:shadow-lg",
+                                        isSelected ? "border-violet ring-2 ring-violet/20" : "border-transparent hover:border-violet/50"
+                                    )}
+                                    onClick={() => handleSelect(template.id)}
+                                >
+                                    {isTopRecommended && (
+                                        <div className="absolute top-0 left-0 right-0 z-10 bg-linear-to-r from-violet to-teal text-white text-[10px] font-bold text-center py-1 uppercase tracking-wider shadow-sm">
+                                            Best Match
+                                        </div>
+                                    )}
+
+                                    <div className={cn(
+                                        "h-40 w-full bg-linear-to-br p-6 flex items-center justify-center relative",
+                                        template.color,
+                                        isTopRecommended ? "mt-5" : ""
+                                    )}>
+                                        <div className="absolute inset-0 bg-black/10 group-hover:bg-black/20 transition-colors" />
+                                        <LayoutTemplate className="w-12 h-12 text-white opacity-80" />
+                                        {isSelected && (
+                                            <div className="absolute top-3 right-3 bg-violet text-white rounded-full p-1">
+                                                <Check className="w-4 h-4" />
+                                            </div>
+                                        )}
+                                    </div>
+
+                                    <div className="p-5 space-y-3">
+                                        <div className="flex justify-between items-start">
+                                            <h3 className="font-bold text-lg">{template.name}</h3>
+                                            <Badge variant="secondary" className="capitalize text-xs">{template.category}</Badge>
+                                        </div>
+                                        <p className="text-sm text-ink-muted line-clamp-2 min-h-10">{template.description}</p>
+                                        <div className="flex flex-wrap gap-1.5 pt-2">
+                                            {template.tags.slice(0, 3).map(tag => (
+                                                <div key={tag} className="text-[10px] px-2 py-0.5 bg-white/6 rounded-full">{tag}</div>
+                                            ))}
+                                        </div>
+                                        <div className="pt-4 flex gap-2">
+                                            <Button variant={isSelected ? "default" : "outline"} className="w-full" onClick={(e) => { e.stopPropagation(); handleSelect(template.id) }}>
+                                                {isSelected ? "Selected" : "Select"}
+                                            </Button>
+                                            <Button variant="ghost" size="icon" className="shrink-0" title="Preview" onClick={(e) => { e.stopPropagation(); setPreviewTemplateId(template.id) }}>
+                                                <Eye className="w-4 h-4" />
+                                            </Button>
+                                        </div>
+                                    </div>
+                                </motion.div>
+                            )
+                        })}
+                    </div>
+                </>
+            )}
 
             {/* Preview Modal */}
             {previewTemplateId && (

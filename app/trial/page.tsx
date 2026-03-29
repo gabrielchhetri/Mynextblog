@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function TrialPage() {
     return (
-        <div className="min-h-screen flex flex-col">
+        <div className="min-h-screen flex flex-col bg-bg">
             <Navbar />
 
             <main className="flex-1 py-24">
@@ -25,7 +25,7 @@ export default function TrialPage() {
                         </p>
                     </div>
 
-                    <div className="bg-white/2 border-2 border-violet rounded-3xl p-8 mb-8">
+                    <div className="bg-surface border-2 border-violet rounded-3xl p-8 mb-8">
                         <div className="text-center mb-8">
                             <div className="text-6xl font-black mb-2">$1</div>
                             <p className="text-ink-muted">One-time payment</p>

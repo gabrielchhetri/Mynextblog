@@ -109,7 +109,8 @@ export function SeoSidebar({ editor, isOpen }: SeoSidebarProps) {
                     initial={{ width: 0, opacity: 0 }}
                     animate={{ width: 320, opacity: 1 }}
                     exit={{ width: 0, opacity: 0 }}
-                    className="border-l border-white/6 bg-white/2 h-full overflow-y-auto shrink-0"
+                    className="border-l border-white/6 h-full overflow-y-auto shrink-0"
+                    style={{ backgroundColor: '#fafafa' }}
                 >
                     <div className="p-4 space-y-6">
                         <div className="flex items-center justify-between">

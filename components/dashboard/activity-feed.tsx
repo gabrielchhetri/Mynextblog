@@ -96,7 +96,7 @@ export function ActivityFeed() {
     }, [])
 
     return (
-        <Card className="border border-border/60 bg-white rounded-2xl shadow-none overflow-hidden h-full">
+        <Card className="border border-border/60 bg-white dark:bg-surface rounded-2xl shadow-none overflow-hidden h-full">
             <div className="flex items-center justify-between border-b border-border/40 px-6 py-4">
                 <h3 className="text-sm font-display font-bold text-ink flex items-center gap-2">
                     <Clock className="h-4 w-4 text-ink-muted" />

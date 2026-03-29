@@ -30,7 +30,7 @@ export async function middleware(request: NextRequest) {
     const path = request.nextUrl.pathname
 
     // Auth pages — redirect logged-in users away
-    const authPaths = ['/login', '/signup', '/forgot-password', '/reset-password']
+    const authPaths = ['/login', '/signup', '/forgot-password']
     if (user && authPaths.some(p => path.startsWith(p))) {
         return NextResponse.redirect(new URL('/dashboard', request.url))
     }

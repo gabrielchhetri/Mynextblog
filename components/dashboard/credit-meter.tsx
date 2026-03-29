@@ -25,7 +25,7 @@ export function CreditMeter({ used, total, onUpgradeClick }: CreditMeterProps) {
         <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="p-4 rounded-2xl bg-white border border-border relative overflow-hidden group"
+            className="p-4 rounded-2xl bg-white dark:bg-surface border border-border relative overflow-hidden group"
         >
             <div className="absolute inset-0 bg-linear-to-br from-violet/5 via-transparent to-teal/3 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 

@@ -186,7 +186,7 @@ export default function CookiesPage() {
 
                                 <div className="not-prose overflow-x-auto my-6">
                                     <table className="w-full text-sm">
-                                        <thead className="bg-white/4">
+                                        <thead className="bg-surface-2">
                                             <tr>
                                                 <th className="px-4 py-3 text-left font-semibold">Cookie Name</th>
                                                 <th className="px-4 py-3 text-left font-semibold">Purpose</th>
@@ -195,7 +195,7 @@ export default function CookiesPage() {
                                         </thead>
                                         <tbody className="divide-y divide-muted/30">
                                             {essentialCookies.map((cookie, i) => (
-                                                <tr key={i} className="hover:bg-white/4/20">
+                                                <tr key={i} className="hover:bg-surface-3">
                                                     <td className="px-4 py-3 font-mono text-xs">{cookie.name}</td>
                                                     <td className="px-4 py-3">{cookie.purpose}</td>
                                                     <td className="px-4 py-3 text-ink-soft">{cookie.duration}</td>
@@ -215,7 +215,7 @@ export default function CookiesPage() {
 
                                 <div className="not-prose overflow-x-auto my-6">
                                     <table className="w-full text-sm">
-                                        <thead className="bg-white/4">
+                                        <thead className="bg-surface-2">
                                             <tr>
                                                 <th className="px-4 py-3 text-left font-semibold">Cookie Name</th>
                                                 <th className="px-4 py-3 text-left font-semibold">Purpose</th>
@@ -224,7 +224,7 @@ export default function CookiesPage() {
                                         </thead>
                                         <tbody className="divide-y divide-muted/30">
                                             {analyticsCookies.map((cookie, i) => (
-                                                <tr key={i} className="hover:bg-white/4/20">
+                                                <tr key={i} className="hover:bg-surface-3">
                                                     <td className="px-4 py-3 font-mono text-xs">{cookie.name}</td>
                                                     <td className="px-4 py-3">{cookie.purpose}</td>
                                                     <td className="px-4 py-3 text-ink-soft">{cookie.duration}</td>

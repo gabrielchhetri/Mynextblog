@@ -44,7 +44,7 @@ export function DashboardCharts() {
     return (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
             {/* Content Output Bar Chart */}
-            <Card className="border border-border/60 bg-white rounded-2xl shadow-none">
+            <Card className="border border-border/60 bg-white dark:bg-surface rounded-2xl shadow-none">
                 <CardContent className="p-6">
                     <div className="flex items-center justify-between mb-6">
                         <div>
@@ -75,7 +75,9 @@ export function DashboardCharts() {
                                     contentStyle={{
                                         borderRadius: 12,
                                         border: "1px solid var(--color-border)",
-                                        boxShadow: "0 4px 12px rgba(0,0,0,0.08)",
+                                        backgroundColor: "var(--color-surface)",
+                                        color: "var(--color-ink)",
+                                        boxShadow: "0 4px 12px rgba(0,0,0,0.12)",
                                         fontSize: 12,
                                         padding: "8px 12px",
                                     }}
@@ -93,7 +95,7 @@ export function DashboardCharts() {
             </Card>
 
             {/* Traffic Area Chart */}
-            <Card className="border border-border/60 bg-white rounded-2xl shadow-none">
+            <Card className="border border-border/60 bg-white dark:bg-surface rounded-2xl shadow-none">
                 <CardContent className="p-6">
                     <div className="flex items-center justify-between mb-6">
                         <div>
@@ -130,7 +132,9 @@ export function DashboardCharts() {
                                     contentStyle={{
                                         borderRadius: 12,
                                         border: "1px solid var(--color-border)",
-                                        boxShadow: "0 4px 12px rgba(0,0,0,0.08)",
+                                        backgroundColor: "var(--color-surface)",
+                                        color: "var(--color-ink)",
+                                        boxShadow: "0 4px 12px rgba(0,0,0,0.12)",
                                         fontSize: 12,
                                         padding: "8px 12px",
                                     }}

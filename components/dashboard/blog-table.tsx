@@ -257,7 +257,7 @@ export function BlogTable({ data, onDelete, onStatusChange }: BlogTableProps) {
                         onChange={(event) =>
                             table.getColumn("title")?.setFilterValue(event.target.value)
                         }
-                        className="pl-10 h-10 border-border rounded-xl bg-white shadow-sm focus:ring-violet/20"
+                        className="pl-10 h-10 border-border rounded-xl bg-white dark:bg-surface shadow-sm focus:ring-violet/20"
                     />
                 </div>
 
@@ -336,7 +336,7 @@ export function BlogTable({ data, onDelete, onStatusChange }: BlogTableProps) {
                 </div>
             </div>
 
-            <div className="rounded-2xl border border-border bg-white overflow-hidden shadow-sm">
+            <div className="rounded-2xl border border-border bg-white dark:bg-surface overflow-hidden shadow-sm">
                 <Table>
                     <TableHeader className="bg-surface">
                         {table.getHeaderGroups().map((headerGroup) => (

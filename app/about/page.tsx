@@ -164,7 +164,7 @@ export default function AboutPage() {
                         </motion.div>
 
                         {/* Stats Grid */}
-                        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto border-t border-b border-white/6 py-12">
+                        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto border-t border-b border-border py-12">
                             {stats.map((stat, i) => (
                                 <motion.div
                                     key={i}
@@ -199,7 +199,7 @@ export default function AboutPage() {
                 </section>
 
                 {/* Values Section */}
-                <section className="py-24 bg-white/2 relative">
+                <section className="py-24 bg-surface-2/50 relative">
                     <div className="container mx-auto px-6">
                         <motion.div
                             initial={{ opacity: 0, y: 20 }}
@@ -219,7 +219,7 @@ export default function AboutPage() {
                                     whileInView={{ opacity: 1, y: 0 }}
                                     viewport={{ once: true }}
                                     transition={{ delay: i * 0.1 }}
-                                    className="group p-8 rounded-3xl bg-bg border border-white/6 hover:border-violet/50 transition-all duration-300 hover:shadow-xl hover:shadow-violet/5"
+                                    className="group p-8 rounded-3xl bg-bg border border-border hover:border-violet/50 transition-all duration-300 hover:shadow-xl hover:shadow-violet/5"
                                 >
                                     <div className={`h-14 w-14 rounded-2xl bg-linear-to-br ${val.gradient} flex items-center justify-center mb-6 text-white group-hover:scale-110 transition-transform duration-300`}>
                                         {val.icon}
@@ -282,9 +282,9 @@ export default function AboutPage() {
                 </section>
 
                 {/* Story Section */}
-                <section className="py-32 relative overflow-hidden bg-white/2">
+                <section className="py-32 relative overflow-hidden bg-surface-2/50">
                     <div className="container mx-auto px-6 max-w-5xl">
-                        <div className="relative z-10 bg-bg p-8 md:p-16 rounded-3xl border border-white/6 shadow-2xl">
+                        <div className="relative z-10 bg-bg p-8 md:p-16 rounded-3xl border border-border shadow-2xl">
                             <div className="absolute top-0 right-0 p-12 opacity-10 pointer-events-none">
                                 <Sparkles className="w-64 h-64 text-violet" />
                             </div>
@@ -339,7 +339,7 @@ export default function AboutPage() {
                                     whileInView={{ opacity: 1, y: 0 }}
                                     viewport={{ once: true }}
                                     transition={{ delay: i * 0.1 }}
-                                    className="group p-6 rounded-2xl bg-white/2 backdrop-blur-xl border border-white/6 hover:border-violet/30 transition-all text-center"
+                                    className="group p-6 rounded-2xl bg-surface border border-border hover:border-violet/30 transition-all text-center"
                                 >
                                     {/* Avatar */}
                                     <div className={`mx-auto mb-4 h-20 w-20 rounded-full bg-linear-to-br ${member.gradient} flex items-center justify-center text-white text-2xl font-bold ring-4 ring-background shadow-lg`}>
@@ -354,12 +354,12 @@ export default function AboutPage() {
                                     {(member.linkedin || member.twitter) && (
                                         <div className="flex items-center justify-center gap-3">
                                             {member.linkedin && (
-                                                <a href={member.linkedin} className="p-2 rounded-full hover:bg-white/4 transition-colors">
+                                                <a href={member.linkedin} className="p-2 rounded-full hover:bg-surface-2 transition-colors">
                                                     <Linkedin className="w-4 h-4 text-ink-soft" />
                                                 </a>
                                             )}
                                             {member.twitter && (
-                                                <a href={member.twitter} className="p-2 rounded-full hover:bg-white/4 transition-colors">
+                                                <a href={member.twitter} className="p-2 rounded-full hover:bg-surface-2 transition-colors">
                                                     <Twitter className="w-4 h-4 text-ink-soft" />
                                                 </a>
                                             )}
@@ -450,7 +450,7 @@ export default function AboutPage() {
                             </div>
 
                             {/* Personal touch */}
-                            <div className="border-t border-white/6 pt-8">
+                            <div className="border-t border-border pt-8">
                                 <p className="text-ink-soft mb-3">
                                     Or reach out directly. We read every email
                                 </p>

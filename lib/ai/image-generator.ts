@@ -66,13 +66,19 @@ export async function generateBlogImage(
 }
 
 function selectModel(userTier: UserTier, needsText: boolean) {
-    // If text is needed, always use Ideogram v2 regardless of tier
     if (needsText) {
-        console.log('📝 Text required - using Ideogram v2')
-        return AI_MODELS.image.special.textInImage
+        // Pro and Agency tiers get Recraft v3 (best-in-class text rendering)
+        // Starter/Trial tiers get Ideogram v3 Turbo (fast, good text, cheaper)
+        const imageTier = getImageTier(userTier)
+        if (imageTier === 'pro' || imageTier === 'agency') {
+            console.log(`📝 Text required (${imageTier}) - using Recraft v3`)
+            return AI_MODELS.image.textInImage.premium
+        }
+        console.log('📝 Text required - using Ideogram v3 Turbo')
+        return AI_MODELS.image.textInImage.standard
     }
 
-    // Use tier-appropriate FLUX model (trial maps to starter/FLUX Schnell)
+    // No text needed — use tier-appropriate FLUX model
     const imageTier = getImageTier(userTier)
     const tierModel = AI_MODELS.image.tiers[imageTier]
     console.log(`⭐ ${userTier} tier - using ${tierModel.model}`)
@@ -141,16 +147,31 @@ async function generateWithModel(
         )
     }
 
-    // Ideogram v2 (for text in images)
+    // Ideogram v3 Turbo (for text in images — standard tier)
     else if (model.includes('ideogram')) {
         output = await getReplicateClient().run(
             // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            "ideogram-ai/ideogram-v2" as any,
+            "ideogram-ai/ideogram-v3-turbo" as any,
             {
                 input: {
                     prompt,
                     aspect_ratio: "16:9",
                     magic_prompt_option: "Auto",
+                    output_format: "webp",
+                }
+            }
+        )
+    }
+
+    // Recraft v3 (for text in images — agency/premium tier)
+    else if (model.includes('recraft')) {
+        output = await getReplicateClient().run(
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+            "recraft-ai/recraft-v3" as any,
+            {
+                input: {
+                    prompt,
+                    size: "1365x1024", // ~16:9
                     output_format: "webp",
                 }
             }
@@ -175,16 +196,28 @@ async function generateWithModel(
         )
     }
 
-    // Extract URL from output
-    if (Array.isArray(output) && output.length > 0) {
-        return output[0]
+    // Extract URL from output — handle Replicate SDK v1+ FileOutput objects
+    if (!output) throw new Error('No image output from model')
+
+    const first = Array.isArray(output) ? output[0] : output
+    if (!first) throw new Error('Empty image output from model')
+
+    // Plain string URL
+    if (typeof first === 'string') return first
+
+    // FileOutput object — extract URL via multiple methods
+    if (typeof first === 'object' && first !== null) {
+        if (typeof (first as Record<string, unknown>).url === 'function') {
+            return String((first as { url: () => string }).url())
+        }
+        if (typeof (first as Record<string, unknown>).url === 'string') {
+            return (first as { url: string }).url
+        }
+        const str = String(first)
+        if (str.startsWith('http')) return str
     }
 
-    if (typeof output === 'string') {
-        return output
-    }
-
-    throw new Error('No image URL in output')
+    throw new Error('Unexpected image output format')
 }
 
 async function generateWithFallback(

@@ -39,7 +39,7 @@ export function Multilingual() {
 
                         <Button
                             onClick={() => router.push("/signup")}
-                            className="h-11 px-7 rounded-full font-semibold text-sm bg-ink hover:bg-ink/90 text-white shadow-sm transition-all duration-200"
+                            className="h-11 px-7 rounded-full font-semibold text-sm bg-ink hover:bg-ink/90 text-white shadow-sm transition-all duration-200 dark-btn"
                         >
                             Start $1 Trial
                             <ArrowRight className="ml-2 h-4 w-4" />

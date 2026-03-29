@@ -1,57 +1,35 @@
 "use client"
 
 import Link from "next/link"
-import Image from "next/image"
-import { Sparkles } from "lucide-react"
-import { motion } from "framer-motion"
 
 interface LogoProps {
-    withIcon?: boolean
     collapsed?: boolean
     className?: string
     link?: boolean
     color?: "default" | "white"
 }
 
-export function Logo({ withIcon = true, collapsed = false, className = "", link = true, color = "default" }: LogoProps) {
+export function Logo({ collapsed = false, className = "", link = true, color = "default" }: LogoProps) {
     const isWhite = color === "white"
 
     const content = (
-        <div className={`flex items-center gap-3 transition-all duration-300 group/logo ${className}`}>
+        <div className={`flex items-center transition-all duration-300 ${className}`}>
             {collapsed ? (
-                <div className="relative h-9 w-9 flex items-center justify-center shrink-0">
-                    <motion.div
-                        initial={false}
-                        animate={{ scale: 1 }}
-                        whileHover={{ scale: 1.1, rotate: 5 }}
-                        className="h-9 w-9 rounded-xl overflow-hidden"
-                    >
-                        <Image
-                            src="/logo-mark.webp"
-                            alt="MyNextBlog"
-                            width={72}
-                            height={72}
-                            className="w-full h-full object-cover"
-                        />
-                    </motion.div>
-                </div>
+                <span
+                    className={`text-[24px] font-black leading-none select-none ${isWhite ? "text-white" : "text-ink"}`}
+                    style={{ fontFamily: "var(--font-logo)" }}
+                >
+                    Mn
+                </span>
             ) : (
-                <div className="flex items-center gap-2.5 shrink-0">
-                    {withIcon && (
-                        <div className="h-9 w-9 rounded-xl overflow-hidden flex items-center justify-center">
-                            <Image
-                                src="/logo-mark.webp"
-                                alt="MyNextBlog"
-                                width={72}
-                                height={72}
-                                className="w-full h-full object-cover"
-                            />
-                        </div>
-                    )}
-                    <span className={`text-xl font-display font-black tracking-tighter leading-none whitespace-nowrap ${isWhite ? "text-white" : "text-ink"}`}>
-                        My<span className="bg-clip-text text-transparent bg-linear-to-r from-violet to-teal">NextBlog</span>
-                    </span>
-                </div>
+                <span
+                    className="text-[22px] tracking-[-0.03em] leading-none whitespace-nowrap select-none"
+                    style={{ fontFamily: "var(--font-logo)" }}
+                >
+                    <span className={`font-black ${isWhite ? "text-white" : "text-ink"}`}>My</span>
+                    <span className="font-black bg-clip-text text-transparent bg-linear-to-r from-[#FBBF24] to-[#F97316]">Next</span>
+                    <span className={`font-bold ${isWhite ? "text-white/60" : "text-ink/50"}`}>Blog</span>
+                </span>
             )}
         </div>
     )

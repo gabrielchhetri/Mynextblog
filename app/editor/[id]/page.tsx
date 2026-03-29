@@ -1,6 +1,6 @@
 import { createClient } from "@/lib/supabase-server"
 import { redirect } from "next/navigation"
-import Editor from "@/components/editor/editor"
+import { EditorLoader } from "./editor-loader"
 
 interface EditorPageProps {
     params: Promise<{
@@ -18,13 +18,9 @@ export default async function EditorPage({ params }: EditorPageProps) {
         redirect("/login")
     }
 
-    // Fetch draft (mock or real)
-    // For now, we will trust the ID and let the Editor component fetch or create
-    // In a real app, we check if draft exists and belongs to user here
-
     return (
         <div className="flex min-h-screen flex-col">
-            <Editor draftId={id} userId={user.id} />
+            <EditorLoader draftId={id} userId={user.id} />
         </div>
     )
 }

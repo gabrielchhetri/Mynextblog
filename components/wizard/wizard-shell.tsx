@@ -3,13 +3,18 @@
 import { useWizardStore } from "@/lib/store/wizard-store"
 import { WizardStepper } from "./wizard-stepper"
 import { motion, AnimatePresence } from "framer-motion"
+import { useUnsavedWarning } from "@/lib/hooks/use-unsaved-warning"
 
 interface WizardShellProps {
     children: React.ReactNode
 }
 
 export function WizardShell({ children }: WizardShellProps) {
-    const { currentStep, setStep } = useWizardStore()
+    const { currentStep, setStep, topic, generatedContent } = useWizardStore()
+
+    // Warn before leaving when wizard has meaningful state
+    const hasProgress = currentStep > 1 || (topic.length > 0 && generatedContent !== null)
+    useUnsavedWarning(hasProgress, "Your blog generation is in progress. Are you sure you want to leave?")
 
     const variants = {
         enter: (direction: number) => ({

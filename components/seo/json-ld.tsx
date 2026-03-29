@@ -1,12 +1,8 @@
-import Script from "next/script"
-
-export function JsonLd({ data }: { data: object }) {
-    const id = `json-ld-${Math.random().toString(36).slice(2, 9)}`
+export function JsonLd({ data, id = "json-ld" }: { data: object; id?: string }) {
     return (
-        <Script
+        <script
             id={id}
             type="application/ld+json"
-            strategy="beforeInteractive"
             dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
         />
     )

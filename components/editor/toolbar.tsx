@@ -83,7 +83,7 @@ export function EditorToolbar({
             <div className="flex items-center gap-3">
                 {/* Device Toggles */}
                 {onSetDeviceWidth && (
-                    <div className="relative z-10 p-8 md:p-12 bg-white/2 rounded-3xl border border-white/6 shadow-2xl overflow-hidden">
+                    <div className="flex items-center gap-1">
                         <Button
                             variant={deviceWidth === 'desktop' ? 'secondary' : 'ghost'}
                             size="icon"

@@ -21,6 +21,7 @@ import {
 // New components
 import { useContentStore } from "@/lib/content-store"
 import type { ContentItem, ContentStatus } from "@/lib/content-types"
+import { countContentWords, extractContentExcerpt, getContentCharacterCount } from "@/lib/content-text"
 import { ContentStats } from "@/components/content/content-stats"
 import { ContentGrid } from "@/components/content/content-grid"
 import { ContentTable } from "@/components/content/content-table"
@@ -45,6 +46,8 @@ export default function ContentPage() {
         setViewMode,
         getFilteredItems,
         selectedIds,
+        filters,
+        sortConfig,
     } = useContentStore()
 
     // Local state for delete confirmation
@@ -83,7 +86,7 @@ export default function ContentPage() {
                     status: mapStatus(draft.status),
                     seoScore: draft.seo_score || calculateMockSeoScore(draft),
                     targetKeyword: draft.target_keyword || "",
-                    wordCount: draft.word_count || countWords(draft.content),
+                    wordCount: draft.word_count || countContentWords(draft.content),
                     tags: draft.tags || [],
                     scheduledDate: draft.scheduled_at || null,
                     publishedDate: draft.published_at || null,
@@ -91,7 +94,7 @@ export default function ContentPage() {
                     updatedAt: draft.updated_at,
                     userId: draft.user_id,
                     workspace_id: draft.workspace_id,
-                    excerpt: draft.excerpt || extractExcerpt(draft.content),
+                    excerpt: draft.excerpt || extractContentExcerpt(draft.content),
                     content: draft.content,
                 }))
                 setItems(contentItems)
@@ -104,7 +107,7 @@ export default function ContentPage() {
     }
 
     // Get filtered items from store
-    const filteredItems = useMemo(() => getFilteredItems(), [items, getFilteredItems])
+    const filteredItems = useMemo(() => getFilteredItems(), [items, filters, sortConfig, getFilteredItems])
 
     // Handlers
     const { workspaces } = useWorkspace()
@@ -384,26 +387,10 @@ function calculateMockSeoScore(draft: any): number {
     // Mock SEO score based on content completeness
     let score = 30
     if (draft.title && draft.title.length > 10) score += 15
-    if (draft.content && draft.content.length > 500) score += 20
-    if (draft.content && draft.content.length > 1500) score += 15
+    const contentLength = getContentCharacterCount(draft.content)
+    if (contentLength > 500) score += 20
+    if (contentLength > 1500) score += 15
     if (draft.target_keyword) score += 10
     if (draft.tags && draft.tags.length > 0) score += 10
     return Math.min(score, 100)
-}
-
-function countWords(content?: string | object | null): number {
-    if (!content) return 0
-    // Handle if content is an object (e.g., JSON from editor)
-    if (typeof content !== 'string') return 0
-    // Strip HTML tags and count words
-    const text = content.replace(/<[^>]*>/g, ' ')
-    return text.split(/\s+/).filter(Boolean).length
-}
-
-function extractExcerpt(content?: string | object | null): string {
-    if (!content) return ''
-    // Handle if content is an object (e.g., JSON from editor)
-    if (typeof content !== 'string') return ''
-    const text = content.replace(/<[^>]*>/g, ' ')
-    return text.substring(0, 160).trim() + '...'
 }

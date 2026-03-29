@@ -1,9 +1,11 @@
 import { NextResponse } from "next/server"
 import { generateImage } from "@/lib/ai/replicate"
+import { generateBlogImage } from "@/lib/ai/image-generator"
 import { createClient } from "@/lib/supabase-server"
 import { imageSchema } from "@/lib/validation"
 import { checkRateLimit } from "@/lib/rate-limit"
 import { CREDIT_COSTS } from "@/lib/pricing"
+import type { UserTier } from "@/lib/ai/config"
 
 export const maxDuration = 60
 
@@ -33,7 +35,7 @@ export async function POST(req: Request) {
         const creditCost = CREDIT_COSTS.image
         const { data: profile } = await supabase
             .from('profiles')
-            .select('credits_remaining')
+            .select('credits_remaining, subscription_tier')
             .eq('id', user.id)
             .single()
 
@@ -44,7 +46,28 @@ export async function POST(req: Request) {
             )
         }
 
-        const imageUrl = await generateImage(prompt)
+        let imageUrl: string
+
+        // Use the smart image generator with text detection and tier-based model selection
+        const normalizedTier = profile.subscription_tier === 'pro_monthly'
+            ? 'pro'
+            : profile.subscription_tier === 'agency_monthly'
+                ? 'agency'
+                : profile.subscription_tier ?? 'starter'
+        const userTier = normalizedTier as UserTier
+        try {
+            const result = await generateBlogImage({
+                blogTitle: prompt,
+                blogExcerpt: prompt,
+                userTier,
+            })
+            imageUrl = result.imageUrl
+            console.log(`[Image API] Generated with ${result.modelUsed} (text: ${result.needsText}, cost: $${result.cost})`)
+        } catch (smartError) {
+            // Fallback to basic FLUX Schnell if smart pipeline fails
+            console.warn("[Image API] Smart pipeline failed, falling back to basic:", smartError)
+            imageUrl = await generateImage(prompt)
+        }
 
         // Deduct credits ONLY after successful generation
         const { data: success, error: creditError } = await supabase.rpc('deduct_credits', {

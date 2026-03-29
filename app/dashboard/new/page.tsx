@@ -87,7 +87,7 @@ function NewCampaignPageContent() {
     const [seo, setSeo] = useState<Record<string, unknown> | null>(null)
 
     const [user, setUser] = useState<User | null>(null)
-    const [profile, setProfile] = useState<{ credits_remaining: number; tier?: string } | null>(null)
+    const [profile, setProfile] = useState<{ credits_remaining: number; subscription_tier?: string } | null>(null)
 
     useEffect(() => {
         const getUser = async () => {
@@ -100,11 +100,11 @@ function NewCampaignPageContent() {
 
             const { data: profileData } = await supabase
                 .from('profiles')
-                .select('tier, credits_remaining')
+                .select('subscription_tier, credits_remaining')
                 .eq('id', user.id)
                 .single()
 
-            setProfile(profileData ? { credits_remaining: profileData.credits_remaining, tier: profileData.tier } : null)
+            setProfile(profileData ? { credits_remaining: profileData.credits_remaining, subscription_tier: profileData.subscription_tier } : null)
         }
         getUser()
     }, [supabase, router])
@@ -217,14 +217,9 @@ function NewCampaignPageContent() {
             setCurrentStep('saving')
             console.log('💾 Step 5: Saving to database')
 
-            // Prepend featured image at the top of the content if available
+            // Featured image is stored in the dedicated featured_image column, not in content
             const researchObj = researchData.research || researchData
             let finalContent = contentData.content || ''
-
-            if (generatedImageUrl) {
-                const imageMarkdown = `![Featured image for ${contentData.title}](${generatedImageUrl})\n\n`
-                finalContent = imageMarkdown + finalContent
-            }
             if (researchObj.sources?.length) {
                 const sourcesSection = '\n\n---\n\n## Sources\n\n' +
                     researchObj.sources
@@ -305,20 +300,20 @@ function NewCampaignPageContent() {
 
             {/* Credits Display */}
             {profile && (
-                <Card className="mb-6 border-border bg-surface shadow">
-                    <div className="flex items-center justify-between">
-                        <div>
-                            <p className="text-sm font-bold">Credits Remaining</p>
+                <Card className="mb-6 border-border bg-surface shadow px-5 py-4">
+                    <div className="flex flex-wrap items-center gap-4">
+                        <div className="flex items-center gap-2 min-w-0">
+                            <p className="text-sm font-bold whitespace-nowrap">Credits Remaining</p>
                             <p className="text-2xl font-black text-violet">{profile.credits_remaining}</p>
                         </div>
-                        <div className="text-right">
-                            <p className="text-xs text-ink-muted mb-1">Word limit per post</p>
-                            <p className="text-lg font-bold">{getMaxWordCount(profile.tier).toLocaleString()} words</p>
+                        <div className="mx-auto flex items-center gap-2">
+                            <p className="text-xs text-ink-muted whitespace-nowrap">Word limit per post</p>
+                            <p className="text-lg font-bold">{getMaxWordCount(profile.subscription_tier).toLocaleString()} words</p>
                         </div>
                         <Button
                             variant="outline"
                             size="sm"
-                            onClick={() => router.push('/dashboard/settings/billing')}
+                            onClick={() => router.push('/dashboard/settings?tab=billing')}
                         >
                             Buy More
                         </Button>

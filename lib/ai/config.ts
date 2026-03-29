@@ -42,6 +42,7 @@ export const AI_MODELS = {
 
     // Image Generation Models
     image: {
+        // No-text image tiers (FLUX family) — used when image has NO text/typography
         tiers: {
             starter: {
                 model: "black-forest-labs/flux-schnell",
@@ -62,12 +63,19 @@ export const AI_MODELS = {
                 description: "Premium quality AI images",
             },
         },
-        special: {
-            textInImage: {
-                model: "ideogram-ai/ideogram-v2",
-                cost: 0.08,
-                speed: "5-10s",
-                description: "AI images with text/typography",
+        // Text-in-image models — used when image NEEDS text/typography
+        textInImage: {
+            standard: {
+                model: "ideogram-ai/ideogram-v3-turbo",
+                cost: 0.03,
+                speed: "3-6s",
+                description: "Fast text-in-image generation with good spelling accuracy",
+            },
+            premium: {
+                model: "recraft-ai/recraft-v3",
+                cost: 0.04,
+                speed: "10-15s",
+                description: "Best-in-class text rendering — accurate multi-line typography",
             },
         },
         fallback: {
@@ -75,39 +83,6 @@ export const AI_MODELS = {
             cost: 0.01,
             speed: "5-15s",
             description: "Stable Diffusion XL fallback",
-        },
-    },
-
-    // Nano Banana 2 — Google Gemini 3.1 Flash Image (via Gemini API)
-    nanoBanana: {
-        standard: {
-            model: "gemini-3.1-flash-image-preview",
-            cost: 0.067,
-            speed: "10-25s",
-            description: "Nano Banana 2 — high-fidelity 3D renders, character consistency",
-        },
-        highRes: {
-            model: "gemini-3.1-flash-image-preview",
-            resolution: "2K",
-            cost: 0.101,
-            speed: "15-30s",
-            description: "Nano Banana 2 at 2K resolution",
-        },
-    },
-
-    // Imagen 4 — Developer tool for generating production assets
-    imagen: {
-        standard: {
-            model: "imagen-4.0-generate-001",
-            cost: 0.04,
-            speed: "5-15s",
-            description: "Imagen 4 standard quality",
-        },
-        fast: {
-            model: "imagen-4.0-fast-generate-001",
-            cost: 0.02,
-            speed: "2-5s",
-            description: "Imagen 4 fast generation",
         },
     },
 }
@@ -190,7 +165,11 @@ export function estimateBlogPostCost(userTier: UserTier, needsText: boolean = fa
     let imageGeneration = 0
     if (userTier) {
         if (needsText) {
-            imageGeneration = AI_MODELS.image.special.textInImage.cost
+            // Pro and Agency get Recraft v3 (premium text), others get Ideogram v3 Turbo
+            const imageTier = getImageTier(userTier)
+            imageGeneration = (imageTier === 'pro' || imageTier === 'agency')
+                ? AI_MODELS.image.textInImage.premium.cost
+                : AI_MODELS.image.textInImage.standard.cost
         } else {
             imageGeneration = AI_MODELS.image.tiers[getImageTier(userTier)].cost
         }

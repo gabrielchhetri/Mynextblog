@@ -209,7 +209,7 @@ export default function ConnectionsClient() {
                     { label: "Available", value: platforms.length, color: "text-amber-500", bg: "bg-amber-500/10", glow: "shadow-amber-500/20" },
                 ].map((stat, i) => (
                     <div key={i} className="group relative">
-                        <div className="p-6 rounded-2xl border border-border bg-white hover:shadow-2xl hover:shadow-foreground/3 transition-all duration-500 relative overflow-hidden">
+                        <div className="p-6 rounded-2xl border border-border bg-white dark:bg-surface hover:shadow-2xl hover:shadow-foreground/3 transition-all duration-500 relative overflow-hidden">
                             <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-ink-muted relative z-10">{stat.label}</p>
                             <p className={cn("text-3xl font-bold tracking-tight mt-1 relative z-10", stat.color)}>{stat.value}</p>
 

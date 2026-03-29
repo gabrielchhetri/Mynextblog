@@ -46,7 +46,7 @@ export function Features() {
                         <div className="flex items-center gap-4">
                             <Button
                                 onClick={() => router.push(user ? "/dashboard" : "/signup")}
-                                className="h-11 px-7 rounded-full font-semibold text-sm bg-ink hover:bg-ink/90 text-white shadow-sm transition-all duration-200"
+                                className="h-11 px-7 rounded-full font-semibold text-sm bg-ink hover:bg-ink/90 text-white shadow-sm transition-all duration-200 dark-btn"
                             >
                                 Get Started
                                 <ArrowRight className="ml-2 h-4 w-4" />
@@ -72,20 +72,19 @@ export function Features() {
                         className="relative"
                     >
                         <div
-                            ref={tilt.ref}
-                            onMouseMove={tilt.onMouseMove}
-                            onMouseLeave={tilt.onMouseLeave}
+                            onMouseMove={(e) => tilt.updateTilt(e.currentTarget, e.clientX, e.clientY)}
+                            onMouseLeave={tilt.resetTilt}
                             style={{ perspective: 600 }}
                         >
                             <motion.div
                                 style={{
-                                    rotateX: tilt.isHoverDevice ? tilt.rotateX : 0,
-                                    rotateY: tilt.isHoverDevice ? tilt.rotateY : 0,
+                                    rotateX: tilt.rotateX,
+                                    rotateY: tilt.rotateY,
                                     transformStyle: "preserve-3d",
                                 }}
                                 whileHover={{ scale: 1.02 }}
                                 transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                                className="bg-white rounded-2xl border border-black/[0.06] shadow-lg p-5 max-w-sm ml-auto"
+                                className="bg-white dark:bg-surface rounded-2xl border border-black/[0.06] shadow-lg p-5 max-w-sm ml-auto"
                             >
                                 {/* Chat header */}
                                 <div className="flex items-center gap-2 mb-4">

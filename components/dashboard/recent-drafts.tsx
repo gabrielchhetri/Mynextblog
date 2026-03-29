@@ -1,5 +1,6 @@
 "use client"
 
+import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import {
@@ -11,6 +12,7 @@ import {
 import { FileText, MoreHorizontal, Pencil, Trash2, ExternalLink } from "lucide-react"
 import { useRouter } from "next/navigation"
 import { type ContentItem } from "@/lib/content-types"
+import { ConfirmDeleteDialog } from "@/components/ui/confirm-delete-dialog"
 
 interface RecentDraftsProps {
     drafts: ContentItem[]
@@ -20,6 +22,7 @@ interface RecentDraftsProps {
 
 export function RecentDrafts({ drafts, isLoading, onDelete }: RecentDraftsProps) {
     const router = useRouter()
+    const [deleteTarget, setDeleteTarget] = useState<number | null>(null)
 
     const displayDrafts = drafts.slice(0, 5).map(d => ({
         ...d,
@@ -33,7 +36,7 @@ export function RecentDrafts({ drafts, isLoading, onDelete }: RecentDraftsProps)
     }
 
     return (
-        <Card className="border border-border/60 bg-white rounded-2xl shadow-none overflow-hidden">
+        <Card className="border border-border/60 bg-white dark:bg-surface rounded-2xl shadow-none overflow-hidden">
             <div className="flex items-center justify-between border-b border-border/40 px-6 py-4">
                 <h3 className="text-sm font-display font-bold text-ink">Recent Posts</h3>
                 <Button variant="outline" size="sm" className="h-8 text-[11px] font-semibold rounded-lg" onClick={() => router.push('/dashboard/content')}>
@@ -79,7 +82,7 @@ export function RecentDrafts({ drafts, isLoading, onDelete }: RecentDraftsProps)
                                             </div>
                                             <Button
                                                 size="sm"
-                                                className="h-9 gap-2 bg-ink px-5 text-xs font-semibold text-white shadow-sm hover:bg-ink/90"
+                                                className="h-9 gap-2 bg-ink px-5 text-xs font-semibold text-white shadow-sm hover:bg-ink/90 dark-btn"
                                                 onClick={() => router.push('/dashboard/new')}
                                             >
                                                 <FileText className="h-3.5 w-3.5" />
@@ -152,9 +155,7 @@ export function RecentDrafts({ drafts, isLoading, onDelete }: RecentDraftsProps)
                                                 <DropdownMenuItem
                                                     onClick={(e) => {
                                                         e.stopPropagation()
-                                                        if (confirm('Delete this draft?')) {
-                                                            onDelete?.(draft.id)
-                                                        }
+                                                        setDeleteTarget(draft.id)
                                                     }}
                                                     className="text-red-600"
                                                 >
@@ -170,6 +171,19 @@ export function RecentDrafts({ drafts, isLoading, onDelete }: RecentDraftsProps)
                     </table>
                 </div>
             </CardContent>
+
+            <ConfirmDeleteDialog
+                open={deleteTarget !== null}
+                onOpenChange={(open) => !open && setDeleteTarget(null)}
+                onConfirm={() => {
+                    if (deleteTarget !== null) {
+                        onDelete?.(deleteTarget)
+                        setDeleteTarget(null)
+                    }
+                }}
+                title="Delete this draft?"
+                description="This draft will be permanently removed. This action cannot be undone."
+            />
         </Card>
     )
 }

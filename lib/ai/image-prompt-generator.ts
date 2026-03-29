@@ -12,7 +12,7 @@ export async function generateImagePrompt(
     if (!apiKey) throw new Error("ANTHROPIC_API_KEY is not set")
     const anthropic = new Anthropic({ apiKey })
 
-    const modelType = requirements.needsText ? 'Ideogram v2' : 'FLUX'
+    const modelType = requirements.needsText ? 'Ideogram v3 / Recraft v3 (text-specialized)' : 'FLUX'
 
     const prompt = `Generate a detailed image generation prompt for an AI image model.
 

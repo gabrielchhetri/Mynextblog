@@ -1,349 +1,256 @@
-import { Metadata } from 'next'
+"use client"
+
 import { Navbar } from '@/components/landing/navbar'
 import { Footer } from '@/components/landing/footer'
-import { JsonLd } from '@/components/seo/json-ld'
-import { Sparkles, FileText, Zap, Download, CheckCircle, Cpu, Palette, Search } from 'lucide-react'
+import { motion, useReducedMotion } from 'framer-motion'
+import { Sparkles, FileText, Zap, Download, CheckCircle, Cpu, Palette, Search, ArrowRight } from 'lucide-react'
 import Link from 'next/link'
 
-export const metadata: Metadata = {
-    title: 'How It Works - AI Blog Content Creation Explained | MyNextBlog',
-    description: 'Learn how MyNextBlog uses Claude Haiku 4.5 for research, Claude Sonnet 4.6 for writing, and FLUX AI for images to create publish-ready blog content in 6 languages.',
-    alternates: {
-        canonical: 'https://mynextblog.com/how-it-works',
+const steps = [
+    {
+        number: "01",
+        icon: Search,
+        title: "Choose Topic, Template & Language",
+        description: "Enter your keyword, select from 24 professional blog templates, choose your language from 6 options, and set image count. Claude Haiku 4.5 then researches your topic in real-time.",
+        model: "Claude Haiku 4.5",
+        features: ["24 blog templates", "6 native languages", "Real-time research"],
+        accent: "gold",
     },
+    {
+        number: "02",
+        icon: FileText,
+        title: "Content Generation with Claude Sonnet",
+        description: "Claude Sonnet 4.6, Anthropic's flagship model, writes your complete blog post natively in your selected language. SEO-optimized, engaging content with proper structure and natural flow.",
+        model: "Claude Sonnet 4.6",
+        features: ["1,000-2,500 words", "SEO optimized", "Native language writing"],
+        accent: "violet",
+    },
+    {
+        number: "03",
+        icon: Palette,
+        title: "Smart AI Image Generation",
+        description: "Our intelligent system analyzes your content to determine the right model: FLUX AI for visual content or Ideogram v2 for text-heavy images. Tier-based quality automatically applied.",
+        model: "FLUX AI or Ideogram v2",
+        features: ["Auto text detection", "16:9 optimized", "Tier-based quality"],
+        accent: "gold",
+    },
+    {
+        number: "04",
+        icon: Zap,
+        title: "SEO Optimization & Metadata",
+        description: "Claude Haiku 4.5 generates optimized meta titles, descriptions, and suggests keywords. Content is structured for maximum search engine visibility with heading hierarchy and readability scoring.",
+        model: "Claude Haiku 4.5",
+        features: ["Auto meta tags", "Keyword suggestions", "Readability optimization"],
+        accent: "teal",
+    },
+    {
+        number: "05",
+        icon: Download,
+        title: "Export & Publish Anywhere",
+        description: "Review your post in the full editor. Not happy with a section? Regenerate just that part for 2 credits. Export clean HTML or publish directly to WordPress, Ghost, Medium, and 5 more platforms.",
+        model: "Export System",
+        features: ["8 platforms supported", "Section regeneration", "Clean HTML/Markdown"],
+        accent: "sky",
+    },
+]
+
+const accentColors: Record<string, { iconBg: string; iconColor: string; border: string }> = {
+    gold: { iconBg: "bg-gold/12", iconColor: "text-gold", border: "border-gold/20" },
+    violet: { iconBg: "bg-violet/12", iconColor: "text-violet", border: "border-violet/20" },
+    teal: { iconBg: "bg-teal/12", iconColor: "text-teal", border: "border-teal/20" },
+    sky: { iconBg: "bg-sky/12", iconColor: "text-sky", border: "border-sky/20" },
 }
 
 export default function HowItWorksPage() {
-    const steps = [
-        {
-            number: "01",
-            icon: Search,
-            title: "Choose Topic, Template & Language",
-            description: "Enter your keyword, select from 17 professional blog templates (How-To, Listicle, Case Study, etc.), choose your language from 6 options (EN/ES/FR/DE/PT/HI), and set image count (1-3). Claude Haiku 4.5 then researches your topic in real-time.",
-            model: "Claude Haiku 4.5",
-            features: ["17 blog templates", "6 native languages", "Real-time research"]
-        },
-        {
-            number: "02",
-            icon: FileText,
-            title: "Content Generation with Claude Sonnet",
-            description: "Claude Sonnet 4.6, Anthropic's flagship model, writes your complete blog post natively in your selected language. It creates SEO-optimized, engaging content with proper structure, natural flow, and compelling narratives. Not translated; written from scratch.",
-            model: "Claude Sonnet 4.6",
-            features: ["1,000-1,500 words", "SEO optimized", "Native language writing"]
-        },
-        {
-            number: "03",
-            icon: Palette,
-            title: "Smart AI Image Generation",
-            description: "Our intelligent system analyzes your content to determine if text is needed (for 'Top 10' lists, quotes, stats). Then selects the right model: FLUX AI (Schnell/Dev/Pro based on your tier) for visual content or Ideogram v2 for text-heavy images.",
-            model: "FLUX AI or Ideogram v2",
-            features: ["Auto text detection", "16:9 optimized", "Tier-based quality"]
-        },
-        {
-            number: "04",
-            icon: Zap,
-            title: "SEO Optimization & Metadata",
-            description: "Claude Haiku 4.5 generates optimized meta titles, descriptions, and suggests keywords. Your content is automatically structured for maximum search engine visibility with heading hierarchy, keyword density analysis, and readability scoring.",
-            model: "Claude Haiku 4.5",
-            features: ["Auto meta tags", "Keyword suggestions", "Readability optimization"]
-        },
-        {
-            number: "05",
-            icon: Download,
-            title: "Export & Publish Anywhere",
-            description: "Review your post in the full editor. Not happy with a section? Regenerate just that section for 2 credits. Happy with everything? Export clean HTML or Markdown and paste into WordPress, Ghost, Medium, or any CMS. One-click publishing coming Q2 2026.",
-            model: "Export System",
-            features: ["8 platforms supported", "Section regeneration", "Clean HTML/Markdown"]
-        }
-    ]
+    const prefersReducedMotion = useReducedMotion()
+    const anim = (delay = 0) => prefersReducedMotion ? {} : { initial: { opacity: 0, y: 20 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true }, transition: { delay, duration: 0.5, ease: [0.16, 1, 0.3, 1] as const } }
 
     return (
-        <>
-            {/* HowTo Schema */}
-            <JsonLd data={{
-                "@context": "https://schema.org",
-                "@type": "HowTo",
-                "name": "How to Create Blog Content with MyNextBlog AI",
-                "description": "Step-by-step guide to using MyNextBlog's AI-powered content creation with Claude Haiku 4.5, Claude Sonnet 4.6, and FLUX AI",
-                "step": steps.map((step, index) => ({
-                    "@type": "HowToStep",
-                    "position": index + 1,
-                    "name": step.title,
-                    "text": step.description
-                }))
-            }} />
+        <div className="min-h-screen flex flex-col bg-bg">
+            <Navbar />
 
-            <div className="min-h-screen flex flex-col bg-bg">
-                <Navbar />
+            <main className="flex-1">
+                {/* Hero */}
+                <section className="relative bg-gradient-to-br from-[#1A1A2E] via-[#1A1A2E]/95 to-[#1A1A2E]/90 text-white pt-32 pb-20 overflow-hidden">
+                    <div className="absolute inset-0 opacity-10">
+                        <div className="absolute top-20 left-10 w-72 h-72 bg-violet rounded-full blur-3xl" />
+                        <div className="absolute bottom-20 right-10 w-96 h-96 bg-teal rounded-full blur-3xl" />
+                    </div>
 
-                <main className="flex-1">
-                    {/* Hero Section */}
-                    <section className="relative bg-linear-to-br from-ink via-ink/95 to-ink/90 text-white py-32 overflow-hidden">
-                        {/* Decorative background elements */}
-                        <div className="absolute inset-0 opacity-10">
-                            <div className="absolute top-20 left-10 w-72 h-72 bg-violet rounded-full blur-3xl"></div>
-                            <div className="absolute bottom-20 right-10 w-96 h-96 bg-teal rounded-full blur-3xl"></div>
-                        </div>
+                    <div className="max-w-5xl mx-auto px-6 relative z-10 text-center">
+                        <motion.div {...anim()} className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 mb-6">
+                            <Cpu className="h-3.5 w-3.5" />
+                            <span className="text-xs font-bold tracking-wide">Powered by Claude 4.6 & FLUX AI</span>
+                        </motion.div>
 
-                        <div className="max-w-7xl mx-auto px-6 relative z-10">
-                            <div className="text-center">
-                                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 mb-6">
-                                    <Cpu className="h-4 w-4" />
-                                    <span className="text-sm font-bold">Powered by Claude 4.6 & FLUX AI</span>
-                                </div>
+                        <motion.h1 {...anim(0.05)} className="font-display font-extrabold text-4xl sm:text-5xl md:text-6xl leading-[1.1] tracking-tight mb-6">
+                            How MyNextBlog{' '}
+                            <span className="bg-clip-text text-transparent bg-gradient-to-r from-violet-300 to-indigo-300">Works</span>
+                        </motion.h1>
 
-                                <h1 className="text-5xl md:text-7xl font-black mb-6 leading-tight">
-                                    How MyNextBlog Works
-                                </h1>
+                        <motion.p {...anim(0.1)} className="text-lg text-white/70 max-w-2xl mx-auto leading-relaxed">
+                            From keyword to publish-ready content in under 2 minutes. Claude researches, Claude writes, FLUX illustrates. You publish.
+                        </motion.p>
+                    </div>
+                </section>
 
-                                <p className="text-xl md:text-2xl text-white/80 max-w-3xl mx-auto leading-relaxed">
-                                    From keyword to publish-ready content in under 2 minutes.
-                                    Claude researches, Claude writes, FLUX illustrates. You publish.
-                                </p>
-                            </div>
-                        </div>
-                    </section>
+                {/* Steps */}
+                <section className="py-20 sm:py-28 bg-bg">
+                    <div className="max-w-5xl mx-auto px-6">
+                        <motion.div {...anim()} className="text-center mb-16">
+                            <h2 className="font-display font-extrabold text-3xl sm:text-4xl tracking-tight mb-4">
+                                5 Steps to Publish-Ready Content
+                            </h2>
+                            <p className="text-ink-muted text-[15px] sm:text-base max-w-xl mx-auto">
+                                No technical skills required. Choose your topic, template, and language. We handle the rest.
+                            </p>
+                        </motion.div>
 
-                    {/* Steps Section */}
-                    <section className="py-24 bg-bg">
-                        <div className="max-w-7xl mx-auto px-6">
-                            <div className="text-center mb-16">
-                                <h2 className="text-4xl md:text-5xl font-black mb-4">
-                                    5 Steps to Publish-Ready Content
-                                </h2>
-                                <p className="text-xl text-ink-soft">
-                                    No technical skills required. Choose your topic, template, and language. We handle the rest.
-                                </p>
-                            </div>
-
-                            <div className="space-y-24">
-                                {steps.map((step, index) => (
-                                    <div
+                        <div className="space-y-6">
+                            {steps.map((step, index) => {
+                                const colors = accentColors[step.accent]
+                                return (
+                                    <motion.div
                                         key={index}
-                                        className={`flex flex-col ${index % 2 === 0 ? 'lg:flex-row' : 'lg:flex-row-reverse'} gap-12 items-center`}
+                                        {...anim(index * 0.05)}
+                                        className="group bg-white dark:bg-[#1A1A2E] rounded-2xl border border-black/[0.06] dark:border-white/[0.08] p-6 sm:p-8 hover:shadow-xl hover:shadow-black/[0.04] dark:hover:shadow-white/[0.02] transition-all duration-300"
                                     >
-                                        {/* Visual Side */}
-                                        <div className="flex-1">
-                                            <div className="relative">
-                                                <div className="absolute -inset-4 bg-linear-to-r from-violet/20 to-teal/20 rounded-3xl blur-2xl"></div>
-                                                <div className="relative bg-white/2 backdrop-blur-xl border-2 border-white/6 rounded-3xl p-12 flex items-center justify-center">
-                                                    <div className="relative">
-                                                        <div className="absolute inset-0 bg-linear-to-br from-violet/20 to-teal/20 rounded-full blur-xl"></div>
-                                                        <div className="relative h-32 w-32 rounded-full bg-linear-to-br from-violet to-teal flex items-center justify-center">
-                                                            <step.icon className="h-16 w-16 text-white" />
-                                                        </div>
-                                                    </div>
+                                        <div className="flex flex-col sm:flex-row gap-6">
+                                            {/* Step number + icon */}
+                                            <div className="flex items-start gap-4 sm:w-48 shrink-0">
+                                                <span className="text-4xl font-display font-extrabold text-ink/[0.06] dark:text-white/[0.06] leading-none">
+                                                    {step.number}
+                                                </span>
+                                                <div className={`w-12 h-12 rounded-xl ${colors.iconBg} flex items-center justify-center transition-transform duration-300 group-hover:scale-110`}>
+                                                    <step.icon className={`h-5.5 w-5.5 ${colors.iconColor}`} />
+                                                </div>
+                                            </div>
+
+                                            {/* Content */}
+                                            <div className="flex-1">
+                                                <div className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full ${colors.iconBg} ${colors.border} border mb-3`}>
+                                                    <Cpu className={`h-3 w-3 ${colors.iconColor}`} />
+                                                    <span className={`text-[11px] font-bold ${colors.iconColor}`}>{step.model}</span>
+                                                </div>
+
+                                                <h3 className="text-xl font-bold tracking-tight mb-2">{step.title}</h3>
+                                                <p className="text-sm text-ink-muted leading-relaxed mb-4">{step.description}</p>
+
+                                                <div className="flex flex-wrap gap-2">
+                                                    {step.features.map((feature, i) => (
+                                                        <span key={i} className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-soft bg-surface-2 dark:bg-white/[0.06] rounded-lg px-3 py-1.5">
+                                                            <CheckCircle className="h-3 w-3 text-teal" />
+                                                            {feature}
+                                                        </span>
+                                                    ))}
                                                 </div>
                                             </div>
                                         </div>
-
-                                        {/* Content Side */}
-                                        <div className="flex-1">
-                                            <div className="text-8xl font-black text-violet/10 mb-4">
-                                                {step.number}
-                                            </div>
-
-                                            {/* AI Model Badge */}
-                                            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet/10 border border-violet/20 mb-4">
-                                                <Cpu className="h-3 w-3 text-violet" />
-                                                <span className="text-xs font-bold text-violet">{step.model}</span>
-                                            </div>
-
-                                            <h3 className="text-3xl font-black mb-4">
-                                                {step.title}
-                                            </h3>
-                                            <p className="text-lg text-ink-soft mb-6 leading-relaxed">
-                                                {step.description}
-                                            </p>
-                                            <ul className="space-y-3">
-                                                {step.features.map((feature, i) => (
-                                                    <li key={i} className="flex items-center gap-3">
-                                                        <CheckCircle className="h-5 w-5 text-teal shrink-0" />
-                                                        <span className="font-semibold">{feature}</span>
-                                                    </li>
-                                                ))}
-                                            </ul>
-                                        </div>
-                                    </div>
-                                ))}
-                            </div>
+                                    </motion.div>
+                                )
+                            })}
                         </div>
-                    </section>
+                    </div>
+                </section>
 
-                    {/* AI Models Showcase */}
-                    <section className="py-24 bg-white/2">
-                        <div className="max-w-7xl mx-auto px-6">
-                            <div className="text-center mb-16">
-                                <h2 className="text-4xl md:text-5xl font-black mb-4">
-                                    The AI Behind Your Content
-                                </h2>
-                                <p className="text-xl text-ink-soft">
-                                    We use the best AI models for each specific task
-                                </p>
-                            </div>
-
-                            <div className="grid md:grid-cols-2 gap-8">
-                                <div className="bg-white/2 backdrop-blur-xl border border-white/6 rounded-2xl p-8">
-                                    <div className="flex items-start gap-4 mb-6">
-                                        <div className="h-12 w-12 rounded-xl bg-violet/10 flex items-center justify-center shrink-0">
-                                            <Sparkles className="h-6 w-6 text-violet" />
-                                        </div>
-                                        <div>
-                                            <h3 className="text-xl font-black mb-1">Claude Sonnet 4.6</h3>
-                                            <p className="text-sm text-violet font-bold">Content Writing</p>
-                                        </div>
-                                    </div>
-                                    <p className="text-ink-soft mb-4">
-                                        Anthropic&apos;s flagship model released October 2024. The best combination of speed and intelligence for long-form content generation in 6 native languages.
-                                    </p>
-                                    <div className="flex gap-2 flex-wrap">
-                                        <span className="px-3 py-1 rounded-full bg-violet/10 text-xs font-bold">Extended Thinking</span>
-                                        <span className="px-3 py-1 rounded-full bg-violet/10 text-xs font-bold">200K Context</span>
-                                        <span className="px-3 py-1 rounded-full bg-violet/10 text-xs font-bold">Fast</span>
-                                    </div>
-                                </div>
-
-                                <div className="bg-white/2 backdrop-blur-xl border border-white/6 rounded-2xl p-8">
-                                    <div className="flex items-start gap-4 mb-6">
-                                        <div className="h-12 w-12 rounded-xl bg-violet/10 flex items-center justify-center shrink-0">
-                                            <Palette className="h-6 w-6 text-violet" />
-                                        </div>
-                                        <div>
-                                            <h3 className="text-xl font-black mb-1">FLUX AI Suite</h3>
-                                            <p className="text-sm text-violet font-bold">Image Generation</p>
-                                        </div>
-                                    </div>
-                                    <p className="text-ink-soft mb-4">
-                                        State-of-the-art image models from Black Forest Labs. Tier-based quality: Schnell (Starter), Dev (Pro), Pro (Agency). Contextual images matched to your content.
-                                    </p>
-                                    <div className="flex gap-2 flex-wrap">
-                                        <span className="px-3 py-1 rounded-full bg-violet/10 text-xs font-bold">1-10s Generation</span>
-                                        <span className="px-3 py-1 rounded-full bg-violet/10 text-xs font-bold">16:9 Optimized</span>
-                                        <span className="px-3 py-1 rounded-full bg-violet/10 text-xs font-bold">WebP</span>
-                                    </div>
-                                </div>
-
-                                <div className="bg-white/2 backdrop-blur-xl border border-white/6 rounded-2xl p-8">
-                                    <div className="flex items-start gap-4 mb-6">
-                                        <div className="h-12 w-12 rounded-xl bg-violet/10 flex items-center justify-center shrink-0">
-                                            <Cpu className="h-6 w-6 text-violet" />
-                                        </div>
-                                        <div>
-                                            <h3 className="text-xl font-black mb-1">Claude Haiku 4.5</h3>
-                                            <p className="text-sm text-violet font-bold">Research & SEO</p>
-                                        </div>
-                                    </div>
-                                    <p className="text-ink-soft mb-4">
-                                        Ultra-fast model for real-time topic research, SEO meta generation, and keyword analysis. Researches natively in your selected language before writing begins.
-                                    </p>
-                                    <div className="flex gap-2 flex-wrap">
-                                        <span className="px-3 py-1 rounded-full bg-violet/10 text-xs font-bold">Fastest</span>
-                                        <span className="px-3 py-1 rounded-full bg-violet/10 text-xs font-bold">Cost-Effective</span>
-                                        <span className="px-3 py-1 rounded-full bg-violet/10 text-xs font-bold">200K Context</span>
-                                    </div>
-                                </div>
-
-                                <div className="bg-white/2 backdrop-blur-xl border border-white/6 rounded-2xl p-8">
-                                    <div className="flex items-start gap-4 mb-6">
-                                        <div className="h-12 w-12 rounded-xl bg-violet/10 flex items-center justify-center shrink-0">
-                                            <FileText className="h-6 w-6 text-violet" />
-                                        </div>
-                                        <div>
-                                            <h3 className="text-xl font-black mb-1">Ideogram v2</h3>
-                                            <p className="text-sm text-violet font-bold">Text in Images</p>
-                                        </div>
-                                    </div>
-                                    <p className="text-ink-soft mb-4">
-                                        Specialized model for generating images with readable text. Auto-selected for &quot;Top 10&quot; lists, quotes, and statistics. Ensures text legibility in generated images.
-                                    </p>
-                                    <div className="flex gap-2 flex-wrap">
-                                        <span className="px-3 py-1 rounded-full bg-violet/10 text-xs font-bold">Typography</span>
-                                        <span className="px-3 py-1 rounded-full bg-violet/10 text-xs font-bold">Smart Detection</span>
-                                        <span className="px-3 py-1 rounded-full bg-violet/10 text-xs font-bold">Auto Mode</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </section>
-
-                    {/* Benefits Section */}
-                    <section className="py-24 bg-bg">
-                        <div className="max-w-7xl mx-auto px-6">
-                            <div className="text-center mb-16">
-                                <h2 className="text-4xl md:text-5xl font-black mb-4">
-                                    Why Use AI for Blog Content?
-                                </h2>
-                                <p className="text-xl text-ink-soft">
-                                    Save time, improve consistency, and scale your content production.
-                                </p>
-                            </div>
-
-                            <div className="grid md:grid-cols-3 gap-8">
-                                {[
-                                    {
-                                        title: "Save 5 to 10 Hours Per Week",
-                                        description: "Eliminate manual research, writing, image creation, and formatting tasks. Focus on strategy and editing.",
-                                        stat: "5-10 hrs"
-                                    },
-                                    {
-                                        title: "Publish 3x More Content",
-                                        description: "Consistent publishing schedule without burning out your team. Maintain quality while scaling output.",
-                                        stat: "3x"
-                                    },
-                                    {
-                                        title: "Export to 8 Platforms",
-                                        description: "Clean HTML and Markdown exports to WordPress, Ghost, Medium, Webflow, Hashnode, Substack, Dev.to, LinkedIn.",
-                                        stat: "8"
-                                    }
-                                ].map((benefit, i) => (
-                                    <div key={i} className="bg-white/2 backdrop-blur-xl border border-white/6 rounded-2xl p-8 text-center hover:border-violet/30 transition-all">
-                                        <div className="text-6xl font-black text-violet mb-4">
-                                            {benefit.stat}
-                                        </div>
-                                        <h3 className="text-xl font-black mb-3">
-                                            {benefit.title}
-                                        </h3>
-                                        <p className="text-ink-soft">
-                                            {benefit.description}
-                                        </p>
-                                    </div>
-                                ))}
-                            </div>
-                        </div>
-                    </section>
-
-                    {/* CTA Section */}
-                    <section className="py-24 bg-linear-to-br from-violet/5 to-teal/5">
-                        <div className="max-w-4xl mx-auto px-6 text-center">
-                            <h2 className="text-4xl md:text-5xl font-black mb-6">
-                                Ready to Create Better Content?
+                {/* AI Models Showcase */}
+                <section className="py-20 sm:py-24 bg-[#F4F0FF] dark:bg-[#12101E]">
+                    <div className="max-w-6xl mx-auto px-6">
+                        <motion.div {...anim()} className="text-center mb-14">
+                            <h2 className="font-display font-extrabold text-3xl sm:text-4xl tracking-tight mb-4">
+                                The AI Behind Your Content
                             </h2>
-                            <p className="text-xl text-ink-soft mb-8">
+                            <p className="text-ink-muted text-[15px] sm:text-base max-w-lg mx-auto">
+                                We use the best AI models for each specific task
+                            </p>
+                        </motion.div>
+
+                        <div className="grid md:grid-cols-2 gap-5">
+                            {[
+                                { icon: Sparkles, name: "Claude Sonnet 4.6", role: "Content Writing", desc: "Anthropic's flagship model. The best combination of speed and intelligence for long-form content generation in 6 native languages.", tags: ["Extended Thinking", "200K Context", "Fast"], accent: "violet" },
+                                { icon: Palette, name: "FLUX AI Suite", role: "Image Generation", desc: "State-of-the-art image models from Black Forest Labs. Tier-based quality: Schnell, Dev, Pro. Contextual images matched to your content.", tags: ["1-10s Generation", "16:9 Optimized", "WebP"], accent: "gold" },
+                                { icon: Cpu, name: "Claude Haiku 4.5", role: "Research & SEO", desc: "Ultra-fast model for real-time topic research, SEO meta generation, and keyword analysis. Researches natively in your selected language.", tags: ["Fastest", "Cost-Effective", "200K Context"], accent: "teal" },
+                                { icon: FileText, name: "Ideogram v2", role: "Text in Images", desc: "Specialized model for generating images with readable text. Auto-selected for lists, quotes, and statistics.", tags: ["Typography", "Smart Detection", "Auto Mode"], accent: "sky" },
+                            ].map((model, i) => {
+                                const colors = accentColors[model.accent]
+                                return (
+                                    <motion.div key={model.name} {...anim(i * 0.05)} className="bg-white dark:bg-[#1A1A2E] rounded-2xl border border-black/[0.06] dark:border-white/[0.08] p-6 sm:p-7 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300">
+                                        <div className="flex items-start gap-4 mb-4">
+                                            <div className={`w-11 h-11 rounded-xl ${colors.iconBg} flex items-center justify-center shrink-0`}>
+                                                <model.icon className={`h-5 w-5 ${colors.iconColor}`} />
+                                            </div>
+                                            <div>
+                                                <h3 className="text-lg font-bold tracking-tight">{model.name}</h3>
+                                                <p className={`text-[11px] font-bold uppercase tracking-wider ${colors.iconColor}`}>{model.role}</p>
+                                            </div>
+                                        </div>
+                                        <p className="text-sm text-ink-muted leading-relaxed mb-4">{model.desc}</p>
+                                        <div className="flex gap-2 flex-wrap">
+                                            {model.tags.map((tag) => (
+                                                <span key={tag} className={`px-2.5 py-1 rounded-lg ${colors.iconBg} text-[11px] font-semibold ${colors.iconColor}`}>{tag}</span>
+                                            ))}
+                                        </div>
+                                    </motion.div>
+                                )
+                            })}
+                        </div>
+                    </div>
+                </section>
+
+                {/* Benefits */}
+                <section className="py-20 sm:py-24 bg-bg">
+                    <div className="max-w-6xl mx-auto px-6">
+                        <motion.div {...anim()} className="text-center mb-14">
+                            <h2 className="font-display font-extrabold text-3xl sm:text-4xl tracking-tight mb-4">
+                                Why Use AI for Blog Content?
+                            </h2>
+                            <p className="text-ink-muted text-[15px] sm:text-base max-w-lg mx-auto">
+                                Save time, improve consistency, and scale your content production.
+                            </p>
+                        </motion.div>
+
+                        <div className="grid md:grid-cols-3 gap-5">
+                            {[
+                                { stat: "5-10 hrs", title: "Save 5 to 10 Hours Per Week", desc: "Eliminate manual research, writing, image creation, and formatting tasks.", accent: "violet" },
+                                { stat: "3x", title: "Publish 3x More Content", desc: "Consistent publishing schedule without burning out. Maintain quality while scaling.", accent: "teal" },
+                                { stat: "8", title: "Export to 8 Platforms", desc: "Clean HTML and Markdown exports to WordPress, Ghost, Medium, Webflow, and more.", accent: "gold" },
+                            ].map((benefit, i) => (
+                                <motion.div key={i} {...anim(i * 0.05)} className="bg-white dark:bg-[#1A1A2E] rounded-2xl border border-black/[0.06] dark:border-white/[0.08] p-7 text-center hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300">
+                                    <div className="text-5xl font-display font-extrabold text-violet mb-3">{benefit.stat}</div>
+                                    <h3 className="text-base font-bold tracking-tight mb-2">{benefit.title}</h3>
+                                    <p className="text-sm text-ink-muted leading-relaxed">{benefit.desc}</p>
+                                </motion.div>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+
+                {/* CTA */}
+                <section className="px-4 sm:px-6 py-16 sm:py-20">
+                    <motion.div {...anim()} className="max-w-4xl mx-auto rounded-[28px] bg-gradient-to-br from-[#F4F0FF] via-[#EDE8FF] to-[#F4F0FF] dark:from-[#16142A] dark:via-[#1A1830] dark:to-[#16142A] border border-violet/10 relative overflow-hidden">
+                        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[500px] h-[300px] bg-violet/[0.08] blur-[100px] rounded-full pointer-events-none" />
+
+                        <div className="py-16 sm:py-20 px-6 sm:px-8 text-center relative z-10">
+                            <h2 className="font-display font-extrabold text-2xl sm:text-3xl md:text-4xl tracking-tight mb-4 leading-[1.15]">
+                                Ready to create better content?
+                            </h2>
+                            <p className="text-ink-muted text-sm sm:text-base max-w-lg mx-auto mb-8 leading-relaxed">
                                 Join 5,000+ creators using Claude Sonnet 4.6 and FLUX AI to produce publish-ready blog content in 6 languages.
                             </p>
-                            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                                <Link
-                                    href="/signup?trial=true"
-                                    className="inline-flex items-center justify-center h-14 px-8 font-bold rounded-xl bg-violet text-white hover:bg-violet/90 transition-colors"
-                                >
-                                    Start $1 Trial (17 Credits) →
+                            <div className="flex flex-col sm:flex-row gap-3 justify-center">
+                                <Link href="/signup?trial=true" className="inline-flex items-center justify-center h-12 px-8 rounded-full font-semibold text-[15px] bg-ink text-white hover:bg-ink/90 shadow-md shadow-ink/10 transition-all duration-200 active:scale-[0.97] btn-shimmer dark-btn">
+                                    Start $1 Trial <ArrowRight className="ml-2 h-4 w-4" />
                                 </Link>
-                                <Link
-                                    href="/pricing"
-                                    className="inline-flex items-center justify-center h-14 px-8 font-bold rounded-xl border-2 border-white/6 hover:border-violet transition-colors"
-                                >
+                                <Link href="/pricing" className="inline-flex items-center justify-center h-12 px-6 rounded-full font-semibold text-[15px] text-ink border border-ink/15 bg-white/80 hover:bg-white dark:bg-white/10 dark:hover:bg-white/15 dark:text-white dark:border-white/15 transition-all duration-200">
                                     View Pricing
                                 </Link>
                             </div>
-                            <p className="text-sm text-ink-soft mt-4">
-                                $1 for 7 days • 17 credits included • Lifetime access from $39 • 7-day refund guarantee
-                            </p>
                         </div>
-                    </section>
-                </main>
+                    </motion.div>
+                </section>
+            </main>
 
-                <Footer />
-            </div>
-        </>
+            <Footer />
+        </div>
     )
 }

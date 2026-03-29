@@ -5,6 +5,14 @@ import { useEditor, EditorContent } from "@tiptap/react"
 import StarterKit from "@tiptap/starter-kit"
 import Image from "@tiptap/extension-image"
 import Placeholder from "@tiptap/extension-placeholder"
+import Link from "@tiptap/extension-link"
+import Underline from "@tiptap/extension-underline"
+import TextAlign from "@tiptap/extension-text-align"
+import Highlight from "@tiptap/extension-highlight"
+import CharacterCount from "@tiptap/extension-character-count"
+import Typography from "@tiptap/extension-typography"
+import Color from "@tiptap/extension-color"
+import { TextStyle } from "@tiptap/extension-text-style"
 
 import { Markdown } from "tiptap-markdown"
 import { useDebouncedCallback } from "use-debounce"
@@ -12,16 +20,14 @@ import { createClient } from "@/lib/supabase-client"
 
 import { EditorToolbar } from "./toolbar"
 import { EditorShell } from "./editor-shell"
+import { FormattingToolbar } from "./formatting-toolbar"
+import { InlineToolbar } from "./inline-toolbar"
+import { EditorFooter } from "./editor-footer"
 import { AIBlock } from "./extensions/ai-block"
 import TaskList from "@tiptap/extension-task-list"
 import TaskItem from "@tiptap/extension-task-item"
 import { SlashCommand, slashCommandSuggestion } from "./extensions/slash-command"
 import { PublishDialog } from "./publish-dialog"
-import { EditorBubbleMenu } from "./bubble-menu"
-import { EditorFloatingMenu } from "./floating-menu"
-import BubbleMenuExtension from "@tiptap/extension-bubble-menu"
-import FloatingMenuExtension from "@tiptap/extension-floating-menu"
-import { SeoSidebar } from "./seo-sidebar" // Import Sidebar is handled in Layout now but we remove it from here if not needed directly
 import { EditorLayout } from "./editor-layout"
 
 interface EditorProps {
@@ -38,9 +44,31 @@ export default function Editor({ draftId, userId }: EditorProps) {
     const [isPublishDialogOpen, setIsPublishDialogOpen] = React.useState(false)
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const [initialContent, setInitialContent] = React.useState<any>(null)
-    const [isSeoSidebarOpen, setIsSeoSidebarOpen] = React.useState(true)
+    const [isSeoSidebarOpen, setIsSeoSidebarOpen] = React.useState(() => typeof window !== 'undefined' ? window.innerWidth >= 1024 : true)
     const [isTemplateSidebarOpen, setIsTemplateSidebarOpen] = React.useState(false)
     const [deviceWidth, setDeviceWidth] = React.useState<'desktop' | 'tablet' | 'mobile'>('desktop')
+    const [isMobileViewport, setIsMobileViewport] = React.useState(() => typeof window !== 'undefined' ? window.innerWidth < 768 : false)
+
+    // Track actual viewport width for responsive sidebar behavior
+    React.useEffect(() => {
+        let wasMobile = window.innerWidth < 768
+        const handleResize = () => {
+            const mobile = window.innerWidth < 768
+            setIsMobileViewport(mobile)
+            // Auto-close sidebars when entering mobile
+            if (mobile && !wasMobile) {
+                setIsSeoSidebarOpen(false)
+                setIsTemplateSidebarOpen(false)
+            }
+            // Re-open SEO sidebar when leaving mobile
+            if (!mobile && wasMobile) {
+                setIsSeoSidebarOpen(true)
+            }
+            wasMobile = mobile
+        }
+        window.addEventListener('resize', handleResize)
+        return () => window.removeEventListener('resize', handleResize)
+    }, [])
 
     // Save Function
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -122,14 +150,28 @@ export default function Editor({ draftId, userId }: EditorProps) {
                 suggestion: slashCommandSuggestion,
             }),
             Markdown,
-            BubbleMenuExtension,
-            FloatingMenuExtension,
             Placeholder.configure({
                 placeholder: "Start writing your blog post...",
             }),
+            Link.configure({
+                openOnClick: false,
+                HTMLAttributes: {
+                    class: "text-violet-400 underline underline-offset-2 hover:text-violet-300 cursor-pointer",
+                },
+            }),
+            Underline,
+            TextAlign.configure({
+                types: ["heading", "paragraph"],
+            }),
+            Highlight.configure({
+                multicolor: false,
+            }),
+            CharacterCount,
+            Typography,
+            TextStyle,
+            Color,
         ],
-        content: initialContent, // This works because useEditor will re-initialize if this changes? No, it doesn't.
-        // We need to handle content updates separately or conditionally render.
+        content: initialContent,
         editorProps: {
             attributes: {
                 class: "prose prose-lg dark:prose-invert mx-auto focus:outline-none max-w-none min-h-125 px-8 py-4",
@@ -159,7 +201,7 @@ export default function Editor({ draftId, userId }: EditorProps) {
     const getArticleValues = () => {
         let title = "Untitled Post"
         // Use storage to get markdown, safeguard if extension fails or returns undefined
-        const content = editor.storage.markdown?.getMarkdown() || editor.getHTML()
+        const content = editor.getHTML()
 
         editor.state.doc.descendants((node) => {
             if (node.type.name === 'heading' && node.attrs.level === 1) {
@@ -210,12 +252,17 @@ export default function Editor({ draftId, userId }: EditorProps) {
                 deviceWidth={deviceWidth}
             />
 
+            <FormattingToolbar editor={editor} />
+
             <EditorLayout
                 editor={editor}
                 isTemplateSidebarOpen={isTemplateSidebarOpen}
                 isSeoSidebarOpen={isSeoSidebarOpen}
                 onInsertTemplate={handleInsertTemplate}
                 deviceWidth={deviceWidth}
+                isMobileViewport={isMobileViewport}
+                onCloseSeoSidebar={() => setIsSeoSidebarOpen(false)}
+                onCloseTemplateSidebar={() => setIsTemplateSidebarOpen(false)}
             >
                 {/* Featured Image Banner */}
                 {featuredImage && (
@@ -228,14 +275,16 @@ export default function Editor({ draftId, userId }: EditorProps) {
                         />
                     </div>
                 )}
-                <EditorBubbleMenu editor={editor} />
-                <EditorFloatingMenu editor={editor} />
                 <EditorContent editor={editor} />
             </EditorLayout>
+
+            <InlineToolbar editor={editor} />
+            <EditorFooter editor={editor} />
 
             <PublishDialog
                 isOpen={isPublishDialogOpen}
                 onOpenChange={setIsPublishDialogOpen}
+                draftId={draftId}
                 articleValues={getArticleValues()}
             />
         </EditorShell>

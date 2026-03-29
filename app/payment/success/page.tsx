@@ -53,7 +53,7 @@ export default function PaymentSuccessPage() {
                 transition={{ duration: 0.5, type: "spring" }}
                 className="max-w-md w-full"
             >
-                <div className="bg-white/2 rounded-3xl border border-white/6 shadow-2xl overflow-hidden">
+                <div className="bg-surface rounded-3xl border border-border shadow-2xl overflow-hidden">
                     {/* Success Icon */}
                     <div className="p-8 text-center">
                         <motion.div

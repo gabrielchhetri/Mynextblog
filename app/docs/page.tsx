@@ -164,7 +164,7 @@ const docsContent: Record<string, { title: string, subtitle: string, content: Re
                     In the age of AI, verifiable truth is the ultimate currency. MyNextBlog automatically cites its sources, adding <strong>trust signals</strong> that readers and search engines love.
                 </p>
 
-                <div className="p-4 bg-white/4/20 rounded-lg border my-4 font-serif italic text-ink-soft">
+                <div className="p-4 bg-surface-2/20 rounded-lg border my-4 font-serif italic text-ink-soft">
                     &quot;According to a 2024 study by TechCrunch <span className="text-violet cursor-pointer">[1]</span>, AI adoption has increased by 40% year-over-year...&quot;
                 </div>
 
@@ -272,7 +272,7 @@ const docsContent: Record<string, { title: string, subtitle: string, content: Re
                 <p>We enforce rate limits to ensure stability for all users. Limits are applied based on your subscription tier.</p>
                 <div className="overflow-hidden rounded-xl border bg-card">
                     <table className="w-full text-sm text-left">
-                        <thead className="bg-white/4 text-ink font-medium">
+                        <thead className="bg-surface-2 text-ink font-medium">
                             <tr>
                                 <th className="p-4">Tier</th>
                                 <th className="p-4">Requests / min</th>
@@ -333,7 +333,7 @@ const DocsNavItem = ({
             "cursor-pointer transition-colors px-3 py-1.5 rounded-md text-sm",
             isActive
                 ? "text-violet font-medium bg-violet/10"
-                : "text-ink-soft hover:text-ink hover:bg-white/4"
+                : "text-ink-soft hover:text-ink hover:bg-surface-2"
         )}
     >
         {name}
@@ -359,7 +359,7 @@ const DocsSidebar = ({
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-ink-soft" />
             <Input
                 placeholder="Search documentation..."
-                className="pl-9 bg-white/4/30 border-surface focus-visible:ring-violet"
+                className="pl-9 bg-surface-2 border-surface focus-visible:ring-violet"
                 value={searchQuery}
                 onChange={(e) => onSearchChange(e.target.value)}
             />
@@ -479,7 +479,7 @@ export default function DocsPage() {
                             <span>{docsContent[activeTab].subtitle}</span>
                         </div>
 
-                        <div className="p-8 md:p-12 rounded-[2rem] bg-white/2 backdrop-blur-xl border border-white/6 shadow-sm min-h-150 relative overflow-hidden">
+                        <div className="p-8 md:p-12 rounded-[2rem] bg-surface border border-border shadow-sm min-h-150 relative overflow-hidden">
                             {/* Background Glow */}
                             <div className="absolute top-0 right-0 p-32 bg-violet/5 rounded-full blur-[80px] -translate-y-1/2 translate-x-1/2 pointer-events-none" />
 

@@ -165,7 +165,7 @@ export default function TermsPage() {
                                     <li>500 credits for $79 (~35 posts)</li>
                                 </ul>
 
-                                <div className="bg-white/4 border border-white/6 rounded-xl p-6 not-prose my-6">
+                                <div className="bg-surface-2 border border-border rounded-xl p-6 not-prose my-6">
                                     <h4 className="font-bold mb-2">No Recurring Fees</h4>
                                     <p className="text-sm text-ink-soft mb-0">
                                         MyNextBlog is a one-time payment platform. We will never charge you a recurring monthly subscription fee for the base Lifetime Deal access.

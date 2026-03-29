@@ -165,7 +165,7 @@ function SettingsPage() {
                     <div className="grid gap-6 lg:grid-cols-[300px_1fr] animate-in slide-in-from-bottom-2 duration-500">
                         {/* Avatar Column */}
                         <div className="space-y-6">
-                            <div className="p-8 rounded-2xl border border-border bg-white relative overflow-hidden group">
+                            <div className="p-8 rounded-2xl border border-border bg-white dark:bg-surface relative overflow-hidden group">
                                 <div className="relative z-10 flex flex-col items-center">
                                     <h3 className="text-[10px] font-bold uppercase tracking-[0.2em] text-ink-muted mb-6 self-start">Profile Image</h3>
 
@@ -194,7 +194,7 @@ function SettingsPage() {
                                 <div className="absolute -bottom-10 -left-10 w-32 h-32 rounded-full bg-violet/10 blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
                             </div>
 
-                            <div className="p-6 rounded-2xl border border-border bg-white">
+                            <div className="p-6 rounded-2xl border border-border bg-white dark:bg-surface">
                                 <h3 className="text-[10px] font-bold uppercase tracking-[0.2em] text-ink-muted mb-4">Account Health</h3>
                                 <div className="space-y-4">
                                     <div className="flex items-center justify-between">
@@ -210,7 +210,7 @@ function SettingsPage() {
 
                         {/* Details Column */}
                         <div className="space-y-6">
-                            <div className="rounded-2xl border border-border bg-white overflow-hidden">
+                            <div className="rounded-2xl border border-border bg-white dark:bg-surface overflow-hidden">
                                 <div className="p-8 pb-4">
                                     <h3 className="text-xl font-bold tracking-tight">Personal Information</h3>
                                     <p className="text-xs text-ink-muted font-medium mt-1">Configure how you appear across the platform.</p>
@@ -235,7 +235,7 @@ function SettingsPage() {
                                             <Mail className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-ink-faint" />
                                             <Input
                                                 id="email"
-                                                className="pl-12 h-12 bg-white border-border text-ink-muted/60 rounded-xl cursor-not-allowed italic"
+                                                className="pl-12 h-12 bg-white dark:bg-surface border-border text-ink-muted/60 rounded-xl cursor-not-allowed italic"
                                                 value={profile?.email || ""}
                                                 disabled
                                             />
@@ -248,7 +248,7 @@ function SettingsPage() {
                                         </p>
                                     </div>
                                 </div>
-                                <div className="p-8 py-6 bg-white border-t border-border flex flex-col sm:flex-row justify-between items-center gap-4">
+                                <div className="p-8 py-6 bg-white dark:bg-surface border-t border-border flex flex-col sm:flex-row justify-between items-center gap-4">
                                     <p className="text-[10px] font-bold uppercase tracking-widest text-ink-faint">
                                         Updated: {new Date(profile?.updated_at || Date.now()).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
                                     </p>
@@ -264,7 +264,7 @@ function SettingsPage() {
                                 </div>
                             </div>
 
-                            <div className="rounded-2xl border border-border bg-white overflow-hidden group">
+                            <div className="rounded-2xl border border-border bg-white dark:bg-surface overflow-hidden group">
                                 <div className="p-8 flex items-center justify-between">
                                     <div className="flex items-center gap-4">
                                         <div className="h-14 w-14 rounded-2xl bg-violet/10 flex items-center justify-center text-violet shadow-inner-sm transition-transform duration-500 group-hover:scale-110">
@@ -291,7 +291,7 @@ function SettingsPage() {
                             "relative overflow-hidden rounded-3xl border transition-all duration-500",
                             profile?.subscription_tier === 'enterprise'
                                 ? 'border-amber-500/30 bg-linear-to-br from-amber-500/7 to-orange-500/3 shadow-[0_0_40px_rgba(245,158,11,0.05)]'
-                                : 'border-border bg-white'
+                                : 'border-border bg-white dark:bg-surface'
                         )}>
                             {profile?.subscription_tier === 'enterprise' && (
                                 <div className="absolute top-0 right-0 p-8 opacity-20 pointer-events-none">
@@ -418,7 +418,7 @@ function SettingsPage() {
                         </div>
 
                         {/* History */}
-                        <div className="rounded-3xl border border-border bg-white overflow-hidden">
+                        <div className="rounded-3xl border border-border bg-white dark:bg-surface overflow-hidden">
                             <div className="p-8 border-b border-border flex items-center justify-between">
                                 <div>
                                     <h3 className="text-xl font-bold tracking-tight">Billing History</h3>
@@ -466,7 +466,7 @@ function SettingsPage() {
                         </div>
 
                         {/* Purchase History - Credit Top-Ups */}
-                        <div className="rounded-3xl border border-border bg-white overflow-hidden mt-6">
+                        <div className="rounded-3xl border border-border bg-white dark:bg-surface overflow-hidden mt-6">
                             <div className="p-8 border-b border-border flex items-center justify-between">
                                 <div>
                                     <h3 className="text-xl font-bold tracking-tight">Credit Purchases</h3>
@@ -533,7 +533,7 @@ function SettingsPage() {
                             </div>
 
                             {/* Secondary Voice */}
-                            <div className="rounded-3xl border border-border bg-white p-8 cursor-pointer hover:border-orange-500/30 transition-all group">
+                            <div className="rounded-3xl border border-border bg-white dark:bg-surface p-8 cursor-pointer hover:border-orange-500/30 transition-all group">
                                 <div className="h-14 w-14 rounded-2xl bg-orange-500/10 flex items-center justify-center text-orange-500 mb-6 shadow-inner-sm group-hover:scale-110 transition-transform duration-500">
                                     <SparklesIcon className="h-6 w-6" />
                                 </div>
@@ -563,7 +563,7 @@ function SettingsPage() {
 
                 {activeTab === "notifications" && (
                     <div className="space-y-6 animate-in slide-in-from-bottom-2 duration-500">
-                        <div className="rounded-3xl border border-border bg-white overflow-hidden">
+                        <div className="rounded-3xl border border-border bg-white dark:bg-surface overflow-hidden">
                             <div className="p-8 border-b border-border">
                                 <h3 className="text-xl font-bold tracking-tight">Email Notifications</h3>
                                 <p className="text-xs text-ink-muted font-medium mt-1">Choose which updates you want delivered to your inbox.</p>
@@ -592,7 +592,7 @@ function SettingsPage() {
                             </div>
                         </div>
 
-                        <div className="rounded-3xl border border-border bg-white overflow-hidden">
+                        <div className="rounded-3xl border border-border bg-white dark:bg-surface overflow-hidden">
                             <div className="p-8 border-b border-border">
                                 <h3 className="text-xl font-bold tracking-tight">Performance Alerts</h3>
                                 <p className="text-xs text-ink-muted font-medium mt-1">Automated system triggers based on account activity.</p>

@@ -11,15 +11,19 @@ import { useRouter } from "next/navigation"
 interface PublishDialogProps {
     isOpen: boolean
     onOpenChange: (open: boolean) => void
+    draftId: string
     articleValues: { title: string, content: string }
 }
 
-export function PublishDialog({ isOpen, onOpenChange, articleValues }: PublishDialogProps) {
+const SUPPORTED_EDITOR_PLATFORMS = new Set(["wordpress", "ghost"])
+
+export function PublishDialog({ isOpen, onOpenChange, draftId, articleValues }: PublishDialogProps) {
     const [isLoading, setIsLoading] = useState(false)
     const [connections, setConnections] = useState<{ platform: string }[]>([])
     const [selectedPlatform, setSelectedPlatform] = useState<string>("")
     const [error, setError] = useState<string | null>(null)
     const [successUrl, setSuccessUrl] = useState<string | null>(null)
+    const [successMessage, setSuccessMessage] = useState<string | null>(null)
     const supabase = createClient()
     const router = useRouter()
 
@@ -27,6 +31,7 @@ export function PublishDialog({ isOpen, onOpenChange, articleValues }: PublishDi
         if (isOpen) {
             fetchConnections()
             setSuccessUrl(null)
+            setSuccessMessage(null)
             setError(null)
         }
         // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -40,9 +45,15 @@ export function PublishDialog({ isOpen, onOpenChange, articleValues }: PublishDi
                 .select("platform")
                 .eq("user_id", user.id)
 
-            setConnections(data || [])
-            if (data && data.length > 0) {
-                setSelectedPlatform(data[0].platform) // Default first one
+            const publishableConnections = (data || []).filter((connection) =>
+                SUPPORTED_EDITOR_PLATFORMS.has(connection.platform)
+            )
+
+            setConnections(publishableConnections)
+            if (publishableConnections.length > 0) {
+                setSelectedPlatform(publishableConnections[0].platform)
+            } else {
+                setSelectedPlatform("")
             }
         }
     }
@@ -57,10 +68,11 @@ export function PublishDialog({ isOpen, onOpenChange, articleValues }: PublishDi
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
+                    draftId,
                     platform: selectedPlatform,
                     title: articleValues.title,
-                    content: articleValues.content, // This should be markdown
-                    status: 'publish'
+                    content: articleValues.content,
+                    status: "published"
                 })
             })
 
@@ -68,7 +80,8 @@ export function PublishDialog({ isOpen, onOpenChange, articleValues }: PublishDi
 
             if (!res.ok) throw new Error(data.error || "Failed to publish")
 
-            setSuccessUrl(data.url)
+            setSuccessUrl(data.url ?? null)
+            setSuccessMessage(`Published to ${selectedPlatform}.`)
         } catch (err) {
             setError(err instanceof Error ? err.message : 'Publishing failed')
         } finally {
@@ -86,14 +99,13 @@ export function PublishDialog({ isOpen, onOpenChange, articleValues }: PublishDi
                     </DialogDescription>
                 </DialogHeader>
 
-                {!successUrl ? (
+                {!successMessage ? (
                     <div className="grid gap-4 py-4">
                         {connections.length === 0 ? (
                             <div className="text-center py-4 space-y-4">
-                                <p className="text-ink-muted">No platforms connected.</p>
+                                <p className="text-ink-muted">No publishable platforms connected yet. Connect WordPress or Ghost to publish from the editor.</p>
                                 <Button variant="outline" onClick={() => {
                                     onOpenChange(false)
-                                    // In a real app navigate to connections
                                     router.push("/dashboard/connections")
                                 }}>
                                     Go to Connections
@@ -131,15 +143,18 @@ export function PublishDialog({ isOpen, onOpenChange, articleValues }: PublishDi
                         </div>
                         <div>
                             <h3 className="font-semibold text-lg">Published Successfully!</h3>
-                            <a href={successUrl} target="_blank" rel="noopener noreferrer" className="text-violet hover:underline text-sm break-all">
-                                {successUrl}
-                            </a>
+                            <p className="text-sm text-ink-muted">{successMessage}</p>
+                            {successUrl && (
+                                <a href={successUrl} target="_blank" rel="noopener noreferrer" className="text-violet hover:underline text-sm break-all">
+                                    {successUrl}
+                                </a>
+                            )}
                         </div>
                     </div>
                 )}
 
                 <DialogFooter>
-                    {!successUrl ? (
+                    {!successMessage ? (
                         <>
                             <Button variant="outline" onClick={() => onOpenChange(false)}>Cancel</Button>
                             <Button onClick={handlePublish} disabled={isLoading || connections.length === 0}>

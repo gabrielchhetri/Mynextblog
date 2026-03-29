@@ -12,7 +12,7 @@ interface EditorShellProps {
 
 export function EditorShell({ children, editor }: EditorShellProps) {
     return (
-        <div className="flex-1 flex flex-col h-[calc(100vh-65px)] overflow-hidden relative">
+        <div className="flex flex-col overflow-hidden relative" style={{ height: '100dvh' }}>
             {editor && <EditorDragHandle editor={editor} />}
             {children}
         </div>

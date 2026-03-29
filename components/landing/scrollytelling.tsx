@@ -139,7 +139,7 @@ function PublishingVisual() {
             <motion.div
                 initial={{ scale: 0.8, opacity: 0 }}
                 whileInView={{ scale: 1, opacity: 1 }}
-                className="w-full max-w-sm bg-linear-to-br from-indigo-500 to-purple-600 rounded-2xl p-6 text-white shadow-2xl relative overflow-hidden"
+                className="dark-container w-full max-w-sm bg-linear-to-br from-indigo-500 to-purple-600 rounded-2xl p-6 text-white shadow-2xl relative overflow-hidden"
             >
                 <div className="absolute top-0 right-0 p-3 opacity-20">
                     <Globe className="h-32 w-32 -mr-10 -mt-10" />
@@ -176,7 +176,7 @@ function PublishingVisual() {
 const features = [
     {
         title: "Deep Discovery",
-        description: "Our AI analysis engine scans thousands of sources to find trending angles and verifiable facts.",
+        description: "Our AI research engine finds trending angles and verifiable facts before writing begins.",
         Visual: DiscoveryVisual
     },
     {
@@ -287,7 +287,7 @@ export function Scrollytelling() {
 
     return (
         <section id="how-it-works" className="bg-bg relative">
-            <div ref={containerRef} className="container mx-auto px-6">
+            <div ref={containerRef} className="relative container mx-auto px-6">
                 <div className="flex flex-col lg:flex-row gap-10">
 
                     {/* Left: Text Content (Scrolls) */}

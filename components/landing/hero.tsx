@@ -1,37 +1,46 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useState, useCallback } from "react"
 import { useRouter } from "next/navigation"
+import Image from "next/image"
 import { Button } from "@/components/ui/button"
-import { ArrowRight, Check, Sparkles, Globe, BarChart3, Shield } from "lucide-react"
+import { ArrowRight, Star, Sparkles, Zap } from "lucide-react"
 import { createClient } from "@/lib/supabase-client"
 import { User } from "@supabase/supabase-js"
-import { motion, useTransform, useReducedMotion } from "framer-motion"
-import { useTilt } from "@/components/landing/use-tilt"
+import { motion, useReducedMotion, AnimatePresence, useMotionValue, useSpring } from "framer-motion"
 
-function FloatingCard({
-    children,
-    mouseX,
-    mouseY,
-    offsetMultiplier = 1,
-    className = "",
-}: {
-    children: React.ReactNode
-    mouseX: ReturnType<typeof useTilt>["mouseX"]
-    mouseY: ReturnType<typeof useTilt>["mouseY"]
-    offsetMultiplier?: number
-    className?: string
-}) {
-    const x = useTransform(mouseX, [-0.5, 0.5], [-15 * offsetMultiplier, 15 * offsetMultiplier])
-    const y = useTransform(mouseY, [-0.5, 0.5], [-10 * offsetMultiplier, 10 * offsetMultiplier])
+const rotatingWords = ["publish-ready", "SEO-optimized", "research-backed", "beautifully written"]
+
+function RotatingWord() {
+    const [index, setIndex] = useState(0)
+    const prefersReducedMotion = useReducedMotion()
+
+    useEffect(() => {
+        const interval = setInterval(() => {
+            setIndex((prev) => (prev + 1) % rotatingWords.length)
+        }, 3000)
+        return () => clearInterval(interval)
+    }, [])
+
+    if (prefersReducedMotion) {
+        return <span className="italic text-violet">{rotatingWords[0]}</span>
+    }
 
     return (
-        <motion.div
-            style={{ x, y }}
-            className={className}
-        >
-            {children}
-        </motion.div>
+        <span className="inline-block relative h-[1.1em] overflow-hidden align-bottom">
+            <AnimatePresence mode="wait">
+                <motion.span
+                    key={rotatingWords[index]}
+                    initial={{ y: "100%", opacity: 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    exit={{ y: "-100%", opacity: 0 }}
+                    transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+                    className="inline-block italic text-violet"
+                >
+                    {rotatingWords[index]}
+                </motion.span>
+            </AnimatePresence>
+        </span>
     )
 }
 
@@ -39,8 +48,10 @@ export function Hero() {
     const [user, setUser] = useState<User | null>(null)
     const router = useRouter()
     const supabase = createClient()
-    const tilt = useTilt({ maxDeg: 5, stiffness: 200, damping: 25 })
-    const prefersReducedMotion = useReducedMotion()
+    const mouseX = useMotionValue(0)
+    const mouseY = useMotionValue(0)
+    const springX = useSpring(mouseX, { stiffness: 50, damping: 20 })
+    const springY = useSpring(mouseY, { stiffness: 50, damping: 20 })
 
     useEffect(() => {
         const checkUser = async () => {
@@ -50,278 +61,157 @@ export function Hero() {
         checkUser()
     }, [supabase])
 
-    const trustItems = [
-        "No monthly subscription",
-        "8+ CMS integrations",
-        "7-day money-back guarantee",
-    ]
+    const handleMouseMove = useCallback((e: React.MouseEvent<HTMLElement>) => {
+        const rect = e.currentTarget.getBoundingClientRect()
+        mouseX.set(e.clientX - rect.left)
+        mouseY.set(e.clientY - rect.top)
+    }, [mouseX, mouseY])
 
     return (
-        <section className="relative pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden">
-            {/* Animated gradient orbs */}
-            <div className="absolute inset-0 pointer-events-none overflow-hidden">
+        <section
+            className="relative pt-28 sm:pt-32 md:pt-40 pb-16 md:pb-24 overflow-hidden bg-[#F4F0FF] dark:bg-[#12101E]"
+            onMouseMove={handleMouseMove}
+        >
+            {/* Mouse-following glow */}
+            <motion.div
+                className="absolute w-[500px] h-[500px] rounded-full bg-violet/[0.06] blur-[120px] pointer-events-none hidden lg:block"
+                style={{ left: springX, top: springY, x: "-50%", y: "-50%" }}
+            />
+            {/* Subtle radial glow */}
+            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[600px] bg-gradient-to-b from-violet/[0.06] to-transparent rounded-full blur-[100px] pointer-events-none" />
+
+            <div className="relative z-10 max-w-5xl mx-auto px-6 text-center">
+                {/* Badge */}
                 <motion.div
-                    animate={prefersReducedMotion ? {} : {
-                        x: [0, 30, -20, 0],
-                        y: [0, -25, 15, 0],
-                    }}
-                    transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
-                    className="absolute top-[-20%] right-[-10%] w-[600px] h-[600px] rounded-full bg-violet/[0.06] blur-[120px]"
-                />
+                    initial={{ opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.4 }}
+                    className="inline-flex items-center gap-2 bg-white dark:bg-white/10 border border-violet/10 rounded-full px-4 py-1.5 mb-7 shadow-sm"
+                >
+                    <Sparkles className="h-3.5 w-3.5 text-violet" />
+                    <span className="text-xs font-semibold text-ink-soft tracking-wide">Powered by Claude Sonnet 4.6 + FLUX AI</span>
+                </motion.div>
+
+                {/* Headline */}
+                <motion.h1
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.5, delay: 0.05 }}
+                    className="font-display font-extrabold text-4xl sm:text-5xl md:text-6xl lg:text-[4.25rem] leading-[1.08] tracking-tight text-ink mb-6"
+                >
+                    From keyword to
+                    <br className="hidden sm:block" />{" "}
+                    <RotatingWord />
+                    <br className="hidden sm:block" />{" "}
+                    blog in one click.
+                </motion.h1>
+
+                {/* Subtitle */}
+                <motion.p
+                    initial={{ opacity: 0, y: 16 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.5, delay: 0.1 }}
+                    className="text-ink-muted text-base sm:text-lg leading-relaxed mb-9 max-w-2xl mx-auto"
+                >
+                    Your personal AI content engine — always here to research, write, and publish beautiful blog posts across 8+ platforms.
+                </motion.p>
+
+                {/* CTA Buttons */}
                 <motion.div
-                    animate={prefersReducedMotion ? {} : {
-                        x: [0, -25, 20, 0],
-                        y: [0, 20, -15, 0],
-                    }}
-                    transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }}
-                    className="absolute bottom-[-10%] left-[-10%] w-[500px] h-[500px] rounded-full bg-teal/[0.05] blur-[120px]"
-                />
-            </div>
-
-            <div className="relative max-w-6xl mx-auto px-6">
-                <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-                    {/* Left — Copy */}
-                    <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.5 }}
+                    initial={{ opacity: 0, y: 16 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.5, delay: 0.15 }}
+                    className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 mb-12"
+                >
+                    <Button
+                        onClick={() => router.push(user ? "/dashboard" : "/signup")}
+                        className="h-12 px-8 rounded-full font-semibold text-[15px] bg-ink text-white hover:bg-ink/90 shadow-md shadow-ink/10 transition-all duration-200 active:scale-[0.97] btn-shimmer dark-btn cursor-pointer"
                     >
-                        {/* Trust badge */}
-                        <motion.div
-                            initial={{ opacity: 0, y: 10 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.4, delay: 0.1 }}
-                            className="inline-flex items-center gap-2 bg-violet/[0.08] border border-violet/15 rounded-full px-4 py-1.5 mb-6"
-                        >
-                            <Sparkles className="h-3.5 w-3.5 text-violet" />
-                            <span className="text-xs font-semibold text-violet">Powered by Claude Sonnet 4.6</span>
-                        </motion.div>
-
-                        {/* Headline */}
-                        <h1 className="font-display font-bold text-4xl md:text-5xl lg:text-[3.5rem] leading-[1.1] tracking-tight text-ink mb-5">
-                            From keyword to{" "}
-                            <span className="bg-clip-text text-transparent bg-linear-to-r from-violet to-teal">
-                                publish-ready
-                            </span>{" "}
-                            blog in one click.
-                        </h1>
-
-                        {/* Subtitle */}
-                        <p className="text-ink-soft text-[15px] md:text-base leading-relaxed mb-8 max-w-lg">
-                            Claude Sonnet 4.6 writes SEO-optimized articles, FLUX AI generates unique images, and we publish to WordPress, Ghost, Medium, and 5 more platforms.
-                        </p>
-
-                        {/* CTA Buttons */}
-                        <div className="flex flex-wrap items-center gap-4 mb-8">
-                            <Button
-                                onClick={() => router.push(user ? "/dashboard" : "/signup")}
-                                className="h-12 px-8 rounded-full font-semibold text-sm bg-ink hover:bg-ink/90 text-white shadow-sm transition-all duration-200 cursor-pointer"
-                            >
-                                {user ? "Go to Dashboard" : "Start $1 Trial"}
-                                <ArrowRight className="ml-2 h-4 w-4" />
-                            </Button>
-                            <button
-                                onClick={() => {
-                                    const el = document.getElementById("how-it-works")
-                                    el?.scrollIntoView({ behavior: "smooth" })
-                                }}
-                                className="text-sm font-medium text-ink-soft hover:text-ink transition-colors duration-200 cursor-pointer"
-                            >
-                                See How It Works
-                            </button>
-                        </div>
-
-                        {/* Trust items */}
-                        <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-                            {trustItems.map((item) => (
-                                <div key={item} className="flex items-center gap-1.5">
-                                    <Check className="h-3.5 w-3.5 text-teal" />
-                                    <span className="text-xs text-ink-muted">{item}</span>
-                                </div>
-                            ))}
-                        </div>
-                    </motion.div>
-
-                    {/* Right — 3D Dashboard mockup */}
-                    <motion.div
-                        initial={{ opacity: 0, x: 30 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ duration: 0.6, delay: 0.2 }}
-                        className="relative hidden lg:block"
+                        {user ? "Go to Dashboard" : "Get Started"}
+                        <ArrowRight className="ml-2 h-4 w-4" />
+                    </Button>
+                    <button
+                        onClick={() => {
+                            const el = document.getElementById("how-it-works")
+                            el?.scrollIntoView({ behavior: "smooth" })
+                        }}
+                        className="h-12 px-6 rounded-full font-semibold text-[15px] text-ink border border-ink/15 bg-white hover:bg-surface-2/60 dark:border-white/15 transition-all duration-200 cursor-pointer"
                     >
-                        {/* 3D perspective container */}
-                        <div
-                            ref={tilt.ref}
-                            onMouseMove={tilt.onMouseMove}
-                            onMouseLeave={tilt.onMouseLeave}
-                            style={{ perspective: 800 }}
-                            className="relative"
-                        >
-                            <motion.div
-                                style={{
-                                    rotateX: tilt.isHoverDevice ? tilt.rotateX : 0,
-                                    rotateY: tilt.isHoverDevice ? tilt.rotateY : 0,
-                                    transformStyle: "preserve-3d",
-                                }}
-                                className="rounded-2xl border border-black/[0.08] bg-white shadow-xl overflow-hidden transition-shadow duration-300 hover:shadow-2xl"
-                            >
-                                {/* Browser chrome */}
-                                <div className="h-10 bg-surface-2 border-b border-black/[0.06] flex items-center px-4 gap-2">
-                                    <div className="flex gap-1.5">
-                                        <div className="w-3 h-3 rounded-full bg-rose/40" />
-                                        <div className="w-3 h-3 rounded-full bg-gold/40" />
-                                        <div className="w-3 h-3 rounded-full bg-green/40" />
-                                    </div>
-                                    <div className="flex-1 flex justify-center">
-                                        <div className="h-5 w-48 bg-surface-3 rounded-md flex items-center justify-center">
-                                            <span className="text-[10px] text-ink-faint">mynextblog.com/dashboard</span>
-                                        </div>
-                                    </div>
+                        How It Works
+                    </button>
+                </motion.div>
+
+                {/* Hero visual — Real dashboard screenshot */}
+                <motion.div
+                    initial={{ opacity: 0, y: 40 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.7, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                    className="relative mx-auto max-w-4xl"
+                >
+                    {/* Browser chrome */}
+                    <div className="relative rounded-2xl sm:rounded-[20px] border border-black/[0.06] dark:border-white/[0.08] bg-white dark:bg-[#1A1A2E] shadow-xl shadow-black/[0.06] overflow-hidden">
+                        {/* Title bar */}
+                        <div className="h-10 sm:h-11 bg-surface-2/60 border-b border-black/[0.04] dark:border-white/[0.06] flex items-center px-4 gap-2">
+                            <div className="flex gap-1.5">
+                                <div className="w-3 h-3 rounded-full bg-black/[0.08]" />
+                                <div className="w-3 h-3 rounded-full bg-black/[0.08]" />
+                                <div className="w-3 h-3 rounded-full bg-black/[0.08]" />
+                            </div>
+                            <div className="flex-1 flex justify-center">
+                                <div className="h-[26px] w-52 bg-surface-3/50 rounded-lg flex items-center justify-center gap-1.5">
+                                    <div className="w-2.5 h-2.5 rounded-full bg-green/40" />
+                                    <span className="text-[10px] text-ink-faint font-medium">mynextblog.com/dashboard</span>
                                 </div>
-
-                                {/* Dashboard body */}
-                                <div className="p-4 flex gap-3">
-                                    {/* Mini sidebar */}
-                                    <div className="w-28 space-y-2 shrink-0">
-                                        <div className="h-7 bg-violet/10 rounded-lg flex items-center px-2 gap-1.5">
-                                            <div className="w-3 h-3 rounded bg-violet/30" />
-                                            <div className="h-2 w-12 bg-violet/20 rounded" />
-                                        </div>
-                                        <div className="h-6 bg-surface-2 rounded-lg" />
-                                        <div className="h-6 bg-surface-2 rounded-lg" />
-                                        <div className="h-6 bg-surface-2 rounded-lg" />
-                                        <div className="h-6 bg-surface-2 rounded-lg" />
-                                        <div className="mt-4 h-16 bg-teal/[0.06] rounded-xl border border-teal/10 p-2">
-                                            <div className="h-2 w-10 bg-teal/20 rounded mb-1.5" />
-                                            <div className="h-3 bg-teal/15 rounded-full" />
-                                        </div>
-                                    </div>
-
-                                    {/* Main content */}
-                                    <div className="flex-1 space-y-3">
-                                        {/* Stat cards */}
-                                        <div className="grid grid-cols-3 gap-2">
-                                            <div className="bg-surface-2/70 rounded-xl p-2.5">
-                                                <div className="h-1.5 w-8 bg-ink-faint/30 rounded mb-2" />
-                                                <div className="h-4 w-10 bg-ink/20 rounded mb-1" />
-                                                <div className="flex gap-0.5 mt-1.5">
-                                                    {[60, 40, 75, 50, 80].map((h, i) => (
-                                                        <div key={i} className="flex-1 bg-violet/20 rounded-sm" style={{ height: `${h * 0.2}px` }} />
-                                                    ))}
-                                                </div>
-                                            </div>
-                                            <div className="bg-surface-2/70 rounded-xl p-2.5">
-                                                <div className="h-1.5 w-10 bg-ink-faint/30 rounded mb-2" />
-                                                <div className="h-4 w-8 bg-ink/20 rounded mb-1" />
-                                                <div className="flex gap-0.5 mt-1.5">
-                                                    {[30, 55, 45, 70, 60].map((h, i) => (
-                                                        <div key={i} className="flex-1 bg-teal/20 rounded-sm" style={{ height: `${h * 0.2}px` }} />
-                                                    ))}
-                                                </div>
-                                            </div>
-                                            <div className="bg-surface-2/70 rounded-xl p-2.5">
-                                                <div className="h-1.5 w-7 bg-ink-faint/30 rounded mb-2" />
-                                                <div className="h-4 w-12 bg-ink/20 rounded mb-1" />
-                                                <div className="flex gap-0.5 mt-1.5">
-                                                    {[50, 65, 35, 80, 55].map((h, i) => (
-                                                        <div key={i} className="flex-1 bg-gold/20 rounded-sm" style={{ height: `${h * 0.2}px` }} />
-                                                    ))}
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        {/* Draft rows */}
-                                        <div className="space-y-1.5">
-                                            {[
-                                                { color: "bg-green/20", w: "w-2/3" },
-                                                { color: "bg-violet/20", w: "w-3/4" },
-                                                { color: "bg-gold/20", w: "w-1/2" },
-                                            ].map((row, i) => (
-                                                <div key={i} className="flex items-center gap-2 bg-surface-2/50 rounded-lg px-3 py-2">
-                                                    <div className={`w-2 h-2 rounded-full ${row.color}`} />
-                                                    <div className={`h-2 ${row.w} bg-ink/10 rounded`} />
-                                                    <div className="ml-auto h-2 w-12 bg-surface-3 rounded" />
-                                                </div>
-                                            ))}
-                                        </div>
-
-                                        {/* AI generation bar */}
-                                        <div className="bg-violet/[0.06] rounded-xl border border-violet/10 p-3 flex items-center gap-2">
-                                            <div className="w-6 h-6 rounded-lg bg-violet/15 flex items-center justify-center shrink-0">
-                                                <Sparkles className="w-3 h-3 text-violet" />
-                                            </div>
-                                            <div className="flex-1">
-                                                <div className="h-2 w-32 bg-violet/15 rounded mb-1" />
-                                                <div className="h-1.5 w-full bg-violet/10 rounded-full">
-                                                    <div className="h-1.5 w-3/4 bg-violet/30 rounded-full" />
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </motion.div>
-
-                            {/* Floating parallax cards — only on hover devices */}
-                            {tilt.isHoverDevice && (
-                                <>
-                                    {/* Published notification */}
-                                    <FloatingCard
-                                        mouseX={tilt.mouseX}
-                                        mouseY={tilt.mouseY}
-                                        offsetMultiplier={1.8}
-                                        className="absolute -bottom-4 -left-8 z-20"
-                                    >
-                                        <div className="bg-white rounded-xl border border-black/[0.06] shadow-lg px-4 py-3 flex items-center gap-3">
-                                            <div className="w-8 h-8 rounded-lg bg-green/10 flex items-center justify-center shrink-0">
-                                                <Globe className="w-4 h-4 text-green" />
-                                            </div>
-                                            <div>
-                                                <p className="text-[11px] text-ink-muted">Published to WordPress</p>
-                                                <p className="text-xs font-semibold text-ink">The Future of AI</p>
-                                            </div>
-                                        </div>
-                                    </FloatingCard>
-
-                                    {/* SEO Score badge */}
-                                    <FloatingCard
-                                        mouseX={tilt.mouseX}
-                                        mouseY={tilt.mouseY}
-                                        offsetMultiplier={2.2}
-                                        className="absolute -top-3 -right-6 z-20"
-                                    >
-                                        <div className="bg-white rounded-xl border border-black/[0.06] shadow-lg px-4 py-3 flex items-center gap-2.5">
-                                            <div className="w-8 h-8 rounded-lg bg-teal/10 flex items-center justify-center shrink-0">
-                                                <BarChart3 className="w-4 h-4 text-teal" />
-                                            </div>
-                                            <div>
-                                                <p className="text-[11px] text-ink-muted">SEO Score</p>
-                                                <p className="text-sm font-bold text-teal">98/100</p>
-                                            </div>
-                                        </div>
-                                    </FloatingCard>
-
-                                    {/* Languages badge */}
-                                    <FloatingCard
-                                        mouseX={tilt.mouseX}
-                                        mouseY={tilt.mouseY}
-                                        offsetMultiplier={1.4}
-                                        className="absolute top-1/2 -left-10 z-20"
-                                    >
-                                        <div className="bg-white rounded-xl border border-black/[0.06] shadow-lg px-3 py-2.5 flex items-center gap-2">
-                                            <div className="w-7 h-7 rounded-lg bg-violet/10 flex items-center justify-center shrink-0">
-                                                <Shield className="w-3.5 h-3.5 text-violet" />
-                                            </div>
-                                            <p className="text-[11px] font-semibold text-ink">6 Languages</p>
-                                        </div>
-                                    </FloatingCard>
-                                </>
-                            )}
+                            </div>
+                            <div className="w-[54px]" />
                         </div>
 
-                        {/* Floating accent shadow */}
-                        <div className="absolute -bottom-4 left-8 right-8 h-8 bg-violet/[0.08] blur-2xl rounded-full" />
-                    </motion.div>
-                </div>
+                        {/* Dashboard screenshot */}
+                        <Image
+                            src="/dashboard-hero-v2.png"
+                            alt="MyNextBlog Dashboard — AI content creation platform with analytics, drafts, and publishing"
+                            width={1440}
+                            height={900}
+                            className="w-full h-auto"
+                            priority
+                            placeholder="blur"
+                            blurDataURL="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAKCAYAAAC9vt6cAAAACXBIWXMAABJ0AAASdAHeZh94AAABQ0lEQVR4nGWQy27bMBBF9f/fll27CII2DVI3bh1HtCW+Z4anIGXFiywOQInguXNnWlNmDZEYEzkXRHSgHf1KKRUfM85Fzu+Ryc0F5wLX6zoIPhFDpSRFqmJqmN3p8pQLx+OZx8cXJneqXOfEugaWxeO7wBdK3gRqNrDWNsyoIryfZ34+vzJdTsLiMiFEvO9VMjFkapatSk/dJWa01obAXa78Prwx5ajkJNQqVFGsGaqCqWy9e6Iqcju3ZuO8f09jpFoppVBqHSn94eh+698T+10P2e/3iaZNIGO7XbQtq3fd6YvrE26C/fFebQj6z1GhKLUYJTVybPiLEX1nuy8dUbIqSZWosglEjBSUZVbcSfl4M84H4/iszH+NxenYw/2xEETwchP01NUZp1fl8KS8fFd+fVOeHoQ/P5T5XxfYZ2qUO/8BJl5wfNbnSMkAAAAASUVORK5CYII="
+                        />
+                    </div>
+
+                    {/* Bottom shadow */}
+                    <div className="absolute -bottom-4 left-12 right-12 h-8 bg-violet/[0.04] blur-2xl rounded-full pointer-events-none" />
+                </motion.div>
+
+                {/* Social proof row — below mockup */}
+                <motion.div
+                    initial={{ opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.5, delay: 0.5 }}
+                    className="flex flex-wrap items-center justify-center gap-6 sm:gap-8 mt-10"
+                >
+                    <div className="flex items-center gap-2">
+                        <Sparkles className="h-3.5 w-3.5 text-violet" />
+                        <span className="text-sm font-semibold text-ink">Claude Sonnet 4.6</span>
+                        <span className="text-sm text-ink-muted">powered</span>
+                    </div>
+
+                    <div className="w-px h-5 bg-black/[0.08] hidden sm:block" />
+
+                    <div className="flex items-center gap-1.5">
+                        <Zap className="h-3.5 w-3.5 text-teal" />
+                        <span className="text-sm font-semibold text-ink">6</span>
+                        <span className="text-sm text-ink-muted">languages</span>
+                    </div>
+
+                    <div className="w-px h-5 bg-black/[0.08] hidden sm:block" />
+
+                    <div className="flex items-center gap-1.5">
+                        <Star className="h-3.5 w-3.5 text-gold fill-gold" />
+                        <span className="text-sm font-semibold text-ink">8+</span>
+                        <span className="text-sm text-ink-muted">publishing platforms</span>
+                    </div>
+                </motion.div>
             </div>
         </section>
     )

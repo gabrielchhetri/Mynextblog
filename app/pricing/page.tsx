@@ -188,7 +188,7 @@ export default function PricingPage() {
                             </p>
                             <Link
                                 href="/dashboard"
-                                className="inline-flex h-14 items-center justify-center rounded-full bg-ink px-8 font-bold text-white transition-colors hover:bg-ink/90"
+                                className="inline-flex h-14 items-center justify-center rounded-full bg-ink px-8 font-bold text-white transition-colors hover:bg-ink/90 dark-btn"
                             >
                                 Start Your $1 Trial →
                             </Link>

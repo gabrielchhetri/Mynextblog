@@ -112,7 +112,7 @@ export function CreditsTopUpModal({
                         transition={{ type: "spring", duration: 0.5 }}
                         className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-full max-w-2xl"
                     >
-                        <div className="relative bg-white rounded-3xl border border-border shadow-2xl overflow-hidden">
+                        <div className="relative bg-white dark:bg-surface rounded-3xl border border-border shadow-2xl overflow-hidden">
                             {/* Header */}
                             <div className="p-8 pb-6 border-b border-border">
                                 <button

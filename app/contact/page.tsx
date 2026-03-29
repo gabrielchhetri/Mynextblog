@@ -57,7 +57,7 @@ export default function ContactPage() {
                                 initial={{ opacity: 0, y: 10 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ delay: 0.2 }}
-                                className="flex items-start gap-4 p-6 rounded-2xl bg-white/2 backdrop-blur-xl border border-white/6 hover:bg-white/4/80 transition-colors"
+                                className="flex items-start gap-4 p-6 rounded-2xl bg-surface border border-border hover:bg-surface-2 transition-colors"
                             >
                                 <div className="h-12 w-12 rounded-xl bg-violet/10 flex items-center justify-center shrink-0">
                                     <Mail className="h-6 w-6 text-violet" />
@@ -73,7 +73,7 @@ export default function ContactPage() {
                                 initial={{ opacity: 0, y: 10 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ delay: 0.3 }}
-                                className="flex items-start gap-4 p-6 rounded-2xl bg-white/2 backdrop-blur-xl border border-white/6 hover:bg-white/4/80 transition-colors"
+                                className="flex items-start gap-4 p-6 rounded-2xl bg-surface border border-border hover:bg-surface-2 transition-colors"
                             >
                                 <div className="h-12 w-12 rounded-xl bg-violet/10 flex items-center justify-center shrink-0">
                                     <HelpCircle className="h-6 w-6 text-violet" />
@@ -114,7 +114,7 @@ export default function ContactPage() {
                         {/* Form Glow */}
                         <div className="absolute -top-20 -right-20 w-100 h-100 bg-violet/20 rounded-full blur-[100px] pointer-events-none -z-10" />
 
-                        <div className="bg-white/2 backdrop-blur-xl border border-white/6 rounded-3xl p-8 md:p-10 shadow-2xl shadow-violet/5">
+                        <div className="bg-surface border border-border rounded-3xl p-8 md:p-10 shadow-2xl shadow-violet/5">
                             <h3 className="text-2xl font-bold mb-2">Send us a message</h3>
                             <p className="text-ink-soft mb-8">Fill out the form below and we&apos;ll get back to you shortly.</p>
                             <ContactForm />

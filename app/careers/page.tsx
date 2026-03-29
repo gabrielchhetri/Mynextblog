@@ -195,13 +195,13 @@ export default function CareersPage() {
                                 We&apos;re a small team building AI that doesn&apos;t lie, now in 6 native languages. If you believe content should be verified, not hallucinated, helps us dominate global markets.
                             </p>
                             <div className="flex flex-wrap justify-center gap-4 text-sm text-ink-soft">
-                                <span className="flex items-center gap-2 bg-white/4 px-4 py-2 rounded-full">
+                                <span className="flex items-center gap-2 bg-surface-2 px-4 py-2 rounded-full">
                                     <Globe className="h-4 w-4 text-violet" /> Remote-first
                                 </span>
-                                <span className="flex items-center gap-2 bg-white/4 px-4 py-2 rounded-full">
+                                <span className="flex items-center gap-2 bg-surface-2 px-4 py-2 rounded-full">
                                     <Users className="h-4 w-4 text-violet" /> 5 person team
                                 </span>
-                                <span className="flex items-center gap-2 bg-white/4 px-4 py-2 rounded-full">
+                                <span className="flex items-center gap-2 bg-surface-2 px-4 py-2 rounded-full">
                                     <Zap className="h-4 w-4 text-violet" /> Bootstrapped
                                 </span>
                             </div>
@@ -210,7 +210,7 @@ export default function CareersPage() {
                 </section>
 
                 {/* Why MyNextBlog - EVP */}
-                <section className="py-20 bg-white/2">
+                <section className="py-20 bg-surface-2/50">
                     <div className="container mx-auto px-6 max-w-4xl">
                         <motion.div
                             initial={{ opacity: 0, y: 20 }}
@@ -229,7 +229,7 @@ export default function CareersPage() {
                                 initial={{ opacity: 0, x: -20 }}
                                 whileInView={{ opacity: 1, x: 0 }}
                                 viewport={{ once: true }}
-                                className="p-8 rounded-2xl bg-bg border border-white/6"
+                                className="p-8 rounded-2xl bg-bg border border-border"
                             >
                                 <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
                                     <span className="text-2xl">🚀</span> Ship code, not slides
@@ -244,7 +244,7 @@ export default function CareersPage() {
                                 initial={{ opacity: 0, x: 20 }}
                                 whileInView={{ opacity: 1, x: 0 }}
                                 viewport={{ once: true }}
-                                className="p-8 rounded-2xl bg-bg border border-white/6"
+                                className="p-8 rounded-2xl bg-bg border border-border"
                             >
                                 <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
                                     <span className="text-2xl">⏰</span> 40-hour weeks. Really.
@@ -260,7 +260,7 @@ export default function CareersPage() {
                                 whileInView={{ opacity: 1, x: 0 }}
                                 viewport={{ once: true }}
                                 transition={{ delay: 0.1 }}
-                                className="p-8 rounded-2xl bg-bg border border-white/6"
+                                className="p-8 rounded-2xl bg-bg border border-border"
                             >
                                 <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
                                     <span className="text-2xl">🎯</span> Solve hard problems
@@ -276,7 +276,7 @@ export default function CareersPage() {
                                 whileInView={{ opacity: 1, x: 0 }}
                                 viewport={{ once: true }}
                                 transition={{ delay: 0.1 }}
-                                className="p-8 rounded-2xl bg-bg border border-white/6"
+                                className="p-8 rounded-2xl bg-bg border border-border"
                             >
                                 <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
                                     <span className="text-2xl">💰</span> Bootstrapped & profitable
@@ -325,7 +325,7 @@ export default function CareersPage() {
                 </section>
 
                 {/* Benefits Section */}
-                <section className="py-20 bg-white/2">
+                <section className="py-20 bg-surface-2/50">
                     <div className="container mx-auto px-6">
                         <motion.div
                             initial={{ opacity: 0, y: 20 }}
@@ -346,7 +346,7 @@ export default function CareersPage() {
                                     whileInView={{ opacity: 1, y: 0 }}
                                     viewport={{ once: true }}
                                     transition={{ delay: i * 0.05 }}
-                                    className="flex items-start gap-4 p-6 rounded-2xl bg-bg border border-white/6"
+                                    className="flex items-start gap-4 p-6 rounded-2xl bg-bg border border-border"
                                 >
                                     <div className="h-10 w-10 rounded-lg bg-violet/10 flex items-center justify-center text-violet shrink-0">
                                         {benefit.icon}
@@ -392,13 +392,13 @@ export default function CareersPage() {
                                         <div className="hidden md:flex h-12 w-12 rounded-full bg-violet/10 border-2 border-violet items-center justify-center text-violet font-bold shrink-0 z-10">
                                             {step.step}
                                         </div>
-                                        <div className="group p-6 rounded-2xl bg-white/2 border border-white/6 hover:border-violet/30 transition-all text-center">
+                                        <div className="group p-6 rounded-2xl bg-surface border border-border hover:border-violet/30 transition-all text-center">
                                             <div className="flex items-center gap-3 mb-2">
                                                 <span className="md:hidden h-8 w-8 rounded-full bg-violet/10 flex items-center justify-center text-violet font-bold text-sm">
                                                     {step.step}
                                                 </span>
                                                 <h3 className="font-bold text-lg">{step.title}</h3>
-                                                <span className="text-sm text-ink-soft bg-white/4 px-2 py-0.5 rounded-full">
+                                                <span className="text-sm text-ink-soft bg-surface-2 px-2 py-0.5 rounded-full">
                                                     {step.time}
                                                 </span>
                                             </div>
@@ -423,7 +423,7 @@ export default function CareersPage() {
                 </section>
 
                 {/* Testimonials */}
-                <section className="py-20 bg-white/2">
+                <section className="py-20 bg-surface-2/50">
                     <div className="container mx-auto px-6 max-w-4xl">
                         <motion.div
                             initial={{ opacity: 0, y: 20 }}
@@ -443,7 +443,7 @@ export default function CareersPage() {
                                     whileInView={{ opacity: 1, y: 0 }}
                                     viewport={{ once: true }}
                                     transition={{ delay: i * 0.1 }}
-                                    className="p-8 rounded-2xl bg-bg border border-white/6"
+                                    className="p-8 rounded-2xl bg-bg border border-border"
                                 >
                                     <p className="text-lg mb-6 leading-relaxed italic text-ink-soft">
                                         &quot;{t.quote}&quot;
@@ -496,7 +496,7 @@ export default function CareersPage() {
                                     viewport={{ once: true }}
                                     transition={{ delay: i * 0.1 }}
                                 >
-                                    <div className="group relative overflow-hidden rounded-[2rem] bg-bg border border-white/6 p-8 md:p-10 transition-all hover:border-violet/50 hover:shadow-2xl hover:shadow-violet/5">
+                                    <div className="group relative overflow-hidden rounded-[2rem] bg-bg border border-border p-8 md:p-10 transition-all hover:border-violet/50 hover:shadow-2xl hover:shadow-violet/5">
                                         <div className="flex flex-col md:flex-row gap-8 md:items-start justify-between">
                                             <div className="flex-1">
                                                 <div className="flex items-center gap-3 mb-4">
@@ -510,11 +510,11 @@ export default function CareersPage() {
                                                 </p>
 
                                                 <div className="flex flex-wrap gap-4 text-sm text-ink-soft mb-6">
-                                                    <div className="flex items-center gap-2 bg-white/4 px-3 py-1.5 rounded-full border border-surface/20">
+                                                    <div className="flex items-center gap-2 bg-surface-2 px-3 py-1.5 rounded-full border border-surface/20">
                                                         <MapPin className="h-4 w-4 text-violet" />
                                                         {job.loc}
                                                     </div>
-                                                    <div className="flex items-center gap-2 bg-white/4 px-3 py-1.5 rounded-full border border-surface/20">
+                                                    <div className="flex items-center gap-2 bg-surface-2 px-3 py-1.5 rounded-full border border-surface/20">
                                                         <DollarSign className="h-4 w-4 text-violet" />
                                                         {job.salary} {job.equity && "+ Equity"}
                                                     </div>
@@ -543,7 +543,7 @@ export default function CareersPage() {
                         </div>
 
                         {/* No position callout */}
-                        <div className="mt-20 text-center p-12 rounded-[2rem] bg-white/2 border border-dashed border-white/6">
+                        <div className="mt-20 text-center p-12 rounded-[2rem] bg-surface-2/50 border border-dashed border-border">
                             <h3 className="text-xl font-bold mb-4">Don&apos;t see your role?</h3>
                             <p className="text-ink-soft mb-8 text-lg max-w-2xl mx-auto">
                                 We&apos;re always looking for exceptional people. If you&apos;re passionate about truthful AI, send us a note; we&apos;d love to chat.

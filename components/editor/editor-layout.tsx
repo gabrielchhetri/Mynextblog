@@ -6,6 +6,7 @@ import { EditorDragHandle } from "./extensions/drag-handle"
 import { TemplateSidebar } from "./template-sidebar"
 import { SeoSidebar } from "./seo-sidebar"
 import { cn } from "@/lib/utils"
+import { X } from "lucide-react"
 
 interface EditorLayoutProps {
     children: React.ReactNode
@@ -15,6 +16,9 @@ interface EditorLayoutProps {
     isSeoSidebarOpen: boolean
     onInsertTemplate: (id: string) => void
     deviceWidth: 'desktop' | 'tablet' | 'mobile'
+    isMobileViewport?: boolean
+    onCloseSeoSidebar?: () => void
+    onCloseTemplateSidebar?: () => void
 }
 
 export function EditorLayout({
@@ -23,7 +27,10 @@ export function EditorLayout({
     isTemplateSidebarOpen,
     isSeoSidebarOpen,
     onInsertTemplate,
-    deviceWidth
+    deviceWidth,
+    isMobileViewport = false,
+    onCloseSeoSidebar,
+    onCloseTemplateSidebar,
 }: EditorLayoutProps) {
 
     // Calculate width class based on device
@@ -44,53 +51,95 @@ export function EditorLayout({
         }
     )
 
-    // ...inside component...
     return (
-        <div className="flex flex-1 h-[calc(100vh-65px)] overflow-hidden">
-            {/* Left Sidebar */}
+        <div className="flex flex-1 min-h-0 overflow-hidden relative">
+            {/* Left Sidebar — overlay on mobile */}
             <AnimatePresence mode="wait">
                 {isTemplateSidebarOpen && (
-                    <motion.div
-                        initial={{ x: -300, opacity: 0 }}
-                        animate={{ x: 0, opacity: 1 }}
-                        exit={{ x: -300, opacity: 0 }}
-                        transition={{ type: "spring", stiffness: 300, damping: 30 }}
-                        className="z-30 h-full"
-                    >
-                        <TemplateSidebar
-                            isOpen={isTemplateSidebarOpen}
-                            onInsertTemplate={onInsertTemplate}
-                        />
-                    </motion.div>
+                    <>
+                        {isMobileViewport && (
+                            <motion.div
+                                initial={{ opacity: 0 }}
+                                animate={{ opacity: 1 }}
+                                exit={{ opacity: 0 }}
+                                className="fixed inset-0 bg-black/40 z-40"
+                                onClick={onCloseTemplateSidebar}
+                            />
+                        )}
+                        <motion.div
+                            initial={{ x: -300, opacity: 0 }}
+                            animate={{ x: 0, opacity: 1 }}
+                            exit={{ x: -300, opacity: 0 }}
+                            transition={{ type: "spring", stiffness: 300, damping: 30 }}
+                            className={cn(
+                                "z-50 h-full",
+                                isMobileViewport && "fixed left-0 top-[65px] bottom-0"
+                            )}
+                        >
+                            {isMobileViewport && (
+                                <button
+                                    onClick={onCloseTemplateSidebar}
+                                    className="absolute top-3 right-3 z-50 rounded-full bg-white dark:bg-surface p-1.5 shadow-md hover:bg-gray-100"
+                                >
+                                    <X className="h-4 w-4" />
+                                </button>
+                            )}
+                            <TemplateSidebar
+                                isOpen={isTemplateSidebarOpen}
+                                onInsertTemplate={onInsertTemplate}
+                            />
+                        </motion.div>
+                    </>
                 )}
             </AnimatePresence>
 
             {/* Main Canvas Area */}
-            <motion.div
-                layout
+            <div
                 className={containerClass}
                 onClick={() => editor?.chain().focus().run()}
             >
                 <div className={contentWidthClass}>
                     {editor && <EditorDragHandle editor={editor} />}
-                    <div className="py-12 px-8 min-h-full">
+                    <div className={cn("py-12 min-h-full", isMobileViewport ? "px-4" : "px-8")}>
                         {children}
                     </div>
                 </div>
-            </motion.div>
+            </div>
 
-            {/* Right Sidebar */}
+            {/* Right Sidebar — overlay on mobile */}
             <AnimatePresence mode="wait">
                 {isSeoSidebarOpen && (
-                    <motion.div
-                        initial={{ x: 300, opacity: 0 }}
-                        animate={{ x: 0, opacity: 1 }}
-                        exit={{ x: 300, opacity: 0 }}
-                        transition={{ type: "spring", stiffness: 300, damping: 30 }}
-                        className="z-30 h-full"
-                    >
-                        <SeoSidebar editor={editor} isOpen={isSeoSidebarOpen} />
-                    </motion.div>
+                    <>
+                        {isMobileViewport && (
+                            <motion.div
+                                initial={{ opacity: 0 }}
+                                animate={{ opacity: 1 }}
+                                exit={{ opacity: 0 }}
+                                className="fixed inset-0 bg-black/40 z-40"
+                                onClick={onCloseSeoSidebar}
+                            />
+                        )}
+                        <motion.div
+                            initial={{ x: 300, opacity: 0 }}
+                            animate={{ x: 0, opacity: 1 }}
+                            exit={{ x: 300, opacity: 0 }}
+                            transition={{ type: "spring", stiffness: 300, damping: 30 }}
+                            className={cn(
+                                "z-50 h-full",
+                                isMobileViewport && "fixed right-0 top-[65px] bottom-0"
+                            )}
+                        >
+                            {isMobileViewport && (
+                                <button
+                                    onClick={onCloseSeoSidebar}
+                                    className="absolute top-3 left-3 z-50 rounded-full bg-white dark:bg-surface p-1.5 shadow-md hover:bg-gray-100"
+                                >
+                                    <X className="h-4 w-4" />
+                                </button>
+                            )}
+                            <SeoSidebar editor={editor} isOpen={isSeoSidebarOpen} />
+                        </motion.div>
+                    </>
                 )}
             </AnimatePresence>
         </div>

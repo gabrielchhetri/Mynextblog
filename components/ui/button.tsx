@@ -8,13 +8,13 @@ const buttonVariants = cva(
     {
         variants: {
             variant: {
-                default: "bg-primary text-primary-foreground hover:bg-violet-hover shadow-md shadow-primary/20 hover:shadow-lg hover:shadow-primary/25 active:scale-[0.98]",
-                destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90 shadow-md shadow-destructive/20 active:scale-[0.98]",
-                outline: "border border-border bg-transparent text-foreground hover:bg-surface-2 hover:border-ink-faint",
-                secondary: "bg-surface-2 text-secondary-foreground hover:bg-surface-3 border border-border",
-                ghost: "text-ink-soft hover:bg-surface-2 hover:text-foreground",
+                default: "bg-primary text-primary-foreground hover:bg-violet-hover shadow-md shadow-primary/20 hover:shadow-lg hover:shadow-primary/25 active:scale-[0.97]",
+                destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90 shadow-md shadow-destructive/20 active:scale-[0.97]",
+                outline: "border border-border bg-transparent text-foreground hover:bg-surface-2 hover:border-ink-faint active:scale-[0.97]",
+                secondary: "bg-surface-2 text-secondary-foreground hover:bg-surface-3 border border-border active:scale-[0.97]",
+                ghost: "text-ink-soft hover:bg-surface-2 hover:text-foreground active:scale-[0.97]",
                 link: "text-primary underline-offset-4 hover:underline",
-                brandGradient: "bg-gradient-to-r from-violet to-indigo text-white hover:opacity-90 shadow-lg shadow-primary/25 active:scale-[0.98]",
+                brandGradient: "bg-gradient-to-r from-violet to-indigo text-white hover:opacity-90 shadow-lg shadow-primary/25 active:scale-[0.97]",
             },
             size: {
                 default: "h-10 px-5 py-2",

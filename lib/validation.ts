@@ -15,13 +15,13 @@ export const generateSchema = z.object({
   topic: z.string().min(3).max(200).optional(),
   research: z.object({
     title: z.string().max(300),
-    summary: z.string().max(5000),
-    outline: z.string().max(3000).optional(),
+    summary: z.union([z.string(), z.record(z.string(), z.unknown())]),
+    outline: z.union([z.string(), z.array(z.unknown()), z.record(z.string(), z.unknown())]).optional(),
     keyPoints: z.array(z.string()).max(20),
     keywords: z.array(z.string()).max(20).optional(),
   }).passthrough(),
   templateId: z.string().max(100).optional(),
-  context: z.string().max(2000).optional(),
+  context: z.string().max(5000).optional(),
   language: LANGUAGE_ENUM,
 })
 
@@ -65,12 +65,20 @@ export const draftSchema = z.object({
 })
 
 export const publishSchema = z.object({
+  draftId: z.string().uuid().optional(),
+  platform: z.enum(['wordpress', 'ghost', 'medium', 'linkedin', 'twitter/x', 'webflow']).optional(),
   title: z.string().min(1, 'Title is required').max(300, 'Title too long'),
   content: z.string().min(1, 'Content is required').max(500000, 'Content too large'),
   status: z.enum(['draft', 'published', 'scheduled']).default('published'),
   scheduledAt: z.string().optional().nullable(),
   metaDescription: z.string().max(500).optional(),
-  settings: z.record(z.string(), z.string().max(1000)).optional(),
+  settings: z.record(z.string(), z.union([
+    z.string().max(1000),
+    z.number(),
+    z.boolean(),
+    z.null(),
+    z.array(z.string().max(200)),
+  ])).optional(),
 })
 
 

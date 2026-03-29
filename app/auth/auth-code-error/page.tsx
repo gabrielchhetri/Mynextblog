@@ -24,7 +24,7 @@ function AuthErrorContent() {
                     {errorDescription || "There was an error signing you in. The link may be invalid or expired."}
                 </p>
                 {(errorCode || error) && (
-                    <div className="mt-4 p-3 bg-white/4 rounded-lg text-xs font-mono text-left overflow-auto max-w-full">
+                    <div className="mt-4 p-3 bg-surface-2 rounded-lg text-xs font-mono text-left overflow-auto max-w-full">
                         {errorCode && <div>Code: {errorCode}</div>}
                         {error && <div>Type: {error}</div>}
                     </div>

@@ -97,7 +97,7 @@ export default function ResearchPage() {
                                                 <SelectTrigger className="h-14 rounded-2xl border-border bg-bg font-bold transition-all hover:bg-bg">
                                                     <SelectValue placeholder="Select Language" />
                                                 </SelectTrigger>
-                                                <SelectContent className="rounded-2xl border-white/10">
+                                                <SelectContent className="rounded-2xl border-border">
                                                     <SelectItem value="en" className="font-bold">English (US)</SelectItem>
                                                     <SelectItem value="es" className="font-bold">Spanish (ES)</SelectItem>
                                                     <SelectItem value="fr" className="font-bold">French (FR)</SelectItem>

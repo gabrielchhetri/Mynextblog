@@ -3,19 +3,49 @@
 import * as React from "react"
 import { useWizardStore } from "@/lib/store/wizard-store"
 import { motion, AnimatePresence } from "framer-motion"
-import { Loader2, Sparkles, ShieldCheck, Brain, Search, FileText, ImageIcon, Check } from "lucide-react"
+import { Loader2, Sparkles, ShieldCheck, Brain, Search, FileText, ImageIcon, Check, Clock, XCircle } from "lucide-react"
 import { Progress } from "@/components/ui/progress"
 import { Card } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
 import { toast } from "sonner"
 
+const LENGTH_ESTIMATES: Record<string, string> = {
+    quick: "~1.5 min",
+    standard: "~2 min",
+    comprehensive: "~3 min",
+}
+
 export function Step2Research() {
-    const { topic, config, nextStep, setGeneratedContent, setMetrics } = useWizardStore()
+    const { topic, config, nextStep, prevStep, setGeneratedContent, setMetrics } = useWizardStore()
     const [progress, setProgress] = React.useState(0)
     const [logs, setLogs] = React.useState<string[]>([])
     const [stage, setStage] = React.useState<number>(0)
+    const [elapsed, setElapsed] = React.useState(0)
+    const [isCancelled, setIsCancelled] = React.useState(false)
 
     const isProcessingRef = React.useRef(false)
+    const abortRef = React.useRef<AbortController | null>(null)
+
+    // Elapsed timer
+    React.useEffect(() => {
+        if (stage === 0 || progress >= 100) return
+        const timer = setInterval(() => setElapsed(prev => prev + 1), 1000)
+        return () => clearInterval(timer)
+    }, [stage, progress])
+
+    const formatElapsed = (seconds: number) => {
+        const m = Math.floor(seconds / 60)
+        const s = seconds % 60
+        return `${m}:${s.toString().padStart(2, "0")}`
+    }
+
+    const handleCancel = () => {
+        abortRef.current?.abort()
+        setIsCancelled(true)
+        isProcessingRef.current = false
+        toast.info("Generation cancelled")
+    }
 
     const addLog = (msg: string, _type?: string) => {
         setLogs(prev => [...prev, msg])
@@ -24,8 +54,12 @@ export function Step2Research() {
     const startResearchProcess = React.useCallback(async () => {
         if (isProcessingRef.current) return
         isProcessingRef.current = true
+        abortRef.current = new AbortController()
+        const signal = abortRef.current.signal
         setLogs([])
         setProgress(0)
+        setElapsed(0)
+        setIsCancelled(false)
 
         try {
             // Stage 1: Deep Research (Gemini)
@@ -40,7 +74,8 @@ export function Step2Research() {
                 body: JSON.stringify({
                     topic,
                     config
-                })
+                }),
+                signal,
             })
 
             // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -85,7 +120,8 @@ export function Step2Research() {
                     topic,
                     researchData,
                     config
-                })
+                }),
+                signal,
             })
 
             if (!draftRes.ok) throw new Error("Drafting failed")
@@ -98,7 +134,8 @@ export function Step2Research() {
             const imageRes = await fetch('/api/ai/image', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ prompt: `Editorial photography for blog post: ${topic}, minimal, high quality` })
+                body: JSON.stringify({ prompt: `Editorial photography for blog post: ${topic}, minimal, high quality` }),
+                signal,
             })
             let imageUrl = ""
             try {
@@ -151,14 +188,44 @@ export function Step2Research() {
         startResearchProcess()
     }, [startResearchProcess])
 
+    // Cancelled state — show return option
+    if (isCancelled) {
+        return (
+            <div className="max-w-4xl mx-auto animate-in fade-in duration-500">
+                <div className="flex flex-col items-center justify-center py-20 space-y-6 text-center">
+                    <div className="h-16 w-16 rounded-2xl bg-surface-2 border border-border flex items-center justify-center">
+                        <XCircle className="h-7 w-7 text-ink-muted" />
+                    </div>
+                    <div className="space-y-2">
+                        <h2 className="text-2xl font-bold tracking-tight">Generation Cancelled</h2>
+                        <p className="text-ink-muted max-w-sm">No credits were used. You can go back to adjust your settings and try again.</p>
+                    </div>
+                    <Button onClick={prevStep} size="lg" className="gap-2">
+                        Back to Settings
+                    </Button>
+                </div>
+            </div>
+        )
+    }
+
     return (
         <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in duration-500">
             {/* Header Status */}
             <div className="text-center space-y-4">
-                <Badge variant="outline" className="px-4 py-1.5 text-sm border-violet/20 bg-violet/10 text-violet">
-                    <Sparkles className="w-3.5 h-3.5 mr-2" />
-                    MyNextBlog Engine Active
-                </Badge>
+                <div className="flex items-center justify-center gap-3">
+                    <Badge variant="outline" className="px-4 py-1.5 text-sm border-violet/20 bg-violet/10 text-violet">
+                        <Sparkles className="w-3.5 h-3.5 mr-2" />
+                        MyNextBlog Engine Active
+                    </Badge>
+                    <Badge variant="outline" className="px-3 py-1.5 text-sm border-border bg-surface-2 text-ink-muted gap-1.5">
+                        <Clock className="w-3.5 h-3.5" />
+                        {progress < 100 ? (
+                            <>{formatElapsed(elapsed)} / est. {LENGTH_ESTIMATES[config.length] || "~2 min"}</>
+                        ) : (
+                            <>Done in {formatElapsed(elapsed)}</>
+                        )}
+                    </Badge>
+                </div>
                 <div className="min-h-25 flex flex-col items-center justify-center">
                     <AnimatePresence mode="wait">
                         <motion.div
@@ -238,12 +305,23 @@ export function Step2Research() {
                             </AnimatePresence>
                             <div ref={(el) => el?.scrollIntoView({ behavior: 'smooth' })} />
                         </div>
-                        <div className="mt-4 pt-4 border-t space-y-2">
+                        <div className="mt-4 pt-4 border-t space-y-3">
                             <div className="flex justify-between text-xs font-medium text-ink-muted">
                                 <span>Total Progress</span>
                                 <span>{progress}%</span>
                             </div>
                             <Progress value={progress} className="h-1.5" />
+                            {progress < 100 && (
+                                <Button
+                                    variant="ghost"
+                                    size="sm"
+                                    onClick={handleCancel}
+                                    className="w-full text-ink-muted hover:text-rose hover:bg-rose/10 text-xs gap-1.5"
+                                >
+                                    <XCircle className="w-3.5 h-3.5" />
+                                    Cancel Generation
+                                </Button>
+                            )}
                         </div>
                     </div>
 

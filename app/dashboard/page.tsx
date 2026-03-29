@@ -114,7 +114,7 @@ export default function DashboardPage() {
                 </div>
                 <Button
                     size="lg"
-                    className="h-11 gap-2 rounded-2xl bg-ink px-6 font-semibold text-white shadow-sm transition-all active:scale-[0.98] hover:bg-ink/90"
+                    className="h-11 gap-2 rounded-2xl bg-violet px-6 font-semibold text-white shadow-sm shadow-violet/20 transition-all active:scale-[0.98] hover:bg-violet/90"
                     onClick={() => router.push("/dashboard/new")}
                 >
                     <Plus className="h-4 w-4" />
@@ -137,7 +137,7 @@ export default function DashboardPage() {
             {/* Row 5: Quick Actions + Workspaces + Connections */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <QuickActions />
-                <div className="border border-border/60 bg-white rounded-2xl shadow-none overflow-hidden">
+                <div className="border border-border/60 bg-white dark:bg-surface rounded-2xl shadow-none overflow-hidden">
                     <div className="border-b border-border/40 px-6 py-4">
                         <h3 className="text-sm font-display font-bold text-ink">Workspaces</h3>
                     </div>

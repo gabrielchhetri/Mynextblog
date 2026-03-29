@@ -13,7 +13,7 @@ export function StickyCTA() {
     useEffect(() => {
         const handleScroll = () => {
             const scrollY = window.scrollY
-            if (scrollY > 600 && !isDismissed) {
+            if (scrollY > 800 && !isDismissed) {
                 setIsVisible(true)
             } else {
                 setIsVisible(false)
@@ -37,17 +37,17 @@ export function StickyCTA() {
                     animate={{ y: 0, opacity: 1 }}
                     exit={{ y: 100, opacity: 0 }}
                     transition={{ type: "spring", damping: 25, stiffness: 300 }}
-                    className="fixed bottom-0 left-0 right-0 z-50 p-4 bg-white/90 backdrop-blur-xl border-t border-black/[0.06] shadow-xl"
+                    className="fixed bottom-0 left-0 right-0 z-50 p-3 sm:p-4"
                 >
-                    <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 px-4">
-                        <div className="text-center md:text-left">
-                            <p className="font-bold text-base">Ready to 10x Your Content Output?</p>
-                            <p className="text-xs text-ink-muted">$1 trial with 17 credits. Full access to Claude Sonnet + FLUX AI.</p>
+                    <div className="max-w-3xl mx-auto bg-white/95 dark:bg-[#1A1A2E]/95 backdrop-blur-xl rounded-2xl border border-black/[0.06] dark:border-white/[0.08] shadow-xl shadow-black/[0.06] px-5 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-3">
+                        <div className="text-center sm:text-left">
+                            <p className="font-bold text-sm sm:text-base tracking-tight">Ready to 10x your content?</p>
+                            <p className="text-[11px] sm:text-xs text-ink-muted">$1 trial with 17 credits. Full access to Claude Sonnet + FLUX AI.</p>
                         </div>
 
-                        <div className="flex items-center gap-3">
+                        <div className="flex items-center gap-2.5 shrink-0">
                             <Link href="/signup?trial=true">
-                                <Button className="h-10 px-6 rounded-full font-semibold text-sm bg-ink hover:bg-ink/90 text-white shadow-sm transition-all">
+                                <Button className="h-9 sm:h-10 px-5 sm:px-6 rounded-full font-semibold text-sm bg-ink text-white shadow-sm transition-all active:scale-[0.97] btn-shimmer dark-btn">
                                     Start $1 Trial
                                     <ArrowRight className="ml-1.5 h-3.5 w-3.5" />
                                 </Button>
@@ -57,7 +57,7 @@ export function StickyCTA() {
                                 variant="ghost"
                                 size="icon"
                                 onClick={handleDismiss}
-                                className="shrink-0 text-ink-muted hover:text-ink h-8 w-8"
+                                className="shrink-0 text-ink-muted hover:text-ink h-8 w-8 rounded-lg"
                             >
                                 <X className="h-4 w-4" />
                             </Button>

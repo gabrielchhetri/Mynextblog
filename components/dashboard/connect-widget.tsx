@@ -94,9 +94,9 @@ export function ConnectWidget() {
         PLATFORM_CONFIG[platform?.toLowerCase()] || PLATFORM_CONFIG.default
 
     return (
-        <Card className="overflow-hidden border-border/80 bg-surface shadow">
+        <Card className="overflow-hidden border border-border/60 bg-white dark:bg-surface rounded-2xl shadow-none">
             {/* Header */}
-            <div className="flex items-center justify-between border-b border-border p-4">
+            <div className="flex items-center justify-between border-b border-border/40 px-6 py-4">
                 <h3 className="text-sm font-display font-bold text-ink">Connections</h3>
                 <Button
                     variant="ghost"
@@ -140,7 +140,7 @@ export function ConnectWidget() {
                         </div>
                         <Button
                             size="sm"
-                            className="h-8 gap-1.5 bg-ink text-[11px] font-bold text-white shadow transition-all hover:bg-ink/90"
+                            className="h-8 gap-1.5 bg-ink text-[11px] font-bold text-white shadow transition-all hover:bg-ink/90 dark-btn"
                             onClick={() => router.push('/dashboard/connections')}
                         >
                             <Plus className="h-3.5 w-3.5" />

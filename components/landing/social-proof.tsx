@@ -23,7 +23,7 @@ export function SocialProof() {
                             Manage all your content channels, track performance, and create with AI — all from a single platform.
                         </p>
 
-                        <button className="h-11 px-7 rounded-full font-semibold text-sm bg-ink hover:bg-ink/90 text-white shadow-sm transition-colors duration-200 cursor-pointer inline-flex items-center gap-2">
+                        <button className="h-11 px-7 rounded-full font-semibold text-sm bg-ink hover:bg-ink/90 text-white shadow-sm transition-colors duration-200 cursor-pointer inline-flex items-center gap-2 dark-btn">
                             Get Started
                             <span className="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center">
                                 <TrendingUp className="w-3 h-3 text-white" />
@@ -40,10 +40,10 @@ export function SocialProof() {
                         className="grid grid-cols-2 gap-4"
                     >
                         <div className="bg-white rounded-2xl border border-black/[0.06] p-5">
-                            <p className="text-xs font-semibold text-ink-muted uppercase tracking-wider mb-2">Active Users</p>
+                            <p className="text-xs font-semibold text-ink-muted uppercase tracking-wider mb-2">Languages</p>
                             <div className="flex items-baseline gap-2 mb-3">
-                                <span className="text-2xl font-bold text-ink">5,000+</span>
-                                <span className="text-xs text-teal font-semibold">Creators</span>
+                                <span className="text-2xl font-bold text-ink">6</span>
+                                <span className="text-xs text-teal font-semibold">Native</span>
                             </div>
                             <div className="flex items-end gap-1 h-10">
                                 {[40, 55, 35, 65, 50, 80, 70, 90, 75, 95].map((h, i) => (
@@ -53,10 +53,10 @@ export function SocialProof() {
                         </div>
 
                         <div className="bg-white rounded-2xl border border-black/[0.06] p-5">
-                            <p className="text-xs font-semibold text-ink-muted uppercase tracking-wider mb-2">Posts Generated</p>
+                            <p className="text-xs font-semibold text-ink-muted uppercase tracking-wider mb-2">Platforms</p>
                             <div className="flex items-baseline gap-2 mb-3">
-                                <span className="text-2xl font-bold text-ink">15,000+</span>
-                                <span className="text-xs text-teal font-semibold">This Year</span>
+                                <span className="text-2xl font-bold text-ink">8+</span>
+                                <span className="text-xs text-teal font-semibold">Integrations</span>
                             </div>
                             <div className="flex items-end gap-1 h-10">
                                 {[30, 45, 60, 40, 70, 55, 85, 65, 90, 80].map((h, i) => (
@@ -75,7 +75,7 @@ export function SocialProof() {
                                     <p className="text-xs text-ink-muted">Lifetime deal from $39</p>
                                 </div>
                             </div>
-                            <span className="text-2xl font-bold text-teal">4.9/5</span>
+                            <span className="text-2xl font-bold text-teal">$39</span>
                         </div>
                     </motion.div>
                 </div>

@@ -139,7 +139,7 @@ export default function FAQPage() {
                 <Navbar />
                 <main className="flex-1">
                     {/* Hero Section */}
-                    <section className="bg-linear-to-br from-ink to-ink/90 text-white py-24">
+                    <section className="bg-linear-to-br from-[#1A1A2E] to-[#1A1A2E]/90 text-white py-24">
                         <div className="max-w-7xl mx-auto px-6">
                             <h1 className="text-5xl md:text-6xl font-black mb-6">
                                 Frequently Asked Questions
@@ -156,7 +156,7 @@ export default function FAQPage() {
                             {faqs.map((faq, i) => (
                                 <div
                                     key={i}
-                                    className="bg-white/2 backdrop-blur-xl border border-white/6 rounded-2xl p-8 hover:border-violet/30 transition-all"
+                                    className="bg-surface border border-border rounded-2xl p-8 hover:border-violet/30 transition-all"
                                 >
                                     <h2 className="text-xl font-black mb-4 text-ink">
                                         {faq.question}
